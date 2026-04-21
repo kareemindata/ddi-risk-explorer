@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+pandas
+numpy
+scikit-learn
+networkx
+matplotlib
+gradio
+pytest
+torch
+torch-geometric
+rdkit-pypi

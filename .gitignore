@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+artifacts/checkpoints/
+artifacts/metrics/
+artifacts/figures/
+artifacts/sample_predictions/
+.claude/
