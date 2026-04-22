@@ -8,7 +8,39 @@ venv/
 env/
 .env
 artifacts/checkpoints/
-artifacts/metrics/
-artifacts/figures/
-artifacts/sample_predictions/
 .claude/
+
+# Auto-generated reports
+structure_check_report.json
+
+# AI instruction files
+CLAUDE.md
+
+# Test / type cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+*.orig
+scratch_*

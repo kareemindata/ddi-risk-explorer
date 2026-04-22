@@ -1,0 +1,113 @@
+[
+  {
+    "drug_a": "Aspirin",
+    "drug_b": "Ibuprofen",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "label_id": 6,
+        "probability": 0.3242,
+        "interaction_text": "Aspirin may increase the anticoagulant activities of Ibuprofen."
+      },
+      {
+        "rank": 2,
+        "label_id": 57,
+        "probability": 0.2915,
+        "interaction_text": "Aspirin may increase the nephrotoxic activities of Ibuprofen."
+      },
+      {
+        "rank": 3,
+        "label_id": 53,
+        "probability": 0.1383,
+        "interaction_text": "Aspirin may increase the antiplatelet activities of Ibuprofen."
+      },
+      {
+        "rank": 4,
+        "label_id": 70,
+        "probability": 0.0844,
+        "interaction_text": "The therapeutic efficacy of Ibuprofen can be decreased when used in combination with Aspirin."
+      },
+      {
+        "rank": 5,
+        "label_id": 49,
+        "probability": 0.0826,
+        "interaction_text": "The risk or severity of adverse effects can be increased when Aspirin is combined with Ibuprofen."
+      }
+    ],
+    "disclaimer": "This prediction is for research and educational purposes only. It must not be used to guide clinical or medical decisions."
+  },
+  {
+    "drug_a": "Caffeine",
+    "drug_b": "Salbutamol",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "label_id": 54,
+        "probability": 0.1936,
+        "interaction_text": "Caffeine may increase the bradycardic activities of Salbutamol."
+      },
+      {
+        "rank": 2,
+        "label_id": 73,
+        "probability": 0.1306,
+        "interaction_text": "The serum concentration of Salbutamol can be increased when it is combined with Caffeine."
+      },
+      {
+        "rank": 3,
+        "label_id": 47,
+        "probability": 0.1292,
+        "interaction_text": "The metabolism of Salbutamol can be decreased when combined with Caffeine."
+      },
+      {
+        "rank": 4,
+        "label_id": 25,
+        "probability": 0.1041,
+        "interaction_text": "Caffeine may increase the atrioventricular blocking (AV block) activities of Salbutamol."
+      },
+      {
+        "rank": 5,
+        "label_id": 49,
+        "probability": 0.0786,
+        "interaction_text": "The risk or severity of adverse effects can be increased when Caffeine is combined with Salbutamol."
+      }
+    ],
+    "disclaimer": "This prediction is for research and educational purposes only. It must not be used to guide clinical or medical decisions."
+  },
+  {
+    "drug_a": "Tyrosine",
+    "drug_b": "Lysine",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "label_id": 32,
+        "probability": 0.6467,
+        "interaction_text": "Tyrosine may increase the sedative activities of Lysine."
+      },
+      {
+        "rank": 2,
+        "label_id": 50,
+        "probability": 0.1485,
+        "interaction_text": "The risk or severity of heart failure can be increased when Lysine is combined with Tyrosine."
+      },
+      {
+        "rank": 3,
+        "label_id": 49,
+        "probability": 0.0445,
+        "interaction_text": "The risk or severity of adverse effects can be increased when Tyrosine is combined with Lysine."
+      },
+      {
+        "rank": 4,
+        "label_id": 70,
+        "probability": 0.0373,
+        "interaction_text": "The therapeutic efficacy of Lysine can be decreased when used in combination with Tyrosine."
+      },
+      {
+        "rank": 5,
+        "label_id": 60,
+        "probability": 0.0173,
+        "interaction_text": "Tyrosine may increase the hypotensive activities of Lysine."
+      }
+    ],
+    "disclaimer": "This prediction is for research and educational purposes only. It must not be used to guide clinical or medical decisions."
+  }
+]
