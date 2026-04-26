@@ -1,12 +1,19 @@
-"""Training loop for the DDI GNN model.
+"""Training loop for the DDI GNN model (v2).
+
+Defaults reflect the v2 architecture: edge-aware GINE + co-attention pair
+head, AdamW + cosine LR with warmup, label smoothing, and unweighted
+cross-entropy (class weighting is opt-in for macro-F1 runs).
 
 Usage:
-    python scripts/train_model.py               # full run
-    python scripts/train_model.py --quick       # 2 epochs on 5k samples (smoke-test)
+    python scripts/train_model.py
+    python scripts/train_model.py --quick
+    python scripts/train_model.py --split cold
+    python scripts/train_model.py --class-weighted
 """
 
 import json
 import logging
+import math
 import random
 from pathlib import Path
 from typing import Optional
@@ -18,7 +25,7 @@ from torch.utils.data import DataLoader
 
 from ..config import ModelConfig, TrainingConfig, settings
 from ..data.dataset import DDIPairDataset, collate_ddi
-from ..data.loaders import load_drugbank_ddi
+from ..data.loaders import load_drugbank_ddi, load_drugbank_ddi_cold_drug
 from ..logging_config import setup_logging
 from ..models.ddi_model import DDIModel
 from .metrics import compute_metrics, majority_class_baseline
@@ -42,13 +49,15 @@ def compute_class_weights(df, num_classes: int = 86) -> torch.Tensor:
     return torch.tensor(weights * num_classes, dtype=torch.float)
 
 
+def warmup_cosine_lr(epoch: int, warmup: int, total: int, base_lr: float) -> float:
+    if epoch < warmup:
+        return base_lr * (epoch + 1) / max(1, warmup)
+    progress = (epoch - warmup) / max(1, total - warmup)
+    return base_lr * 0.5 * (1.0 + math.cos(math.pi * progress))
+
+
 @torch.no_grad()
-def evaluate(
-    model: nn.Module,
-    loader: DataLoader,
-    device: torch.device,
-    criterion: nn.Module,
-) -> dict:
+def evaluate(model, loader, device, criterion) -> dict:
     model.eval()
     total_loss = 0.0
     all_labels, all_preds, all_probs = [], [], []
@@ -78,27 +87,33 @@ def train(
     model_cfg: Optional[ModelConfig] = None,
     train_cfg: Optional[TrainingConfig] = None,
     quick: bool = False,
+    split: str = "warm",
 ) -> dict:
-    """Run the full training loop. Returns final test metrics."""
+    """Run training and return final test metrics.
+
+    split: "warm" (PyTDC random) or "cold" (cold-drug inductive).
+    """
     setup_logging()
     model_cfg = model_cfg or ModelConfig()
     train_cfg = train_cfg or TrainingConfig()
 
     set_seed(train_cfg.seed)
-
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    log.info("Using device: %s", device)
+    log.info("Device: %s | Split: %s", device, split)
 
-    # ── Data ──────────────────────────────────────────────────────────────────
-    splits = load_drugbank_ddi()
+    if split == "cold":
+        splits = load_drugbank_ddi_cold_drug(seed=train_cfg.seed)
+    else:
+        splits = load_drugbank_ddi()
     train_df, valid_df, test_df = splits["train"], splits["valid"], splits["test"]
 
     if quick:
-        train_df = train_df.sample(5000, random_state=train_cfg.seed)
-        valid_df = valid_df.sample(500, random_state=train_cfg.seed)
-        test_df = test_df.sample(1000, random_state=train_cfg.seed)
+        train_df = train_df.sample(min(5000, len(train_df)), random_state=train_cfg.seed)
+        valid_df = valid_df.sample(min(500, len(valid_df)), random_state=train_cfg.seed)
+        test_df = test_df.sample(min(1000, len(test_df)), random_state=train_cfg.seed)
         train_cfg.epochs = 2
-        log.info("Quick mode: reduced dataset to 5k train / 500 valid / 1k test, 2 epochs")
+        train_cfg.warmup_epochs = 0
+        log.info("Quick mode: 5k/500/1k, 2 epochs")
 
     shared_cache: dict = {}
     train_ds = DDIPairDataset(train_df, smiles_cache=shared_cache)
@@ -118,32 +133,34 @@ def train(
         collate_fn=collate_ddi, num_workers=train_cfg.num_workers,
     )
 
-    # ── Model ─────────────────────────────────────────────────────────────────
     model = DDIModel(
         node_features=model_cfg.node_features,
+        edge_features=model_cfg.edge_features,
         hidden_dim=model_cfg.hidden_dim,
         embedding_dim=model_cfg.embedding_dim,
         num_classes=model_cfg.num_classes,
         num_layers=model_cfg.num_layers,
-        gat_heads=model_cfg.gat_heads,
         dropout=model_cfg.dropout,
+        head=model_cfg.head,
     ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    log.info("Model parameters: %s", f"{n_params:,}")
+    log.info("Model parameters: %s | head=%s", f"{n_params:,}", model_cfg.head)
 
-    class_weights = compute_class_weights(train_df, model_cfg.num_classes).to(device)
-    criterion = nn.CrossEntropyLoss(weight=class_weights)
+    if train_cfg.class_weighted:
+        weights = compute_class_weights(train_df, model_cfg.num_classes).to(device)
+        criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=train_cfg.label_smoothing)
+    else:
+        criterion = nn.CrossEntropyLoss(label_smoothing=train_cfg.label_smoothing)
 
-    optimizer = torch.optim.Adam(model.parameters(), lr=train_cfg.lr, weight_decay=train_cfg.weight_decay)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=train_cfg.epochs)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=train_cfg.lr, weight_decay=train_cfg.weight_decay,
+    )
 
-    # ── Baseline ──────────────────────────────────────────────────────────────
     train_labels = (train_df["Y"].astype(int) - 1).tolist()
     baseline = majority_class_baseline(train_labels, model_cfg.num_classes)
-    log.info("Majority-class baseline accuracy: %.4f (class %d)", baseline["majority_accuracy"], baseline["majority_class"])
+    log.info("Majority baseline: %.4f (class %d)", baseline["majority_accuracy"], baseline["majority_class"])
 
-    # ── Training loop ─────────────────────────────────────────────────────────
     settings.model_path.parent.mkdir(parents=True, exist_ok=True)
     settings.metrics_dir.mkdir(parents=True, exist_ok=True)
 
@@ -152,6 +169,10 @@ def train(
     history = []
 
     for epoch in range(train_cfg.epochs):
+        lr = warmup_cosine_lr(epoch, train_cfg.warmup_epochs, train_cfg.epochs, train_cfg.lr)
+        for g in optimizer.param_groups:
+            g["lr"] = lr
+
         model.train()
         train_loss = 0.0
         n_train_batches = 0
@@ -169,23 +190,22 @@ def train(
             train_loss += loss.item()
             n_train_batches += 1
 
-        scheduler.step()
-
         val_metrics = evaluate(model, valid_loader, device, criterion)
         avg_train_loss = train_loss / max(n_train_batches, 1)
 
         log.info(
-            "Epoch %3d/%d | train_loss=%.4f | val_loss=%.4f | val_acc=%.4f | val_top3=%.4f | val_f1=%.4f",
-            epoch + 1, train_cfg.epochs,
-            avg_train_loss,
-            val_metrics["loss"],
-            val_metrics["accuracy"],
-            val_metrics["top3_accuracy"],
-            val_metrics["macro_f1"],
+            "Epoch %3d/%d | lr=%.2e | train_loss=%.4f | val_loss=%.4f | val_acc=%.4f | val_top3=%.4f | val_f1=%.4f",
+            epoch + 1, train_cfg.epochs, lr,
+            avg_train_loss, val_metrics["loss"],
+            val_metrics["accuracy"], val_metrics["top3_accuracy"], val_metrics["macro_f1"],
         )
 
-        row = {"epoch": epoch + 1, "train_loss": avg_train_loss, **{f"val_{k}": v for k, v in val_metrics.items() if k != "per_class_f1"}}
-        history.append(row)
+        history.append({
+            "epoch": epoch + 1,
+            "lr": lr,
+            "train_loss": avg_train_loss,
+            **{f"val_{k}": v for k, v in val_metrics.items() if k != "per_class_f1"},
+        })
 
         if val_metrics["accuracy"] > best_val_acc:
             best_val_acc = val_metrics["accuracy"]
@@ -198,31 +218,28 @@ def train(
                     "val_metrics": val_metrics,
                     "model_config": model_cfg.__dict__,
                     "train_config": train_cfg.__dict__,
+                    "split": split,
                     "baseline": baseline,
                 },
                 settings.model_path,
             )
-            log.info("  [SAVED] Best model (val_acc=%.4f)", best_val_acc)
+            log.info("  [SAVED] best val_acc=%.4f", best_val_acc)
         else:
             patience_counter += 1
             if patience_counter >= train_cfg.patience:
                 log.info("Early stopping at epoch %d", epoch + 1)
                 break
 
-    # ── Test evaluation ───────────────────────────────────────────────────────
-    checkpoint = torch.load(settings.model_path, map_location=device)
+    checkpoint = torch.load(settings.model_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model_state_dict"])
     test_metrics = evaluate(model, test_loader, device, criterion)
-
     log.info(
-        "Test results | acc=%.4f | top3_acc=%.4f | macro_f1=%.4f",
-        test_metrics["accuracy"],
-        test_metrics["top3_accuracy"],
-        test_metrics["macro_f1"],
+        "Test | acc=%.4f | top3=%.4f | macro_f1=%.4f",
+        test_metrics["accuracy"], test_metrics["top3_accuracy"], test_metrics["macro_f1"],
     )
 
-    # ── Save artifacts ────────────────────────────────────────────────────────
     results = {
+        "split": split,
         "baseline": baseline,
         "test_metrics": {k: v for k, v in test_metrics.items() if k != "per_class_f1"},
         "per_class_f1": test_metrics["per_class_f1"],
@@ -233,7 +250,7 @@ def train(
     metrics_path = settings.metrics_dir / "results.json"
     with open(metrics_path, "w") as f:
         json.dump(results, f, indent=2)
-    log.info("Metrics saved to %s", metrics_path)
+    log.info("Saved metrics to %s", metrics_path)
 
     return results
 

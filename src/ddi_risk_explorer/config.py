@@ -25,27 +25,41 @@ class Settings:
     processed_data_dir: Path = field(default_factory=lambda: ROOT_DIR / "data" / "processed")
 
 
+def _default_node_features() -> int:
+    from .features.graphs import NODE_FEATURE_DIM
+    return NODE_FEATURE_DIM
+
+
+def _default_edge_features() -> int:
+    from .features.graphs import EDGE_FEATURE_DIM
+    return EDGE_FEATURE_DIM
+
+
 @dataclass
 class ModelConfig:
-    node_features: int = 62  # see features/graphs.py NODE_FEATURE_DIM
+    node_features: int = field(default_factory=_default_node_features)
+    edge_features: int = field(default_factory=_default_edge_features)
     hidden_dim: int = 256
     embedding_dim: int = 128
-    num_layers: int = 3
-    gat_heads: int = 4
+    num_layers: int = 4
     num_classes: int = 86
-    dropout: float = 0.3
+    dropout: float = 0.2
+    head: str = "co_attention"  # "co_attention" | "concat"
 
 
 @dataclass
 class TrainingConfig:
-    epochs: int = 50
-    batch_size: int = 128
-    lr: float = 1e-3
-    weight_decay: float = 1e-5
-    patience: int = 10
+    epochs: int = 200
+    batch_size: int = 256
+    lr: float = 5e-4
+    weight_decay: float = 1e-4
+    warmup_epochs: int = 5
+    patience: int = 25
     grad_clip: float = 1.0
     num_workers: int = 0
     seed: int = 42
+    label_smoothing: float = 0.05
+    class_weighted: bool = False  # opt in for macro-F1 runs
 
 
 settings = Settings()

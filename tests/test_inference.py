@@ -1,6 +1,5 @@
-"""Tests for the DDI model forward pass and predictor."""
+"""Tests for the v2 DDI model forward pass and predictor."""
 
-import pytest
 import torch
 from torch_geometric.data import Batch
 
@@ -24,15 +23,25 @@ def test_model_encode_shape(untrained_model, aspirin_graph):
     batch = Batch.from_data_list([aspirin_graph])
     with torch.no_grad():
         emb = untrained_model.encode(batch)
-    assert emb.shape == (1, 128)  # embedding_dim default
+    assert emb.shape == (1, 128)
+
+
+def test_concat_head_also_works(aspirin_graph, ibuprofen_graph):
+    from src.ddi_risk_explorer.models.ddi_model import DDIModel
+    model = DDIModel(head="concat")
+    model.eval()
+    batch_a = Batch.from_data_list([aspirin_graph])
+    batch_b = Batch.from_data_list([ibuprofen_graph])
+    with torch.no_grad():
+        logits = model(batch_a, batch_b)
+    assert logits.shape == (1, 86)
 
 
 def test_predict_valid_smiles(untrained_model):
     from src.ddi_risk_explorer.config import ModelConfig
     from src.ddi_risk_explorer.inference.predictor import DDIPredictor
 
-    device = torch.device("cpu")
-    predictor = DDIPredictor(model=untrained_model, device=device, model_config=ModelConfig())
+    predictor = DDIPredictor(model=untrained_model, device=torch.device("cpu"), model_config=ModelConfig())
     result = predictor.predict(
         "CC(=O)Oc1ccccc1C(=O)O",
         "CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O",
@@ -77,11 +86,11 @@ def test_predict_batch(untrained_model):
     assert "error" in results[1]
 
 
-def test_probabilities_sum_to_one(untrained_model, pair_batch):
+def test_probabilities_sum_to_one(untrained_model):
     from src.ddi_risk_explorer.config import ModelConfig
     from src.ddi_risk_explorer.inference.predictor import DDIPredictor
 
     predictor = DDIPredictor(model=untrained_model, device=torch.device("cpu"), model_config=ModelConfig())
     result = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", "CCO", top_k=86)
     total_prob = sum(p["probability"] for p in result["top_predictions"])
-    assert abs(total_prob - 1.0) < 0.01  # softmax should sum to ~1
+    assert abs(total_prob - 1.0) < 0.01

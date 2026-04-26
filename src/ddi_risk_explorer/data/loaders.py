@@ -1,14 +1,23 @@
 """DrugBank DDI dataset loading via PyTDC.
 
-Returns pre-split DataFrames with columns:
-  Drug1_ID, Drug1 (SMILES), Drug2_ID, Drug2 (SMILES), Y (int 1-86)
+Two split modes:
 
-Splits are deterministic (fixed seed from PyTDC default).
+* `load_drugbank_ddi()` -- the standard PyTDC split (random / "warm").
+  Drugs may appear in both train and test; only pair instances are unique
+  to each split. This is the protocol used by the published SOTA papers
+  (GMPNN-CS, SSI-DDI, DSN-DDI, ...) on this benchmark.
+
+* `load_drugbank_ddi_cold_drug()` -- an inductive split where ~15% of
+  unique drugs are held out: any pair touching a held-out drug goes to
+  test, the rest to train/valid. This measures generalization to unseen
+  drug scaffolds and is much harder. Reported as a secondary metric for
+  honest disclosure.
 """
 
 import logging
 from typing import TypedDict
 
+import numpy as np
 import pandas as pd
 
 log = logging.getLogger(__name__)
@@ -20,32 +29,76 @@ class DDISplits(TypedDict):
     test: pd.DataFrame
 
 
-def load_drugbank_ddi() -> DDISplits:
-    """Download (once) and return DrugBank DDI splits from TDC.
-
-    First call downloads ~44 MB and caches under ~/.tdc/.
-    Subsequent calls load from cache.
-    """
+def _load_full_drugbank() -> pd.DataFrame:
     try:
         from tdc.multi_pred import DDI
     except ImportError as e:
-        raise ImportError(
-            "PyTDC is required. Install with: pip install pytdc"
-        ) from e
+        raise ImportError("PyTDC is required. Install with: pip install pytdc") from e
+    data = DDI(name="DrugBank")
+    return _clean(data.get_data())
 
-    log.info("Loading DrugBank DDI from TDC (cached after first download)…")
+
+def load_drugbank_ddi() -> DDISplits:
+    """Standard PyTDC random split. Cached after first download."""
+    try:
+        from tdc.multi_pred import DDI
+    except ImportError as e:
+        raise ImportError("PyTDC is required. Install with: pip install pytdc") from e
+
+    log.info("Loading DrugBank DDI (TDC random split)...")
     data = DDI(name="DrugBank")
     splits = data.get_split()
-
     train = _clean(splits["train"])
     valid = _clean(splits["valid"])
     test = _clean(splits["test"])
+    log.info("Splits -- train: %d, valid: %d, test: %d", len(train), len(valid), len(test))
+    return {"train": train, "valid": valid, "test": test}
+
+
+def load_drugbank_ddi_cold_drug(
+    test_drug_frac: float = 0.15,
+    valid_drug_frac: float = 0.10,
+    seed: int = 42,
+) -> DDISplits:
+    """Inductive (cold-drug) split.
+
+    A `test_drug_frac` fraction of unique drugs is held out for the test
+    set: every pair where Drug1 or Drug2 belongs to that set goes to test.
+    Of the remaining drugs, `valid_drug_frac` is held out as validation.
+    """
+    log.info(
+        "Loading DrugBank DDI (cold-drug split, test_frac=%.2f, valid_frac=%.2f, seed=%d)...",
+        test_drug_frac,
+        valid_drug_frac,
+        seed,
+    )
+    df = _load_full_drugbank()
+
+    # Unique drug identifiers from both columns
+    drug_ids = pd.concat([df["Drug1_ID"], df["Drug2_ID"]]).unique()
+    rng = np.random.default_rng(seed)
+    rng.shuffle(drug_ids)
+
+    n_test = int(round(len(drug_ids) * test_drug_frac))
+    n_valid = int(round(len(drug_ids) * valid_drug_frac))
+    test_drugs = set(drug_ids[:n_test])
+    valid_drugs = set(drug_ids[n_test:n_test + n_valid])
+
+    is_test = df["Drug1_ID"].isin(test_drugs) | df["Drug2_ID"].isin(test_drugs)
+    is_valid = (
+        ~is_test & (df["Drug1_ID"].isin(valid_drugs) | df["Drug2_ID"].isin(valid_drugs))
+    )
+    is_train = ~is_test & ~is_valid
+
+    train = df[is_train].reset_index(drop=True)
+    valid = df[is_valid].reset_index(drop=True)
+    test = df[is_test].reset_index(drop=True)
 
     log.info(
-        "Loaded splits — train: %d, valid: %d, test: %d",
-        len(train),
-        len(valid),
-        len(test),
+        "Cold splits -- train: %d (%.1f%%), valid: %d (%.1f%%), test: %d (%.1f%%)",
+        len(train), 100 * len(train) / len(df),
+        len(valid), 100 * len(valid) / len(df),
+        len(test), 100 * len(test) / len(df),
     )
     return {"train": train, "valid": valid, "test": test}
 

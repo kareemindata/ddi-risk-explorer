@@ -1,4 +1,4 @@
-"""Inference wrapper for the trained DDI model.
+"""Inference wrapper for the trained DDI model (v2-compatible).
 
 Example:
     predictor = DDIPredictor.from_checkpoint()
@@ -48,23 +48,25 @@ class DDIPredictor:
         if device is None:
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-        checkpoint = torch.load(path, map_location=device)
+        checkpoint = torch.load(path, map_location=device, weights_only=False)
         cfg_dict = checkpoint.get("model_config", {})
-        model_cfg = ModelConfig(**{k: v for k, v in cfg_dict.items() if hasattr(ModelConfig, k)}) if cfg_dict else ModelConfig()
+        valid_keys = ModelConfig().__dict__.keys()
+        model_cfg = ModelConfig(**{k: v for k, v in cfg_dict.items() if k in valid_keys})
 
         model = DDIModel(
             node_features=model_cfg.node_features,
+            edge_features=model_cfg.edge_features,
             hidden_dim=model_cfg.hidden_dim,
             embedding_dim=model_cfg.embedding_dim,
             num_classes=model_cfg.num_classes,
             num_layers=model_cfg.num_layers,
-            gat_heads=model_cfg.gat_heads,
             dropout=model_cfg.dropout,
+            head=model_cfg.head,
         ).to(device)
         model.load_state_dict(checkpoint["model_state_dict"])
         model.eval()
 
-        log.info("Loaded model from %s (epoch %s)", path, checkpoint.get("epoch", "?"))
+        log.info("Loaded model from %s (epoch %s, head=%s)", path, checkpoint.get("epoch", "?"), model_cfg.head)
         return cls(model=model, device=device, model_config=model_cfg)
 
     @torch.no_grad()
@@ -76,18 +78,6 @@ class DDIPredictor:
         drug_name_b: str = "Drug B",
         top_k: int = TOP_K_DEFAULT,
     ) -> dict:
-        """Predict DDI interaction type(s) for a drug pair.
-
-        Args:
-            smiles_a: SMILES string for drug A.
-            smiles_b: SMILES string for drug B.
-            drug_name_a: Human-readable name for drug A (used in label text).
-            drug_name_b: Human-readable name for drug B (used in label text).
-            top_k: Number of top predictions to return.
-
-        Returns:
-            Dict with keys: top_predictions, raw_probs, error (if any).
-        """
         g1 = smiles_to_graph(smiles_a)
         g2 = smiles_to_graph(smiles_b)
 
@@ -107,7 +97,7 @@ class DDIPredictor:
 
         predictions = []
         for prob, idx in zip(top_probs.tolist(), top_indices.tolist()):
-            label_id = idx + 1  # shift back to 1-indexed
+            label_id = idx + 1
             predictions.append(
                 {
                     "rank": len(predictions) + 1,
@@ -129,11 +119,6 @@ class DDIPredictor:
 
     @torch.no_grad()
     def predict_batch(self, pairs: list[dict], top_k: int = TOP_K_DEFAULT) -> list[dict]:
-        """Predict DDI for a list of drug pairs.
-
-        Each dict in pairs must have: smiles_a, smiles_b.
-        Optionally: drug_name_a, drug_name_b.
-        """
         results = []
         for i, pair in enumerate(pairs):
             try:
