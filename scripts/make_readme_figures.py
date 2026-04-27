@@ -143,21 +143,21 @@ def fig_topk_curve(results: dict) -> None:
     ks = [1, 3]
     vals = [top1, top3]
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
     ax.plot(ks, vals, color=ACCENT, marker="o", markersize=10, linewidth=2.5,
             markerfacecolor=ACCENT_2, markeredgecolor="white", markeredgewidth=2,
-            label="GAT model")
+            label="v2 GINE + co-attention")
     ax.axhline(baseline, color=NEUTRAL, linestyle="--", linewidth=1.5,
                label=f"Majority baseline ({baseline*100:.1f}%)")
     for k, v in zip(ks, vals):
         ax.annotate(f"{v*100:.2f}%", (k, v), textcoords="offset points",
-                    xytext=(0, 12), ha="center", fontsize=11, fontweight="bold", color=TEXT)
+                    xytext=(0, -16), ha="center", fontsize=11, fontweight="bold", color=TEXT)
     ax.set_xticks(ks)
     ax.set_xlim(0.5, 3.5)
-    ax.set_ylim(0, 1.0)
+    ax.set_ylim(0, 1.08)
     ax.set_xlabel("K")
     ax.set_ylabel("Accuracy@K")
-    ax.set_title("Accuracy at K — measured points", pad=12)
+    ax.set_title("Accuracy at K — measured points", pad=14)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x*100:.0f}%"))
     ax.grid(alpha=0.25, linestyle="--")
     ax.set_axisbelow(True)

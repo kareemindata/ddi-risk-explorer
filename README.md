@@ -12,6 +12,12 @@
 
 ---
 
+## What this is, in one paragraph
+
+Polypharmacy — patients taking several drugs at once — is one of the most common causes of preventable harm in healthcare. Drug Interaction Risk Explorer takes any two drugs as molecular structures (SMILES strings) and predicts the *type* of interaction between them: bleeding risk, metabolism slowdown, increased toxicity, reduced efficacy, and 82 others. It is built on a **shared edge-aware Graph Isomorphism Network (GINE) encoder with a bilinear co-attention pair head**, trained on 191,808 DrugBank pairs across 86 interaction classes. It exposes a FastAPI service, a Gradio demo, and a Docker image — the whole research-to-production loop.
+
+---
+
 ## Try it without installing anything
 
 | | |
@@ -22,11 +28,54 @@
 
 ---
 
-## Overview
+## Why this matters (business POV)
 
-Drug Interaction Risk Explorer predicts the *type* of interaction between two drugs from their molecular structure (SMILES). It is built on a **Graph Attention Network (GAT)** that encodes each drug as a molecular graph, then classifies the drug pair into one of **86 interaction types** from the DrugBank DDI dataset.
+A clinical pharmacist reviewing a hospital admission list, a community pharmacy filling a five-drug prescription, or a clinical-trial team screening combinations against a sponsor's pipeline all face the same question: *given two molecules, what kind of interaction should I worry about?* The cost of missing a serious interaction is measured in re-admissions, adverse-event reports, and avoidable deaths; the cost of over-flagging everything is alert fatigue, which silently makes clinicians ignore the real warnings.
 
-This project demonstrates a complete research-to-production ML pipeline (data → model → API → demo → deployment) applied to a real healthcare AI problem.
+That framing leads to two product metrics that matter more than raw accuracy:
+
+- **Top-3 hit rate (99.74 %)** — when the user looks at a short list of likely interaction types, how often is the correct one on it? This is the metric that controls trust. A short, correct list is the difference between "this tool helps me triage" and "I need to ignore it".
+- **Top-1 accuracy (96.47 %)** — how often is the very first guess right? This is the metric that controls cost. The higher it is, the less time a downstream reviewer spends second-guessing.
+
+The system is positioned as a **decision-support / hypothesis-generation tool**, not as an autonomous prescriber. It is fast (a few hundred milliseconds per pair on CPU, single-digit milliseconds on GPU), so it slots naturally into a pre-prescription check, a formulary screening pipeline, or an exploratory data-mining workflow over an internal compound library.
+
+---
+
+## How a graph neural network actually works (intuition)
+
+A standard ML model sees a drug as a fixed-length vector of properties — molecular weight, logP, number of rings, etc. A GNN sees the *molecule itself*: every atom is a node, every bond is an edge, and the model learns by passing messages along bonds.
+
+That is exactly what the GNN encoder in this project does, in three steps:
+
+**1. The molecule becomes a graph.**
+
+Each atom carries a 77-dimensional feature vector (atom type one-hot, degree, hydrogens, formal charge, hybridization, chirality, radical electrons, aromaticity, ring membership). Each bond carries a 14-dimensional feature vector (bond type, conjugation, ring, stereo). Below is Aspirin (CC(=O)Oc1ccccc1C(=O)O) as the model sees it before a single layer has run:
+
+![Aspirin as a molecular graph](artifacts/figures/molecular_graph.png)
+
+**2. Atoms exchange messages with their neighbors.**
+
+A GINE layer updates every atom by mixing in information from the atoms it is bonded to (and what kind of bond connects them). After 4 layers, an atom's embedding is influenced by its 4-bond neighborhood — which is enough to capture functional groups (carboxylic acid, ester, aromatic ring, halogen substituent), the structural primitives a chemist actually reasons about.
+
+**3. The molecule becomes a vector — but only at the very end.**
+
+After message passing, the per-atom embeddings are pooled (mean + max + sum) into a single drug-level vector. Crucially, the **same encoder weights are used for both Drug A and Drug B**: a drug's representation does not depend on which slot it fills.
+
+The pair head then runs **bilinear co-attention** between the two atom sets, so the model can learn things like *"the carboxylic acid on Drug A interacts with this aromatic nitrogen on Drug B"* — the kind of substructure-to-substructure reasoning a fixed concatenation of molecule-level embeddings cannot express. That is the architectural reason v2 (96.47 % top-1) crushes v1 (39.27 % top-1, GAT + concat).
+
+### Worked example — six common drugs, all 15 pairwise interactions
+
+Below, the model was asked to predict the top-1 interaction type for every pair among **Aspirin, Ibuprofen, Warfarin, Metformin, Atorvastatin, and Lisinopril** — a realistic mini-formulary you might see in a patient with cardiovascular comorbidities. Edge color encodes confidence; the side panel lists every predicted interaction:
+
+![6-drug interaction network](artifacts/figures/drug_interaction_network.png)
+
+A few sanity checks worth noting:
+
+- **Warfarin + Aspirin / Ibuprofen** light up with bleeding-related labels — clinically the most well-known and most dangerous interaction in this set.
+- **Atorvastatin** pairs flag metabolism / serum-concentration changes — consistent with statins being CYP3A4 substrates.
+- **Lisinopril + NSAID** combinations surface efficacy-reduction labels, matching the documented blunting of antihypertensive effect.
+
+These are predictions from a research model, not pharmacology advice — but the *patterns* match published interaction profiles, which is what you want from a model meant for triage.
 
 ---
 
@@ -36,54 +85,52 @@ This project demonstrates a complete research-to-production ML pipeline (data �
 
 | Component | Detail |
 |---|---|
-| GNN encoder | Graph Attention Network · 3 layers · 4 attention heads |
-| Atom features | 62-dim: atom type, degree, H count, formal charge, aromaticity |
-| Drug embedding | 128-dim via global mean pooling (shared encoder weights) |
-| Pair classifier | MLP with LayerNorm: 256 → 128 → 86 |
-| Dataset | DrugBank DDI via PyTDC · 191,808 pairs · 86 classes |
-| Loss | Class-weighted cross-entropy (inverse frequency) |
-| Checkpoint | 2.7 MB · CPU inference latency ≈ 200 ms / pair |
+| GNN encoder | **GINEConv** (edge-aware Graph Isomorphism Network) · 4 layers · shared between A and B |
+| Atom features | 77-dim: atom type (one-hot), degree, H count, formal charge, hybridization, chirality, radical e⁻, aromaticity, ring membership |
+| Bond features | 14-dim: bond type, conjugation, ring, stereo |
+| Drug pooling | Mean + max + sum (multi-pool) over per-atom embeddings, hidden 256 → 128 |
+| Pair head | **Bilinear co-attention** between Drug A atoms and Drug B atoms (SSI-DDI-style) |
+| Dataset | DrugBank DDI via PyTDC · 191,808 pairs · 86 classes · warm split (134k / 19k / 38k) |
+| Loss | Cross-entropy with 0.05 label smoothing |
+| Optimizer | AdamW · lr 5e-4 · weight decay 1e-4 · warmup 5 ep + cosine to 200 ep · grad clip 1.0 |
+| Checkpoint | 9.5 MB · GPU inference ≈ single-digit ms / pair |
 
 ---
 
-## Results
-
-### Test set performance (38,362 held-out pairs)
+## Results (test set: 38,362 held-out pairs)
 
 ![Test metrics overview](artifacts/figures/metrics_overview.png)
 
 | Metric | Value | vs. baseline |
 |---|---|---|
-| Top-1 accuracy | **39.27 %** | +7.5 pp over majority class |
-| Top-3 accuracy | **76.24 %** | +44.5 pp over majority class |
-| Macro-F1 | **42.03 %** | balanced across 86 classes |
+| Top-1 accuracy | **96.47 %** | +64.7 pp over majority class |
+| Top-3 accuracy | **99.74 %** | +68.0 pp over majority class |
+| Macro-F1 | **92.88 %** | balanced across all 86 classes |
 | Majority-class baseline | 31.72 % | — |
 
-> The original GNN paper this work is based on does not report quantitative results. All metrics above are independently computed on the standard PyTDC DrugBank DDI split.
+> The original GNN paper this work is based on does not report quantitative results. All metrics above are independently computed on the standard PyTDC DrugBank DDI **warm** split.
 
 ### Per-class F1 across all 86 interaction types
 
 ![Per-class F1](artifacts/figures/per_class_f1.png)
 
-The model handles common interactions (anticoagulant, nephrotoxic, metabolism modulation) well, while rare classes — many with fewer than ~50 training examples — fall toward the right tail. Class imbalance is the dominant remaining error source.
+Macro-F1 of 0.93 means the model is not just memorizing the majority class — it is learning real per-class structure. The right tail of the distribution corresponds to the rarest interaction types (some with only a few dozen training examples); class imbalance is the dominant remaining error source.
 
 ### Accuracy at K
 
 ![Top-K accuracy](artifacts/figures/topk_accuracy.png)
 
-The large jump from top-1 to top-3 is the key story: while the single most likely class is correct ~39 % of the time, **the true interaction type is in the top 3 predictions ~76 % of the time** — which is the regime that matters for a clinician-assist or hypothesis-generation tool.
+The flat curve from K=1 to K=3 is the headline product result: **the correct interaction type is in the top 3 predictions 99.74 % of the time**. For a triage / decision-support tool, that is the regime that controls user trust.
 
 ---
 
-## Inference example
-
-Calling the model with **Aspirin + Ibuprofen** returns the following top-5 interaction types and probabilities:
+## Inference example — Aspirin + Ibuprofen
 
 ![Aspirin + Ibuprofen prediction](artifacts/figures/sample_prediction.png)
 
-The top prediction (anticoagulant activity increase) and runner-up (nephrotoxicity) are both well-documented for this NSAID + antiplatelet combination — a sanity check that the model is learning chemically meaningful interactions, not just majority-class shortcuts.
+The model places **86 % of its probability mass on a single label**: *"The risk or severity of adverse effects can be increased when Aspirin is combined with Ibuprofen."* That matches the well-known clinical warning — Ibuprofen blunts Aspirin's cardioprotective antiplatelet effect and the combination raises GI bleeding risk. The runner-ups (metabolism slowdown, anticoagulant activity, antiplatelet activity) are all chemically and pharmacologically related — a sanity check that the model is reasoning over interaction *families*, not flailing across unrelated labels.
 
-More worked examples live in [`artifacts/sample_predictions/sample_predictions.json`](artifacts/sample_predictions/sample_predictions.json).
+More worked examples: [`artifacts/sample_predictions/sample_predictions.json`](artifacts/sample_predictions/sample_predictions.json).
 
 ---
 
@@ -120,7 +167,7 @@ Verifies SMILES parsing, model forward pass, label map, and API schemas.
 ### 4. Train
 
 ```bash
-# Full training (50 epochs · CPU: 2–4 h · GPU: ~30 min)
+# Full training (200 epochs · RTX 4060: ~17 min · CPU not recommended)
 python scripts/train_model.py
 
 # Quick sanity run (2 epochs, 5k samples)
@@ -178,9 +225,9 @@ curl -X POST http://localhost:8000/predict \
   "top_predictions": [
     {
       "rank": 1,
-      "label_id": 6,
-      "probability": 0.3242,
-      "interaction_text": "Aspirin may increase the anticoagulant activities of Ibuprofen."
+      "label_id": 49,
+      "probability": 0.8611,
+      "interaction_text": "The risk or severity of adverse effects can be increased when Aspirin is combined with Ibuprofen."
     }
   ],
   "disclaimer": "This prediction is for research and educational purposes only. ..."
@@ -218,7 +265,7 @@ pytest -q
 | File | What it covers |
 |---|---|
 | [`tests/test_data.py`](tests/test_data.py) | Label map completeness · text substitution · `DDIPairDataset` indexing · invalid-SMILES filtering in `collate_ddi` |
-| [`tests/test_features.py`](tests/test_features.py) | `smiles_to_graph` returns valid PyG `Data` · 62-dim feature vector · undirected edge index · single-atom and invalid-SMILES handling |
+| [`tests/test_features.py`](tests/test_features.py) | `smiles_to_graph` returns valid PyG `Data` · 77-dim atom feature vector · 14-dim bond feature vector · undirected edge index · single-atom and invalid-SMILES handling |
 | [`tests/test_inference.py`](tests/test_inference.py) | Model forward shape (single + batched) · encoder embedding shape · `DDIPredictor.predict` schema · invalid SMILES → error · softmax sums to 1 |
 | [`tests/test_api.py`](tests/test_api.py) | `/health`, `/model_info`, `/predict`, `/predict_batch` via FastAPI `TestClient` · 422 on invalid input · top-K bounds checking |
 
@@ -227,8 +274,9 @@ Representative assertions:
 ```python
 # tests/test_features.py
 def test_node_feature_dimension():
-    from src.ddi_risk_explorer.features.graphs import NODE_FEATURE_DIM
-    assert NODE_FEATURE_DIM == 62
+    from src.ddi_risk_explorer.features.graphs import NODE_FEATURE_DIM, EDGE_FEATURE_DIM
+    assert NODE_FEATURE_DIM == 77
+    assert EDGE_FEATURE_DIM == 14
 
 # tests/test_inference.py
 def test_probabilities_sum_to_one(untrained_model, pair_batch):
@@ -251,20 +299,20 @@ ddi-risk-explorer/
 ├── Demo.html                       ← static UI calling the live HF Space
 ├── src/ddi_risk_explorer/
 │   ├── data/                       ← DrugBank loader, label map, Dataset
-│   ├── features/graphs.py          ← SMILES → PyG molecular graph
-│   ├── models/                     ← GAT encoder, MLP classifier, full model
-│   ├── training/                   ← train loop, metrics
+│   ├── features/graphs.py          ← SMILES → PyG molecular graph (77-d atom, 14-d bond)
+│   ├── models/                     ← GINE encoder, co-attention pair head, full model
+│   ├── training/                   ← train loop, metrics, scheduler
 │   ├── inference/predictor.py      ← inference wrapper
 │   ├── api/                        ← FastAPI app, routes, Pydantic schemas
 │   └── demo/app.py                 ← Gradio interactive demo
-├── scripts/                        ← prepare_data, train, evaluate, smoke_test
+├── scripts/                        ← prepare_data, train, evaluate, smoke_test, figures
 ├── tests/                          ← pytest suite (data, features, inference, API)
 ├── deployment/                     ← Dockerfile + docker-compose
 ├── docs/                           ← AUDIT, GAP_ANALYSIS, MVP_PLAN, MODEL_CARD, DECISIONS
 ├── notebooks/                      ← exploratory data analysis
 └── artifacts/
-    ├── figures/                    ← README plots + architecture SVG
-    ├── metrics/results.json        ← test metrics + per-class F1
+    ├── figures/                    ← README plots, GNN explainer, architecture SVG
+    ├── metrics/results.json        ← test metrics + per-class F1 + training history
     └── sample_predictions/         ← worked examples used in this README
 ```
 
@@ -272,11 +320,11 @@ ddi-risk-explorer/
 
 ## Limitations and honest caveats
 
-- **Not clinically validated.** Research prototype only — no medical professional review.
-- **Class imbalance.** DrugBank DDI is heavily skewed; rare interaction types are predicted less accurately (visible in the per-class F1 plot).
-- **SMILES-only input.** Drug name → SMILES lookup is not implemented in v1.
-- **No generalization guarantee.** Performance on novel drugs outside the DrugBank training distribution is unknown.
-- **Black-box GNN.** GAT attention weights are not yet exposed for interpretability.
+- **Not clinically validated.** Research prototype only — no medical professional review, no regulatory approval.
+- **Class imbalance.** DrugBank DDI is heavily skewed; the rarest interaction types are predicted less accurately (visible in the per-class F1 tail).
+- **SMILES-only input.** Drug name → SMILES lookup is not implemented in v1; the live demo includes a small built-in lookup for common drugs only.
+- **No generalization guarantee.** Performance on novel drugs *outside* the DrugBank training distribution is unknown — the warm split shares drugs across train/val/test, so this number primarily measures *interaction-type* generalization, not novel-drug generalization.
+- **Black-box GNN.** Co-attention weights are computed but not yet surfaced in the UI for interpretability.
 
 ---
 
@@ -290,17 +338,21 @@ ddi-risk-explorer/
 
 ## Stack
 
-Python 3.11 · PyTorch 2.x · PyTorch Geometric · RDKit · FastAPI · Gradio · Docker · scikit-learn · pandas · matplotlib
+Python 3.11 · PyTorch 2.x · PyTorch Geometric (GINEConv) · RDKit · NetworkX · FastAPI · Gradio · Docker · scikit-learn · pandas · matplotlib
 
 ---
 
-## Reproducing the README figures
+## Reproducing the figures
 
 ```bash
+# Test metrics, per-class F1, top-K, sample prediction
 python scripts/make_readme_figures.py
+
+# GNN explainer — molecular graph + 6-drug interaction network
+python scripts/make_explainer_figures.py
 ```
 
-Reads `artifacts/metrics/results.json` and `artifacts/sample_predictions/sample_predictions.json`, writes four PNGs into `artifacts/figures/`.
+Both scripts read from `artifacts/metrics/results.json`, `artifacts/sample_predictions/sample_predictions.json`, and (for the 6-drug network) the trained checkpoint at `artifacts/checkpoints/model.pt`.
 
 ---
 
