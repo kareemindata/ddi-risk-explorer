@@ -15,6 +15,19 @@
 
 ---
 
+## Try it now — no install required
+
+|   | Link | What you get |
+|---|---|---|
+| 🤗 **Live demo (recommended)** | **[huggingface.co/spaces/kareem-khaled/ddi-risk-explorer](https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer)** | Two-tab Gradio app · Layer 1 live · Layer 2 status panel · runs in your browser |
+| 🌐 **Static demo UI** | **[`Demo.html`](Demo.html)** ([raw view](https://kareemindata.github.io/ddi-risk-explorer/Demo.html)) | Vanilla HTML/CSS/JS · two-layer UI · calls local API or HF Space · zero build step |
+| 🧠 **Model weights** | **[huggingface.co/kareem-khaled/ddi-risk-explorer-gnn](https://huggingface.co/kareem-khaled/ddi-risk-explorer-gnn)** | All trained checkpoints (Layer 1 warm + cold + 4× Layer 2 heads) + metrics |
+| 📄 **Paper** | **[IEEE Xplore document 11428029](https://ieeexplore.ieee.org/abstract/document/11428029)** | Companion publication |
+
+> **What is Demo.html?** The repo ships a self-contained two-layer demo — open `Demo.html` in any browser to talk to the local FastAPI when you're running `make api`, or fall back to the public HuggingFace Space when you're not. CSS lives in [`assets/style.css`](assets/style.css), JavaScript in [`assets/app.js`](assets/app.js).
+
+---
+
 ## Companion paper
 
 **Predicting Drug-Drug Interactions Using Graph Neural Networks: Towards Safer and Intelligent Prescriptions** — M. Elsersy, K. Waly, A. Sherif. IEEE Xplore [document 11428029](https://ieeexplore.ieee.org/abstract/document/11428029).
