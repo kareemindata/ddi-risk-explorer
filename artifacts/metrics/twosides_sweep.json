@@ -1,0 +1,53 @@
+{
+  "sweep": [
+    {
+      "threshold": 200,
+      "num_labels": 1134,
+      "test_macro_auroc": 0.7858997445294147,
+      "test_macro_ap": 0.1790253089068374,
+      "test_macro_precision_at_best_f1": 0.20151804681832838,
+      "labels_at_auroc_0.95": 2,
+      "fraction_at_auroc_0.95": 0.001763668430335097,
+      "passes_quality_gate": false,
+      "head_checkpoint": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\ddi-work\\artifacts\\checkpoints\\twosides_head_th200.pt"
+    },
+    {
+      "threshold": 500,
+      "num_labels": 963,
+      "test_macro_auroc": 0.7740182002108495,
+      "test_macro_ap": 0.19994645878743775,
+      "test_macro_precision_at_best_f1": 0.2144588852668594,
+      "labels_at_auroc_0.95": 0,
+      "fraction_at_auroc_0.95": 0.0,
+      "passes_quality_gate": false,
+      "head_checkpoint": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\ddi-work\\artifacts\\checkpoints\\twosides_head_th500.pt"
+    },
+    {
+      "threshold": 1000,
+      "num_labels": 782,
+      "test_macro_auroc": 0.7585024749895405,
+      "test_macro_ap": 0.22180690828700345,
+      "test_macro_precision_at_best_f1": 0.22784760616668667,
+      "labels_at_auroc_0.95": 0,
+      "fraction_at_auroc_0.95": 0.0,
+      "passes_quality_gate": false,
+      "head_checkpoint": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\ddi-work\\artifacts\\checkpoints\\twosides_head_th1000.pt"
+    },
+    {
+      "threshold": 2000,
+      "num_labels": 594,
+      "test_macro_auroc": 0.7407389780189322,
+      "test_macro_ap": 0.254330062242346,
+      "test_macro_precision_at_best_f1": 0.24818582044619722,
+      "labels_at_auroc_0.95": 0,
+      "fraction_at_auroc_0.95": 0.0,
+      "passes_quality_gate": false,
+      "head_checkpoint": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\ddi-work\\artifacts\\checkpoints\\twosides_head_th2000.pt"
+    }
+  ],
+  "winner": null,
+  "quality_gate": {
+    "min_auroc": 0.95,
+    "min_label_fraction": 0.7
+  }
+}

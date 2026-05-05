@@ -1,0 +1,26 @@
+[project]
+name = "ddi-risk-explorer"
+version = "0.1.0"
+description = "Drug Interaction Risk Explorer — GNN-based drug-drug interaction prediction"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+ddi-train = "src.ddi_risk_explorer.training.train:train"
+ddi-api = "src.ddi_risk_explorer.api.main:app"
+ddi-demo = "src.ddi_risk_explorer.demo.app:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

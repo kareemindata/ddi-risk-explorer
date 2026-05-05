@@ -1,0 +1,14 @@
+torch==2.3.1
+torch-geometric==2.5.3
+rdkit==2024.3.5
+PyTDC==1.0.7
+fastapi==0.111.1
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+networkx==3.3
+matplotlib==3.9.0
+gradio==4.36.1
+pytest==8.2.2
