@@ -3,423 +3,158 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Drug Interaction Risk Explorer · Live Demo</title>
-<meta name="description" content="GNN-based drug-drug interaction prediction. Live demo of a Graph Attention Network trained on DrugBank DDI." />
+<title>Drug Interaction Risk Explorer · Two-Layer Demo</title>
+<meta name="description" content="GNN-based two-layer drug-drug interaction predictor: DrugBank relation type + TwoSides polypharmacy side effects, served by one shared molecular encoder." />
 <link rel="preconnect" href="https://huggingface.co" />
 <link rel="preconnect" href="https://kareem-khaled-ddi-risk-explorer.hf.space" crossorigin />
-<style>
-  :root {
-    --bg: #0b0d12;
-    --bg-elevated: #131722;
-    --bg-input: #1a2030;
-    --border: #232a3d;
-    --border-strong: #2f3850;
-    --text: #e6eaf2;
-    --text-dim: #8b94a8;
-    --text-faint: #5c6580;
-    --accent: #7c5cff;
-    --accent-2: #ff4d8d;
-    --accent-glow: rgba(124, 92, 255, 0.35);
-    --success: #22d39a;
-    --warning: #ffb547;
-    --danger: #ff5e5e;
-    --radius: 14px;
-    --radius-sm: 8px;
-    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root.auto {
-      --bg: #f7f8fc;
-      --bg-elevated: #ffffff;
-      --bg-input: #f0f2f8;
-      --border: #e2e6ef;
-      --border-strong: #c8cee0;
-      --text: #1a1f2e;
-      --text-dim: #5c6580;
-      --text-faint: #8b94a8;
-      --shadow: 0 20px 60px rgba(20, 25, 40, 0.08);
-    }
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-
-  body {
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, var(--accent-glow), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255, 77, 141, 0.12), transparent 70%),
-      var(--bg);
-    background-attachment: fixed;
-  }
-
-  .container { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
-
-  /* ─── Header ─── */
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
-  .brand h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .brand h1 .pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; vertical-align: middle; margin-left: 8px; letter-spacing: 0.05em; }
-  .brand p { color: var(--text-dim); font-size: 14px; max-width: 580px; }
-  .links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-dim); text-decoration: none; font-size: 13px; font-weight: 500; transition: var(--transition); }
-  .link-btn:hover { border-color: var(--border-strong); color: var(--text); transform: translateY(-1px); }
-  .link-btn svg { width: 14px; height: 14px; }
-
-  /* ─── Disclaimer ─── */
-  .disclaimer { display: flex; gap: 12px; padding: 14px 18px; border-radius: var(--radius-sm); background: rgba(255, 181, 71, 0.08); border: 1px solid rgba(255, 181, 71, 0.25); margin-bottom: 32px; font-size: 13px; color: var(--text); }
-  .disclaimer strong { color: var(--warning); }
-
-  /* ─── Card grid ─── */
-  .pair-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; margin-bottom: 24px; }
-  @media (max-width: 800px) { .pair-grid { grid-template-columns: 1fr; } .vs { display: none; } }
-
-  .drug-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; transition: var(--transition); }
-  .drug-card:hover { border-color: var(--border-strong); }
-  .drug-card .label-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .drug-card .badge { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
-  .drug-card h3 { font-size: 15px; font-weight: 600; }
-
-  .field { margin-bottom: 14px; }
-  .field:last-child { margin-bottom: 0; }
-  .field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-dim); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .field input, .field textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; color: var(--text); font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 13px; transition: var(--transition); }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-  .field input.name { font-family: inherit; font-size: 14px; }
-  .field input.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(255, 94, 94, 0.15); }
-
-  .vs { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--text-faint); letter-spacing: 0.1em; }
-  .vs span { padding: 8px 14px; border: 1px dashed var(--border-strong); border-radius: 999px; background: var(--bg-elevated); }
-
-  /* ─── Controls ─── */
-  .controls { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
-  .controls .topk-wrap { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-  .controls .topk-wrap label { font-size: 13px; color: var(--text-dim); font-weight: 500; }
-  .controls .topk-wrap input { width: 60px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: var(--text); font-size: 13px; text-align: center; }
-  .controls .topk-wrap input::-webkit-inner-spin-button { opacity: 0.5; }
-
-  .btn-predict { flex: 1; min-width: 200px; padding: 14px 28px; border: none; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 24px var(--accent-glow); }
-  .btn-predict:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
-  .btn-predict:active:not(:disabled) { transform: translateY(0); }
-  .btn-predict:disabled { opacity: 0.55; cursor: progress; }
-  .btn-predict .spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
-  .btn-predict.loading .spinner { display: inline-block; }
-  .btn-predict.loading .icon-flask { display: none; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ─── Examples ─── */
-  .examples { margin-bottom: 32px; }
-  .examples h4 { font-size: 12px; font-weight: 600; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { padding: 8px 14px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-dim); font-size: 13px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
-  .chip:hover { border-color: var(--accent); color: var(--text); }
-  .chip .arrow { color: var(--text-faint); }
-
-  /* ─── Results ─── */
-  .results { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; min-height: 220px; box-shadow: var(--shadow); transition: var(--transition); }
-  .results.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-faint); }
-  .results.empty svg { width: 40px; height: 40px; margin-bottom: 14px; opacity: 0.4; }
-  .results.empty p { font-size: 14px; }
-  .results .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-  .results .results-header h2 { font-size: 18px; font-weight: 600; }
-  .results .results-header .meta { font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
-
-  .pred-row { display: grid; grid-template-columns: 36px 1fr 80px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
-  .pred-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .pred-row:nth-child(2) { animation-delay: 0.05s; }
-  .pred-row:nth-child(3) { animation-delay: 0.1s; }
-  .pred-row:nth-child(4) { animation-delay: 0.15s; }
-  .pred-row:nth-child(5) { animation-delay: 0.2s; }
-  .pred-row:nth-child(6) { animation-delay: 0.25s; }
-  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-  .pred-rank { font-size: 13px; font-weight: 700; color: var(--text-faint); text-align: center; font-family: 'JetBrains Mono', monospace; padding: 6px; background: var(--bg-input); border-radius: 6px; }
-  .pred-row:nth-child(2) .pred-rank { color: var(--accent); background: var(--accent-glow); }
-
-  .pred-content { min-width: 0; }
-  .pred-text { font-size: 14px; line-height: 1.5; margin-bottom: 8px; color: var(--text); }
-  .pred-text .name { color: var(--accent-2); font-weight: 600; }
-  .pred-meta { font-size: 11px; color: var(--text-faint); font-family: 'JetBrains Mono', monospace; }
-  .pred-bar-track { background: var(--bg-input); height: 4px; border-radius: 2px; overflow: hidden; margin-top: 6px; }
-  .pred-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; width: 0; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-
-  .pred-prob { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; text-align: right; }
-  .pred-prob .pct { font-size: 11px; color: var(--text-faint); font-weight: 500; display: block; margin-top: 2px; }
-
-  /* ─── Error ─── */
-  .error { padding: 16px 20px; background: rgba(255, 94, 94, 0.08); border: 1px solid rgba(255, 94, 94, 0.3); border-radius: var(--radius-sm); color: var(--danger); font-size: 14px; margin-bottom: 16px; display: none; }
-  .error.show { display: block; }
-
-  /* ─── Footer ─── */
-  footer { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-faint); }
-  footer a { color: var(--text-dim); text-decoration: none; }
-  footer a:hover { color: var(--text); }
-
-  /* ─── Status indicator ─── */
-  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
-  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
-  .status.checking .dot { background: var(--warning); }
-  .status.error .dot { background: var(--danger); animation: none; }
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
-
-  ::selection { background: var(--accent-glow); color: var(--text); }
-</style>
+<link rel="stylesheet" href="assets/style.css" />
 </head>
-<body>
-<div class="container">
-
-  <header>
-    <div class="brand">
-      <h1>Drug Interaction Risk Explorer<span class="pill">v1</span></h1>
-      <p>Predict the interaction type between two drugs from their molecular structure (SMILES). Powered by a Graph Attention Network trained on 191,808 DrugBank pairs across 86 interaction classes.</p>
-    </div>
-    <div class="links">
-      <span class="status checking" id="status"><span class="dot"></span><span id="status-text">Checking model…</span></span>
-      <a class="link-btn" href="https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-        HF Space
-      </a>
-      <a class="link-btn" href="https://huggingface.co/kareem-khaled/ddi-risk-explorer-gnn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        Model Card
-      </a>
-      <a class="link-btn" href="https://github.com/kareemindata/ddi-risk-explorer" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.9.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        GitHub
-      </a>
-    </div>
-  </header>
-
-  <div class="disclaimer">
-    <span>⚠️</span>
-    <div><strong>Research / educational use only.</strong> Predictions are not clinically validated and must not be used to guide medical, pharmaceutical, or clinical decisions.</div>
-  </div>
-
-  <div class="pair-grid">
-    <div class="drug-card">
-      <div class="label-row"><div class="badge">A</div><h3>Drug A</h3></div>
-      <div class="field">
-        <label for="name-a">Name (optional)</label>
-        <input id="name-a" type="text" class="name" placeholder="e.g. Aspirin" />
+<body
+  data-active-layer="1"
+  data-api-base="http://localhost:8000"
+  data-hf-space="kareem-khaled/ddi-risk-explorer"
+>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <h1>Drug Interaction Risk Explorer</h1>
+        <span class="subtitle">Two-layer GNN · DrugBank relation type + TwoSides side effects · single shared molecular encoder</span>
       </div>
-      <div class="field">
-        <label for="smiles-a">SMILES</label>
-        <input id="smiles-a" type="text" placeholder="CC(=O)Oc1ccccc1C(=O)O" spellcheck="false" autocomplete="off" />
-      </div>
+      <nav class="links">
+        <a class="pill" href="https://ieeexplore.ieee.org/abstract/document/11428029" target="_blank" rel="noopener">📄 IEEE paper</a>
+        <a class="pill" href="https://github.com/kareemindata/ddi-risk-explorer" target="_blank" rel="noopener">⚙ GitHub</a>
+        <a class="pill" href="https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer" target="_blank" rel="noopener">🤗 HF Space</a>
+        <span class="pill warning">⚠ research use only</span>
+      </nav>
+    </header>
+
+    <div class="tab-bar" role="tablist" aria-label="Prediction layer">
+      <button class="tab" data-layer="1" role="tab" aria-selected="true">
+        Layer 1 — Interaction type <span class="badge">86 classes</span>
+      </button>
+      <button class="tab" data-layer="2" role="tab" aria-selected="false">
+        Layer 2 — Side effects <span class="badge">multi-label</span>
+      </button>
     </div>
 
-    <div class="vs"><span>VS</span></div>
+    <!-- ============= LAYER 1 ============= -->
+    <section id="layer1-panel" class="panel" aria-labelledby="layer1-head">
+      <h2 class="panel-head" id="layer1-head">
+        <span class="layer-tag l1">L1</span>
+        DrugBank — what kind of interaction?
+      </h2>
+      <p class="panel-sub">
+        86-class softmax over the DrugBank DDI relation types (e.g. metabolism slowdown, increased serum concentration,
+        QTc prolongation). Trained on 191 808 drug pairs · warm-split top-1 = 96.39 %, top-3 = 99.69 %, macro-F1 = 93.20 %.
+      </p>
 
-    <div class="drug-card">
-      <div class="label-row"><div class="badge">B</div><h3>Drug B</h3></div>
-      <div class="field">
-        <label for="name-b">Name (optional)</label>
-        <input id="name-b" type="text" class="name" placeholder="e.g. Ibuprofen" />
-      </div>
-      <div class="field">
-        <label for="smiles-b">SMILES</label>
-        <input id="smiles-b" type="text" placeholder="CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O" spellcheck="false" autocomplete="off" />
-      </div>
-    </div>
-  </div>
-
-  <div class="controls">
-    <div class="topk-wrap">
-      <label for="topk">Top-K</label>
-      <input id="topk" type="number" min="1" max="20" value="5" />
-    </div>
-    <button class="btn-predict" id="btn-predict">
-      <span class="spinner"></span>
-      <span class="icon-flask">🔬</span>
-      <span>Predict interaction</span>
-    </button>
-  </div>
-
-  <div class="examples">
-    <h4>Try an example</h4>
-    <div class="chip-row" id="examples"></div>
-  </div>
-
-  <div class="error" id="error"></div>
-
-  <div class="results empty" id="results">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
-    <p>Enter two SMILES strings (or pick an example) and click <em>Predict interaction</em>.</p>
-  </div>
-
-  <footer>
-    <div>Trained on DrugBank DDI via PyTDC · 39.27% top-1, 76.24% top-3 accuracy on 38,362 test pairs</div>
-    <div><a href="https://huggingface.co/kareem-khaled/ddi-risk-explorer-gnn" target="_blank" rel="noopener">Model card</a></div>
-  </footer>
-</div>
-
-<script type="module">
-  const SPACE = "kareem-khaled/ddi-risk-explorer";
-  const SPACE_URL = `https://${SPACE.replace("/", "-")}.hf.space`;
-
-  const $ = (id) => document.getElementById(id);
-  const els = {
-    nameA: $("name-a"), smilesA: $("smiles-a"),
-    nameB: $("name-b"), smilesB: $("smiles-b"),
-    topk: $("topk"), btn: $("btn-predict"),
-    results: $("results"), error: $("error"),
-    status: $("status"), statusText: $("status-text"),
-    examples: $("examples"),
-  };
-
-  const EXAMPLES = [
-    ["Aspirin", "CC(=O)Oc1ccccc1C(=O)O", "Ibuprofen", "CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O"],
-    ["Caffeine", "CN1C=NC2=C1C(=O)N(C(=O)N2C)C", "Salbutamol", "CC(C)(C)NCC(O)c1ccc(O)c(O)c1"],
-    ["Propranolol", "CC(C)NCC(O)COc1ccc2ccccc2c1", "Lidocaine", "CCN(CC)CC(=O)Nc1c(C)cccc1C"],
-    ["Warfarin", "CC(=O)CC(c1ccccc1)c2c(O)c3ccccc3oc2=O", "Fluconazole", "OC(Cn1cncn1)(Cn2cncn2)c3ccc(F)cc3F"],
-  ];
-
-  function renderExamples() {
-    els.examples.innerHTML = EXAMPLES.map((e, i) =>
-      `<button class="chip" data-i="${i}">${e[0]} <span class="arrow">+</span> ${e[2]}</button>`
-    ).join("");
-    els.examples.querySelectorAll(".chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const e = EXAMPLES[Number(btn.dataset.i)];
-        els.nameA.value = e[0]; els.smilesA.value = e[1];
-        els.nameB.value = e[2]; els.smilesB.value = e[3];
-      });
-    });
-  }
-  renderExamples();
-
-  function showError(msg) {
-    els.error.textContent = msg;
-    els.error.classList.add("show");
-    setTimeout(() => els.error.classList.remove("show"), 6000);
-  }
-
-  function setStatus(state, text) {
-    els.status.className = `status ${state}`;
-    els.statusText.textContent = text;
-  }
-
-  // ── Hit Gradio's call API directly via fetch + SSE ──────────────────────
-  async function callPredict({ smiles_a, smiles_b, name_a, name_b, top_k }) {
-    const callRes = await fetch(`${SPACE_URL}/gradio_api/call/predict`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [smiles_a, smiles_b, name_a, name_b, top_k] }),
-    });
-    if (!callRes.ok) throw new Error(`API call failed (${callRes.status})`);
-    const { event_id } = await callRes.json();
-
-    const streamRes = await fetch(`${SPACE_URL}/gradio_api/call/predict/${event_id}`);
-    if (!streamRes.ok) throw new Error(`Stream failed (${streamRes.status})`);
-
-    const reader = streamRes.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-    let lastEvent = null;
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-
-      // Parse SSE lines
-      const lines = buffer.split("\n");
-      buffer = lines.pop() || "";
-      for (const line of lines) {
-        if (line.startsWith("event: ")) lastEvent = line.slice(7).trim();
-        else if (line.startsWith("data: ")) {
-          const data = line.slice(6);
-          if (lastEvent === "complete") return JSON.parse(data);
-          if (lastEvent === "error") throw new Error(`Model error: ${data.slice(0, 200)}`);
-        }
-      }
-    }
-    throw new Error("Stream ended without a complete event");
-  }
-
-  function renderResults({ rows, name_a, name_b }) {
-    const meta = `${rows.length} prediction${rows.length === 1 ? "" : "s"} · ${new Date().toLocaleTimeString()}`;
-    const safeName = (n) => n ? `<span class="name">${escapeHtml(n)}</span>` : "";
-    const formatText = (text) => {
-      // Replace embedded names with a styled span
-      let html = escapeHtml(text);
-      if (name_a) html = html.replaceAll(name_a, `<span class="name">${escapeHtml(name_a)}</span>`);
-      if (name_b) html = html.replaceAll(name_b, `<span class="name">${escapeHtml(name_b)}</span>`);
-      return html;
-    };
-
-    els.results.classList.remove("empty");
-    els.results.innerHTML = `
-      <div class="results-header">
-        <h2>Top predicted interactions</h2>
-        <div class="meta">${meta}</div>
-      </div>
-      ${rows.map(([rank, classId, prob, text]) => `
-        <div class="pred-row">
-          <div class="pred-rank">#${rank}</div>
-          <div class="pred-content">
-            <div class="pred-text">${formatText(text)}</div>
-            <div class="pred-meta">Class ID ${classId} · raw probability ${prob}</div>
-            <div class="pred-bar-track"><div class="pred-bar-fill" style="width: ${(prob * 100).toFixed(1)}%"></div></div>
-          </div>
-          <div class="pred-prob">${(prob * 100).toFixed(1)}<span class="pct">% probability</span></div>
+      <form>
+        <div class="row">
+          <label class="field">
+            <span>Drug A — SMILES</span>
+            <input type="text" name="smiles_a" placeholder="CC(=O)Oc1ccccc1C(=O)O" required spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Drug B — SMILES</span>
+            <input type="text" name="smiles_b" placeholder="CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O" required spellcheck="false" />
+          </label>
         </div>
-      `).join("")}
-    `;
-  }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
+        <div class="row" style="margin-top: 12px;">
+          <label class="field">
+            <span>Drug A — display name</span>
+            <input type="text" name="name_a" placeholder="Aspirin" />
+          </label>
+          <label class="field">
+            <span>Drug B — display name</span>
+            <input type="text" name="name_b" placeholder="Ibuprofen" />
+          </label>
+        </div>
 
-  els.btn.addEventListener("click", async () => {
-    const smiles_a = els.smilesA.value.trim();
-    const smiles_b = els.smilesB.value.trim();
-    els.smilesA.classList.toggle("invalid", !smiles_a);
-    els.smilesB.classList.toggle("invalid", !smiles_b);
-    if (!smiles_a || !smiles_b) {
-      showError("Both SMILES strings are required.");
-      return;
-    }
+        <div class="controls">
+          <label class="field">
+            <span>Top K</span>
+            <input type="number" name="top_k" min="1" max="86" value="3" />
+          </label>
+          <span style="color: var(--ink-dim); font-size: 12px; align-self: end;">→ top-K most likely relation types</span>
+          <button class="run" type="submit">Predict interaction type</button>
+        </div>
 
-    els.btn.disabled = true;
-    els.btn.classList.add("loading");
+        <div class="preset" aria-label="Common pairs">
+          <button type="button" data-preset="Aspirin × Ibuprofen">Aspirin × Ibuprofen</button>
+          <button type="button" data-preset="Warfarin × Aspirin">Warfarin × Aspirin</button>
+          <button type="button" data-preset="Atorvastatin × Clarithromycin">Atorvastatin × Clarithromycin</button>
+          <button type="button" data-preset="Metformin × Lisinopril">Metformin × Lisinopril</button>
+        </div>
+      </form>
 
-    try {
-      const result = await callPredict({
-        smiles_a, smiles_b,
-        name_a: els.nameA.value.trim(),
-        name_b: els.nameB.value.trim(),
-        top_k: Math.max(1, Math.min(20, Number(els.topk.value) || 5)),
-      });
-      // result is [dataframe, barplot] — dataframe has { headers, data, metadata }
-      const rows = (result?.[0]?.data) || [];
-      if (!rows.length) throw new Error("Model returned no predictions.");
-      renderResults({ rows, name_a: els.nameA.value.trim(), name_b: els.nameB.value.trim() });
-    } catch (err) {
-      console.error(err);
-      showError(err.message || "Unknown error contacting the model.");
-    } finally {
-      els.btn.disabled = false;
-      els.btn.classList.remove("loading");
-    }
-  });
+      <div class="result"></div>
+    </section>
 
-  // ── Status check on load ────────────────────────────────────────────────
-  (async () => {
-    try {
-      const res = await fetch(`${SPACE_URL}/config`, { signal: AbortSignal.timeout(8000) });
-      if (res.ok) setStatus("", "Model online");
-      else setStatus("error", "Model unavailable");
-    } catch {
-      setStatus("error", "Model unreachable");
-    }
-  })();
+    <!-- ============= LAYER 2 ============= -->
+    <section id="layer2-panel" class="panel" aria-labelledby="layer2-head" style="display: none;">
+      <h2 class="panel-head" id="layer2-head">
+        <span class="layer-tag l2">L2</span>
+        TwoSides — which polypharmacy side effects might co-occur?
+      </h2>
+      <p class="panel-sub">
+        Multi-label sigmoid over the filtered polypharmacy side-effect vocabulary. Built on the
+        <em>frozen</em> Layer 1 encoder so DrugBank top-1 is unaffected. Sweep over frequency thresholds
+        (200 / 500 / 1000 / 2000) — see <a href="https://github.com/kareemindata/ddi-risk-explorer/blob/main/artifacts/metrics/twosides_sweep.json" target="_blank" rel="noopener">sweep report</a> for per-threshold AUROC / AP.
+      </p>
 
-  // ── UX nicety: ⌘/Ctrl+Enter to submit ───────────────────────────────────
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") els.btn.click();
-  });
-</script>
+      <form>
+        <div class="row">
+          <label class="field">
+            <span>Drug A — SMILES</span>
+            <input type="text" name="smiles_a" placeholder="CC(=O)Oc1ccccc1C(=O)O" required spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Drug B — SMILES</span>
+            <input type="text" name="smiles_b" placeholder="CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O" required spellcheck="false" />
+          </label>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <label class="field">
+            <span>Drug A — display name</span>
+            <input type="text" name="name_a" placeholder="Aspirin" />
+          </label>
+          <label class="field">
+            <span>Drug B — display name</span>
+            <input type="text" name="name_b" placeholder="Ibuprofen" />
+          </label>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Top K side effects</span>
+            <input type="number" name="top_k" min="1" max="2000" value="10" />
+          </label>
+          <label class="field">
+            <span>Decision threshold</span>
+            <input type="number" name="decision_threshold" min="0" max="1" step="0.05" value="0.5" />
+          </label>
+          <button class="run" type="submit">Predict side effects</button>
+        </div>
+
+        <div class="preset" aria-label="Common pairs">
+          <button type="button" data-preset="Aspirin × Ibuprofen">Aspirin × Ibuprofen</button>
+          <button type="button" data-preset="Warfarin × Aspirin">Warfarin × Aspirin</button>
+          <button type="button" data-preset="Atorvastatin × Clarithromycin">Atorvastatin × Clarithromycin</button>
+          <button type="button" data-preset="Metformin × Lisinopril">Metformin × Lisinopril</button>
+        </div>
+      </form>
+
+      <div class="result"></div>
+    </section>
+
+    <footer>
+      Companion to <a href="https://ieeexplore.ieee.org/abstract/document/11428029" target="_blank" rel="noopener">IEEE Xplore document 11428029</a>.
+      Code: <a href="https://github.com/kareemindata/ddi-risk-explorer" target="_blank" rel="noopener">github.com/kareemindata/ddi-risk-explorer</a>.
+      Demo: <a href="https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer" target="_blank" rel="noopener">huggingface.co/spaces/kareem-khaled/ddi-risk-explorer</a>.
+    </footer>
+  </div>
+  <script src="assets/app.js"></script>
 </body>
 </html>
