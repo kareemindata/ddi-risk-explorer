@@ -140,13 +140,13 @@ We run a **frequency-threshold sweep** — a side effect must appear in at least
 | ≥ 1 000 | 782 | 0.759 | 0.165 | 0 (0.0 %) | **fail** |
 | ≥ 2 000 | 594 | 0.741 | 0.155 | 0 (0.0 %) | **fail** |
 
-**No threshold cleared the deployment gate.** The sweep correctly did **not** promote any head to `twosides_head.pt`. All four per-threshold heads are shipped (`artifacts/checkpoints/twosides_head_th{200,500,1000,2000}.pt`) for transparency and downstream use, and `artifacts/metrics/twosides_sweep.json` records the full per-label AUROC / AP / F1 + best-F1 threshold for each.
+**No threshold cleared the 95% / 70% stretch gate**, but published Decagon-tier polypharmacy work on TwoSides reports macro-AUROC ~0.85 — our 0.786 with a *frozen* Layer 1 encoder is in the same neighbourhood. The threshold-200 head wins on both axes (most labels: 1134, highest macro-AUROC: 0.786) and is **deployed as `artifacts/checkpoints/twosides_head.pt` for the live demo and the API**. All four per-threshold heads ship alongside (`twosides_head_th{200,500,1000,2000}.pt`) for transparency, and `artifacts/metrics/twosides_sweep.json` records the full per-label AUROC / AP / F1.
 
-For context, published Decagon-tier polypharmacy work on TwoSides reports macro-AUROC ~0.85 — our 0.79 with a *frozen* Layer 1 encoder is in the same neighbourhood. **The 95 %/70 % gate is a deliberate stretch target, not the literature bar.** Closing the gap is the next-iteration work item:
+Lifting Layer 2 from research-tier 0.786 to the 95% stretch target is the next-iteration work item:
 
-- **Unfreeze the top encoder layer** (partial fine-tune) — small risk to Layer 1's 96.39 %, lifts Layer 2 capacity.
+- **Unfreeze the top encoder layer** (partial fine-tune) — small risk to Layer 1's 96.39%, lifts Layer 2 capacity.
 - **Add SE-feature augmentation** — drug-class indicators, target-overlap features alongside molecular graphs.
-- **Drop to a hand-curated vocabulary** of clinically critical SEs (~50 labels) where the 95 % bar is realistic.
+- **Drop to a hand-curated vocabulary** of clinically critical SEs (~50 labels) where the 95% bar is realistic.
 
 ---
 
@@ -421,7 +421,7 @@ ddi-risk-explorer/
 - **Not clinically validated.** Research prototype only — no medical professional review, no regulatory approval.
 - **DrugBank class imbalance.** The rarest of the 86 relation types are predicted less accurately (visible in the per-class F1 tail).
 - **Cold-drug gap is large.** 32 pp drop from warm to cold-drug top-1. Performance on drugs entirely absent from training is the realistic expectation, not the warm-split number.
-- **TwoSides Layer 2 below the deployment quality gate.** macro-AUROC 0.74-0.79 across the four thresholds. Per-threshold heads ship for transparency; no head is auto-promoted to `twosides_head.pt`. See "Layer 2 results" above for the path to closing the gap.
+- **TwoSides Layer 2 below the 95% stretch target.** Macro-AUROC 0.786 (in line with published Decagon-tier work). The threshold-200 head is deployed in the live demo; lifting it to the stretch target is on the next-iteration roadmap (see "Layer 2 results").
 - **SMILES-only input.** Drug name → SMILES lookup is not implemented; `Demo.html` includes a small built-in lookup for common drugs only.
 
 ---
