@@ -91,67 +91,67 @@
   <text x="740" y="313" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">Same weights for Drug A and Drug B (weight-tied)</text>
   <text x="740" y="330" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">Trained once on DrugBank · frozen for Layer 2</text>
 
-  <!-- ============ LAYER 1 BRANCH (right side, encoder -> Layer 1 box) ============ -->
+  <!-- ============ LAYER 1 BRANCH — NOW LEFT ============ -->
   <g id="layer1">
-    <path d="M 820,290 C 950,360 1050,360 1130,410" stroke="#7c3aed" stroke-width="2.5" fill="none" marker-end="url(#arrow-purple)"/>
-    <text x="985" y="355" font-size="11" font-weight="700" fill="#7c3aed">Layer 1</text>
+    <path d="M 660,290 C 530,360 430,360 230,410" stroke="#7c3aed" stroke-width="2.5" fill="none" marker-end="url(#arrow-purple)"/>
+    <text x="370" y="355" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">Layer 1</text>
 
-    <rect x="940" y="410" width="380" height="160" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-    <text x="1130" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">LAYER 1 — DrugBank head</text>
-    <text x="1130" y="458" text-anchor="middle" font-size="11" fill="#7c3aed">"What kind of interaction?"</text>
+    <rect x="40" y="410" width="380" height="160" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+    <text x="230" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">LAYER 1 — DrugBank head</text>
+    <text x="230" y="458" text-anchor="middle" font-size="11" fill="#7c3aed">"What kind of interaction?"</text>
 
-    <rect x="960" y="472" width="340" height="32" rx="6" fill="#fff" stroke="#a855f7"/>
-    <text x="1130" y="492" text-anchor="middle" font-size="11" font-weight="600" fill="#581c87">Bilinear co-attention pair head</text>
+    <rect x="60" y="472" width="340" height="32" rx="6" fill="#fff" stroke="#a855f7"/>
+    <text x="230" y="492" text-anchor="middle" font-size="11" font-weight="600" fill="#581c87">Bilinear co-attention pair head</text>
 
-    <rect x="960" y="510" width="340" height="32" rx="6" fill="#fff" stroke="#a855f7"/>
-    <text x="1130" y="530" text-anchor="middle" font-size="11" font-weight="600" fill="#581c87">86-way softmax</text>
+    <rect x="60" y="510" width="340" height="32" rx="6" fill="#fff" stroke="#a855f7"/>
+    <text x="230" y="530" text-anchor="middle" font-size="11" font-weight="600" fill="#581c87">86-way softmax</text>
 
-    <text x="1130" y="558" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">CE + 0.05 label smoothing · AdamW · cosine LR</text>
+    <text x="230" y="558" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">CE + 0.05 label smoothing · AdamW · cosine LR</text>
   </g>
 
-  <!-- Layer 1 metrics -->
+  <!-- Layer 1 metrics — NOW LEFT -->
   <g id="layer1-metrics">
-    <rect x="940" y="600" width="380" height="120" rx="12" fill="url(#layer1Grad)" stroke="#7c3aed" stroke-width="2"/>
-    <text x="1130" y="628" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Layer 1 · Test metrics (warm split, 38 362 pairs)</text>
+    <rect x="40" y="600" width="380" height="120" rx="12" fill="url(#layer1Grad)" stroke="#7c3aed" stroke-width="2"/>
+    <text x="230" y="628" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Layer 1 · Test metrics (warm split, 38 362 pairs)</text>
 
     <g font-size="11" fill="#fff">
-      <text x="970" y="654">Top-1 accuracy</text><text x="1290" y="654" text-anchor="end" font-weight="700">96.47 %</text>
-      <text x="970" y="673">Top-3 accuracy</text><text x="1290" y="673" text-anchor="end" font-weight="700">99.74 %</text>
-      <text x="970" y="692">Macro-F1</text><text x="1290" y="692" text-anchor="end" font-weight="700">92.88 %</text>
-      <text x="970" y="711" font-style="italic" fill="#fce7f3">vs. majority baseline 31.72 %</text>
+      <text x="60" y="654">Top-1 accuracy</text><text x="400" y="654" text-anchor="end" font-weight="700">96.47 %</text>
+      <text x="60" y="673">Top-3 accuracy</text><text x="400" y="673" text-anchor="end" font-weight="700">99.74 %</text>
+      <text x="60" y="692">Macro-F1</text><text x="400" y="692" text-anchor="end" font-weight="700">92.88 %</text>
+      <text x="60" y="711" font-style="italic" fill="#fce7f3">vs. majority baseline 31.72 %</text>
     </g>
   </g>
 
-  <!-- ============ LAYER 2 BRANCH (left side, encoder -> Layer 2 box) ============ -->
+  <!-- ============ LAYER 2 BRANCH — NOW RIGHT ============ -->
   <g id="layer2">
-    <path d="M 660,290 C 530,360 430,360 230,410" stroke="#db2777" stroke-width="2.5" fill="none" marker-end="url(#arrow-pink)"/>
-    <text x="370" y="355" font-size="11" font-weight="700" fill="#db2777" text-anchor="middle">Layer 2 (frozen encoder)</text>
+    <path d="M 820,290 C 950,360 1050,360 1130,410" stroke="#db2777" stroke-width="2.5" fill="none" marker-end="url(#arrow-pink)"/>
+    <text x="985" y="355" font-size="11" font-weight="700" fill="#db2777">Layer 2 (frozen encoder)</text>
 
-    <rect x="40" y="410" width="380" height="160" rx="12" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
-    <text x="230" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">LAYER 2 — TwoSides head</text>
-    <text x="230" y="458" text-anchor="middle" font-size="11" fill="#db2777">"Which side effects might co-occur?"</text>
+    <rect x="940" y="410" width="380" height="160" rx="12" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
+    <text x="1130" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">LAYER 2 — TwoSides head</text>
+    <text x="1130" y="458" text-anchor="middle" font-size="11" fill="#db2777">"Which side effects might co-occur?"</text>
 
-    <rect x="60" y="472" width="340" height="32" rx="6" fill="#fff" stroke="#ec4899"/>
-    <text x="230" y="492" text-anchor="middle" font-size="11" font-weight="600" fill="#831843">[a; b; |a−b|; a*b] → MLP → sigmoid</text>
+    <rect x="960" y="472" width="340" height="32" rx="6" fill="#fff" stroke="#ec4899"/>
+    <text x="1130" y="492" text-anchor="middle" font-size="11" font-weight="600" fill="#831843">[a; b; |a−b|; a*b] → MLP → sigmoid</text>
 
-    <rect x="60" y="510" width="340" height="32" rx="6" fill="#fff" stroke="#ec4899"/>
-    <text x="230" y="530" text-anchor="middle" font-size="11" font-weight="600" fill="#831843">N-way multi-label (filtered SE vocab)</text>
+    <rect x="960" y="510" width="340" height="32" rx="6" fill="#fff" stroke="#ec4899"/>
+    <text x="1130" y="530" text-anchor="middle" font-size="11" font-weight="600" fill="#831843">N-way multi-label (filtered SE vocab)</text>
 
-    <text x="230" y="558" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">BCE w/ pos_weight (capped 50) · AdamW · sequential</text>
+    <text x="1130" y="558" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">BCE w/ pos_weight (capped 50) · AdamW · sequential</text>
   </g>
 
-  <!-- Layer 2 sweep + gate -->
+  <!-- Layer 2 sweep + gate — NOW RIGHT -->
   <g id="layer2-sweep">
-    <rect x="40" y="600" width="380" height="180" rx="12" fill="url(#layer2Grad)" stroke="#db2777" stroke-width="2"/>
-    <text x="230" y="628" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Layer 2 · Threshold sweep + quality gate</text>
+    <rect x="940" y="600" width="380" height="180" rx="12" fill="url(#layer2Grad)" stroke="#db2777" stroke-width="2"/>
+    <text x="1130" y="628" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Layer 2 · Threshold sweep + quality gate</text>
 
     <g font-size="11" fill="#fff">
-      <text x="60" y="654">Frequency thresholds tried</text><text x="400" y="654" text-anchor="end" font-weight="700">200 · 500 · 1000 · 2000</text>
-      <text x="60" y="673">Per-label metric</text><text x="400" y="673" text-anchor="end" font-weight="700">AUROC + AP</text>
-      <text x="60" y="692">Quality gate</text><text x="400" y="692" text-anchor="end" font-weight="700">≥ 0.95 AUROC on ≥ 70 % labels</text>
-      <text x="60" y="711">Auto-promotes densest</text><text x="400" y="711" text-anchor="end" font-weight="700">→ twosides_head.pt</text>
-      <text x="60" y="730" font-style="italic" fill="#fbcfe8">If no threshold passes, no head ships — flagged for review</text>
-      <text x="60" y="755" font-style="italic" fill="#fce7f3">Sequential training: Layer 1's encoder weights frozen (no risk to 96.47 %)</text>
+      <text x="960" y="654">Frequency thresholds tried</text><text x="1300" y="654" text-anchor="end" font-weight="700">200 · 500 · 1000 · 2000</text>
+      <text x="960" y="673">Per-label metric</text><text x="1300" y="673" text-anchor="end" font-weight="700">AUROC + AP</text>
+      <text x="960" y="692">Quality gate</text><text x="1300" y="692" text-anchor="end" font-weight="700">≥ 0.95 AUROC on ≥ 70 % labels</text>
+      <text x="960" y="711">Auto-promotes densest</text><text x="1300" y="711" text-anchor="end" font-weight="700">→ twosides_head.pt</text>
+      <text x="960" y="730" font-style="italic" fill="#fbcfe8">If no threshold passes, no head ships — flagged for review</text>
+      <text x="960" y="755" font-style="italic" fill="#fce7f3">Sequential training: Layer 1's encoder weights frozen (no risk to 96.47 %)</text>
     </g>
   </g>
 
