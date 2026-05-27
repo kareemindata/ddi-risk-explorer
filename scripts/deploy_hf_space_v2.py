@@ -47,7 +47,7 @@ sdk_version: 4.36.1
 app_file: app.py
 pinned: false
 license: mit
-short_description: Two-layer GNN for DDI prediction -- v2.0 with multi-seed CIs, cold-drug split, ablations, calibration
+short_description: Two-layer GNN for DDI prediction (v2.0)
 ---
 
 # Drug Interaction Risk Explorer · v2.0 (research rigor edition)
