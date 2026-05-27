@@ -35,6 +35,7 @@ torch==2.5.1
 torch-geometric==2.7.0
 rdkit==2024.9.6
 numpy<2.0
+huggingface_hub<0.27
 """
 
 SPACE_README = """---
