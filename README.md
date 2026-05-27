@@ -7,7 +7,6 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.11x-green.svg)](https://fastapi.tiangolo.com)
 [![IEEE Paper](https://img.shields.io/badge/IEEE-Xplore%2011428029-00629b.svg)](https://ieeexplore.ieee.org/abstract/document/11428029)
 [![Live Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-kareem--khaled%2Fddi--risk--explorer-7c5cff.svg)](https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer)
-[![Model on HF](https://img.shields.io/badge/%F0%9F%A4%97%20Model-kareem--khaled%2Fddi--risk--explorer--gnn-ff69b4.svg)](https://huggingface.co/kareem-khaled/ddi-risk-explorer-gnn)
 [![v1.0](https://img.shields.io/badge/release-v1.0-22c55e.svg)](https://github.com/kareemindata/ddi-risk-explorer/releases/tag/v1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -21,7 +20,7 @@
 |---|---|---|
 | 🤗 **Live demo (recommended)** | **[huggingface.co/spaces/kareem-khaled/ddi-risk-explorer](https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer)** | Two-tab Gradio app · Layer 1 live · Layer 2 status panel · runs in your browser |
 | 🌐 **Static demo UI** | **[`Demo.html`](Demo.html)** ([raw view](https://kareemindata.github.io/ddi-risk-explorer/Demo.html)) | Vanilla HTML/CSS/JS · two-layer UI · calls local API or HF Space · zero build step |
-| 🧠 **Model weights** | **[huggingface.co/kareem-khaled/ddi-risk-explorer-gnn](https://huggingface.co/kareem-khaled/ddi-risk-explorer-gnn)** | All trained checkpoints (Layer 1 warm + cold + 4× Layer 2 heads) + metrics |
+| 🧠 **Model weights** | **`artifacts/checkpoints/`** in this repo | All trained checkpoints (Layer 1 warm + cold + 4× Layer 2 heads) ship in-tree; an HF Hub mirror is on the roadmap |
 | 📄 **Paper** | **[IEEE Xplore document 11428029](https://ieeexplore.ieee.org/abstract/document/11428029)** | Companion publication |
 
 > **What is Demo.html?** The repo ships a self-contained two-layer demo — open `Demo.html` in any browser to talk to the local FastAPI when you're running `make api`, or fall back to the public HuggingFace Space when you're not. CSS lives in [`assets/style.css`](assets/style.css), JavaScript in [`assets/app.js`](assets/app.js).

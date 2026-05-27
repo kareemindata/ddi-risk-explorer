@@ -1,0 +1,142 @@
+[
+  {
+    "drug_a_atom": {
+      "idx": 10,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "drug_b_atom": {
+      "idx": 13,
+      "symbol": "O",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.7502010464668274,
+    "score": 12.09443187713623
+  },
+  {
+    "drug_a_atom": {
+      "idx": 6,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 11,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.7444131970405579,
+    "score": 5.527271270751953
+  },
+  {
+    "drug_a_atom": {
+      "idx": 9,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 13,
+      "symbol": "O",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.7302897572517395,
+    "score": 13.204010963439941
+  },
+  {
+    "drug_a_atom": {
+      "idx": 0,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "drug_b_atom": {
+      "idx": 7,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "alpha_a_to_b": 0.6449787020683289,
+    "score": 7.760988712310791
+  },
+  {
+    "drug_a_atom": {
+      "idx": 2,
+      "symbol": "O",
+      "aromatic": false
+    },
+    "drug_b_atom": {
+      "idx": 7,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "alpha_a_to_b": 0.5846959948539734,
+    "score": 5.9301533699035645
+  },
+  {
+    "drug_a_atom": {
+      "idx": 3,
+      "symbol": "O",
+      "aromatic": false
+    },
+    "drug_b_atom": {
+      "idx": 13,
+      "symbol": "O",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.5810098052024841,
+    "score": 6.368758678436279
+  },
+  {
+    "drug_a_atom": {
+      "idx": 7,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 11,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.5105995535850525,
+    "score": 4.42054557800293
+  },
+  {
+    "drug_a_atom": {
+      "idx": 4,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 12,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.4862787425518036,
+    "score": 11.653568267822266
+  },
+  {
+    "drug_a_atom": {
+      "idx": 8,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 12,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.42961347103118896,
+    "score": 8.447049140930176
+  },
+  {
+    "drug_a_atom": {
+      "idx": 5,
+      "symbol": "C",
+      "aromatic": true
+    },
+    "drug_b_atom": {
+      "idx": 11,
+      "symbol": "C",
+      "aromatic": false
+    },
+    "alpha_a_to_b": 0.4241819679737091,
+    "score": 6.293177604675293
+  }
+]

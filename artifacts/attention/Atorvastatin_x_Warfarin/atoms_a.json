@@ -1,0 +1,207 @@
+[
+  {
+    "idx": 0,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 1,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 2,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 3,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 4,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 5,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 6,
+    "symbol": "O",
+    "aromatic": false
+  },
+  {
+    "idx": 7,
+    "symbol": "N",
+    "aromatic": false
+  },
+  {
+    "idx": 8,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 9,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 10,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 11,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 12,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 13,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 14,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 15,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 16,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 17,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 18,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 19,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 20,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 21,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 22,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 23,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 24,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 25,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 26,
+    "symbol": "F",
+    "aromatic": false
+  },
+  {
+    "idx": 27,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 28,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 29,
+    "symbol": "N",
+    "aromatic": true
+  },
+  {
+    "idx": 30,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 31,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 32,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 33,
+    "symbol": "O",
+    "aromatic": false
+  },
+  {
+    "idx": 34,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 35,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 36,
+    "symbol": "O",
+    "aromatic": false
+  },
+  {
+    "idx": 37,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 38,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 39,
+    "symbol": "O",
+    "aromatic": false
+  },
+  {
+    "idx": 40,
+    "symbol": "O",
+    "aromatic": false
+  }
+]

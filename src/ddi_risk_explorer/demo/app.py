@@ -62,6 +62,31 @@ def _format_results(result: dict) -> str:
     return "\n".join(lines)
 
 
+_PREDICTOR = None
+_PREDICTOR_ERROR: str | None = None
+
+
+def _get_predictor():
+    """Lazy-load the predictor once and cache it for subsequent calls."""
+    global _PREDICTOR, _PREDICTOR_ERROR
+    if _PREDICTOR is not None or _PREDICTOR_ERROR is not None:
+        return _PREDICTOR, _PREDICTOR_ERROR
+    try:
+        from ..inference.predictor import DDIPredictor, ModelNotLoadedError
+        _PREDICTOR = DDIPredictor.from_checkpoint()
+    except ImportError as e:
+        _PREDICTOR_ERROR = f"**Dependency error:** {e}"
+    except ModelNotLoadedError:
+        _PREDICTOR_ERROR = (
+            "**Model not loaded.** No trained checkpoint found.  \n"
+            "Run `python scripts/train_model.py` to train the model first.  \n"
+            "For a quick test: `python scripts/train_model.py --quick`"
+        )
+    except Exception as e:  # noqa: BLE001
+        _PREDICTOR_ERROR = f"**Model load error:** {e}"
+    return _PREDICTOR, _PREDICTOR_ERROR
+
+
 def run_prediction(smiles_a: str, name_a: str, smiles_b: str, name_b: str, top_k: int):
     smiles_a, smiles_b = smiles_a.strip(), smiles_b.strip()
     name_a = name_a.strip() or "Drug A"
@@ -72,19 +97,9 @@ def run_prediction(smiles_a: str, name_a: str, smiles_b: str, name_b: str, top_k
     if not smiles_b:
         return "Please enter a SMILES string for Drug B."
 
-    try:
-        from ..inference.predictor import DDIPredictor, ModelNotLoadedError
-        predictor = DDIPredictor.from_checkpoint()
-    except ImportError as e:
-        return f"**Dependency error:** {e}"
-    except ModelNotLoadedError:
-        return (
-            "**Model not loaded.** No trained checkpoint found.  \n"
-            "Run `python scripts/train_model.py` to train the model first.  \n"
-            "For a quick test: `python scripts/train_model.py --quick`"
-        )
-    except Exception as e:
-        return f"**Model load error:** {e}"
+    predictor, err = _get_predictor()
+    if err is not None:
+        return err
 
     result = predictor.predict(smiles_a, smiles_b, name_a, name_b, top_k=top_k)
     return _format_results(result)
@@ -141,9 +156,9 @@ def build_demo():
             """
 ---
 **Data:** DrugBank DDI via [Therapeutics Data Commons](https://tdcommons.ai/) · 191,808 drug pairs · 86 interaction types
-**Model:** Graph Attention Network (GAT) molecular encoder + MLP classifier
-**Limitations:** Dependent on DrugBank data quality · 86-class imbalanced task · No clinical validation
-**Source:** [GitHub Repository](https://github.com) · [Model Card](docs/MODEL_CARD.md)
+**Model:** Edge-aware GINEConv (4 layers, shared encoder, weight-tied) + bilinear co-attention head
+**Limitations:** Dependent on DrugBank data quality · 86-class imbalanced task · No clinical validation · 32-point warm-to-cold-drug accuracy gap
+**Source:** [GitHub Repository](https://github.com/kareemindata/ddi-risk-explorer)
 """
         )
 

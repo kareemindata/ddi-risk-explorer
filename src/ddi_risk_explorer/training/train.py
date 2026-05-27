@@ -149,6 +149,9 @@ def train(
         num_layers=model_cfg.num_layers,
         dropout=model_cfg.dropout,
         head=model_cfg.head,
+        readout=getattr(model_cfg, "readout", "multi"),
+        use_edge_features=getattr(model_cfg, "use_edge_features", True),
+        co_attention_pool=getattr(model_cfg, "co_attention_pool", "mean"),
     ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)

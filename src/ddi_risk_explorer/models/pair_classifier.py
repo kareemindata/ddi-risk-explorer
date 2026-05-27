@@ -52,14 +52,32 @@ class CoAttentionPairHead(nn.Module):
     representations [pool(X_a); pool(X_b); pool(ctx_a); pool(ctx_b)] are
     concatenated and classified.
 
-    This lets the model express "atom i of drug A interacts strongly with
-    atom j of drug B" rather than only pooling each drug independently.
+    `pool_mode` controls how per-atom embeddings are summarized:
+
+    * ``"mean"`` (default, matches v1.0 / SSI-DDI canonical design):
+      simple masked-mean over atoms.
+    * ``"multi"``: masked mean + max + sum concatenated and projected
+      back to ``node_dim``. This matches the encoder's ``multi`` readout
+      and is required for an apples-to-apples ablation against the
+      concat head.
     """
 
-    def __init__(self, node_dim: int, hidden_dim: int, num_classes: int, dropout: float = 0.2):
+    def __init__(
+        self,
+        node_dim: int,
+        hidden_dim: int,
+        num_classes: int,
+        dropout: float = 0.2,
+        pool_mode: str = "mean",
+    ):
         super().__init__()
+        assert pool_mode in {"mean", "multi"}, f"unknown pool_mode: {pool_mode}"
+        self.pool_mode = pool_mode
         self.W = nn.Parameter(torch.empty(node_dim, node_dim))
         nn.init.xavier_uniform_(self.W)
+        if pool_mode == "multi":
+            # 3*node_dim (mean+max+sum) -> node_dim, matching encoder.pool
+            self.multipool_proj = nn.Linear(node_dim * 3, node_dim)
         self.proj = nn.Linear(node_dim, hidden_dim)
         self.classifier = nn.Sequential(
             nn.Linear(hidden_dim * 4, hidden_dim),
@@ -79,6 +97,34 @@ class CoAttentionPairHead(nn.Module):
         s = (dense * m).sum(dim=1)
         n = m.sum(dim=1).clamp(min=1.0)
         return s / n
+
+    def _masked_multipool(self, dense: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """Mean + max + sum pooled over atoms, masked, projected back to node_dim."""
+        m = mask.float().unsqueeze(-1)
+        # masked sum and mean
+        s = (dense * m).sum(dim=1)
+        n = m.sum(dim=1).clamp(min=1.0)
+        mean_pool = s / n
+        sum_pool = s
+        # masked max -- set padding to -inf, then take max along atom axis
+        neg_inf_mask = ~m.bool().expand_as(dense)
+        masked = dense.masked_fill(neg_inf_mask, float("-inf"))
+        max_pool = masked.max(dim=1).values
+        # rows where ALL atoms are padding (max of all -inf) -> set to 0
+        all_padding = (n.squeeze(-1) == 0)
+        if all_padding.any():
+            max_pool = torch.where(
+                all_padding.unsqueeze(-1).expand_as(max_pool),
+                torch.zeros_like(max_pool),
+                max_pool,
+            )
+        cat = torch.cat([mean_pool, max_pool, sum_pool], dim=-1)
+        return self.multipool_proj(cat)
+
+    def _pool(self, dense: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        if self.pool_mode == "multi":
+            return self._masked_multipool(dense, mask)
+        return self._masked_mean(dense, mask)
 
     def forward(
         self,
@@ -110,10 +156,10 @@ class CoAttentionPairHead(nn.Module):
         ctx_a = torch.bmm(attn_a_to_b, dense_b)  # (B, N_a, D) -- A attends to B
         ctx_b = torch.bmm(attn_b_to_a, dense_a)  # (B, N_b, D) -- B attends to A
 
-        emb_a = self._masked_mean(dense_a, mask_a)
-        emb_b = self._masked_mean(dense_b, mask_b)
-        emb_a_ctx = self._masked_mean(ctx_a, mask_a)
-        emb_b_ctx = self._masked_mean(ctx_b, mask_b)
+        emb_a = self._pool(dense_a, mask_a)
+        emb_b = self._pool(dense_b, mask_b)
+        emb_a_ctx = self._pool(ctx_a, mask_a)
+        emb_b_ctx = self._pool(ctx_b, mask_b)
 
         h = torch.cat(
             [self.proj(emb_a), self.proj(emb_b), self.proj(emb_a_ctx), self.proj(emb_b_ctx)],

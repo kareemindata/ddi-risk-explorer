@@ -4,7 +4,7 @@ Sits on top of the existing GINE encoder's pooled drug embeddings to predict
 TwoSides polypharmacy side effects as a multi-label classification problem.
 
 The encoder is loaded from the trained DrugBank checkpoint and frozen — only
-this head is trained. That keeps the 96.47% DrugBank top-1 untouched and
+this head is trained. That keeps the 96.39% DrugBank top-1 untouched and
 makes Layer 2 training cheap (~3 GB VRAM, ~10-15 min per threshold on a
 RTX 3070).
 """
@@ -126,6 +126,7 @@ class TwoSidesModel(nn.Module):
             embedding_dim=embedding_dim,
             num_layers=num_layers,
             dropout=dropout,
+            readout=cfg.get("readout", "multi"),
         )
 
         # Pull only the encoder.* weights from the DrugBank state dict

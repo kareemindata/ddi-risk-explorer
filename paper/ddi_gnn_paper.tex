@@ -1,0 +1,643 @@
+%% ============================================================
+%%  An Edge-Aware Graph Neural Network for Drug-Drug Interaction
+%%  Typing and Polypharmacy Side-Effect Prediction with
+%%  Inductive Cold-Drug Evaluation
+%%
+%%  IEEE conference paper (IEEEtran, conference mode).
+%%  Compile:  pdflatex -> bibtex -> pdflatex -> pdflatex
+%%  Figures are read from ../artifacts/figures/ (see \graphicspath).
+%%
+%%  TODO before submission:
+%%   - Confirm the author list and affiliations (placeholder below).
+%%   - Drop in the conference name / copyright notice once known.
+%% ============================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\graphicspath{{../artifacts/figures/}}
+
+\newcommand{\pct}{\,\%}
+
+\begin{document}
+
+\title{An Edge-Aware Graph Neural Network for Drug--Drug
+Interaction Typing and Polypharmacy Side-Effect Prediction
+with Inductive Cold-Drug Evaluation}
+
+% ============================================================
+% DECISION REQUIRED before submission: confirm the author list,
+% author order, and affiliations. This paper extends IEEE Xplore
+% document 11428029 (Elsersy, Waly, Sherif); by default all three
+% authors of that prior work are carried over here. If authorship
+% changes, that must be an explicit agreement among the authors,
+% not a silent edit.
+% ============================================================
+\author{
+\IEEEauthorblockN{Mohamed Elsersy}
+\IEEEauthorblockA{\textit{Higher Colleges of Technology}\\
+Al Ain, United Arab Emirates}
+\and
+\IEEEauthorblockN{Kareem Waly}
+\IEEEauthorblockA{\textit{University of Ottawa}\\
+Ottawa, Canada\\
+karimkhaled350@gmail.com}
+\and
+\IEEEauthorblockN{Ahmed Sherif}
+\IEEEauthorblockA{\textit{University of Southern Mississippi}\\
+Mississippi, USA}
+}
+
+\maketitle
+
+\begin{abstract}
+Drug--drug interactions (DDIs) are a leading, largely preventable
+cause of adverse drug events. Most learning-based DDI systems answer
+a single question and are evaluated only on \emph{warm} (transductive)
+splits, in which every drug is seen during training---a setting that
+masks the performance a clinician would actually see on a newly
+approved drug. We present a two-task system built on \emph{one} shared,
+edge-aware molecular graph encoder. A four-layer GINEConv encoder turns
+each drug's SMILES string into per-atom embeddings; a bilinear
+co-attention head predicts the DrugBank interaction \emph{type} (86-way
+classification), and the same encoder---frozen---feeds a multi-label
+head that predicts TwoSides polypharmacy \emph{side effects}. On the
+DrugBank benchmark the model reaches 96.39\pct{} top-1 and 99.69\pct{}
+top-3 accuracy with a 93.20\pct{} macro-F1 on a warm split, against a
+31.72\pct{} majority-class baseline. Crucially, we additionally report
+an inductive \emph{cold-drug} split, where test pairs touch only
+held-out drugs: top-1 accuracy falls to 64.14\pct{}, a 32.25-point gap
+that we argue should be reported as standard practice. For the
+multi-label side-effect task we run a frequency-threshold sweep and
+report the outcome transparently, including its failure to clear a
+strict deployment quality gate (macro-AUROC 0.786). All code, weights,
+figures, and metrics are released openly. \emph{This is a research
+prototype and is not clinically validated.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+drug--drug interaction, graph neural networks, polypharmacy,
+pharmacovigilance, message passing, inductive evaluation
+\end{IEEEkeywords}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+Polypharmacy---the concurrent use of several medications---is now the
+norm for older and chronically ill patients, and with it comes a rising
+risk of drug--drug interactions (DDIs). DDIs are a leading cause of
+adverse drug reactions, avoidable hospital admissions, and suboptimal
+therapeutic outcomes. The clinical reference tools that catch them
+today rely on expert-curated databases and rule sets; these are
+reliable for well-documented interactions but scale poorly to newly
+approved compounds and to the combinatorially large space of untested
+drug pairs~\cite{han2022ddireview}.
+
+Machine learning offers a complementary, data-driven route. Because a
+drug \emph{is} a molecule, and a molecule is naturally a graph---atoms
+as nodes, bonds as edges---graph neural networks (GNNs) are an
+especially natural fit~\cite{gilmer2017mpnn}. Rather than compressing a
+drug into a hand-designed feature vector, a GNN passes messages along
+chemical bonds and learns a representation directly from molecular
+structure.
+
+Two observations motivate this work. First, a clinician confronted
+with a drug pair does not ask one question but (at least) two:
+\emph{what kind} of interaction is at risk, and \emph{which adverse
+events} should be monitored. These map onto two different datasets and
+two different learning problems---a mutually exclusive
+\emph{multi-class} problem (DrugBank relation types) and a
+\emph{multi-label} problem (TwoSides polypharmacy side effects). Systems
+that force both into one formulation answer neither cleanly. Second,
+the DDI literature is dominated by \emph{warm-split} evaluation: drugs
+appear in both training and test data, and only individual
+\emph{pairs} are held out. This inflates reported numbers relative to
+the realistic deployment scenario---predicting interactions for a drug
+the model has never seen.
+
+An earlier conference paper~\cite{elsersy2025ddi} introduced a
+GNN-based framing of DDI prediction on the DrugBank and TwoSides
+datasets at a descriptive level. The present work is a direct
+extension of it: we specify a complete edge-aware architecture, give a
+quantitative evaluation on both warm and inductive cold-drug splits,
+and report a transparent multi-label side-effect sweep---none of which
+appeared in the earlier paper.
+
+This paper makes the following contributions:
+
+\begin{itemize}
+\item \textbf{One encoder, two clinical tasks.} A single edge-aware
+GINEConv encoder is trained once for DrugBank interaction typing and
+then \emph{frozen} to serve a multi-label TwoSides side-effect head,
+keeping the two tasks decoupled while sharing molecular representation.
+\item \textbf{Substructure-aware typing.} The interaction-type head
+uses bilinear co-attention over per-atom embeddings, letting the model
+relate a substructure of drug~A to a substructure of drug~B rather than
+pooling each drug in isolation.
+\item \textbf{Honest cold-drug evaluation.} We report both a warm
+(transductive) split and an inductive \emph{cold-drug} split, and
+quantify the generalization gap explicitly.
+\item \textbf{A transparent multi-label sweep.} For side-effect
+prediction we report a frequency-threshold sweep against a strict
+deployment quality gate---including the negative result that no
+threshold cleared it.
+\item \textbf{Open release.} Code, trained weights, evaluation metrics,
+and all figures are released for reproducibility.
+\end{itemize}
+
+\section{Related Work}
+Early DDI prediction relied on similarity- and rule-based
+methods~\cite{han2022ddireview}. DeepDDI~\cite{ryu2018deepddi} showed
+that deep networks over structural similarity profiles could classify
+interaction types at scale. Substructure-aware GNNs followed:
+SSI-DDI~\cite{nyamabo2021ssiddi} models interactions as
+substructure--substructure interactions between the two molecular
+graphs, and MHCADDI~\cite{deac2019mhcaddi} introduces graph
+co-attention so that message passing in one drug is conditioned on the
+other. The co-attention head used here is in this lineage. For
+polypharmacy side effects, Decagon~\cite{zitnik2018decagon} casts the
+problem as link prediction on a multi-relational drug--protein graph.
+The encoder backbone---a Graph Isomorphism Network with edge features
+(GINE)---follows~\cite{xu2019gin} and~\cite{hu2020gine}.
+
+The \emph{evaluation} gap is less often discussed. Most DDI papers
+report transductive splits; the difficulty of \emph{inductive} or
+emerging-drug prediction has only recently received dedicated
+attention, e.g.\ EmerGNN~\cite{zhang2023emergnn}. We do not propose a
+new inductive architecture; instead we measure, on the same model and
+benchmark, exactly how far a strong warm-split result falls when the
+test drugs are genuinely unseen. This extends the descriptive
+treatment in our prior conference paper~\cite{elsersy2025ddi}, which
+reported neither an inductive split nor quantitative model metrics.
+
+% ============================================================
+\section{Methodology}
+% ============================================================
+
+\subsection{Problem Formulation}
+A drug pair is an unordered pair $(d_a, d_b)$. \textbf{Task~1
+(typing)} assigns the pair exactly one of $C=86$ DrugBank relation
+classes; it is multi-class with a softmax output. \textbf{Task~2
+(side effects)} assigns the pair any subset of $L$ TwoSides
+side-effect labels; it is multi-label with an independent sigmoid per
+label. Both tasks share the same molecular encoder.
+
+\subsection{Molecules as Graphs}
+Each drug enters the system as a SMILES string~\cite{weininger1988smiles},
+parsed by RDKit~\cite{landrum_rdkit} into a graph $G=(V,E)$ with atoms
+as nodes and bonds as undirected edges. Every atom carries a
+\textbf{77-dimensional} feature vector and every bond a
+\textbf{14-dimensional} feature vector, summarized in
+Table~\ref{tab:features}. Fig.~\ref{fig:molgraph} shows aspirin in this
+representation. Bond features are essential: they let the encoder
+distinguish, for example, an aromatic ring from an aliphatic chain of
+the same atom composition.
+
+\begin{table}[t]
+\caption{Atom (node) and bond (edge) features.}
+\label{tab:features}
+\centering
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Group} & \textbf{Feature} & \textbf{Dim} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Atom features --- 77 total}}\\
+& Atom type (one-hot, 43 elements + other) & 44 \\
+& Degree (0--6) & 7 \\
+& Implicit hydrogen count (0--4) & 5 \\
+& Formal charge ($-2$ to $+2$) & 5 \\
+& Hybridization (5 types + other) & 6 \\
+& Chirality tag (3 + other) & 4 \\
+& Radical electron count (0--2 + other) & 4 \\
+& Is aromatic / is in ring & 2 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Bond features --- 14 total}}\\
+& Bond type (single/double/triple/aromatic/other) & 5 \\
+& Is conjugated / is in ring & 2 \\
+& Stereo configuration (6 + other) & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{molecular_graph.png}
+\caption{Aspirin (\texttt{CC(=O)Oc1ccccc1C(=O)O}) as an attributed
+molecular graph: atoms are nodes, bonds are edges, and chemistry-aware
+features sit on both before any message passing.}
+\label{fig:molgraph}
+\end{figure}
+
+\subsection{Shared Edge-Aware Encoder}
+The encoder is a stack of $K=4$ GINEConv layers~\cite{hu2020gine}, the
+edge-aware variant of the Graph Isomorphism Network~\cite{xu2019gin}.
+Layer $k$ updates atom $v$ as
+\begin{equation}
+h_v^{(k)} = \mathrm{MLP}^{(k)}\!\Big( (1+\epsilon^{(k)})\,h_v^{(k-1)}
++ \!\!\sum_{u \in \mathcal{N}(v)}\!\! \mathrm{ELU}\big(h_u^{(k-1)} +
+\mathbf{W}_e\, e_{uv}\big) \Big),
+\end{equation}
+where $e_{uv}$ is the bond feature vector, $\mathbf{W}_e$ projects it
+into the node space, $\epsilon^{(k)}$ is a learnable scalar, and each
+$\mathrm{MLP}^{(k)}$ is a two-layer network. Each layer is followed by
+batch normalization, an ELU nonlinearity, and dropout ($p=0.2$). The
+hidden width is 256 and the final embedding width is $d=128$. After
+four layers an atom embedding reflects its four-bond neighbourhood---
+enough to capture functional groups such as carboxylic acids, esters,
+and aromatic rings.
+
+A graph-level vector is produced by multi-pooling,
+\begin{equation}
+z_G = \mathbf{W}_p \big[\, \mathrm{mean}(H) \,\Vert\, \mathrm{max}(H)
+\,\Vert\, \mathrm{sum}(H) \,\big],
+\end{equation}
+concatenating mean, max, and sum pools of the atom-embedding matrix
+$H$ and projecting back to $d$. \emph{The same encoder weights process
+both drugs} (weight tying): a drug's representation must not depend on
+whether it is named first or second.
+
+\subsection{Task 1 Head: Bilinear Co-Attention}
+Pooling each drug independently discards which \emph{part} of one drug
+meets which part of the other. The typing head instead keeps the
+per-atom embeddings $X_a \in \mathbb{R}^{N_a \times d}$ and
+$X_b \in \mathbb{R}^{N_b \times d}$ and computes a bilinear
+co-attention matrix
+\begin{equation}
+S = X_a\, \mathbf{W}\, X_b^{\top} \in \mathbb{R}^{N_a \times N_b},
+\end{equation}
+with a learnable $\mathbf{W}\in\mathbb{R}^{d\times d}$. Row- and
+column-wise softmaxes over $S$ yield cross-drug attention; each drug
+receives a context representation from the other,
+$C_a = \mathrm{softmax}_{\text{row}}(S)\,X_b$ and
+$C_b = \mathrm{softmax}_{\text{col}}(S)^{\top} X_a$. The masked-mean
+pools of $X_a, X_b, C_a, C_b$ are concatenated and passed to an MLP
+classifier producing 86 logits. This lets the model express
+relationships of the form ``this substructure of drug~A interacts with
+that substructure of drug~B''~\cite{nyamabo2021ssiddi,deac2019mhcaddi}.
+Task~1 is trained with cross-entropy and 0.05 label smoothing.
+
+\subsection{Task 2 Head: Frozen Encoder, Multi-Label Output}
+For side-effect prediction the trained encoder is loaded and
+\textbf{frozen}; only a new head is trained. The head takes the pooled
+embeddings $z_a, z_b$ and forms the pair vector
+$[\,z_a \,\Vert\, z_b \,\Vert\, |z_a - z_b| \,\Vert\, z_a \odot z_b\,]$,
+which an MLP maps to $L$ logits with an independent sigmoid per label.
+Training uses BCE-with-logits weighted by a per-label positive weight
+(capped at 50) to counter the severe label imbalance. Freezing the
+encoder is a deliberate design choice: it guarantees the Task~1 result
+is untouched, and makes the side-effect head cheap to retrain or
+refilter. Fig.~\ref{fig:arch} summarizes the full system.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners, align=center, inner sep=4pt,
+              text width=0.74\columnwidth},
+  head/.style={draw, rounded corners, align=center, inner sep=4pt,
+               text width=0.36\columnwidth},
+  arr/.style={-{Latex[length=2mm]}, semithick}]
+\node[box] (in) {SMILES$_a$, SMILES$_b$ \ $\rightarrow$\ RDKit\\
+attributed molecular graphs (77-d atom, 14-d bond)};
+\node[box, below=7mm of in] (enc) {\textbf{Shared GINEConv encoder
+($\times4$)}\\weight-tied for drug A and drug B};
+\node[head, below=11mm of enc, xshift=-0.255\columnwidth] (h1)
+  {\textbf{Task 1}\\bilinear co-attention\\$\rightarrow$ 86-way softmax};
+\node[head, below=11mm of enc, xshift=0.255\columnwidth] (h2)
+  {\textbf{Task 2}\\frozen encoder\\$\rightarrow$ multi-label sigmoid};
+\draw[arr] (in) -- (enc);
+\draw[arr] (enc.south) -- (h1.north);
+\draw[arr] (enc.south) -- (h2.north);
+\end{tikzpicture}
+\caption{Two tasks, one encoder. The GINEConv encoder is trained on
+Task~1, then frozen to serve Task~2.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Datasets and Splits}
+Both datasets are accessed through Therapeutics Data Commons
+(PyTDC)~\cite{huang2021tdc}.
+
+\textbf{DrugBank DDI}~\cite{wishart2018drugbank} provides
+\textbf{191{,}808} drug pairs, each labelled with exactly one of
+\textbf{86} interaction relation types. The class distribution is
+long-tailed: the most frequent class alone covers 31.72\pct{} of pairs.
+We evaluate two splits:
+\begin{itemize}
+\item \emph{Warm} --- a random 70/10/20 pair-level split (134k/19k/38k).
+Drugs may appear in both train and test; only pairs are unique to a
+split. This is the standard benchmark setting.
+\item \emph{Cold-drug} --- an inductive split: 15\pct{} of unique drugs
+are held out, and \emph{any} pair touching a held-out drug is placed in
+test (109k/27k/55k). Test drugs are never seen in training.
+\end{itemize}
+
+\textbf{TwoSides}~\cite{tatonetti2012twosides} provides polypharmacy
+side effects mined from post-marketing surveillance. After aggregating
+records to one multi-hot vector per pair we obtain \textbf{63{,}472}
+unique drug pairs over 1{,}317 distinct side effects, split 70/10/20 at
+the pair level. Because rare labels make per-label accuracy
+meaningless, the side-effect vocabulary is filtered by an occurrence
+threshold; we sweep this threshold (Section~\ref{sec:l2}).
+
+\subsection{Training Setup}
+Task~1 is optimized with AdamW~\cite{loshchilov2019adamw}
+(learning rate $5\times10^{-4}$, weight decay $10^{-4}$) for up to 200
+epochs with a 5-epoch warmup, cosine decay, batch size 256, gradient
+clipping at 1.0, and early stopping (patience 25). Task~2 uses the same
+optimizer at learning rate $10^{-3}$. The single random seed is 42.
+The Task~1 model has 818{,}653 trainable parameters; the Task~2 head
+adds 289{,}219 (the encoder, frozen, contributes none). Implementation
+is in PyTorch~\cite{paszke2019pytorch} and PyTorch
+Geometric~\cite{fey2019pyg}; the system is served behind a FastAPI
+service with an interactive demo.
+
+% ============================================================
+\section{Results}
+% ============================================================
+
+\subsection{Task 1 --- Warm Split}
+Table~\ref{tab:warm} reports the warm-split test results on 38{,}362
+held-out pairs. The model reaches \textbf{96.39\pct{}} top-1 accuracy
+and \textbf{99.69\pct{}} top-3 accuracy, against a majority-class
+baseline of 31.72\pct{}. The macro-F1 of \textbf{93.20\pct{}}---an
+unweighted mean over all 86 classes---confirms that the result is not
+an artefact of the dominant class but reflects genuine per-class
+discrimination.
+
+\begin{table}[t]
+\caption{Task 1 (DrugBank typing) --- warm split, 38{,}362 test pairs.}
+\label{tab:warm}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Model} & \textbf{Majority baseline} \\
+\midrule
+Top-1 accuracy & \textbf{96.39\pct{}} & 31.72\pct{} \\
+Top-3 accuracy & \textbf{99.69\pct{}} & --- \\
+Macro-F1       & \textbf{93.20\pct{}} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{metrics_overview.png}
+\caption{Task~1 warm-split test metrics against the majority-class
+baseline.}
+\label{fig:metrics}
+\end{figure}
+
+Fig.~\ref{fig:topk} shows the top-$K$ accuracy curve. The near-flat
+profile from $K{=}1$ to $K{=}3$ is the headline product result for a
+decision-support setting: the correct interaction type is among the
+model's top three predictions 99.69\pct{} of the time. Because the head
+emits a full softmax distribution, a clinician sees ranked candidates
+with confidence, not a single opaque label.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{topk_accuracy.png}
+\caption{Top-$K$ accuracy on the warm split. The correct relation type
+is in the top 3 for 99.69\pct{} of pairs.}
+\label{fig:topk}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{per_class_f1.png}
+\caption{Per-class F1 across all 86 DrugBank interaction types (warm
+split). Most classes exceed 0.90; the low-scoring tail corresponds to
+the rarest relation types, some with only a few dozen training
+examples. Class imbalance is the dominant remaining error source.}
+\label{fig:perclass}
+\end{figure*}
+
+Fig.~\ref{fig:perclass} breaks the result down by class. The
+distribution is informative: the large majority of classes exceed 0.90
+F1, while a small tail of rare relation types scores poorly---a few
+score zero, having too few training examples to learn at all. This
+locates the remaining error precisely in the long tail rather than
+spread diffusely across the label space.
+
+\subsection{Task 1 --- Cold-Drug Split}
+Table~\ref{tab:cold} is, we argue, the most important result in the
+paper. On the inductive cold-drug split---where test pairs involve only
+drugs never seen in training---top-1 accuracy falls from 96.39\pct{} to
+\textbf{64.14\pct{}}, a \textbf{32.25-point} drop. Top-3 falls 15.55
+points and macro-F1 nearly halves.
+
+\begin{table}[t]
+\caption{Task 1 --- warm vs.\ inductive cold-drug split.}
+\label{tab:cold}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Warm} & \textbf{Cold-drug} & \textbf{Gap} \\
+\midrule
+Top-1 accuracy & 96.39\pct{} & 64.14\pct{} & $-32.25$ \\
+Top-3 accuracy & 99.69\pct{} & 84.14\pct{} & $-15.55$ \\
+Macro-F1       & 93.20\pct{} & 46.69\pct{} & $-46.51$ \\
+Test pairs     & 38{,}362    & 55{,}297    & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This gap is not a defect of the model so much as a property of the
+problem that warm-split evaluation hides. A 64\pct{} top-1 on entirely
+unseen drugs is the number that honestly describes deployment on a
+newly approved compound; the 96\pct{} describes interpolation among
+known drugs. We report both, and recommend that cold-drug evaluation be
+treated as standard rather than optional. The 84.14\pct{} cold-drug
+top-3 also indicates that, even for unseen drugs, the correct type is
+usually still within a short ranked list---useful for triage if
+presented honestly as such.
+
+\subsection{Task 2 --- TwoSides Side Effects}
+\label{sec:l2}
+Per-label accuracy is meaningless for multi-label data this imbalanced
+(predicting all-zero already scores $\sim$99\pct{} on rare labels). We
+therefore report \emph{per-label AUROC} and \emph{average precision
+(AP)}, and we evaluate against an explicit deployment quality gate:
+\emph{$\geq$0.95 AUROC on $\geq$70\pct{} of the retained labels.}
+
+A side effect is kept in the vocabulary only if it occurs in at least
+$N$ drug pairs. Larger $N$ yields fewer but better-supported labels.
+Table~\ref{tab:sweep} and Figs.~\ref{fig:sweep}--\ref{fig:l2auroc}
+report a sweep over $N \in \{200, 500, 1000, 2000\}$.
+
+\begin{table}[t]
+\caption{Task 2 (TwoSides) frequency-threshold sweep. The quality gate
+is $\geq$0.95 AUROC on $\geq$70\pct{} of labels.}
+\label{tab:sweep}
+\centering
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+\textbf{Thr.} & \textbf{Labels} & \textbf{Macro-AUROC} &
+\textbf{Macro-AP} & \textbf{Gate} \\
+\midrule
+$\geq$200  & 1{,}134 & 0.786 & 0.179 & fail \\
+$\geq$500  & 963     & 0.774 & 0.200 & fail \\
+$\geq$1000 & 782     & 0.759 & 0.222 & fail \\
+$\geq$2000 & 594     & 0.741 & 0.254 & fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{twosides_threshold_sweep.png}
+\caption{Task~2 threshold sweep: macro-AUROC and macro-AP as the
+occurrence threshold varies. AUROC and AP trade off---higher thresholds
+give fewer, better-supported labels.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{twosides_label_count_vs_threshold.png}
+\caption{Labels retained in the vocabulary versus labels clearing the
+0.95 AUROC bar, by threshold. The 0.95 bar is cleared by at most two
+labels.}
+\label{fig:l2count}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{twosides_per_label_auroc.png}
+\caption{Per-label AUROC distribution at the densest threshold
+($N\!\geq\!200$, 1{,}134 labels). Most labels land well above chance
+but well below the 0.95 deployment bar.}
+\label{fig:l2auroc}
+\end{figure}
+
+We report a negative result plainly: \textbf{no threshold cleared the
+gate.} The best operating point ($N\!\geq\!200$) attains macro-AUROC
+0.786 over 1{,}134 labels. For context, Decagon-tier polypharmacy work
+on TwoSides reports macro-AUROC in the $\sim$0.85
+range~\cite{zitnik2018decagon}; reaching 0.786 with a \emph{frozen}
+encoder---one never trained on side-effect supervision---places the
+shared-encoder transfer in a reasonable neighbourhood, but the gap to a
+deployable bar is real. We treat Task~2 as a research-tier result and
+discuss paths to close the gap in Section~\ref{sec:disc}.
+
+\subsection{Qualitative Analysis}
+Fig.~\ref{fig:sample} shows the prediction for aspirin~+~ibuprofen. The
+typing head places 86\pct{} of its probability mass on a single label,
+\emph{``the risk or severity of adverse effects can be increased''},
+matching the well-known clinical warning that ibuprofen blunts
+aspirin's antiplatelet effect and the pair raises gastrointestinal
+bleeding risk. The runner-up labels---metabolism and antiplatelet
+activity changes---are pharmacologically adjacent rather than random,
+evidence that the softmax distribution is chemically coherent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sample_prediction.png}
+\caption{Worked example: aspirin~+~ibuprofen. The model concentrates
+86\pct{} of its mass on the correct interaction type; runner-ups are
+pharmacologically related.}
+\label{fig:sample}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{drug_interaction_network.png}
+\caption{Predicted interaction network for a six-drug
+cardiovascular formulary (aspirin, ibuprofen, warfarin, metformin,
+atorvastatin, lisinopril). Edge colour encodes Task~1 confidence;
+warfarin\,+\,NSAID and statin pairs surface the expected bleeding- and
+metabolism-related types.}
+\label{fig:network}
+\end{figure}
+
+Fig.~\ref{fig:network} scales this to a realistic six-drug formulary.
+The pairwise predictions are clinically plausible: warfarin with NSAIDs
+surfaces bleeding-related types, and atorvastatin pairs flag
+metabolism / serum-concentration changes consistent with statins being
+CYP3A4 substrates. These are sanity checks, not a validation; the next
+section is explicit about what has \emph{not} been shown.
+
+% ============================================================
+\section{Discussion and Limitations}
+\label{sec:disc}
+% ============================================================
+We deliberately separate what the evidence supports from what it does
+not.
+
+\textbf{What the results support.} A shared edge-aware encoder learns
+DrugBank interaction types to high accuracy on the standard warm split,
+with errors concentrated in the rare-class tail rather than spread
+across the label space. The same encoder, frozen, transfers usefully
+(though not yet deployably) to multi-label side-effect prediction.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item \emph{Single seed.} All numbers come from one run (seed 42); we
+do not yet report variance or confidence intervals across seeds.
+\item \emph{Baselines.} We compare against a majority-class baseline
+and position published methods from the literature as context; we do
+not re-train competing architectures under an identical pipeline. A
+controlled head-to-head comparison is future work.
+\item \emph{No ablation.} The contributions of co-attention vs.\ a
+plain concatenation head, of edge features, and of encoder depth are
+argued from design and prior work, not isolated experimentally here.
+\item \emph{Cold-drug gap.} The 32-point warm-to-cold gap is large;
+deployment performance on genuinely new drugs is the 64\pct{} figure.
+\item \emph{Task 2 below the gate.} Macro-AUROC 0.786 does not meet the
+0.95/70\pct{} deployment bar.
+\item \emph{Not clinically validated.} No clinical review, no
+regulatory assessment. SMILES is the only input; drug-name resolution
+is out of scope.
+\end{itemize}
+
+\textbf{Future work.} The honest next steps follow directly from the
+limitations: (i) multi-seed runs with confidence intervals and
+significance testing; (ii) a controlled comparison against SSI-DDI,
+MHCADDI, and DeepDDI under one pipeline; (iii) ablations isolating
+co-attention, edge features, and depth; (iv) calibration analysis
+(reliability diagrams, expected calibration error, temperature
+scaling), since a decision-support tool should be trusted to report
+confidence well; and (v) lifting Task~2 by partially unfreezing the
+encoder or curating a smaller, clinically critical side-effect
+vocabulary.
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+We presented a two-task drug--drug interaction system built on a single
+edge-aware GINEConv encoder: a bilinear co-attention head for
+86-way interaction typing and a frozen-encoder multi-label head for
+polypharmacy side effects. On the DrugBank warm split the model
+reaches 96.39\pct{} top-1 and 99.69\pct{} top-3 accuracy with
+93.20\pct{} macro-F1. Its main methodological emphasis is honesty of
+evaluation: an inductive cold-drug split reveals a 32-point accuracy
+drop that warm-split reporting conceals, and the multi-label side-effect
+task is reported against an explicit quality gate it does not yet pass.
+We argue that cold-drug evaluation and transparent negative results
+should be standard in DDI prediction. All code, weights, and metrics
+are released openly. \emph{The system is a research prototype and must
+not be used for medical decisions.}
+
+\section*{Reproducibility}
+Source code, trained checkpoints, evaluation metrics (the JSON files
+behind every table), and the scripts that regenerate every figure are
+available in the project repository. All reported numbers correspond
+to the released artifacts.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

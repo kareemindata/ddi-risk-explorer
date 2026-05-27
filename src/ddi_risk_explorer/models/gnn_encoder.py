@@ -15,6 +15,7 @@ import torch.nn as nn
 from torch_geometric.nn import (
     BatchNorm,
     GINEConv,
+    Set2Set,
     global_add_pool,
     global_max_pool,
     global_mean_pool,
@@ -40,14 +41,17 @@ class GNNEncoder(nn.Module):
         embedding_dim: int,
         num_layers: int = 4,
         dropout: float = 0.2,
+        readout: str = "multi",  # "multi" | "set2set" | "mean"
     ):
         super().__init__()
         assert num_layers >= 2, "num_layers must be >= 2"
+        assert readout in {"multi", "set2set", "mean"}, f"unknown readout: {readout}"
 
         self.dropout = nn.Dropout(dropout)
         self.act = nn.ELU()
         self.convs = nn.ModuleList()
         self.bns = nn.ModuleList()
+        self.readout = readout
 
         self.convs.append(_build_gine_layer(node_features, hidden_dim, edge_features))
         self.bns.append(BatchNorm(hidden_dim))
@@ -59,8 +63,15 @@ class GNNEncoder(nn.Module):
         self.convs.append(_build_gine_layer(hidden_dim, embedding_dim, edge_features))
         self.bns.append(BatchNorm(embedding_dim))
 
-        # Project the 3x pooled vector back down to embedding_dim
-        self.pool_proj = nn.Linear(embedding_dim * 3, embedding_dim)
+        if readout == "multi":
+            # mean + max + sum -> 3 x embedding_dim, project back down
+            self.pool_proj = nn.Linear(embedding_dim * 3, embedding_dim)
+        elif readout == "set2set":
+            # Set2Set returns 2 x in_dim, project back down
+            self.set2set = Set2Set(embedding_dim, processing_steps=3)
+            self.pool_proj = nn.Linear(embedding_dim * 2, embedding_dim)
+        else:  # "mean"
+            self.pool_proj = nn.Identity()
 
     def forward(
         self,
@@ -77,13 +88,18 @@ class GNNEncoder(nn.Module):
         return x
 
     def pool(self, node_emb: torch.Tensor, batch: torch.Tensor) -> torch.Tensor:
-        """Mean+max+sum pool the node embeddings to a per-graph vector."""
-        h = torch.cat(
-            [
-                global_mean_pool(node_emb, batch),
-                global_max_pool(node_emb, batch),
-                global_add_pool(node_emb, batch),
-            ],
-            dim=-1,
-        )
-        return self.pool_proj(h)
+        """Pool per-atom embeddings to a per-graph vector. Strategy is set
+        by `readout` at construction time."""
+        if self.readout == "multi":
+            h = torch.cat(
+                [
+                    global_mean_pool(node_emb, batch),
+                    global_max_pool(node_emb, batch),
+                    global_add_pool(node_emb, batch),
+                ],
+                dim=-1,
+            )
+            return self.pool_proj(h)
+        if self.readout == "set2set":
+            return self.pool_proj(self.set2set(node_emb, batch))
+        return self.pool_proj(global_mean_pool(node_emb, batch))

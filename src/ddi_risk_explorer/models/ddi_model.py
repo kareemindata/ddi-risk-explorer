@@ -28,9 +28,13 @@ class DDIModel(nn.Module):
         num_layers: int = 4,
         dropout: float = 0.2,
         head: str = "co_attention",
+        readout: str = "multi",
+        use_edge_features: bool = True,
+        co_attention_pool: str = "mean",
     ):
         super().__init__()
         self.head_kind = head
+        self.use_edge_features = use_edge_features
         self.encoder = GNNEncoder(
             node_features=node_features,
             edge_features=edge_features,
@@ -38,6 +42,7 @@ class DDIModel(nn.Module):
             embedding_dim=embedding_dim,
             num_layers=num_layers,
             dropout=dropout,
+            readout=readout,
         )
         if head == "co_attention":
             self.head = CoAttentionPairHead(
@@ -45,6 +50,7 @@ class DDIModel(nn.Module):
                 hidden_dim=hidden_dim,
                 num_classes=num_classes,
                 dropout=dropout,
+                pool_mode=co_attention_pool,
             )
         elif head == "concat":
             self.head = PairClassifier(
@@ -57,7 +63,10 @@ class DDIModel(nn.Module):
             raise ValueError(f"Unknown head: {head!r}")
 
     def _node_emb(self, batch: Batch) -> torch.Tensor:
-        return self.encoder(batch.x, batch.edge_index, batch.edge_attr)
+        edge_attr = batch.edge_attr
+        if not self.use_edge_features and edge_attr is not None:
+            edge_attr = torch.zeros_like(edge_attr)
+        return self.encoder(batch.x, batch.edge_index, edge_attr)
 
     def forward(self, batch_a: Batch, batch_b: Batch) -> torch.Tensor:
         node_a = self._node_emb(batch_a)

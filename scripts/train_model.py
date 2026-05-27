@@ -31,6 +31,12 @@ def parse_args():
     p.add_argument("--num-layers", type=int, default=None)
     p.add_argument("--dropout", type=float, default=None)
     p.add_argument("--head", choices=["co_attention", "concat"], default=None)
+    p.add_argument("--readout", choices=["multi", "set2set", "mean"], default=None,
+                   help="Graph pooling: multi=mean+max+sum (default), set2set, or mean only")
+    p.add_argument("--co-attention-pool", choices=["mean", "multi"], default=None,
+                   help="Co-attention internal pooling: mean (SSI-DDI canonical) or multi (apples-to-apples vs concat)")
+    p.add_argument("--no-edge-features", action="store_true",
+                   help="Ablation: zero bond features so encoder is GIN-without-edges")
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--class-weighted", action="store_true",
                    help="Inverse-frequency CE weighting (use for macro-F1 runs only)")
@@ -57,6 +63,9 @@ def main():
     if args.num_layers is not None: model_cfg.num_layers = args.num_layers
     if args.dropout is not None: model_cfg.dropout = args.dropout
     if args.head is not None: model_cfg.head = args.head
+    if args.readout is not None: model_cfg.readout = args.readout
+    if args.co_attention_pool is not None: model_cfg.co_attention_pool = args.co_attention_pool
+    if args.no_edge_features: model_cfg.use_edge_features = False
 
     results = train(
         model_cfg=model_cfg,

@@ -1,0 +1,77 @@
+[
+  {
+    "idx": 0,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 1,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 2,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 3,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 4,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 5,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 6,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 7,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 8,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 9,
+    "symbol": "C",
+    "aromatic": true
+  },
+  {
+    "idx": 10,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 11,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 12,
+    "symbol": "C",
+    "aromatic": false
+  },
+  {
+    "idx": 13,
+    "symbol": "O",
+    "aromatic": false
+  },
+  {
+    "idx": 14,
+    "symbol": "O",
+    "aromatic": false
+  }
+]

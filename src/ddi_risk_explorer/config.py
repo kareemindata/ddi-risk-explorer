@@ -45,6 +45,9 @@ class ModelConfig:
     num_classes: int = 86
     dropout: float = 0.2
     head: str = "co_attention"  # "co_attention" | "concat"
+    readout: str = "multi"      # "multi" | "set2set" | "mean"
+    use_edge_features: bool = True  # if False, edge_attr is zeroed (ablation)
+    co_attention_pool: str = "mean"  # "mean" (v1.0, SSI-DDI canonical) | "multi" (controlled vs concat)
 
 
 @dataclass
