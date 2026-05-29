@@ -1,0 +1,30 @@
+{
+  "title": "Long-Tailed DDI Side-Effect Prediction \u2014 Evidence Report",
+  "answers": [
+    {
+      "rq_id": "RQ1",
+      "question": "Is the dataset complete, version-pinned, auditable, and clinically interpretable?",
+      "hypothesis": "The current PyTDC TwoSides cache is degenerate and non-auditable, so it must be replaced before modeling.",
+      "experiment": "scripts/run_research_phase0.py -> phase0_data_gate.run_phase0",
+      "metrics": [
+        "n_rows",
+        "n_unique_side_effects",
+        "max_label_freq",
+        "unnamed_fraction",
+        "name_map_coverage"
+      ],
+      "key_results": {
+        "verdict": "UNFIT",
+        "halted": true
+      },
+      "evidence_artifacts": [
+        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\reports\\phase0_data_card.json",
+        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\phase0_checks.csv"
+      ],
+      "answer": "The configured TwoSides source is NOT fit for long-tail research. The pipeline halted at Phase 0 by design \u2014 see remediation in the data card.",
+      "limitations": "Cannot evaluate any downstream RQ until a version-pinned, named, non-degenerate release is supplied.",
+      "next_step": "Source Tatonetti/Stanford TWOSIDES or OnSIDES with a persisted CUI->MedDRA map; re-run this gate."
+    }
+  ],
+  "conclusion": ""
+}

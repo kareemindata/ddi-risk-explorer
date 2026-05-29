@@ -1,0 +1,15 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "seed": 42,
+  "numpy": "1.26.4",
+  "torch": "2.3.1+cu121",
+  "cuda_available": true,
+  "device_resolved": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.1",
+  "pandas": "2.2.2",
+  "torch_geometric": "2.5.3",
+  "rdkit": "2024.03.5"
+}

@@ -1,0 +1,7 @@
+code,name,passed,detail,value
+C1,rows present,True,10468 rows,10468.0
+C2,drug pairs >= min,False,145 unique pairs (min 5000),145.0
+C3,side effects >= min,True,1007 labels (min 1000),1007.0
+C4,frequency distribution non-degenerate,False,max label frequency = 66 (must be >= 100); a tiny max means the snapshot is truncated and the long-tail structure is destroyed,66.0
+C5,labels have readable names,True,0 of 1007 labels unnamed (0.0%; tolerance 0%),0.0
+C6,persisted CUI/MedDRA name map present & covers labels,False,"name_map_present=False, coverage=None",
