@@ -1,29 +1,52 @@
 {
-  "title": "Long-Tailed DDI Side-Effect Prediction \u2014 Evidence Report",
+  "title": "Long-Tailed DDI \u2014 RQ2/RQ3 Evidence (real TWOSIDES)",
   "answers": [
     {
-      "rq_id": "RQ1",
-      "question": "Is the dataset complete, version-pinned, auditable, and clinically interpretable?",
-      "hypothesis": "The current PyTDC TwoSides cache is degenerate and non-auditable, so it must be replaced before modeling.",
-      "experiment": "scripts/run_research_phase0.py -> phase0_data_gate.run_phase0",
+      "rq_id": "RQ2",
+      "question": "Is frequency thresholding legitimate for sensitive healthcare data?",
+      "hypothesis": "Raw-frequency thresholding inflates headline metrics while deleting the clinically important tail; it is legitimate only as a documented sensitivity analysis.",
+      "experiment": "scripts/run_research_rq2_rq3.py -> rq2_threshold_sweep over grid (1, 5, 10, 25, 50, 100, 200) on 12,726 labels / 42.9M rows",
       "metrics": [
-        "n_rows",
-        "n_unique_side_effects",
-        "max_label_freq",
-        "unnamed_fraction",
-        "name_map_coverage"
+        "labels_removed",
+        "pct_label_space_removed",
+        "pct_positive_rows_retained",
+        "pct_serious_removed"
       ],
       "key_results": {
-        "verdict": "UNFIT",
-        "halted": true
+        "threshold_200_labels_removed": 7413,
+        "threshold_200_pct_label_space_removed": 58.25,
+        "threshold_200_pct_positive_rows_retained": 99.3503,
+        "threshold_200_pct_serious_removed": 58.49,
+        "threshold_200_serious_labels_removed": 1457
       },
       "evidence_artifacts": [
-        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\reports\\phase0_data_card.json",
-        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\phase0_checks.csv"
+        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq2_threshold_sweep.csv"
       ],
-      "answer": "The configured TwoSides source is NOT fit for long-tail research. The pipeline halted at Phase 0 by design \u2014 see remediation in the data card.",
-      "limitations": "Cannot evaluate any downstream RQ until a version-pinned, named, non-degenerate release is supplied.",
-      "next_step": "Source Tatonetti/Stanford TWOSIDES or OnSIDES with a persisted CUI->MedDRA map; re-run this gate."
+      "answer": "A >=200 frequency cut deletes 7,413 of 12,726 labels (58.25% of the label space) while retaining 99.3503% of positive rows. It removes 1,457 serious/severe/fatal side effects (58.49% of all serious labels). Because the cut barely touches the row count but erases most of the label space, it inflates aggregate row-weighted metrics while hiding tail failure. Thresholding is legitimate ONLY as a documented sensitivity analysis, not a silent default.",
+      "limitations": "Severity is a keyword heuristic; an expert MedDRA-IME map would sharpen the serious-label counts.",
+      "next_step": "RQ6: replace the cut with disproportionality (PRR/IC025), which the data already carries (A/B/C/D/PRR columns)."
+    },
+    {
+      "rq_id": "RQ3",
+      "question": "Should rare side effects be called 'outliers'?",
+      "hypothesis": "The rare tail contains real serious ADRs (cancer, organ failure, fatal events), so 'outlier' mislabels a clinical safety decision as data cleaning.",
+      "experiment": "scripts/run_research_rq2_rq3.py -> rq3_severity_of_tail: severity x band crosstab + serious-rare enumeration",
+      "metrics": [
+        "n_serious_in_tail",
+        "frac_tail_serious"
+      ],
+      "key_results": {
+        "rare_extreme_tail_labels": 5424,
+        "serious_in_tail": 1071,
+        "frac_tail_serious": 0.1975
+      },
+      "evidence_artifacts": [
+        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq3_severity_by_band.csv",
+        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq3_serious_rare_examples.csv"
+      ],
+      "answer": "The rare+extreme tail holds 5,424 side effects, of which 1,071 (19.7%) are serious/severe/fatal real conditions (e.g. organ failure, oncologic and cardiac events). These are low-FREQUENCY, not low-IMPORTANCE; calling them 'outliers' mislabels a clinical-safety decision as data cleaning. 'Rare event' is the correct framing, 'outlier' is not.",
+      "limitations": "Keyword severity may both over- and under-call specific PTs; directionally robust but not a substitute for clinical coding.",
+      "next_step": "RQ7: severity-weighted evaluation so a missed serious-rare ADR costs more than a missed common nuisance SE."
     }
   ],
   "conclusion": ""
