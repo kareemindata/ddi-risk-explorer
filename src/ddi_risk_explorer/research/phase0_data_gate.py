@@ -100,61 +100,84 @@ def _detect_columns(df: pd.DataFrame) -> dict:
     }
 
 
-def build_data_card(cfg: ResearchConfig, df: Optional[pd.DataFrame] = None) -> DataCard:
-    """Compute every Phase 0 statistic. Pure measurement, no verdict yet."""
-    if df is None:
-        if not cfg.twosides_csv.exists():
-            raise DataGateError(
-                f"TwoSides source not found at {cfg.twosides_csv}. "
-                "Phase 0 cannot run. See remediation: source a version-pinned "
-                "TwoSides (Tatonetti/Stanford original or nSIDES/OnSIDES)."
-            )
-        df = pd.read_csv(cfg.twosides_csv)
+def build_data_card(cfg: ResearchConfig, df: Optional[pd.DataFrame] = None,
+                    chunksize: int = 2_000_000) -> DataCard:
+    """Compute every Phase 0 statistic. Pure measurement, no verdict yet.
 
-    colmap = _detect_columns(df)
-    if colmap["label"] is None:
+    Streams the source in chunks so real-scale TWOSIDES (tens of millions of
+    rows / GBs on disk) is characterized without loading it all into memory.
+    A pre-loaded `df` (e.g. a small fixture) bypasses streaming.
+    """
+    if df is None and not cfg.twosides_csv.exists():
         raise DataGateError(
-            f"Could not find a side-effect label column in {list(df.columns)}. "
-            "Phase 0 cannot characterize the label space."
+            f"TwoSides source not found at {cfg.twosides_csv}. "
+            "Phase 0 cannot run. See remediation: source a version-pinned "
+            "TwoSides (Tatonetti/Stanford original or nSIDES/OnSIDES)."
         )
 
-    label_col = colmap["label"]
-    name_col = colmap["name"]
-    d1, d2 = colmap["drug1"], colmap["drug2"]
+    # Peek at the header to detect columns (cheap for both df and file paths).
+    header_df = df.head(0) if df is not None else pd.read_csv(cfg.twosides_csv, nrows=0)
+    colmap = _detect_columns(header_df)
+    if colmap["label"] is None:
+        raise DataGateError(
+            f"Could not find a side-effect label column in {list(header_df.columns)}. "
+            "Phase 0 cannot characterize the label space."
+        )
+    label_col, name_col, d1, d2 = (colmap["label"], colmap["name"],
+                                   colmap["drug1"], colmap["drug2"])
 
-    df = df.dropna(subset=[label_col]).copy()
-    df[label_col] = df[label_col].astype(str)
+    # Streaming accumulators
+    freq: dict[str, int] = {}
+    name_by_label: dict[str, str] = {}
+    pair_set: set = set()
+    n_rows = 0
 
-    # Frequency = number of (pair-)rows flagging each label.
-    freq = df.groupby(label_col).size().sort_values(ascending=False)
-    n_se = int(freq.shape[0])
-
-    # Drug pairs
-    if d1 and d2:
-        n_pairs = int(df[[d1, d2]].drop_duplicates().shape[0])
+    if df is not None:
+        chunks = [df]
     else:
-        n_pairs = -1  # unknown schema
+        usecols = [c for c in {label_col, name_col, d1, d2} if c]
+        chunks = pd.read_csv(cfg.twosides_csv, chunksize=chunksize,
+                             dtype=str, usecols=usecols)
 
-    # Names: how many labels lack a readable name?
+    for chunk in chunks:
+        chunk = chunk.dropna(subset=[label_col])
+        labels = chunk[label_col].astype(str)
+        n_rows += len(chunk)
+        # frequency
+        vc = labels.value_counts()
+        for lbl, c in vc.items():
+            freq[lbl] = freq.get(lbl, 0) + int(c)
+        # names (first seen wins)
+        if name_col is not None:
+            for lbl, nm in zip(labels, chunk[name_col]):
+                if lbl not in name_by_label and isinstance(nm, str) and nm.strip():
+                    name_by_label[lbl] = nm
+        # unique pairs
+        if d1 and d2:
+            for a, b in zip(chunk[d1].astype(str), chunk[d2].astype(str)):
+                pair_set.add((a, b))
+
+    n_se = len(freq)
+    n_pairs = len(pair_set) if (d1 and d2) else -1
+
     if name_col is not None:
-        name_by_label = df.groupby(label_col)[name_col].first()
-        unnamed = name_by_label.isna() | (name_by_label.astype(str).str.strip() == "")
-        n_unnamed = int(unnamed.sum())
-        # Build display lists with names
+        n_unnamed = sum(1 for lbl in freq if lbl not in name_by_label)
         def _named(lbl):
-            nm = name_by_label.get(lbl, "")
-            return f"{lbl} :: {nm}"
+            return f"{lbl} :: {name_by_label.get(lbl, '<NO NAME>')}"
     else:
-        n_unnamed = n_se  # all labels are nameless IDs
+        n_unnamed = n_se
         def _named(lbl):
             return f"{lbl} :: <NO NAME>"
 
+    freq_sorted = sorted(freq.items(), key=lambda kv: -kv[1])
+
     band_counts: dict[str, int] = {b: 0 for b in ("common", "mid", "rare", "extreme")}
-    for c in freq.values:
+    for _, c in freq_sorted:
         band_counts[band_of(int(c))] = band_counts.get(band_of(int(c)), 0) + 1
 
-    top = [(_named(l), int(c)) for l, c in freq.head(15).items()]
-    bottom = [(_named(l), int(c)) for l, c in freq.tail(15).items()]
+    top = [(_named(l), int(c)) for l, c in freq_sorted[:15]]
+    bottom = [(_named(l), int(c)) for l, c in freq_sorted[-15:]]
+    _freq_vals = [c for _, c in freq_sorted]
 
     # Persisted name map coverage
     name_map_present = cfg.se_name_map.exists()
@@ -163,21 +186,23 @@ def build_data_card(cfg: ResearchConfig, df: Optional[pd.DataFrame] = None) -> D
         try:
             nm = json.loads(cfg.se_name_map.read_text())
             keys = set(map(str, nm.keys()))
-            coverage = float(len(keys & set(freq.index.astype(str))) / max(n_se, 1))
+            coverage = float(len(keys & set(freq.keys())) / max(n_se, 1))
         except Exception as e:  # noqa: BLE001
             log.warning("name map unreadable: %s", e)
             coverage = 0.0
 
+    median_freq = float(np.median(_freq_vals)) if _freq_vals else 0.0
+
     return DataCard(
         source_path=str(cfg.twosides_csv),
-        n_rows=int(len(df)),
+        n_rows=int(n_rows),
         n_unique_pairs=n_pairs,
         n_unique_side_effects=n_se,
         n_labels_without_name=n_unnamed,
         unnamed_fraction=float(n_unnamed / max(n_se, 1)),
-        max_label_freq=int(freq.max()),
-        min_label_freq=int(freq.min()),
-        median_label_freq=float(freq.median()),
+        max_label_freq=int(_freq_vals[0]) if _freq_vals else 0,
+        min_label_freq=int(_freq_vals[-1]) if _freq_vals else 0,
+        median_label_freq=median_freq,
         band_counts=band_counts,
         top_frequent=top,
         bottom_rare=bottom,

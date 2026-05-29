@@ -1,16 +1,16 @@
 side_effect,frequency
-692.0 :: neumonia,66
-258.0 :: Difficulty breathing,66
-1221.0 :: Hypoventilation,59
-648.0 :: Pain,58
-464.0 :: arterial pressure NOS decreased,58
-315.0 :: Fatigue,58
-37.0 :: anaemia,57
-600.0 :: nausea,56
-926.0 :: emesis,52
-243.0 :: dizziness,51
-189.0 :: constipated,50
-154.0 :: pleural pain,50
-930.0 :: loss of weight,49
-74.0 :: asthenia,49
-65.0 :: Aching joints,49
+10028813 :: Nausea,164167
+10013968 :: Dyspnoea,159058
+10012735 :: Diarrhoea,156590
+10047700 :: Vomiting,153059
+10037660 :: Pyrexia,148167
+10035664 :: Pneumonia,145770
+10016256 :: Fatigue,145589
+10033371 :: Pain,145122
+10002034 :: Anaemia,143745
+10019211 :: Headache,138533
+10003549 :: Asthenia,137757
+10013573 :: Dizziness,137498
+10016173 :: Fall,131345
+10030124 :: Oedema peripheral,125595
+10037844 :: Rash,124151

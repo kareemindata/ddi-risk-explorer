@@ -1,193 +1,189 @@
 {
-  "source_path": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\twosides.csv",
-  "n_rows": 10468,
-  "n_unique_pairs": 145,
-  "n_unique_side_effects": 1007,
+  "source_path": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\twosides_clean.csv",
+  "n_rows": 42920391,
+  "n_unique_pairs": 211990,
+  "n_unique_side_effects": 12726,
   "n_labels_without_name": 0,
   "unnamed_fraction": 0.0,
-  "max_label_freq": 66,
+  "max_label_freq": 164167,
   "min_label_freq": 1,
-  "median_label_freq": 6.0,
+  "median_label_freq": 94.0,
   "band_counts": {
-    "common": 0,
-    "mid": 12,
-    "rare": 358,
-    "extreme": 637
+    "common": 5313,
+    "mid": 1989,
+    "rare": 2324,
+    "extreme": 3100
   },
   "top_frequent": [
     [
-      "692.0 :: neumonia",
-      66
+      "10028813 :: Nausea",
+      164167
     ],
     [
-      "258.0 :: Difficulty breathing",
-      66
+      "10013968 :: Dyspnoea",
+      159058
     ],
     [
-      "1221.0 :: Hypoventilation",
-      59
+      "10012735 :: Diarrhoea",
+      156590
     ],
     [
-      "648.0 :: Pain",
-      58
+      "10047700 :: Vomiting",
+      153059
     ],
     [
-      "464.0 :: arterial pressure NOS decreased",
-      58
+      "10037660 :: Pyrexia",
+      148167
     ],
     [
-      "315.0 :: Fatigue",
-      58
+      "10035664 :: Pneumonia",
+      145770
     ],
     [
-      "37.0 :: anaemia",
-      57
+      "10016256 :: Fatigue",
+      145589
     ],
     [
-      "600.0 :: nausea",
-      56
+      "10033371 :: Pain",
+      145122
     ],
     [
-      "926.0 :: emesis",
-      52
+      "10002034 :: Anaemia",
+      143745
     ],
     [
-      "243.0 :: dizziness",
-      51
+      "10019211 :: Headache",
+      138533
     ],
     [
-      "189.0 :: constipated",
-      50
+      "10003549 :: Asthenia",
+      137757
     ],
     [
-      "154.0 :: pleural pain",
-      50
+      "10013573 :: Dizziness",
+      137498
     ],
     [
-      "930.0 :: loss of weight",
-      49
+      "10016173 :: Fall",
+      131345
     ],
     [
-      "74.0 :: asthenia",
-      49
+      "10030124 :: Oedema peripheral",
+      125595
     ],
     [
-      "65.0 :: Aching joints",
-      49
+      "10037844 :: Rash",
+      124151
     ]
   ],
   "bottom_rare": [
     [
-      "734.0 :: alveolar proteinosis",
+      "10069686 :: Fingerprint loss",
       1
     ],
     [
-      "771.0 :: Rheumatic fever",
+      "10072893 :: Pulmonary endarterectomy",
       1
     ],
     [
-      "1090.0 :: fibroadenoma of breast",
+      "10004315 :: Benign neoplasm of conjunctiva",
       1
     ],
     [
-      "25.0 :: alkalosis",
+      "10055671 :: Necrotising ulcerative periodontitis",
       1
     ],
     [
-      "249.0 :: patent ductus arteriosis",
+      "10071255 :: Alveolar-arterial oxygen gradient increased",
       1
     ],
     [
-      "1094.0 :: Anal fistula",
+      "10014969 :: Ependymoma benign",
       1
     ],
     [
-      "1098.0 :: tympanic membrane perforation",
+      "10071138 :: Malnutrition-inflammation-atherosclerosis syndrome",
       1
     ],
     [
-      "749.0 :: hyperacusia",
+      "10046913 :: Vaginal hysterectomy",
       1
     ],
     [
-      "23.0 :: delirium tremens",
+      "10061987 :: Genitourinary operation",
       1
     ],
     [
-      "1024.0 :: hypermagnesemia",
+      "10056416 :: Bladder neck operation",
       1
     ],
     [
-      "760.0 :: Retinal artery occlusion",
+      "10052746 :: Uterine adenocarcinoma",
       1
     ],
     [
-      "761.0 :: retinal degeneration",
+      "10016961 :: Foot and mouth disease",
       1
     ],
     [
-      "11.0 :: acquired immune deficiency syndrome",
+      "10063571 :: Human herpesvirus 7 infection",
       1
     ],
     [
-      "767.0 :: retinopathy of prematurity",
+      "10049100 :: Pyelocystitis",
       1
     ],
     [
-      "999.0 :: neck mass",
+      "10062284 :: Neuromuscular toxicity",
       1
     ]
   ],
-  "name_map_present": false,
-  "name_map_coverage": null,
+  "name_map_present": true,
+  "name_map_coverage": 1.0,
   "checks": [
     {
       "code": "C1",
       "name": "rows present",
       "passed": true,
-      "detail": "10468 rows",
-      "value": 10468
+      "detail": "42920391 rows",
+      "value": 42920391
     },
     {
       "code": "C2",
       "name": "drug pairs >= min",
-      "passed": false,
-      "detail": "145 unique pairs (min 5000)",
-      "value": 145
+      "passed": true,
+      "detail": "211990 unique pairs (min 5000)",
+      "value": 211990
     },
     {
       "code": "C3",
       "name": "side effects >= min",
       "passed": true,
-      "detail": "1007 labels (min 1000)",
-      "value": 1007
+      "detail": "12726 labels (min 1000)",
+      "value": 12726
     },
     {
       "code": "C4",
       "name": "frequency distribution non-degenerate",
-      "passed": false,
-      "detail": "max label frequency = 66 (must be >= 100); a tiny max means the snapshot is truncated and the long-tail structure is destroyed",
-      "value": 66
+      "passed": true,
+      "detail": "max label frequency = 164167 (must be >= 100); a tiny max means the snapshot is truncated and the long-tail structure is destroyed",
+      "value": 164167
     },
     {
       "code": "C5",
       "name": "labels have readable names",
       "passed": true,
-      "detail": "0 of 1007 labels unnamed (0.0%; tolerance 0%)",
+      "detail": "0 of 12726 labels unnamed (0.0%; tolerance 0%)",
       "value": 0.0
     },
     {
       "code": "C6",
       "name": "persisted CUI/MedDRA name map present & covers labels",
-      "passed": false,
-      "detail": "name_map_present=False, coverage=None",
-      "value": null
+      "passed": true,
+      "detail": "name_map_present=True, coverage=1.0",
+      "value": 1.0
     }
   ],
-  "verdict": "UNFIT",
-  "remediation": [
-    "C4 FAIL \u2014 the cached TwoSides is the degenerate PyTDC snapshot (max label frequency 66). Frequency-stratified long-tail research is IMPOSSIBLE on it: there is no real head/tail structure. Remediation: download a version-pinned full release \u2014 Tatonetti TWOSIDES (2012) from nsides.io, or OnSIDES \u2014 and re-run Phase 0. Pin the file hash in the config.",
-    "C5/C6 FAIL \u2014 labels are numeric IDs without a persisted name map, so no prediction is clinically interpretable and the serious-vs-mild analysis (RQ3/RQ7) cannot run. Remediation: persist a {label_id -> UMLS CUI -> MedDRA preferred term} JSON alongside the data and point cfg.se_name_map at it; require >=99% coverage.",
-    "C2 FAIL \u2014 too few drug pairs; snapshot is truncated."
-  ]
+  "verdict": "FIT",
+  "remediation": []
 }

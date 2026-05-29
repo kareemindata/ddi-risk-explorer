@@ -1,16 +1,16 @@
 side_effect,frequency
-734.0 :: alveolar proteinosis,1
-771.0 :: Rheumatic fever,1
-1090.0 :: fibroadenoma of breast,1
-25.0 :: alkalosis,1
-249.0 :: patent ductus arteriosis,1
-1094.0 :: Anal fistula,1
-1098.0 :: tympanic membrane perforation,1
-749.0 :: hyperacusia,1
-23.0 :: delirium tremens,1
-1024.0 :: hypermagnesemia,1
-760.0 :: Retinal artery occlusion,1
-761.0 :: retinal degeneration,1
-11.0 :: acquired immune deficiency syndrome,1
-767.0 :: retinopathy of prematurity,1
-999.0 :: neck mass,1
+10069686 :: Fingerprint loss,1
+10072893 :: Pulmonary endarterectomy,1
+10004315 :: Benign neoplasm of conjunctiva,1
+10055671 :: Necrotising ulcerative periodontitis,1
+10071255 :: Alveolar-arterial oxygen gradient increased,1
+10014969 :: Ependymoma benign,1
+10071138 :: Malnutrition-inflammation-atherosclerosis syndrome,1
+10046913 :: Vaginal hysterectomy,1
+10061987 :: Genitourinary operation,1
+10056416 :: Bladder neck operation,1
+10052746 :: Uterine adenocarcinoma,1
+10016961 :: Foot and mouth disease,1
+10063571 :: Human herpesvirus 7 infection,1
+10049100 :: Pyelocystitis,1
+10062284 :: Neuromuscular toxicity,1

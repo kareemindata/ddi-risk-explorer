@@ -101,12 +101,19 @@ class ResearchConfig:
     # Where every artifact (tables, plots, reports, checkpoints) lands.
     out_root: Path = field(default_factory=lambda: REPO_ROOT / "artifacts" / "research")
 
-    # Data sources. The current PyTDC cache is known-broken; the gate checks this.
-    twosides_csv: Path = field(default_factory=lambda: REPO_ROOT / "data" / "twosides.csv")
+    # Data sources. Prefer the ingested version-pinned TWOSIDES (twosides_clean.csv
+    # from scripts/fetch_twosides.py); fall back to the legacy PyTDC cache, which
+    # the Phase 0 gate will (correctly) reject as degenerate.
+    twosides_csv: Path = field(default_factory=lambda: (
+        (REPO_ROOT / "data" / "twosides_clean.csv")
+        if (REPO_ROOT / "data" / "twosides_clean.csv").exists()
+        else (REPO_ROOT / "data" / "twosides.csv")
+    ))
     drugbank_checkpoint: Path = field(
         default_factory=lambda: REPO_ROOT / "artifacts" / "checkpoints" / "model.pt"
     )
-    # Persisted code->name map (UMLS CUI / MedDRA). MUST exist for an auditable run.
+    # Persisted code->name map (MedDRA condition name). MUST exist for an
+    # auditable run; produced by scripts/fetch_twosides.py.
     se_name_map: Path = field(
         default_factory=lambda: REPO_ROOT / "data" / "twosides_se_name_map.json"
     )
