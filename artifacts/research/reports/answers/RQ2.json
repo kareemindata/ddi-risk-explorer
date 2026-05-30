@@ -1,0 +1,25 @@
+{
+  "rq_id": "RQ2",
+  "question": "Is frequency thresholding legitimate for sensitive healthcare data?",
+  "hypothesis": "Raw-frequency thresholding inflates headline metrics while deleting the clinically important tail; it is legitimate only as a documented sensitivity analysis.",
+  "experiment": "scripts/run_research_rq2_rq3.py -> rq2_threshold_sweep over grid (1, 5, 10, 25, 50, 100, 200) on 12,726 labels / 42.9M rows",
+  "metrics": [
+    "labels_removed",
+    "pct_label_space_removed",
+    "pct_positive_rows_retained",
+    "pct_serious_removed"
+  ],
+  "key_results": {
+    "threshold_200_labels_removed": 7412,
+    "threshold_200_pct_label_space_removed": 58.25,
+    "threshold_200_pct_positive_rows_retained": 99.3503,
+    "threshold_200_pct_serious_removed": 58.49,
+    "threshold_200_serious_labels_removed": 1457
+  },
+  "evidence_artifacts": [
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq2_threshold_sweep.csv"
+  ],
+  "answer": "A >=200 frequency cut deletes 7,412 of 12,725 labels (58.25% of the label space) while retaining 99.3503% of positive rows. It removes 1,457 serious/severe/fatal side effects (58.49% of all serious labels). Because the cut barely touches the row count but erases most of the label space, it inflates aggregate row-weighted metrics while hiding tail failure. Thresholding is legitimate ONLY as a documented sensitivity analysis, not a silent default.",
+  "limitations": "Severity is a keyword heuristic; an expert MedDRA-IME map would sharpen the serious-label counts.",
+  "next_step": "RQ6: replace the cut with disproportionality (PRR/IC025), which the data already carries (A/B/C/D/PRR columns)."
+}

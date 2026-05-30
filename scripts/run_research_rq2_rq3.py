@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.ddi_risk_explorer.research.config import ResearchConfig, band_of  # noqa: E402
 from src.ddi_risk_explorer.research import severity  # noqa: E402
-from src.ddi_risk_explorer.research.rq_report import new_answer, ThesisReport  # noqa: E402
+from src.ddi_risk_explorer.research.rq_report import new_answer, save_answer  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("rq2_rq3")
@@ -163,9 +163,8 @@ def main() -> int:
         print(f"    freq={e['frequency']:>4}  {e['severity']:8s}  {e['name']}")
 
     # ---- record evidence-based RQ answers ----
-    report = ThesisReport(title="Long-Tailed DDI — RQ2/RQ3 Evidence (real TWOSIDES)")
     t200 = sweep[sweep["threshold"] == 200].iloc[0]
-    report.add(new_answer(
+    save_answer(new_answer(
         "RQ2",
         experiment="scripts/run_research_rq2_rq3.py -> rq2_threshold_sweep over grid "
                    f"{tuple(cfg.threshold_grid)} on 12,726 labels / 42.9M rows",
@@ -180,7 +179,8 @@ def main() -> int:
         },
         evidence_artifacts=[str(cfg.tables_dir / "rq2_threshold_sweep.csv")],
         answer=(
-            f"A >=200 frequency cut deletes {int(t200['labels_removed']):,} of 12,726 "
+            f"A >=200 frequency cut deletes {int(t200['labels_removed']):,} of "
+            f"{len(idx):,} "
             f"labels ({t200['pct_label_space_removed']}% of the label space) while "
             f"retaining {t200['pct_positive_rows_retained']}% of positive rows. It "
             f"removes {int(t200['serious_labels_removed']):,} serious/severe/fatal "
@@ -193,8 +193,8 @@ def main() -> int:
                     "would sharpen the serious-label counts.",
         next_step="RQ6: replace the cut with disproportionality (PRR/IC025), which "
                   "the data already carries (A/B/C/D/PRR columns).",
-    ))
-    report.add(new_answer(
+    ), cfg.reports_dir)
+    save_answer(new_answer(
         "RQ3",
         experiment="scripts/run_research_rq2_rq3.py -> rq3_severity_of_tail: "
                    "severity x band crosstab + serious-rare enumeration",
@@ -219,9 +219,9 @@ def main() -> int:
                     "directionally robust but not a substitute for clinical coding.",
         next_step="RQ7: severity-weighted evaluation so a missed serious-rare ADR "
                   "costs more than a missed common nuisance SE.",
-    ))
-    md, js = report.save(cfg.reports_dir)
-    print(f"\nEvidence report -> {md}")
+    ), cfg.reports_dir)
+    print("\nRQ2 + RQ3 answers saved. Run scripts/build_thesis_report.py to "
+          "assemble the cumulative report.")
     return 0
 
 

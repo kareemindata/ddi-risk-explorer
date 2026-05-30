@@ -152,3 +152,39 @@ def new_answer(rq_id: str, **computed) -> RQAnswer:
     meta = RQ_CATALOG[rq_id]
     return RQAnswer(rq_id=rq_id, question=meta["question"],
                     hypothesis=meta["hypothesis"], **computed)
+
+
+# --------------------------------------------------------------------------
+# Per-RQ answer persistence — so each driver writes its OWN answer file and the
+# aggregator (scripts/build_thesis_report.py) composes the cumulative report.
+# This is what stops drivers from overwriting one shared thesis_report.md.
+# --------------------------------------------------------------------------
+ANSWERS_SUBDIR = "answers"
+
+
+def save_answer(ans: RQAnswer, reports_dir: Path) -> Path:
+    """Validate + persist a single RQAnswer to reports_dir/answers/{rq_id}.json."""
+    ans.validate()
+    d = reports_dir / ANSWERS_SUBDIR
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / f"{ans.rq_id}.json"
+    out.write_text(json.dumps(asdict(ans), indent=2, default=str), encoding="utf-8")
+    return out
+
+
+def load_all_answers(reports_dir: Path) -> list[RQAnswer]:
+    """Load every persisted RQAnswer, ordered by RQ id (RQ1, RQ2, ...)."""
+    d = reports_dir / ANSWERS_SUBDIR
+    if not d.exists():
+        return []
+    answers: list[RQAnswer] = []
+    for f in sorted(d.glob("RQ*.json")):
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        answers.append(RQAnswer(**raw))
+
+    def _key(a: RQAnswer):
+        try:
+            return int(a.rq_id.replace("RQ", ""))
+        except ValueError:
+            return 999
+    return sorted(answers, key=_key)

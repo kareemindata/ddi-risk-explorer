@@ -1,0 +1,22 @@
+{
+  "rq_id": "RQ3",
+  "question": "Should rare side effects be called 'outliers'?",
+  "hypothesis": "The rare tail contains real serious ADRs (cancer, organ failure, fatal events), so 'outlier' mislabels a clinical safety decision as data cleaning.",
+  "experiment": "scripts/run_research_rq2_rq3.py -> rq3_severity_of_tail: severity x band crosstab + serious-rare enumeration",
+  "metrics": [
+    "n_serious_in_tail",
+    "frac_tail_serious"
+  ],
+  "key_results": {
+    "rare_extreme_tail_labels": 5423,
+    "serious_in_tail": 1071,
+    "frac_tail_serious": 0.1975
+  },
+  "evidence_artifacts": [
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq3_severity_by_band.csv",
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq3_serious_rare_examples.csv"
+  ],
+  "answer": "The rare+extreme tail holds 5,423 side effects, of which 1,071 (19.7%) are serious/severe/fatal real conditions (e.g. organ failure, oncologic and cardiac events). These are low-FREQUENCY, not low-IMPORTANCE; calling them 'outliers' mislabels a clinical-safety decision as data cleaning. 'Rare event' is the correct framing, 'outlier' is not.",
+  "limitations": "Keyword severity may both over- and under-call specific PTs; directionally robust but not a substitute for clinical coding.",
+  "next_step": "RQ7: severity-weighted evaluation so a missed serious-rare ADR costs more than a missed common nuisance SE."
+}

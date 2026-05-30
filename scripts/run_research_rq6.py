@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.ddi_risk_explorer.research.config import ResearchConfig  # noqa: E402
 from src.ddi_risk_explorer.research import disproportionality as dp  # noqa: E402
-from src.ddi_risk_explorer.research.rq_report import new_answer, ThesisReport  # noqa: E402
+from src.ddi_risk_explorer.research.rq_report import new_answer, save_answer  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("rq6")
@@ -50,7 +50,13 @@ FREQ_CUT = 200  # the legacy threshold under scrutiny
 
 
 def aggregate_signals(cfg: ResearchConfig, chunksize: int = 4_000_000) -> pd.DataFrame:
-    """Stream the clean CSV; per side-effect accumulate freq + signal stats."""
+    """Stream the clean CSV; per side-effect accumulate freq + signal stats.
+    Cached to rq6_label_signals.csv so re-runs (e.g. for the report) are instant."""
+    cache = cfg.tables_dir / "rq6_label_signals.csv"
+    if cache.exists():
+        log.info("rq6 signals cached -> %s", cache)
+        return pd.read_csv(cache, dtype={"meddra_id": str})
+
     cut = cfg.disproportionality
     acc: dict[str, dict] = {}
 
@@ -133,8 +139,7 @@ def main() -> int:
         print(f"    freq={int(e['frequency']):>4}  IC025={e['max_ic025']:6.2f}  "
               f"PRR={e['max_prr']:8.1f}  {e['name']}")
 
-    report = ThesisReport(title="Long-Tailed DDI — RQ6 Evidence (real TWOSIDES)")
-    report.add(new_answer(
+    save_answer(new_answer(
         "RQ6",
         experiment="scripts/run_research_rq6.py -> signals_from_arrays over all "
                    "42.9M (pair,SE) contingency rows; aggregate per side effect; "
@@ -165,9 +170,9 @@ def main() -> int:
                     "shrinkage approximation.",
         next_step="RQ5: train the long-tail model on the full (signal-inclusive) "
                   "label set and compare to the threshold baseline per band.",
-    ))
-    md, _ = report.save(cfg.reports_dir)
-    print(f"\nEvidence report -> {md}")
+    ), cfg.reports_dir)
+    print("\nRQ6 answer saved. Run scripts/build_thesis_report.py to assemble "
+          "the cumulative report.")
     return 0
 
 

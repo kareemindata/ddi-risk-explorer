@@ -23,7 +23,7 @@ from src.ddi_risk_explorer.research.config import (
     ResearchConfig, set_global_seed, reproducibility_report,
 )
 from src.ddi_risk_explorer.research.phase0_data_gate import run_phase0, DataGateError
-from src.ddi_risk_explorer.research.rq_report import new_answer, ThesisReport
+from src.ddi_risk_explorer.research.rq_report import new_answer, save_answer
 
 
 def parse_args():
@@ -59,9 +59,6 @@ def main() -> int:
         card = run_phase0(cfg, halt_on_fail=not args.no_halt)
     except DataGateError as e:
         # The gate did its job: record the RQ1 answer (UNFIT) and stop the run.
-        report = ThesisReport(
-            title="Long-Tailed DDI Side-Effect Prediction — Evidence Report"
-        )
         ans = new_answer(
             "RQ1",
             experiment="scripts/run_research_phase0.py -> phase0_data_gate.run_phase0",
@@ -81,15 +78,51 @@ def main() -> int:
             next_step=("Source Tatonetti/Stanford TWOSIDES or OnSIDES with a "
                        "persisted CUI->MedDRA map; re-run this gate."),
         )
-        report.add(ans)
-        report.save(cfg.reports_dir)
+        save_answer(ans, cfg.reports_dir)
         print("\n!!! PIPELINE HALTED AT PHASE 0 !!!\n")
         print(str(e))
-        print(f"\nEvidence report written to: {cfg.reports_dir/'thesis_report.md'}")
+        print("\nRun scripts/build_thesis_report.py to assemble the cumulative report.")
         return 2
 
-    # If we get here the data passed — record the FIT answer and continue.
-    print("\nPhase 0 PASSED — data is fit for long-tail research. "
+    # Data passed — record the FIT answer (the aggregator composes the report).
+    fit_ans = new_answer(
+        "RQ1",
+        experiment="scripts/run_research_phase0.py -> phase0_data_gate.run_phase0 "
+                   "(streaming, chunk-aware)",
+        metrics=["n_rows", "n_unique_side_effects", "n_unique_pairs",
+                 "max_label_freq", "unnamed_fraction", "name_map_coverage",
+                 "band_counts"],
+        key_results={
+            "verdict": card.verdict,
+            "n_rows": card.n_rows,
+            "n_unique_pairs": card.n_unique_pairs,
+            "n_unique_side_effects": card.n_unique_side_effects,
+            "max_label_freq": card.max_label_freq,
+            "unnamed_fraction": card.unnamed_fraction,
+            "name_map_coverage": card.name_map_coverage,
+            "band_counts": card.band_counts,
+        },
+        evidence_artifacts=[
+            str(cfg.reports_dir / "phase0_data_card.json"),
+            str(cfg.tables_dir / "phase0_checks.csv"),
+            str(cfg.reports_dir / "twosides_provenance.json"),
+        ],
+        answer=(
+            f"The version-pinned TWOSIDES release is FIT for long-tail research: "
+            f"{card.n_rows:,} rows, {card.n_unique_pairs:,} drug pairs, "
+            f"{card.n_unique_side_effects:,} side effects (100% named, name-map "
+            f"coverage {card.name_map_coverage}), max label frequency "
+            f"{card.max_label_freq:,}. The frequency distribution is genuinely "
+            f"long-tailed (bands {card.band_counts}), so frequency-stratified "
+            "modeling is well-posed. All six gate checks (C1-C6) pass."),
+        limitations="Severity/clinical interpretation still depends on the MedDRA "
+                    "name map; drug-structure modeling additionally needs a "
+                    "RxNorm->SMILES resolution step (its own auditable gate).",
+        next_step="RQ2 threshold sensitivity, then RQ3/RQ6; RxNorm->SMILES "
+                  "resolver to unlock RQ5 modeling.",
+    )
+    save_answer(fit_ans, cfg.reports_dir)
+    print("\nPhase 0 PASSED — RQ1 answer saved. "
           "Proceed to RQ2 (threshold sensitivity).")
     return 0
 

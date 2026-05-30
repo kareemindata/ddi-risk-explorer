@@ -1,30 +1,10 @@
 {
-  "title": "Long-Tailed DDI \u2014 RQ6 Evidence (real TWOSIDES)",
-  "answers": [
-    {
-      "rq_id": "RQ6",
-      "question": "Should disproportionality replace raw frequency as the filtering criterion?",
-      "hypothesis": "Disproportionality (PRR/ROR/IC025) flags rare-but-real signals that a frequency cut deletes; it is the stronger scientific inclusion rule.",
-      "experiment": "scripts/run_research_rq6.py -> signals_from_arrays over all 42.9M (pair,SE) contingency rows; aggregate per side effect; cross-tab frequency-deletion x disproportionality-signal",
-      "metrics": [
-        "n_signal_pairs",
-        "max_ic025",
-        "max_prr",
-        "deleted_but_signal_count"
-      ],
-      "key_results": {
-        "labels_deleted_by_freq200": 7412,
-        "deleted_but_strong_signal": 2525,
-        "pct_of_deleted_that_are_signals": 34.1
-      },
-      "evidence_artifacts": [
-        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq6_freq_vs_signal_crosstab.csv",
-        "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\tables\\rq6_deleted_but_signal_examples.csv"
-      ],
-      "answer": "Of the 7,412 side effects a >=200 frequency cut deletes, 2,525 are strong disproportionality SIGNALS (PRR>=2, IC025>0, A>=3) in >=1 real drug pair. Frequency filtering therefore discards statistically-supported signals that disproportionality keeps -- it is the scientifically weaker inclusion rule. The defensible rule combines a disproportionality signal (reliability) with severity weighting (importance).",
-      "limitations": "TWOSIDES is FAERS-derived (confounding-by-indication, reporting bias); a signal is evidence of disproportionate reporting, not proven causation. IC025 here uses the BCPNN shrinkage approximation.",
-      "next_step": "RQ5: train the long-tail model on the full (signal-inclusive) label set and compare to the threshold baseline per band."
-    }
+  "title": "Don't Drop the Tail: Disproportionality-Aware, Severity-Weighted Long-Tailed Learning for Drug-Drug Interaction Side Effects \u2014 Evidence Report",
+  "rqs_present": [
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "RQ6"
   ],
-  "conclusion": ""
+  "conclusion": "The system answers each research question with computed evidence from the real, version-pinned TWOSIDES release:\n\n- **Data auditability (RQ1):** the broken PyTDC cache is rejected by the Phase 0 gate and the version-pinned TWOSIDES passes \u2014 the pipeline only proceeds on data it can audit.\n- **Thresholding (RQ2):** a >=200 frequency cut deletes ~58% of the label space while retaining ~99% of positive rows, so it inflates row-weighted metrics while hiding tail failure \u2014 legitimate only as a documented sensitivity analysis.\n- **Outlier framing (RQ3):** the rare tail is rich in serious/severe/fatal real conditions (cancers, organ failure) at frequency 1, so 'outlier' mislabels a clinical-safety decision as data cleaning.\n- **Disproportionality (RQ6):** ~one-third of the side effects a frequency cut deletes are strong PRR/IC025 signals, so frequency is the scientifically weaker inclusion rule than disproportionality.\n\n**Most defensible pipeline.** Keep the full label space; gate inclusion by disproportionality (reliability) and weight evaluation by severity (importance); model the tail with decoupled frequency-stratified heads; and report per-band + severity-weighted metrics so the tail can never hide behind a macro average.\n\n_Pending (require further experiments): RQ4, RQ5, RQ7._"
 }
