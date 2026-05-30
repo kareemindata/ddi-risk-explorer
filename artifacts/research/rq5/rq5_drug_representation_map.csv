@@ -1,0 +1,1917 @@
+rxnorm_id,name,n_pair_rows,encodability_class,fine_category,has_graph,has_id,has_name
+1191,Aspirin,932218,resolved,small_molecule,True,True,True
+161,Acetaminophen,905851,resolved,small_molecule,True,True,True
+4603,Furosemide,819747,resolved,small_molecule,True,True,True
+7646,Omeprazole,773916,resolved,small_molecule,True,True,True
+10582,levothyroxine,728678,resolved,small_molecule,True,True,True
+8640,Prednisone,657452,resolved,small_molecule,True,True,True
+6918,Metoprolol,647058,resolved,small_molecule,True,True,True
+17767,Amlodipine,638174,resolved,small_molecule,True,True,True
+36567,Simvastatin,619628,resolved,small_molecule,True,True,True
+435,Albuterol,588579,resolved,small_molecule,True,True,True
+83367,atorvastatin,584978,resolved,small_molecule,True,True,True
+29046,Lisinopril,576850,resolved,small_molecule,True,True,True
+40790,pantoprazole,571006,resolved,small_molecule,True,True,True
+283742,Esomeprazole,555042,resolved,small_molecule,True,True,True
+25480,gabapentin,553803,resolved,small_molecule,True,True,True
+5489,Hydrocodone,550898,resolved,small_molecule,True,True,True
+11289,Warfarin,536771,resolved,small_molecule,True,True,True
+6470,Lorazepam,529020,resolved,small_molecule,True,True,True
+39993,zolpidem,521040,resolved,small_molecule,True,True,True
+6809,Metformin,514582,resolved,small_molecule,True,True,True
+5487,Hydrochlorothiazide,499306,resolved,small_molecule,True,True,True
+596,Alprazolam,499036,resolved,small_molecule,True,True,True
+8591,Potassium Chloride,491559,unencodable,inorganic,False,True,True
+7804,Oxycodone,481468,resolved,small_molecule,True,True,True
+17128,lansoprazole,481152,resolved,small_molecule,True,True,True
+4511,Folic Acid,475254,resolved,small_molecule,True,True,True
+2598,Clonazepam,439363,resolved,small_molecule,True,True,True
+3264,Dexamethasone,436704,resolved,small_molecule,True,True,True
+10689,Tramadol,432626,resolved,small_molecule,True,True,True
+5640,Ibuprofen,431029,resolved,small_molecule,True,True,True
+7052,Morphine,425804,resolved,small_molecule,True,True,True
+1202,Atenolol,422772,resolved,small_molecule,True,True,True
+41126,fluticasone,399503,resolved,small_molecule,True,True,True
+32968,clopidogrel,399255,resolved,small_molecule,True,True,True
+9143,Ranitidine,398327,resolved,small_molecule,True,True,True
+4337,Fentanyl,393487,resolved,small_molecule,True,True,True
+26225,Ondansetron,391426,resolved,small_molecule,True,True,True
+11253,Vitamin D,390792,encodable_unmapped,small_molecule_unmapped,False,True,True
+519,Allopurinol,380089,resolved,small_molecule,True,True,True
+36437,Sertraline,378583,resolved,small_molecule,True,True,True
+6851,Methotrexate,368803,resolved,small_molecule,True,True,True
+6915,Metoclopramide,356709,resolved,small_molecule,True,True,True
+2556,Citalopram,355045,resolved,small_molecule,True,True,True
+3322,Diazepam,351963,resolved,small_molecule,True,True,True
+187832,pregabalin,350607,resolved,small_molecule,True,True,True
+6902,Methylprednisolone,345274,resolved,small_molecule,True,True,True
+704,Amitriptyline,342339,resolved,small_molecule,True,True,True
+3407,Digoxin,341428,resolved,small_molecule,True,True,True
+82003,Docusate,337575,resolved,small_molecule,True,True,True
+69749,valsartan,336184,resolved,small_molecule,True,True,True
+2551,Ciprofloxacin,334312,resolved,small_molecule,True,True,True
+82122,Levofloxacin,334045,resolved,small_molecule,True,True,True
+1895,Calcium,333944,unencodable,inorganic,False,True,True
+4450,Fluconazole,333203,resolved,small_molecule,True,True,True
+9997,Spironolactone,330734,resolved,small_molecule,True,True,True
+35296,Ramipril,330519,resolved,small_molecule,True,True,True
+321988,Escitalopram,330369,resolved,small_molecule,True,True,True
+32937,Paroxetine,329977,resolved,small_molecule,True,True,True
+140587,celecoxib,329965,resolved,small_molecule,True,True,True
+3498,Diphenhydramine,329095,resolved,small_molecule,True,True,True
+4278,Famotidine,328559,resolved,small_molecule,True,True,True
+10180,Sulfamethoxazole,327760,resolved,small_molecule,True,True,True
+8745,Promethazine,325991,resolved,small_molecule,True,True,True
+20352,carvedilol,324679,resolved,small_molecule,True,True,True
+72625,duloxetine,324390,resolved,small_molecule,True,True,True
+39786,venlafaxine,318811,resolved,small_molecule,True,True,True
+8638,prednisolone,318305,resolved,small_molecule,True,True,True
+42347,Bupropion,314548,resolved,small_molecule,True,True,True
+4493,Fluoxetine,314521,resolved,small_molecule,True,True,True
+10737,Trazodone,310229,resolved,small_molecule,True,True,True
+3443,Diltiazem,306206,resolved,small_molecule,True,True,True
+1897,Calcium Carbonate,303694,resolved,small_molecule,True,True,True
+301542,rosuvastatin,302359,resolved,small_molecule,True,True,True
+4917,Nitroglycerin,299481,resolved,small_molecule,True,True,True
+36117,salmeterol,298735,resolved,small_molecule,True,True,True
+51272,quetiapine,297825,resolved,small_molecule,True,True,True
+88249,montelukast,289770,resolved,small_molecule,True,True,True
+52175,Losartan,286891,resolved,small_molecule,True,True,True
+46041,Alendronate,278373,resolved,small_molecule,True,True,True
+77655,zoledronic acid,275121,resolved,small_molecule,True,True,True
+342369,lenalidomide,273093,resolved,small_molecule,True,True,True
+21949,cyclobenzaprine,270475,resolved,small_molecule,True,True,True
+274783,Insulin Glargine,269030,unencodable,biologic,False,True,True
+327361,adalimumab,268027,unencodable,biologic,False,True,True
+7258,Naproxen,267484,resolved,small_molecule,True,True,True
+1819,Buprenorphine,267135,resolved,small_molecule,True,True,True
+3827,Enalapril,263387,resolved,small_molecule,True,True,True
+281,Acyclovir,259842,resolved,small_molecule,True,True,True
+67108,Enoxaparin,259369,encodable_unmapped,small_molecule_unmapped,False,True,True
+69120,tiotropium,256345,resolved,small_molecule,True,True,True
+20610,Cetirizine,253365,resolved,small_molecule,True,True,True
+5553,Hydroxyzine,251482,resolved,small_molecule,True,True,True
+42463,Pravastatin,247571,resolved,small_molecule,True,True,True
+3355,Diclofenac,247342,resolved,small_molecule,True,True,True
+77492,tamsulosin,246795,resolved,small_molecule,True,True,True
+723,Amoxicillin,245851,resolved,small_molecule,True,True,True
+2599,Clonidine,243098,resolved,small_molecule,True,True,True
+8704,Prochlorperazine,242541,resolved,small_molecule,True,True,True
+5224,heparin,241652,unencodable,biologic,False,True,True
+18631,Azithromycin,241258,resolved,small_molecule,True,True,True
+40254,Valproate,236734,resolved,small_molecule,True,True,True
+5492,Hydrocortisone,234867,resolved,small_molecule,True,True,True
+6387,Lidocaine,234488,resolved,small_molecule,True,True,True
+6922,Metronidazole,233564,resolved,small_molecule,True,True,True
+87636,fexofenadine,233074,resolved,small_molecule,True,True,True
+28889,Loratadine,232603,resolved,small_molecule,True,True,True
+8588,Potassium,229781,unencodable,inorganic,False,True,True
+10355,Temazepam,227025,resolved,small_molecule,True,True,True
+10829,Trimethoprim,222272,resolved,small_molecule,True,True,True
+3002,Cyclophosphamide,221446,resolved,small_molecule,True,True,True
+15996,Mirtazapine,219632,resolved,small_molecule,True,True,True
+4099,"Estrogens, Conjugated (USP)",218763,resolved,small_molecule,True,True,True
+232158,rofecoxib,218502,resolved,small_molecule,True,True,True
+3423,Hydromorphone,218496,resolved,small_molecule,True,True,True
+8785,Propoxyphene,217831,resolved,small_molecule,True,True,True
+703,Amiodarone,217132,resolved,small_molecule,True,True,True
+11124,Vancomycin,214814,resolved,small_molecule,True,True,True
+2670,Codeine,214065,resolved,small_molecule,True,True,True
+19484,Bisoprolol,213509,resolved,small_molecule,True,True,True
+1151,Ascorbic Acid,211269,resolved,small_molecule,True,True,True
+114979,rabeprazole,209983,resolved,small_molecule,True,True,True
+8703,Fenofibrate,209278,resolved,small_molecule,True,True,True
+7213,Ipratropium,206138,resolved,small_molecule,True,True,True
+7417,Nifedipine,205756,resolved,small_molecule,True,True,True
+6057,Isosorbide,203570,resolved,small_molecule,True,True,True
+24947,ferrous sulfate,201290,resolved,small_molecule,True,True,True
+35636,Risperidone,197396,resolved,small_molecule,True,True,True
+11246,Vitamin A,196874,resolved,small_molecule,True,True,True
+6582,Magnesium Oxide,196024,unencodable,inorganic,False,True,True
+221147,POLYETHYLENE GLYCOL 3350,195441,encodable_unmapped,small_molecule_unmapped,False,True,True
+4821,Glipizide,194838,resolved,small_molecule,True,True,True
+341248,ezetimibe,191374,resolved,small_molecule,True,True,True
+11170,Verapamil,191231,resolved,small_molecule,True,True,True
+214354,candesartan,190503,resolved,small_molecule,True,True,True
+61381,olanzapine,190041,resolved,small_molecule,True,True,True
+41493,meloxicam,189764,resolved,small_molecule,True,True,True
+4815,Glyburide,188145,resolved,small_molecule,True,True,True
+5032,Guaifenesin,186603,resolved,small_molecule,True,True,True
+38404,topiramate,185324,resolved,small_molecule,True,True,True
+2231,Cephalexin,185233,resolved,small_molecule,True,True,True
+4083,Estradiol,183983,resolved,small_molecule,True,True,True
+25789,glimepiride,182107,resolved,small_molecule,True,True,True
+11248,Vitamin B 12,181897,resolved,small_molecule,True,True,True
+3008,Cyclosporine,181765,resolved,small_molecule,True,True,True
+1292,Baclofen,180552,resolved,small_molecule,True,True,True
+105694,Epoetin Alfa,180188,resolved,small_molecule,True,True,True
+25255,formoterol,178108,resolved,small_molecule,True,True,True
+6218,Lactulose,177876,resolved,small_molecule,True,True,True
+28439,lamotrigine,176524,resolved,small_molecule,True,True,True
+6468,Loperamide,175768,resolved,small_molecule,True,True,True
+8787,Propranolol,174248,resolved,small_molecule,True,True,True
+10759,Triamcinolone,172626,resolved,small_molecule,True,True,True
+19831,Budesonide,171468,resolved,small_molecule,True,True,True
+108118,Mometasone,168953,resolved,small_molecule,True,True,True
+7597,Nystatin,166673,resolved,small_molecule,True,True,True
+2002,Carbamazepine,166254,resolved,small_molecule,True,True,True
+83818,irbesartan,165303,resolved,small_molecule,True,True,True
+48203,Clavulanate,165263,resolved,small_molecule,True,True,True
+2193,Ceftriaxone,164765,resolved,small_molecule,True,True,True
+42316,Tacrolimus,164726,resolved,small_molecule,True,True,True
+321064,olmesartan,164621,resolved,small_molecule,True,True,True
+33738,pioglitazone,164454,resolved,small_molecule,True,True,True
+2101,Carisoprodol,163427,resolved,small_molecule,True,True,True
+73645,valacyclovir,162683,resolved,small_molecule,True,True,True
+90176,Iron,162304,unencodable,inorganic,False,True,True
+86009,Insulin Lispro,159276,unencodable,combination,False,True,True
+51428,"Insulin, Aspart, Human",158667,unencodable,combination,False,True,True
+2582,Clindamycin,156801,resolved,small_molecule,True,True,True
+5521,Hydroxychloroquine,155770,resolved,small_molecule,True,True,True
+9863,Sodium Chloride,155337,unencodable,inorganic,False,True,True
+214555,Etanercept,155155,encodable_unmapped,small_molecule_unmapped,False,True,True
+21212,Clarithromycin,153878,resolved,small_molecule,True,True,True
+5093,Haloperidol,151532,resolved,small_molecule,True,True,True
+18867,benazepril,151481,resolved,small_molecule,True,True,True
+3640,Doxycycline,149282,resolved,small_molecule,True,True,True
+32675,oxybutynin,146966,resolved,small_molecule,True,True,True
+3639,Doxorubicin,146751,resolved,small_molecule,True,True,True
+121191,rituximab,145238,unencodable,biologic,False,True,True
+7393,Niacin,144831,resolved,small_molecule,True,True,True
+191831,infliximab,143876,unencodable,biologic,False,True,True
+114477,Levetiracetam,143461,resolved,small_molecule,True,True,True
+57258,tizanidine,143279,resolved,small_molecule,True,True,True
+6574,Magnesium,142365,unencodable,inorganic,False,True,True
+8183,Phenytoin,142322,resolved,small_molecule,True,True,True
+68149,mycophenolate mofetil,141824,resolved,small_molecule,True,True,True
+6813,Methadone,141563,resolved,small_molecule,True,True,True
+73056,Risedronate,141548,resolved,small_molecule,True,True,True
+84857,anastrozole,141394,resolved,small_molecule,True,True,True
+136411,sildenafil,141325,resolved,small_molecule,True,True,True
+139462,moxifloxacin,138526,resolved,small_molecule,True,True,True
+11256,Vitamin E,137862,resolved,small_molecule,True,True,True
+84108,rosiglitazone,137646,resolved,small_molecule,True,True,True
+40001,zopiclone,136635,resolved,small_molecule,True,True,True
+283838,darbepoetin alfa,136628,encodable_unmapped,small_molecule_unmapped,False,True,True
+38413,torsemide,135930,resolved,small_molecule,True,True,True
+89013,aripiprazole,135854,resolved,small_molecule,True,True,True
+49276,Doxazosin,133951,resolved,small_molecule,True,True,True
+68442,Filgrastim,133159,encodable_unmapped,small_molecule_unmapped,False,True,True
+6472,Lovastatin,130444,resolved,small_molecule,True,True,True
+10156,Sucralfate,129682,encodable_unmapped,small_molecule_unmapped,False,True,True
+4124,Ethinyl Estradiol,129591,resolved,small_molecule,True,True,True
+593411,sitagliptin,129151,resolved,small_molecule,True,True,True
+253337,bevacizumab,128335,unencodable,biologic,False,True,True
+7806,Oxygen,127990,unencodable,inorganic,False,True,True
+1605101,"insulin, isophane",125704,unencodable,biologic,False,True,True
+6960,Midazolam,125348,resolved,small_molecule,True,True,True
+119565,tolterodine,124407,resolved,small_molecule,True,True,True
+591622,varenicline,122019,resolved,small_molecule,True,True,True
+1256,Azathioprine,121898,resolved,small_molecule,True,True,True
+72962,docetaxel,120989,resolved,small_molecule,True,True,True
+56946,Paclitaxel,120916,resolved,small_molecule,True,True,True
+11473,pamidronate,119564,resolved,small_molecule,True,True,True
+6581,Magnesium Hydroxide,118689,unencodable,inorganic,False,True,True
+72302,ropinirole,118404,resolved,small_molecule,True,True,True
+1596,Bisacodyl,117534,resolved,small_molecule,True,True,True
+32915,Teriparatide,117516,unencodable,biologic,False,True,True
+6676,Meclizine,117242,resolved,small_molecule,True,True,True
+36387,"sennosides, USP",116870,encodable_unmapped,small_molecule_unmapped,False,True,True
+9344,Ribavirin,116498,resolved,small_molecule,True,True,True
+11202,Vincristine,116467,resolved,small_molecule,True,True,True
+221166,standardized senna concentrate,114711,resolved,small_molecule,True,True,True
+40048,Carboplatin,114697,resolved,small_molecule,True,True,True
+2358,Chlorhexidine,113974,resolved,small_molecule,True,True,True
+75917,Interferon beta-1a,113883,unencodable,biologic,False,True,True
+8339,Piperacillin,113131,resolved,small_molecule,True,True,True
+9899,Sodium Oxybate,113094,resolved,small_molecule,True,True,True
+1827,Buspirone,113065,resolved,small_molecule,True,True,True
+3626,Domperidone,112237,resolved,small_molecule,True,True,True
+253182,"Regular Insulin, Human",109842,unencodable,biologic,False,True,True
+37418,Sumatriptan,109678,resolved,small_molecule,True,True,True
+4492,Fluorouracil,108032,resolved,small_molecule,True,True,True
+7454,Nitrofurantoin,108003,resolved,small_molecule,True,True,True
+10432,Thalidomide,107976,resolved,small_molecule,True,True,True
+746741,Pramipexole,107900,resolved,small_molecule,True,True,True
+194000,capecitabine,107287,resolved,small_molecule,True,True,True
+52582,mesalamine,106971,resolved,small_molecule,True,True,True
+8896,Pseudoephedrine,106304,resolved,small_molecule,True,True,True
+6703,Megestrol,106114,resolved,small_molecule,True,True,True
+10438,Theophylline,105713,resolved,small_molecule,True,True,True
+358258,bortezomib,105467,resolved,small_molecule,True,True,True
+4719,Gemfibrozil,105268,resolved,small_molecule,True,True,True
+73494,telmisartan,105263,resolved,small_molecule,True,True,True
+1808,Bumetanide,105217,resolved,small_molecule,True,True,True
+4845,Glucosamine,104258,resolved,small_molecule,True,True,True
+461016,Eszopiclone,103481,resolved,small_molecule,True,True,True
+5470,Hydralazine,103324,resolved,small_molecule,True,True,True
+135447,donepezil,102622,resolved,small_molecule,True,True,True
+30125,modafinil,101525,resolved,small_molecule,True,True,True
+35208,quinapril,100665,resolved,small_molecule,True,True,True
+3361,Dicyclomine,100484,resolved,small_molecule,True,True,True
+7531,Nortriptyline,98556,resolved,small_molecule,True,True,True
+27169,leflunomide,98429,resolved,small_molecule,True,True,True
+6058,Isosorbide Dinitrate,98158,resolved,small_molecule,True,True,True
+25025,Finasteride,97673,resolved,small_molecule,True,True,True
+12574,gemcitabine,97590,resolved,small_molecule,True,True,True
+237159,Levalbuterol,97503,resolved,small_molecule,True,True,True
+3500,Diphenoxylate,97261,resolved,small_molecule,True,True,True
+2400,Chlorpheniramine,96982,resolved,small_molecule,True,True,True
+35827,Ketorolac,96736,resolved,small_molecule,True,True,True
+2418,Cholecalciferol,96528,resolved,small_molecule,True,True,True
+1244014,vitamin D3,96439,resolved,small_molecule,True,True,True
+26237,Granisetron,96360,resolved,small_molecule,True,True,True
+6901,Methylphenidate,95823,resolved,small_molecule,True,True,True
+1894,Calcitriol,95671,resolved,small_molecule,True,True,True
+1514,Betamethasone,95519,resolved,small_molecule,True,True,True
+6916,Metolazone,95046,resolved,small_molecule,True,True,True
+19860,butalbital,94843,resolved,small_molecule,True,True,True
+37798,Terazosin,94193,resolved,small_molecule,True,True,True
+59078,metaxalone,93777,resolved,small_molecule,True,True,True
+6313,Leucovorin,93750,resolved,small_molecule,True,True,True
+10763,Triamterene,93462,resolved,small_molecule,True,True,True
+6375,Levodopa,92532,resolved,small_molecule,True,True,True
+2555,Cisplatin,92439,resolved,small_molecule,True,True,True
+85762,Ritonavir,91827,resolved,small_molecule,True,True,True
+6754,Meperidine,91500,resolved,small_molecule,True,True,True
+8782,Propofol,91275,resolved,small_molecule,True,True,True
+10379,Testosterone,91258,resolved,small_molecule,True,True,True
+2626,Clozapine,91024,resolved,small_molecule,True,True,True
+43611,latanoprost,90835,resolved,small_molecule,True,True,True
+4053,Erythromycin,90814,resolved,small_molecule,True,True,True
+60548,exenatide,90125,unencodable,biologic,False,True,True
+2683,Colchicine,90081,resolved,small_molecule,True,True,True
+54552,Perindopril,89559,resolved,small_molecule,True,True,True
+36676,Sodium Bicarbonate,89154,resolved,small_molecule,True,True,True
+2623,Clotrimazole,88884,resolved,small_molecule,True,True,True
+2194,Cefuroxime,87304,resolved,small_molecule,True,True,True
+42351,Lithium Carbonate,87203,resolved,small_molecule,True,True,True
+3992,Epinephrine,87199,resolved,small_molecule,True,True,True
+1347,Beclomethasone,86092,resolved,small_molecule,True,True,True
+6845,Methocarbamol,85609,resolved,small_molecule,True,True,True
+6718,Melphalan,84147,resolved,small_molecule,True,True,True
+4018,Ergocalciferol,83439,resolved,small_molecule,True,True,True
+214824,sevelamer,82876,encodable_unmapped,small_molecule_unmapped,False,True,True
+9071,Quinine,82404,resolved,small_molecule,True,True,True
+1998,Captopril,82211,resolved,small_molecule,True,True,True
+7407,Nicotine,81455,resolved,small_molecule,True,True,True
+29561,meropenem,81048,resolved,small_molecule,True,True,True
+1037042,dabigatran etexilate,80779,resolved,small_molecule,True,True,True
+4179,Etoposide,80092,resolved,small_molecule,True,True,True
+2180,Cefazolin,80090,resolved,small_molecule,True,True,True
+3041,Cytarabine,79871,resolved,small_molecule,True,True,True
+32624,oxcarbazepine,79843,resolved,small_molecule,True,True,True
+9524,Sulfasalazine,79587,resolved,small_molecule,True,True,True
+2541,Cimetidine,79320,resolved,small_molecule,True,True,True
+10324,Tamoxifen,78884,resolved,small_molecule,True,True,True
+11251,Vitamin B Complex,78834,unencodable,combination,False,True,True
+28908,loxoprofen,78191,resolved,small_molecule,True,True,True
+115698,ziprasidone,77582,resolved,small_molecule,True,True,True
+31555,nebivolol,77405,resolved,small_molecule,True,True,True
+31448,nabumetone,76123,resolved,small_molecule,True,True,True
+357977,sunitinib,75707,resolved,small_molecule,True,True,True
+5781,Indomethacin,75652,resolved,small_molecule,True,True,True
+10454,Thiamine,75584,resolved,small_molecule,True,True,True
+18993,benzonatate,75408,resolved,small_molecule,True,True,True
+4816,Gliclazide,75116,resolved,small_molecule,True,True,True
+42375,Leuprolide,74991,resolved,small_molecule,True,True,True
+68244,Lamivudine,73773,resolved,small_molecule,True,True,True
+6185,Labetalol,73494,resolved,small_molecule,True,True,True
+6585,Magnesium Sulfate,73057,resolved,small_molecule,True,True,True
+6691,Medroxyprogesterone,72815,resolved,small_molecule,True,True,True
+3638,Doxepin,72760,resolved,small_molecule,True,True,True
+275635,desloratadine,72728,resolved,small_molecule,True,True,True
+484348,Omega-3 Acid Ethyl Esters (USP),72656,encodable_unmapped,small_molecule_unmapped,False,True,True
+278567,valdecoxib,72530,resolved,small_molecule,True,True,True
+7781,Oxazepam,72340,resolved,small_molecule,True,True,True
+9947,Sotalol,72237,resolved,small_molecule,True,True,True
+115264,Ibandronate,71859,resolved,small_molecule,True,True,True
+72143,Raloxifene,71797,resolved,small_molecule,True,True,True
+4316,Felodipine,71642,resolved,small_molecule,True,True,True
+20481,cefepime,71045,resolved,small_molecule,True,True,True
+322167,Solifenacin,70303,resolved,small_molecule,True,True,True
+50166,Fosinopril,68998,resolved,small_molecule,True,True,True
+153970,Hyoscyamine,68768,resolved,small_molecule,True,True,True
+6142,Ketoprofen,68400,resolved,small_molecule,True,True,True
+24605,Etodolac,68031,resolved,small_molecule,True,True,True
+1749,Bromazepam,67528,resolved,small_molecule,True,True,True
+72965,letrozole,67508,resolved,small_molecule,True,True,True
+18603,azelastine,66960,resolved,small_molecule,True,True,True
+338036,pegfilgrastim,66556,encodable_unmapped,small_molecule_unmapped,False,True,True
+1116632,Ticagrelor,66181,resolved,small_molecule,True,True,True
+120608,peginterferon alfa-2a,65743,unencodable,biologic,False,True,True
+300195,tenofovir disoproxil,65493,resolved,small_molecule,True,True,True
+4850,Glucose,64843,resolved,small_molecule,True,True,True
+1596450,Gentamicin,64743,resolved,small_molecule,True,True,True
+70618,Penicillin,63946,resolved,small_molecule,True,True,True
+224905,trastuzumab,63743,unencodable,biologic,False,True,True
+1886,Caffeine,63627,resolved,small_molecule,True,True,True
+42331,Misoprostol,63308,resolved,small_molecule,True,True,True
+62427,Ursodeoxycholate,62892,resolved,small_molecule,True,True,True
+993449,denosumab,62696,unencodable,biologic,False,True,True
+5764,Indapamide,62591,resolved,small_molecule,True,True,True
+121243,voriconazole,62481,resolved,small_molecule,True,True,True
+12062,Alfacalcidol,62287,resolved,small_molecule,True,True,True
+6719,Memantine,62227,resolved,small_molecule,True,True,True
+3521,Dipyridamole,61141,resolved,small_molecule,True,True,True
+1100699,Linagliptin,61064,resolved,small_molecule,True,True,True
+1223,Atropine,60955,resolved,small_molecule,True,True,True
+337525,erlotinib,60219,resolved,small_molecule,True,True,True
+139825,insulin detemir,59854,unencodable,biologic,False,True,True
+3288,Dextroamphetamine,59788,resolved,small_molecule,True,True,True
+32592,oxaliplatin,59681,resolved,small_molecule,True,True,True
+41127,fluvastatin,59548,resolved,small_molecule,True,True,True
+21406,coenzyme Q10,59387,resolved,small_molecule,True,True,True
+620,Amantadine,58291,resolved,small_molecule,True,True,True
+190376,linezolid,58175,resolved,small_molecule,True,True,True
+1114195,rivaroxaban,57722,resolved,small_molecule,True,True,True
+8928,Psyllium,57688,resolved,small_molecule,True,True,True
+75207,bosentan,56554,resolved,small_molecule,True,True,True
+6135,Ketoconazole,56508,resolved,small_molecule,True,True,True
+42954,Vitamin B6,56163,resolved,small_molecule,True,True,True
+214342,calcium acetate,55762,resolved,small_molecule,True,True,True
+2403,Chlorpromazine,55497,resolved,small_molecule,True,True,True
+1908,Calcium Gluconate,55496,unencodable,combination,False,True,True
+2356,Chlordiazepoxide,55118,resolved,small_molecule,True,True,True
+8134,Phenobarbital,54715,resolved,small_molecule,True,True,True
+42372,Mupirocin,54361,resolved,small_molecule,True,True,True
+47613,Calcium Citrate,54322,unencodable,combination,False,True,True
+197,Acetylcysteine,53882,resolved,small_molecule,True,True,True
+2019,Carbidopa,53696,resolved,small_molecule,True,True,True
+228790,Dutasteride,53573,resolved,small_molecule,True,True,True
+3628,Dopamine,53437,resolved,small_molecule,True,True,True
+6711,Melatonin,53247,resolved,small_molecule,True,True,True
+282388,imatinib,53086,resolved,small_molecule,True,True,True
+6448,Lithium,53054,unencodable,inorganic,False,True,True
+21107,cilostazol,52614,resolved,small_molecule,True,True,True
+141704,everolimus,52347,resolved,small_molecule,True,True,True
+4301,Omega-3 Fatty Acids,52262,encodable_unmapped,small_molecule_unmapped,False,True,True
+10600,Timolol,52262,resolved,small_molecule,True,True,True
+3109,Daunorubicin,52224,resolved,small_molecule,True,True,True
+6038,isoniazid,51872,resolved,small_molecule,True,True,True
+10767,Triazolam,51853,resolved,small_molecule,True,True,True
+37801,terbinafine,51841,resolved,small_molecule,True,True,True
+2590,Clobetasol,51830,resolved,small_molecule,True,True,True
+73044,repaglinide,51681,resolved,small_molecule,True,True,True
+253453,peginterferon alfa-2b,51491,unencodable,biologic,False,True,True
+358263,tadalafil,51474,resolved,small_molecule,True,True,True
+354770,natalizumab,51043,unencodable,biologic,False,True,True
+6980,Minocycline,50683,resolved,small_molecule,True,True,True
+50097,fluindione,50204,resolved,small_molecule,True,True,True
+134615,brimonidine,50109,resolved,small_molecule,True,True,True
+1424,Benztropine,50036,resolved,small_molecule,True,True,True
+19790,brotizolam,49342,resolved,small_molecule,True,True,True
+734064,Desvenlafaxine,48742,resolved,small_molecule,True,True,True
+1012892,fingolimod,48724,resolved,small_molecule,True,True,True
+37617,tazobactam,48686,resolved,small_molecule,True,True,True
+28031,Itraconazole,48575,resolved,small_molecule,True,True,True
+24698,fludarabine,48561,resolved,small_molecule,True,True,True
+2473,Chondroitin Sulfates,48423,encodable_unmapped,small_molecule_unmapped,False,True,True
+732,Amphotericin B,48306,resolved,small_molecule,True,True,True
+67109,Dalteparin,47877,encodable_unmapped,small_molecule_unmapped,False,True,True
+2878,Cortisone,47627,resolved,small_molecule,True,True,True
+612,Aluminum Hydroxide,47004,unencodable,inorganic,False,True,True
+9384,Rifampin,46716,resolved,small_molecule,True,True,True
+6205,Lactobacillus acidophilus,46615,encodable_unmapped,small_molecule_unmapped,False,True,True
+495881,sorafenib,46539,resolved,small_molecule,True,True,True
+8120,Phenazopyridine,46451,resolved,small_molecule,True,True,True
+10572,thyroid (USP),46423,encodable_unmapped,small_molecule_unmapped,False,True,True
+51499,irinotecan,46355,resolved,small_molecule,True,True,True
+31748,Nicorandil,45938,resolved,small_molecule,True,True,True
+6406,Lipase,45933,encodable_unmapped,small_molecule_unmapped,False,True,True
+183379,rivastigmine,45903,resolved,small_molecule,True,True,True
+2191,Ceftazidime,45127,resolved,small_molecule,True,True,True
+9601,Scopolamine,44935,resolved,small_molecule,True,True,True
+228476,gatifloxacin,44858,resolved,small_molecule,True,True,True
+135391,olopatadine,44322,resolved,small_molecule,True,True,True
+407990,cinacalcet,44215,resolved,small_molecule,True,True,True
+275891,valganciclovir,44100,resolved,small_molecule,True,True,True
+11413,Zidovudine,43865,resolved,small_molecule,True,True,True
+39541,vinorelbine,43832,resolved,small_molecule,True,True,True
+258494,exemestane,43669,resolved,small_molecule,True,True,True
+612865,tocilizumab,43582,unencodable,biologic,False,True,True
+358274,ambrisentan,43531,resolved,small_molecule,True,True,True
+190521,abacavir,42935,resolved,small_molecule,True,True,True
+2353,clorazepate,42404,resolved,small_molecule,True,True,True
+733,Ampicillin,42319,resolved,small_molecule,True,True,True
+614373,deferasirox,42207,resolved,small_molecule,True,True,True
+6579,Magnesium Chloride,41872,unencodable,inorganic,False,True,True
+36118,salmon calcitonin,41648,unencodable,biologic,False,True,True
+139778,tegaserod,41464,resolved,small_molecule,True,True,True
+29421,mecobalamin,41457,resolved,small_molecule,True,True,True
+325646,aliskiren,41447,resolved,small_molecule,True,True,True
+70561,palonosetron,41332,resolved,small_molecule,True,True,True
+1901,Calcium Chloride,41173,unencodable,inorganic,False,True,True
+897018,dalfampridine,40829,resolved,small_molecule,True,True,True
+83008,bicalutamide,40814,resolved,small_molecule,True,True,True
+8691,Primidone,40404,resolved,small_molecule,True,True,True
+7512,Norepinephrine,40266,resolved,small_molecule,True,True,True
+1369,Bendroflumethiazide,40143,resolved,small_molecule,True,True,True
+8375,placebo,39796,encodable_unmapped,small_molecule_unmapped,False,True,True
+114202,Lactate,39456,resolved,small_molecule,True,True,True
+17300,alfuzosin,39280,resolved,small_molecule,True,True,True
+816346,dexlansoprazole,38982,resolved,small_molecule,True,True,True
+1102261,telaprevir,38968,resolved,small_molecule,True,True,True
+8356,Piroxicam,38955,resolved,small_molecule,True,True,True
+195085,efavirenz,38821,resolved,small_molecule,True,True,True
+10627,Tobramycin,38678,resolved,small_molecule,True,True,True
+5691,Imipramine,38664,resolved,small_molecule,True,True,True
+7226,Nadolol,38601,resolved,small_molecule,True,True,True
+88014,rizatriptan,38482,resolved,small_molecule,True,True,True
+684879,pyridoxine,37947,resolved,small_molecule,True,True,True
+35302,Sirolimus,37776,resolved,small_molecule,True,True,True
+318341,cetuximab,37626,unencodable,biologic,False,True,True
+7617,Octreotide,37454,resolved,small_molecule,True,True,True
+38454,trandolapril,37421,resolved,small_molecule,True,True,True
+72257,interferon beta-1b,37381,unencodable,biologic,False,True,True
+4460,Flunitrazepam,37309,resolved,small_molecule,True,True,True
+1606853,polyethylene glycol 9000,37283,encodable_unmapped,small_molecule_unmapped,False,True,True
+73710,paricalcitol,37165,resolved,small_molecule,True,True,True
+9796,Simethicone,37011,resolved,small_molecule,True,True,True
+68446,pemetrexed,37009,resolved,small_molecule,True,True,True
+8727,Progesterone,37006,resolved,small_molecule,True,True,True
+3289,Dextromethorphan,36971,resolved,small_molecule,True,True,True
+623033,lubiprostone,36892,resolved,small_molecule,True,True,True
+2409,Chlorthalidone,36583,resolved,small_molecule,True,True,True
+135056,lercanidipine,36456,resolved,small_molecule,True,True,True
+7623,Ofloxacin,36375,resolved,small_molecule,True,True,True
+356887,levocetirizine,36088,resolved,small_molecule,True,True,True
+25037,cefdinir,36086,resolved,small_molecule,True,True,True
+5666,Immunoglobulin G,36049,unencodable,biologic,False,True,True
+141626,colesevelam,36000,encodable_unmapped,small_molecule_unmapped,False,True,True
+4441,Flecainide,35866,resolved,small_molecule,True,True,True
+283809,travoprost,35817,resolved,small_molecule,True,True,True
+709271,certolizumab pegol,35801,unencodable,biologic,False,True,True
+283810,bimatoprost,35774,resolved,small_molecule,True,True,True
+2447,Cholestyramine Resin,35556,encodable_unmapped,small_molecule_unmapped,False,True,True
+7396,Nicardipine,35255,resolved,small_molecule,True,True,True
+4452,Fludrocortisone,35155,resolved,small_molecule,True,True,True
+358255,aprepitant,35127,resolved,small_molecule,True,True,True
+8013,Pentoxifylline,35127,resolved,small_molecule,True,True,True
+10402,dronabinol,35118,resolved,small_molecule,True,True,True
+2023,Carbocysteine,34871,resolved,small_molecule,True,True,True
+39998,zonisamide,34840,resolved,small_molecule,True,True,True
+103,mercaptopurine,34689,resolved,small_molecule,True,True,True
+302379,omalizumab,34478,unencodable,biologic,False,True,True
+480167,lapatinib,34336,resolved,small_molecule,True,True,True
+11416,Zinc,34277,unencodable,inorganic,False,True,True
+4678,Ganciclovir,34043,resolved,small_molecule,True,True,True
+7688,metaproterenol,33637,resolved,small_molecule,True,True,True
+644,Amiloride,33514,resolved,small_molecule,True,True,True
+3523,Dipyrone,33463,resolved,small_molecule,True,True,True
+60207,dorzolamide,33344,resolved,small_molecule,True,True,True
+8150,Phenprocoumon,33167,resolved,small_molecule,True,True,True
+8163,Phenylephrine,32695,resolved,small_molecule,True,True,True
+7984,Penicillin V,32607,resolved,small_molecule,True,True,True
+321208,fondaparinux,32604,unencodable,biologic,False,True,True
+154,Acenocoumarol,32555,resolved,small_molecule,True,True,True
+5552,hydroxyurea,32378,resolved,small_molecule,True,True,True
+282357,fulvestrant,32228,resolved,small_molecule,True,True,True
+828529,"Albumin Human, USP",32223,encodable_unmapped,small_molecule_unmapped,False,True,True
+614391,abatacept,32089,encodable_unmapped,small_molecule_unmapped,False,True,True
+25120,flunisolide,32039,resolved,small_molecule,True,True,True
+641,Amikacin,31523,resolved,small_molecule,True,True,True
+37776,temozolomide,30964,resolved,small_molecule,True,True,True
+1362746,geranylgeranylacetone,30942,resolved,small_molecule,True,True,True
+7242,Naloxone,30749,resolved,small_molecule,True,True,True
+325887,micafungin,30676,resolved,small_molecule,True,True,True
+343047,Atazanavir,30497,resolved,small_molecule,True,True,True
+31565,nefazodone,30485,resolved,small_molecule,True,True,True
+56512,Sodium polystyrene sulfonate,30393,encodable_unmapped,small_molecule_unmapped,False,True,True
+24941,Ferrous fumarate,30301,resolved,small_molecule,True,True,True
+44,Mesna,30200,resolved,small_molecule,True,True,True
+641465,armodafinil,30043,resolved,small_molecule,True,True,True
+42355,Fluvoxamine,29338,resolved,small_molecule,True,True,True
+1373478,dimethyl fumarate,29283,resolved,small_molecule,True,True,True
+10594,Ticlopidine,29210,resolved,small_molecule,True,True,True
+10167,Sulbactam,29184,resolved,small_molecule,True,True,True
+74667,zaleplon,29159,resolved,small_molecule,True,True,True
+3616,Dobutamine,29078,resolved,small_molecule,True,True,True
+719872,raltegravir,29028,resolved,small_molecule,True,True,True
+1588,Biotin,28851,resolved,small_molecule,True,True,True
+1102129,boceprevir,28588,resolved,small_molecule,True,True,True
+42319,Nizatidine,28510,resolved,small_molecule,True,True,True
+6984,Minoxidil,28379,resolved,small_molecule,True,True,True
+68091,Dolasetron,28166,resolved,small_molecule,True,True,True
+662281,nilotinib,28037,resolved,small_molecule,True,True,True
+10814,liothyronine,27866,resolved,small_molecule,True,True,True
+6404,Linseed Oil,27608,unencodable,combination,False,True,True
+22697,dexchlorpheniramine,27487,resolved,small_molecule,True,True,True
+3108,Dapsone,27485,resolved,small_molecule,True,True,True
+37925,orlistat,27474,resolved,small_molecule,True,True,True
+274332,nateglinide,27415,resolved,small_molecule,True,True,True
+10368,Terbutaline,27212,resolved,small_molecule,True,True,True
+50610,Goserelin,27084,resolved,small_molecule,True,True,True
+6373,Levonorgestrel,27037,resolved,small_molecule,True,True,True
+38400,atomoxetine,26980,resolved,small_molecule,True,True,True
+591781,eculizumab,26977,unencodable,biologic,False,True,True
+7145,Mycophenolic Acid,26912,resolved,small_molecule,True,True,True
+3995,Epirubicin,26827,resolved,small_molecule,True,True,True
+596205,ramelteon,26820,resolved,small_molecule,True,True,True
+214582,Glatiramer,26649,encodable_unmapped,small_molecule_unmapped,False,True,True
+107044,Rabbit anti-human T-lymphocyte globulin,26593,unencodable,biologic,False,True,True
+1815,Bupivacaine,26512,resolved,small_molecule,True,True,True
+35829,ranolazine,26440,resolved,small_molecule,True,True,True
+167,Acetazolamide,26311,resolved,small_molecule,True,True,True
+2597,Clomipramine,26147,resolved,small_molecule,True,True,True
+4110,Ethambutol,26136,resolved,small_molecule,True,True,True
+260101,Oseltamivir,26064,resolved,small_molecule,True,True,True
+7824,Oxytocin,26040,resolved,small_molecule,True,True,True
+7994,Pentamidine,25991,resolved,small_molecule,True,True,True
+460132,darunavir,25861,resolved,small_molecule,True,True,True
+6963,Midodrine,25773,resolved,small_molecule,True,True,True
+136198,darifenacin,25739,resolved,small_molecule,True,True,True
+7440,Nitrazepam,25724,resolved,small_molecule,True,True,True
+475968,liraglutide,25251,unencodable,biologic,False,True,True
+1251,Azacitidine,25136,resolved,small_molecule,True,True,True
+298869,eplerenone,25024,resolved,small_molecule,True,True,True
+3364,Didanosine,24763,resolved,small_molecule,True,True,True
+306674,vardenafil,24721,resolved,small_molecule,True,True,True
+4501,Flurazepam,24532,resolved,small_molecule,True,True,True
+233698,dronedarone,24460,resolved,small_molecule,True,True,True
+57021,Teicoplanin,24252,unencodable,biologic,False,True,True
+59763,Stavudine,24240,resolved,small_molecule,True,True,True
+1828,Busulfan,23978,resolved,small_molecule,True,True,True
+149,Acebutolol,23964,resolved,small_molecule,True,True,True
+7715,Orphenadrine,23953,resolved,small_molecule,True,True,True
+140108,Caspofungin,23917,resolved,small_molecule,True,True,True
+8328,Pilocarpine,23896,resolved,small_molecule,True,True,True
+6064,Isotretinoin,23866,resolved,small_molecule,True,True,True
+214525,doxorubicin liposome,23816,encodable_unmapped,small_molecule_unmapped,False,True,True
+5657,Ifosfamide,23754,resolved,small_molecule,True,True,True
+22299,Daptomycin,23716,unencodable,biologic,False,True,True
+10811,Trihexyphenidyl,23650,resolved,small_molecule,True,True,True
+7005,Mitoxantrone,23602,resolved,small_molecule,True,True,True
+61148,Somatropin,23335,encodable_unmapped,small_molecule_unmapped,False,True,True
+1589,Biperiden,23246,resolved,small_molecule,True,True,True
+16681,Acarbose,23205,resolved,small_molecule,True,True,True
+10395,Tetracycline,23173,resolved,small_molecule,True,True,True
+214549,"Estrogens, Esterified (USP)",23162,encodable_unmapped,small_molecule_unmapped,False,True,True
+1712,Botulinum Toxin Type A,23110,encodable_unmapped,small_molecule_unmapped,False,True,True
+20063,calcium polycarbophil,23076,encodable_unmapped,small_molecule_unmapped,False,True,True
+135091,mosapride,23031,resolved,small_molecule,True,True,True
+8629,Prazosin,22970,resolved,small_molecule,True,True,True
+8001,Pentazocine,22958,resolved,small_molecule,True,True,True
+21241,clobazam,22929,resolved,small_molecule,True,True,True
+24942,ferrous gluconate,22872,unencodable,combination,False,True,True
+6628,Mannitol,22702,resolved,small_molecule,True,True,True
+6932,Miconazole,22640,resolved,small_molecule,True,True,True
+10237,Sulindac,22628,resolved,small_molecule,True,True,True
+588250,milnacipran,22603,resolved,small_molecule,True,True,True
+343048,Treprostinil,22572,resolved,small_molecule,True,True,True
+10691,Tranexamic Acid,22548,resolved,small_molecule,True,True,True
+8152,Phentermine,22271,resolved,small_molecule,True,True,True
+236594,amphotericin B liposomal,22059,resolved,small_molecule,True,True,True
+11636,drospirenone,22054,resolved,small_molecule,True,True,True
+73689,febuxostat,21757,resolved,small_molecule,True,True,True
+10826,Trimetazidine,21534,resolved,small_molecule,True,True,True
+53654,Nevirapine,21415,resolved,small_molecule,True,True,True
+70167,lenograstim,21149,encodable_unmapped,small_molecule_unmapped,False,True,True
+2186,Cefotaxime,21131,resolved,small_molecule,True,True,True
+10239,Sulpiride,21066,resolved,small_molecule,True,True,True
+7514,Norethindrone,21042,resolved,small_molecule,True,True,True
+8754,Propafenone,20972,resolved,small_molecule,True,True,True
+24909,iron sucrose,20583,encodable_unmapped,small_molecule_unmapped,False,True,True
+3013,Cyproheptadine,20445,resolved,small_molecule,True,True,True
+135775,zolmitriptan,20164,resolved,small_molecule,True,True,True
+8814,Epoprostenol,19997,resolved,small_molecule,True,True,True
+68139,Rocuronium,19984,resolved,small_molecule,True,True,True
+8308,Vitamin K 1,19906,resolved,small_molecule,True,True,True
+679314,paliperidone,19901,resolved,small_molecule,True,True,True
+8076,Perphenazine,19884,resolved,small_molecule,True,True,True
+22892,dichloralphenazone,19829,unencodable,combination,False,True,True
+3444,Dimenhydrinate,19781,unencodable,combination,False,True,True
+69646,tinzaparin,19757,encodable_unmapped,small_molecule_unmapped,False,True,True
+4462,Fluocinonide,19713,resolved,small_molecule,True,True,True
+32613,oxaprozin,19545,resolved,small_molecule,True,True,True
+114970,zafirlukast,19345,resolved,small_molecule,True,True,True
+475342,dasatinib,19268,resolved,small_molecule,True,True,True
+39230,urapidil,19205,resolved,small_molecule,True,True,True
+1310594,polyethylene glycol 4000,19200,encodable_unmapped,small_molecule_unmapped,False,True,True
+28894,lormetazepam,18966,resolved,small_molecule,True,True,True
+44151,clofarabine,18875,resolved,small_molecule,True,True,True
+857974,saxagliptin,18841,resolved,small_molecule,True,True,True
+49247,dofetilide,18817,resolved,small_molecule,True,True,True
+231049,eletriptan,18743,resolved,small_molecule,True,True,True
+276237,emtricitabine,18655,resolved,small_molecule,True,True,True
+11258,Vitamin K,18524,resolved,small_molecule,True,True,True
+54987,Potassium Acetate,18315,resolved,small_molecule,True,True,True
+134547,bendamustine,18273,resolved,small_molecule,True,True,True
+117055,alemtuzumab,18272,unencodable,biologic,False,True,True
+68099,famciclovir,18188,resolved,small_molecule,True,True,True
+236778,Trospium,18116,resolved,small_molecule,True,True,True
+595060,ranibizumab,18107,unencodable,biologic,False,True,True
+25486,Gadopentetate Dimeglumine,18017,unencodable,combination,False,True,True
+4637,Galantamine,17879,resolved,small_molecule,True,True,True
+234416,lanthanum carbonate,17817,resolved,small_molecule,True,True,True
+30257,moxonidine,17600,resolved,small_molecule,True,True,True
+6876,Methyldopa,17512,resolved,small_molecule,True,True,True
+1307404,linaclotide,17426,unencodable,biologic,False,True,True
+105695,epoetin beta,17191,encodable_unmapped,small_molecule_unmapped,False,True,True
+613391,prasugrel,16886,resolved,small_molecule,True,True,True
+4955,Glycopyrrolate,16848,resolved,small_molecule,True,True,True
+2977,Cyclizine,16793,resolved,small_molecule,True,True,True
+117466,Tenofovir,16774,resolved,small_molecule,True,True,True
+448,Ethanol,16773,resolved,small_molecule,True,True,True
+6130,Ketamine,16771,resolved,small_molecule,True,True,True
+52769,Milrinone,16709,resolved,small_molecule,True,True,True
+7814,Oxymorphone,16617,resolved,small_molecule,True,True,True
+6835,Methimazole,16578,resolved,small_molecule,True,True,True
+23088,dihydrocodeine,16541,resolved,small_molecule,True,True,True
+4910,Glycerin,16535,resolved,small_molecule,True,True,True
+7285,Nefopam,16525,resolved,small_molecule,True,True,True
+274964,ciclesonide,16465,resolved,small_molecule,True,True,True
+35255,Cisapride,16402,resolved,small_molecule,True,True,True
+1156,ASPARAGINASE,16368,encodable_unmapped,small_molecule_unmapped,False,True,True
+54993,potassium citrate,16320,resolved,small_molecule,True,True,True
+31914,tiagabine,16145,resolved,small_molecule,True,True,True
+36453,sevoflurane,16139,resolved,small_molecule,True,True,True
+46303,Amisulpride,16000,resolved,small_molecule,True,True,True
+6929,Mianserin,15892,resolved,small_molecule,True,True,True
+8410,alteplase,15807,encodable_unmapped,small_molecule_unmapped,False,True,True
+40138,Iloprost,15806,resolved,small_molecule,True,True,True
+623400,lacosamide,15734,resolved,small_molecule,True,True,True
+3403,Digitoxin,15716,resolved,small_molecule,True,True,True
+328134,gefitinib,15681,resolved,small_molecule,True,True,True
+3251,desmopressin,15548,resolved,small_molecule,True,True,True
+1309210,Oil of garlic,15496,unencodable,combination,False,True,True
+819300,golimumab,15188,unencodable,biologic,False,True,True
+4077,Estazolam,15136,resolved,small_molecule,True,True,True
+71535,Vecuronium,15113,resolved,small_molecule,True,True,True
+6760,Meprobamate,15103,resolved,small_molecule,True,True,True
+307296,etoricoxib,14974,resolved,small_molecule,True,True,True
+1291,Bacitracin,14961,resolved,small_molecule,True,True,True
+38685,trimethobenzamide,14750,resolved,small_molecule,True,True,True
+8611,Povidone-Iodine,14736,encodable_unmapped,small_molecule_unmapped,False,True,True
+714438,pazopanib,14729,resolved,small_molecule,True,True,True
+56795,Sufentanil,14726,resolved,small_molecule,True,True,True
+274786,telithromycin,14717,resolved,small_molecule,True,True,True
+1085787,butylscopolamine,14607,resolved,small_molecule,True,True,True
+805452,romiplostim,14587,encodable_unmapped,small_molecule_unmapped,False,True,True
+1374,Benserazide,14535,resolved,small_molecule,True,True,True
+60212,Atovaquone,14503,resolved,small_molecule,True,True,True
+21877,cyamemazine,14444,resolved,small_molecule,True,True,True
+1236136,Tocopherol,14412,resolved,small_molecule,True,True,True
+9641,Selenium,14387,unencodable,inorganic,False,True,True
+861634,pitavastatin,14231,resolved,small_molecule,True,True,True
+60307,entacapone,14162,resolved,small_molecule,True,True,True
+196102,basiliximab,14107,unencodable,biologic,False,True,True
+33767,pirbuterol,14055,resolved,small_molecule,True,True,True
+6926,Mexiletine,14044,resolved,small_molecule,True,True,True
+8987,Pyrazinamide,13918,resolved,small_molecule,True,True,True
+797195,fesoterodine,13915,resolved,small_molecule,True,True,True
+2578,Clemastine,13712,resolved,small_molecule,True,True,True
+1622,Bleomycin,13687,resolved,small_molecule,True,True,True
+10753,Tretinoin,13619,resolved,small_molecule,True,True,True
+1511,BETAHISTINE,13594,resolved,small_molecule,True,True,True
+2176,Cefaclor,13559,resolved,small_molecule,True,True,True
+1092437,belimumab,13557,unencodable,biologic,False,True,True
+2653,Cocaine,13552,resolved,small_molecule,True,True,True
+2011,carbazochrome,13552,resolved,small_molecule,True,True,True
+42612,Cromolyn,13551,resolved,small_molecule,True,True,True
+55679,rilmenidine,13449,resolved,small_molecule,True,True,True
+8825,Protamine Sulfate (USP),13394,encodable_unmapped,small_molecule_unmapped,False,True,True
+7299,Neomycin,13380,resolved,small_molecule,True,True,True
+19257,Bethanechol,13377,resolved,small_molecule,True,True,True
+263034,panitumumab,13335,unencodable,biologic,False,True,True
+8091,Petrolatum,13314,encodable_unmapped,small_molecule_unmapped,False,True,True
+10154,Succinylcholine,13289,resolved,small_molecule,True,True,True
+10772,Trichlormethiazide,13263,resolved,small_molecule,True,True,True
+42781,Vitamin K 2,13159,resolved,small_molecule,True,True,True
+139896,enfuvirtide,13090,unencodable,biologic,False,True,True
+1369713,pomalidomide,13084,resolved,small_molecule,True,True,True
+282446,posaconazole,13068,resolved,small_molecule,True,True,True
+1056,Aprotinin,13012,unencodable,biologic,False,True,True
+1357536,tofacitinib,12914,resolved,small_molecule,True,True,True
+400008,"Insulin, Glulisine, Human",12792,unencodable,biologic,False,True,True
+5650,Idarubicin,12722,resolved,small_molecule,True,True,True
+7435,Nisoldipine,12688,resolved,small_molecule,True,True,True
+33688,picosulfate sodium,12643,resolved,small_molecule,True,True,True
+1193326,ruxolitinib,12597,resolved,small_molecule,True,True,True
+319864,Cisatracurium,12585,resolved,small_molecule,True,True,True
+8196,Phloroglucinol,12523,resolved,small_molecule,True,True,True
+194881,brinzolamide,12459,resolved,small_molecule,True,True,True
+11002,Urea,12344,resolved,small_molecule,True,True,True
+10390,Tetrabenazine,12328,resolved,small_molecule,True,True,True
+41144,gadodiamide,12323,resolved,small_molecule,True,True,True
+47579,cabergoline,12315,resolved,small_molecule,True,True,True
+1418,Benzoyl Peroxide,12307,resolved,small_molecule,True,True,True
+134527,Nelfinavir,12252,resolved,small_molecule,True,True,True
+1150094,Bifidobacterium lactis,12211,encodable_unmapped,small_molecule_unmapped,False,True,True
+195088,lopinavir,12167,resolved,small_molecule,True,True,True
+52356,magnesium citrate,12001,unencodable,combination,False,True,True
+9000,Pyridostigmine,11972,resolved,small_molecule,True,True,True
+285148,Bifidobacterium bifidum,11951,encodable_unmapped,small_molecule_unmapped,False,True,True
+3489,Diosmin,11938,resolved,small_molecule,True,True,True
+105669,Polysaccharide iron complex,11930,unencodable,combination,False,True,True
+5509,hydroquinone,11927,resolved,small_molecule,True,True,True
+3648,Droperidol,11924,resolved,small_molecule,True,True,True
+35619,rifaximin,11888,resolved,small_molecule,True,True,True
+10510,Thiothixene,11878,resolved,small_molecule,True,True,True
+475969,etravirine,11706,resolved,small_molecule,True,True,True
+625,Ambroxol,11702,resolved,small_molecule,True,True,True
+83395,Saquinavir,11504,resolved,small_molecule,True,True,True
+1091836,Roflumilast,11482,resolved,small_molecule,True,True,True
+20489,cefpodoxime,11476,resolved,small_molecule,True,True,True
+700810,Lisdexamfetamine,11243,resolved,small_molecule,True,True,True
+100278,Lactobacillus casei rhamnosus,11241,encodable_unmapped,small_molecule_unmapped,False,True,True
+325642,ertapenem,11223,resolved,small_molecule,True,True,True
+9639,Selegiline,11218,resolved,small_molecule,True,True,True
+787390,tapentadol,11191,resolved,small_molecule,True,True,True
+2540,Cilastatin,11100,resolved,small_molecule,True,True,True
+1307298,enzalutamide,11068,resolved,small_molecule,True,True,True
+37985,tetrazepam,11021,resolved,small_molecule,True,True,True
+657797,temsirolimus,10884,resolved,small_molecule,True,True,True
+5690,Imipenem,10875,resolved,small_molecule,True,True,True
+22396,deflazacort,10874,resolved,small_molecule,True,True,True
+1364430,apixaban,10869,resolved,small_molecule,True,True,True
+7243,Naltrexone,10844,resolved,small_molecule,True,True,True
+3247,Desipramine,10743,resolved,small_molecule,True,True,True
+36108,Salsalate,10735,resolved,small_molecule,True,True,True
+720825,silodosin,10732,resolved,small_molecule,True,True,True
+3254,Desonide,10720,resolved,small_molecule,True,True,True
+44281,cevimeline,10650,resolved,small_molecule,True,True,True
+57308,Topotecan,10650,resolved,small_molecule,True,True,True
+9793,silver sulfadiazine,10646,resolved,small_molecule,True,True,True
+4496,Fluphenazine,10608,resolved,small_molecule,True,True,True
+1272,Aztreonam,10583,resolved,small_molecule,True,True,True
+36717,sodium selenate,10558,resolved,small_molecule,True,True,True
+27334,hypromellose,10550,encodable_unmapped,small_molecule_unmapped,False,True,True
+11198,Vinblastine,10519,resolved,small_molecule,True,True,True
+10800,Trifluoperazine,10499,resolved,small_molecule,True,True,True
+228833,gadoversetamide,10442,resolved,small_molecule,True,True,True
+1100072,abiraterone,10441,resolved,small_molecule,True,True,True
+10502,Thioridazine,10392,resolved,small_molecule,True,True,True
+52177,loteprednol etabonate,10360,resolved,small_molecule,True,True,True
+8627,Prazepam,10305,resolved,small_molecule,True,True,True
+1086769,vilazodone,10304,resolved,small_molecule,True,True,True
+6873,Methylcellulose,10216,encodable_unmapped,small_molecule_unmapped,False,True,True
+38967,tulobuterol,10213,resolved,small_molecule,True,True,True
+33747,estropipate,10195,resolved,small_molecule,True,True,True
+4502,Flurbiprofen,10092,resolved,small_molecule,True,True,True
+7238,Nalbuphine,10068,resolved,small_molecule,True,True,True
+8718,Procyclidine,10055,resolved,small_molecule,True,True,True
+155046,Pentosan Polysulfate,10052,encodable_unmapped,small_molecule_unmapped,False,True,True
+2685,Colestipol,10040,encodable_unmapped,small_molecule_unmapped,False,True,True
+6972,Mineral Oil,10038,unencodable,combination,False,True,True
+7517,Norfloxacin,10025,resolved,small_molecule,True,True,True
+4177,Etomidate,9998,resolved,small_molecule,True,True,True
+11516,Doxercalciferol,9985,resolved,small_molecule,True,True,True
+9002,Pyridoxal,9963,resolved,small_molecule,True,True,True
+29365,calcipotriene,9947,resolved,small_molecule,True,True,True
+1310520,teriflunomide,9845,resolved,small_molecule,True,True,True
+62356,Folate,9804,resolved,small_molecule,True,True,True
+1841,Butorphanol,9772,resolved,small_molecule,True,True,True
+1525,Bezafibrate,9763,resolved,small_molecule,True,True,True
+4100,Estrogens,9742,resolved,small_molecule,True,True,True
+11359,Lutein,9733,resolved,small_molecule,True,True,True
+7812,Oxymetazoline,9713,resolved,small_molecule,True,True,True
+10825,Trimeprazine,9704,resolved,small_molecule,True,True,True
+235379,Pancrelipase,9681,encodable_unmapped,small_molecule_unmapped,False,True,True
+3966,Ephedrine,9672,resolved,small_molecule,True,True,True
+31994,norgestimate,9634,resolved,small_molecule,True,True,True
+725,Amphetamine,9632,resolved,small_molecule,True,True,True
+711942,eltrombopag,9627,resolved,small_molecule,True,True,True
+73032,remifentanil,9593,resolved,small_molecule,True,True,True
+7315,Neostigmine,9504,resolved,small_molecule,True,True,True
+190353,Daclizumab,9500,unencodable,biologic,False,True,True
+3743,Econazole,9462,resolved,small_molecule,True,True,True
+53694,nimesulide,9433,resolved,small_molecule,True,True,True
+40114,Guanfacine,9411,resolved,small_molecule,True,True,True
+75635,eptifibatide,9352,resolved,small_molecule,True,True,True
+9068,Quinidine,9326,resolved,small_molecule,True,True,True
+34132,pegaspargase,9307,encodable_unmapped,small_molecule_unmapped,False,True,True
+1520,Betaxolol,9288,resolved,small_molecule,True,True,True
+321952,Pimecrolimus,9265,resolved,small_molecule,True,True,True
+6026,Isoflurane,9194,resolved,small_molecule,True,True,True
+6475,Loxapine,9189,resolved,small_molecule,True,True,True
+39954,Zinc Sulfate,9189,resolved,small_molecule,True,True,True
+7023,Molsidomine,9151,resolved,small_molecule,True,True,True
+39684,epinastine,9148,resolved,small_molecule,True,True,True
+18651,azosemide,9061,resolved,small_molecule,True,True,True
+4333,Fenoterol,9056,resolved,small_molecule,True,True,True
+1484911,sofosbuvir,9032,resolved,small_molecule,True,True,True
+6536,Lysine,9028,resolved,small_molecule,True,True,True
+847083,ustekinumab,9027,unencodable,biologic,False,True,True
+3098,Dacarbazine,9000,resolved,small_molecule,True,True,True
+6750,Menthol,8988,resolved,small_molecule,True,True,True
+11295,Water,8924,unencodable,inorganic,False,True,True
+5880,Interferon Alfa-2b,8910,unencodable,combination,False,True,True
+32863,pantethine,8864,resolved,small_molecule,True,True,True
+5514,Hydroxocobalamin,8831,resolved,small_molecule,True,True,True
+1094833,ipilimumab,8822,unencodable,biologic,False,True,True
+70727,Fiber,8794,encodable_unmapped,small_molecule_unmapped,False,True,True
+9794,Silymarin,8787,resolved,small_molecule,True,True,True
+1426454,Immunoglobulin A,8782,unencodable,biologic,False,True,True
+689,Aminophylline,8759,unencodable,combination,False,True,True
+1294580,Gemtuzumab ozogamicin,8749,unencodable,biologic,False,True,True
+91516,Cyanocobalamin Co57,8691,resolved,small_molecule,True,True,True
+33910,Isradipine,8687,resolved,small_molecule,True,True,True
+358262,fosamprenavir,8631,resolved,small_molecule,True,True,True
+33562,Foscarnet,8551,resolved,small_molecule,True,True,True
+304962,arformoterol,8546,resolved,small_molecule,True,True,True
+37935,tetrahydrozoline,8521,resolved,small_molecule,True,True,True
+1760,Bromocriptine,8498,resolved,small_molecule,True,True,True
+23163,dihydroxyaluminum sodium carbonate,8484,resolved,small_molecule,True,True,True
+2177,Cefadroxil,8430,resolved,small_molecule,True,True,True
+194337,Vorinostat,8428,resolved,small_molecule,True,True,True
+134748,rasagiline,8405,resolved,small_molecule,True,True,True
+119771,doripenem,8370,resolved,small_molecule,True,True,True
+113608,Fusidate,8340,resolved,small_molecule,True,True,True
+1753,Bromhexine,8330,resolved,small_molecule,True,True,True
+29410,mebeverine,8329,resolved,small_molecule,True,True,True
+139953,Pramlintide,8318,unencodable,biologic,False,True,True
+261435,Sodium ferric gluconate complex,8314,unencodable,combination,False,True,True
+1311287,Calcitonin,8268,unencodable,biologic,False,True,True
+125933,Cranberry preparation,8263,encodable_unmapped,small_molecule_unmapped,False,True,True
+2105,Carmustine,8261,resolved,small_molecule,True,True,True
+2346,Chlorambucil,8234,resolved,small_molecule,True,True,True
+10493,Thiopental,8229,resolved,small_molecule,True,True,True
+1399,Benzocaine,8220,resolved,small_molecule,True,True,True
+36709,sodium phosphate,8219,resolved,small_molecule,True,True,True
+5956,Iohexol,8195,resolved,small_molecule,True,True,True
+616739,Rotigotine,8133,resolved,small_molecule,True,True,True
+30225,morniflumate,8018,resolved,small_molecule,True,True,True
+164,Acetate,7976,resolved,small_molecule,True,True,True
+2393,Chloroquine,7846,resolved,small_molecule,True,True,True
+7883,Pancuronium,7803,resolved,small_molecule,True,True,True
+19478,bismuth subsalicylate,7787,resolved,small_molecule,True,True,True
+8686,Prilocaine,7731,resolved,small_molecule,True,True,True
+8698,Probenecid,7712,resolved,small_molecule,True,True,True
+5281,Hesperidin,7678,resolved,small_molecule,True,True,True
+338817,agalsidase beta,7647,encodable_unmapped,small_molecule_unmapped,False,True,True
+36514,sibutramine,7578,resolved,small_molecule,True,True,True
+30009,miglitol,7560,resolved,small_molecule,True,True,True
+1309227,"cinnamon oil, leaf",7549,unencodable,combination,False,True,True
+596554,vildagliptin,7498,resolved,small_molecule,True,True,True
+9873,Sodium Fluoride,7340,unencodable,inorganic,False,True,True
+114176,Zuclopenthixol,7300,resolved,small_molecule,True,True,True
+24524,ethyl loflazepate,7272,resolved,small_molecule,True,True,True
+997261,sipuleucel-T,7264,encodable_unmapped,small_molecule_unmapped,False,True,True
+69634,sargramostim,7221,encodable_unmapped,small_molecule_unmapped,False,True,True
+1649480,ivabradine,7197,resolved,small_molecule,True,True,True
+7980,Penicillin G,7181,resolved,small_molecule,True,True,True
+2410,Chlorzoxazone,7155,resolved,small_molecule,True,True,True
+784649,Asenapine,7130,resolved,small_molecule,True,True,True
+2438,Cholesterol,7117,resolved,small_molecule,True,True,True
+324072,dimethicone,7106,encodable_unmapped,small_molecule_unmapped,False,True,True
+1300786,mirabegron,7077,resolved,small_molecule,True,True,True
+1992,Capsaicin,7071,resolved,small_molecule,True,True,True
+35780,ropivacaine,7042,resolved,small_molecule,True,True,True
+358257,tolvaptan,7011,resolved,small_molecule,True,True,True
+30131,moexipril,6979,resolved,small_molecule,True,True,True
+1302966,carfilzomib,6853,resolved,small_molecule,True,True,True
+20498,Celiprolol,6844,resolved,small_molecule,True,True,True
+384455,tigecycline,6844,resolved,small_molecule,True,True,True
+5966,Iopamidol,6836,resolved,small_molecule,True,True,True
+10473,Thiotepa,6786,resolved,small_molecule,True,True,True
+1147220,Vemurafenib,6765,resolved,small_molecule,True,True,True
+27392,tropisetron,6678,resolved,small_molecule,True,True,True
+83929,abciximab,6616,unencodable,biologic,False,True,True
+5228,Heparinoids,6598,unencodable,biologic,False,True,True
+2709,Colistin,6574,resolved,small_molecule,True,True,True
+60245,imidapril,6568,resolved,small_molecule,True,True,True
+2669,Cod Liver Oil,6565,unencodable,combination,False,True,True
+4832,Glucagon,6480,unencodable,biologic,False,True,True
+236344,Saw palmetto extract,6476,unencodable,combination,False,True,True
+25126,fluocinolone,6470,resolved,small_molecule,True,True,True
+55672,Rifabutin,6455,resolved,small_molecule,True,True,True
+296,Adenosine,6453,resolved,small_molecule,True,True,True
+1364347,ponatinib,6390,resolved,small_molecule,True,True,True
+3634,Dothiepin,6383,resolved,small_molecule,True,True,True
+1114326,indacaterol,6381,resolved,small_molecule,True,True,True
+729596,Methoxy polyethylene glycol-epoetin beta,6355,encodable_unmapped,small_molecule_unmapped,False,True,True
+114289,Indinavir,6336,resolved,small_molecule,True,True,True
+1767,Brompheniramine,6259,resolved,small_molecule,True,True,True
+1310171,Gadolinium,6259,unencodable,inorganic,False,True,True
+8536,Polymyxin B,6249,encodable_unmapped,small_molecule_unmapped,False,True,True
+3102,Danazol,6238,resolved,small_molecule,True,True,True
+306266,entecavir,6237,resolved,small_molecule,True,True,True
+1385,Benzbromarone,6234,resolved,small_molecule,True,True,True
+17305,alginic acid,6222,encodable_unmapped,small_molecule_unmapped,False,True,True
+3418,Dihydroergotamine,6218,resolved,small_molecule,True,True,True
+236719,"Sodium Phosphate, Dibasic",6192,resolved,small_molecule,True,True,True
+1242999,axitinib,6185,resolved,small_molecule,True,True,True
+2396,Chlorothiazide,6165,resolved,small_molecule,True,True,True
+4089,Estramustine,6161,resolved,small_molecule,True,True,True
+21090,ciclopirox,6138,resolved,small_molecule,True,True,True
+142131,Magnesium Aspartate,6129,unencodable,combination,False,True,True
+67031,Nadroparin,6070,encodable_unmapped,small_molecule_unmapped,False,True,True
+236809,Ginkgo biloba extract,6065,unencodable,combination,False,True,True
+637366,WHEAT DEXTRIN,6057,encodable_unmapped,small_molecule_unmapped,False,True,True
+1298944,pertuzumab,6046,unencodable,biologic,False,True,True
+257844,Mefenamate,5986,resolved,small_molecule,True,True,True
+2622,clotiazepam,5965,resolved,small_molecule,True,True,True
+14851,Vigabatrin,5926,resolved,small_molecule,True,True,True
+62372,hyaluronate,5915,encodable_unmapped,small_molecule_unmapped,False,True,True
+598,Alprostadil,5887,resolved,small_molecule,True,True,True
+19552,cefprozil,5876,resolved,small_molecule,True,True,True
+18747,balsalazide,5865,resolved,small_molecule,True,True,True
+141366,naratriptan,5834,resolved,small_molecule,True,True,True
+15657,decitabine,5829,resolved,small_molecule,True,True,True
+56466,sodium citrate,5823,resolved,small_molecule,True,True,True
+11423,Zinc Oxide,5799,unencodable,inorganic,False,True,True
+6146,Ketotifen,5790,resolved,small_molecule,True,True,True
+66958,Pristinamycin,5772,unencodable,combination,False,True,True
+618970,Canrenoate,5769,resolved,small_molecule,True,True,True
+25033,Cefixime,5769,resolved,small_molecule,True,True,True
+10834,Trimipramine,5756,resolved,small_molecule,True,True,True
+38252,tianeptine,5699,resolved,small_molecule,True,True,True
+7476,Nitroprusside,5692,encodable_unmapped,small_molecule_unmapped,False,True,True
+16818,Acitretin,5651,resolved,small_molecule,True,True,True
+3105,Dantrolene,5628,resolved,small_molecule,True,True,True
+25483,gadoteridol,5552,resolved,small_molecule,True,True,True
+1148495,crizotinib,5548,resolved,small_molecule,True,True,True
+620216,maraviroc,5487,resolved,small_molecule,True,True,True
+8514,Polyethylene Glycol 400,5406,encodable_unmapped,small_molecule_unmapped,False,True,True
+42955,Levocarnitine,5390,resolved,small_molecule,True,True,True
+68503,ziconotide,5387,unencodable,biologic,False,True,True
+8702,Procarbazine,5376,resolved,small_molecule,True,True,True
+265323,MYCOPHENOLATE,5365,resolved,small_molecule,True,True,True
+1043,Apomorphine,5361,resolved,small_molecule,True,True,True
+9478,Roxithromycin,5277,resolved,small_molecule,True,True,True
+60819,bivalirudin,5273,unencodable,biologic,False,True,True
+283821,Rasburicase,5273,encodable_unmapped,small_molecule_unmapped,False,True,True
+121047,Propionate,5255,resolved,small_molecule,True,True,True
+99,6-Aminocaproic Acid,5234,resolved,small_molecule,True,True,True
+337623,Dornase Alfa,5231,encodable_unmapped,small_molecule_unmapped,False,True,True
+228783,frovatriptan,5220,resolved,small_molecule,True,True,True
+37806,terconazole,5106,resolved,small_molecule,True,True,True
+9525,Salicylic Acid,5015,resolved,small_molecule,True,True,True
+33739,pipamperone,5014,resolved,small_molecule,True,True,True
+3541,Disopyramide,5007,resolved,small_molecule,True,True,True
+1218,Atracurium,4992,resolved,small_molecule,True,True,True
+2062,Carboxymethylcellulose,4874,encodable_unmapped,small_molecule_unmapped,False,True,True
+100213,Bifidobacterium Infantis,4872,encodable_unmapped,small_molecule_unmapped,False,True,True
+42682,Etidronate,4843,resolved,small_molecule,True,True,True
+48937,Dexmedetomidine,4841,resolved,small_molecule,True,True,True
+11204,Vindesine,4813,resolved,small_molecule,True,True,True
+337523,ixabepilone,4778,resolved,small_molecule,True,True,True
+55685,risedronic acid,4767,resolved,small_molecule,True,True,True
+5933,Iodine,4744,unencodable,inorganic,False,True,True
+21311,cloxazolam,4742,resolved,small_molecule,True,True,True
+1442981,Ibrutinib,4661,resolved,small_molecule,True,True,True
+8351,Piracetam,4661,resolved,small_molecule,True,True,True
+3304,Heroin,4655,resolved,small_molecule,True,True,True
+11371,Xipamide,4635,resolved,small_molecule,True,True,True
+535,alpha 1-Antitrypsin,4629,encodable_unmapped,small_molecule_unmapped,False,True,True
+3554,Disulfiram,4614,resolved,small_molecule,True,True,True
+1425,Benzydamine,4571,resolved,small_molecule,True,True,True
+190548,tipranavir,4562,resolved,small_molecule,True,True,True
+7486,Nitrous Oxide,4560,resolved,small_molecule,True,True,True
+89903,Potassium gluconate,4538,resolved,small_molecule,True,True,True
+4126,Amifostine,4498,resolved,small_molecule,True,True,True
+2188,Cefotiam,4497,resolved,small_molecule,True,True,True
+104129,Ispaghula husk,4487,encodable_unmapped,small_molecule_unmapped,False,True,True
+722,Amoxapine,4481,resolved,small_molecule,True,True,True
+55175,propiverine,4477,resolved,small_molecule,True,True,True
+72435,anakinra,4436,encodable_unmapped,small_molecule_unmapped,False,True,True
+9346,Riboflavin,4430,resolved,small_molecule,True,True,True
+1442132,Macitentan,4424,resolved,small_molecule,True,True,True
+19666,Nesiritide,4414,unencodable,biologic,False,True,True
+6832,Methenamine,4393,resolved,small_molecule,True,True,True
+596723,cerivastatin,4382,resolved,small_molecule,True,True,True
+34347,pramoxine,4365,resolved,small_molecule,True,True,True
+1232150,aflibercept,4364,encodable_unmapped,small_molecule_unmapped,False,True,True
+22701,dexpanthenol,4358,resolved,small_molecule,True,True,True
+10819,Trimebutine,4352,resolved,small_molecule,True,True,True
+82819,acamprosate,4335,resolved,small_molecule,True,True,True
+35185,quazepam,4304,resolved,small_molecule,True,True,True
+9945,Sorbitol,4286,resolved,small_molecule,True,True,True
+3100,Dactinomycin,4286,resolved,small_molecule,True,True,True
+27729,iodixanol,4284,unencodable,biologic,False,True,True
+7895,Papaverine,4273,resolved,small_molecule,True,True,True
+7398,Nicergoline,4248,resolved,small_molecule,True,True,True
+72236,fosphenytoin,4240,resolved,small_molecule,True,True,True
+10485,Thioguanine,4235,resolved,small_molecule,True,True,True
+6646,Maprotiline,4229,resolved,small_molecule,True,True,True
+19836,buflomedil,4203,resolved,small_molecule,True,True,True
+1040028,lurasidone,4199,resolved,small_molecule,True,True,True
+15202,argatroban,4173,resolved,small_molecule,True,True,True
+287637,Calcium Aspartate,4159,resolved,small_molecule,True,True,True
+3642,Doxylamine,4141,resolved,small_molecule,True,True,True
+3131,Deferoxamine,4105,resolved,small_molecule,True,True,True
+8047,Pergolide,4054,resolved,small_molecule,True,True,True
+712566,ofatumumab,4053,unencodable,biologic,False,True,True
+262307,Felbinac,4051,resolved,small_molecule,True,True,True
+475230,degarelix,4042,unencodable,biologic,False,True,True
+4508,Flutamide,4036,resolved,small_molecule,True,True,True
+253166,"synthetic conjugated estrogens, A",4035,resolved,small_molecule,True,True,True
+14584,Etonogestrel,4029,resolved,small_molecule,True,True,True
+1304974,icosapent ethyl,4014,resolved,small_molecule,True,True,True
+235535,Carbomer,4004,encodable_unmapped,small_molecule_unmapped,False,True,True
+10597,Tilidine,3964,resolved,small_molecule,True,True,True
+279645,almotriptan,3959,resolved,small_molecule,True,True,True
+8214,Lecithin,3947,resolved,small_molecule,True,True,True
+52358,MAGNESIUM GLUCONATE,3946,unencodable,combination,False,True,True
+2020,Carbimazole,3933,resolved,small_molecule,True,True,True
+9010,Pyrimethamine,3881,resolved,small_molecule,True,True,True
+6816,Methamphetamine,3857,resolved,small_molecule,True,True,True
+1147320,brentuximab vedotin,3855,unencodable,biologic,False,True,True
+18330,arsenic trioxide,3827,unencodable,inorganic,False,True,True
+596724,anagrelide,3827,resolved,small_molecule,True,True,True
+3393,Diflunisal,3823,resolved,small_molecule,True,True,True
+7441,Nitrendipine,3813,resolved,small_molecule,True,True,True
+2348,Chloramphenicol,3812,resolved,small_molecule,True,True,True
+4491,Fluorometholone,3803,resolved,small_molecule,True,True,True
+1546356,dabigatran,3794,resolved,small_molecule,True,True,True
+23043,difluprednate,3781,resolved,small_molecule,True,True,True
+3449,Dimethindene,3771,resolved,small_molecule,True,True,True
+83515,eprosartan,3742,resolved,small_molecule,True,True,True
+6204,Lactobacillus,3741,encodable_unmapped,small_molecule_unmapped,False,True,True
+27340,desflurane,3728,resolved,small_molecule,True,True,True
+262323,ibritumomab tiuxetan,3701,unencodable,biologic,False,True,True
+78484,danaparoid,3671,encodable_unmapped,small_molecule_unmapped,False,True,True
+7880,Pancreatin,3663,resolved,small_molecule,True,True,True
+996051,cabazitaxel,3655,resolved,small_molecule,True,True,True
+6852,Methotrimeprazine,3637,resolved,small_molecule,True,True,True
+1045453,eribulin,3581,resolved,small_molecule,True,True,True
+632,Mitomycin,3568,resolved,small_molecule,True,True,True
+70223,Aldesleukin,3553,encodable_unmapped,small_molecule_unmapped,False,True,True
+38782,Triptorelin,3548,resolved,small_molecule,True,True,True
+3356,Dicloxacillin,3532,resolved,small_molecule,True,True,True
+38574,trichloroacetaldehyde,3517,resolved,small_molecule,True,True,True
+4448,Floxacillin,3509,resolved,small_molecule,True,True,True
+8742,Promazine,3473,resolved,small_molecule,True,True,True
+232540,red yeast rice,3466,encodable_unmapped,small_molecule_unmapped,False,True,True
+29170,magnesium trisilicate,3460,resolved,small_molecule,True,True,True
+8123,Phenelzine,3434,resolved,small_molecule,True,True,True
+23796,ebastine,3413,resolved,small_molecule,True,True,True
+49737,esmolol,3407,resolved,small_molecule,True,True,True
+1599832,C1 esterase inhibitor,3402,encodable_unmapped,small_molecule_unmapped,False,True,True
+8589,Potassium Aspartate,3393,unencodable,combination,False,True,True
+16738,racecadotril,3375,resolved,small_molecule,True,True,True
+1482790,simeprevir,3373,resolved,small_molecule,True,True,True
+6606,Malathion,3355,resolved,small_molecule,True,True,True
+1363268,cabozantinib,3354,resolved,small_molecule,True,True,True
+5879,Interferon Alfa-2a,3344,unencodable,biologic,False,True,True
+59744,interferon alfacon-1,3335,unencodable,biologic,False,True,True
+1371041,ado-trastuzumab emtansine,3334,unencodable,biologic,False,True,True
+47622,calcium lactate,3320,resolved,small_molecule,True,True,True
+3255,Desoximetasone,3303,resolved,small_molecule,True,True,True
+8794,Propylthiouracil,3279,resolved,small_molecule,True,True,True
+2406,Chlorprothixene,3252,resolved,small_molecule,True,True,True
+42627,Deoxycholate,3248,resolved,small_molecule,True,True,True
+4885,Glutamine,3247,resolved,small_molecule,True,True,True
+1011,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",3214,unencodable,vaccine,False,True,True
+22656,Desogestrel,3211,resolved,small_molecule,True,True,True
+59943,imiquimod,3199,resolved,small_molecule,True,True,True
+23247,methylsulfonylmethane,3156,resolved,small_molecule,True,True,True
+52885,monofluorophosphate,3153,encodable_unmapped,small_molecule_unmapped,False,True,True
+4495,Flupenthixol,3153,resolved,small_molecule,True,True,True
+27792,ioversol,3152,resolved,small_molecule,True,True,True
+34322,potassium phosphate,3150,resolved,small_molecule,True,True,True
+1427022,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",3137,unencodable,vaccine,False,True,True
+857953,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",3137,unencodable,vaccine,False,True,True
+1304122,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",3137,unencodable,vaccine,False,True,True
+1303851,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",3137,unencodable,vaccine,False,True,True
+352374,drotrecogin alfa,3132,encodable_unmapped,small_molecule_unmapped,False,True,True
+1373458,canagliflozin,3127,resolved,small_molecule,True,True,True
+272,Activated Charcoal,3099,unencodable,inorganic,False,True,True
+37416,sultopride,3091,resolved,small_molecule,True,True,True
+21102,Cilazapril,3074,resolved,small_molecule,True,True,True
+27781,iopromide,3058,resolved,small_molecule,True,True,True
+21149,ciprofibrate,2984,resolved,small_molecule,True,True,True
+10171,Sulfadiazine,2968,resolved,small_molecule,True,True,True
+228656,Amprenavir,2959,resolved,small_molecule,True,True,True
+29954,metopimazine,2950,resolved,small_molecule,True,True,True
+38085,thiocolchicoside,2936,resolved,small_molecule,True,True,True
+1312397,regorafenib,2931,resolved,small_molecule,True,True,True
+44157,Cladribine,2876,resolved,small_molecule,True,True,True
+863035,bepotastine,2874,resolved,small_molecule,True,True,True
+480,Alfentanil,2819,resolved,small_molecule,True,True,True
+55244,prothipendyl,2798,resolved,small_molecule,True,True,True
+8770,propiomazine,2795,resolved,small_molecule,True,True,True
+473387,ferumoxytol,2793,unencodable,inorganic,False,True,True
+11194,Vidarabine,2782,resolved,small_molecule,True,True,True
+22696,dexbrompheniramine,2766,resolved,small_molecule,True,True,True
+60223,adapalene,2762,resolved,small_molecule,True,True,True
+4457,Flumazenil,2760,resolved,small_molecule,True,True,True
+7236,Nafronyl,2743,resolved,small_molecule,True,True,True
+194279,palivizumab,2737,unencodable,biologic,False,True,True
+83682,cefditoren,2723,resolved,small_molecule,True,True,True
+41397,Lactase,2715,encodable_unmapped,small_molecule_unmapped,False,True,True
+1303098,aclidinium,2705,resolved,small_molecule,True,True,True
+38260,tibolone,2692,resolved,small_molecule,True,True,True
+7676,Opium,2676,encodable_unmapped,small_molecule_unmapped,False,True,True
+352372,dexmethylphenidate,2650,resolved,small_molecule,True,True,True
+27403,ifenprodil,2638,resolved,small_molecule,True,True,True
+8700,Procainamide,2589,resolved,small_molecule,True,True,True
+7233,Nafcillin,2579,resolved,small_molecule,True,True,True
+2184,Cefoperazone,2568,resolved,small_molecule,True,True,True
+376,Corticotropin,2563,unencodable,biologic,False,True,True
+356988,efalizumab,2559,unencodable,biologic,False,True,True
+1889,Calcifediol,2537,resolved,small_molecule,True,True,True
+21842,cuprous oxide,2521,unencodable,inorganic,False,True,True
+274771,nelarabine,2490,resolved,small_molecule,True,True,True
+1098413,Vandetanib,2473,resolved,small_molecule,True,True,True
+203219,Evening primrose oil,2449,unencodable,combination,False,True,True
+16521,adefovir,2427,resolved,small_molecule,True,True,True
+20890,lornoxicam,2384,resolved,small_molecule,True,True,True
+1489913,Droxidopa,2382,resolved,small_molecule,True,True,True
+629565,alglucosidase alfa,2376,encodable_unmapped,small_molecule_unmapped,False,True,True
+1368001,alogliptin,2374,resolved,small_molecule,True,True,True
+1424884,vilanterol,2374,resolved,small_molecule,True,True,True
+854974,pneumococcal capsular polysaccharide type 9V vaccine,2371,unencodable,vaccine,False,True,True
+8332,Pindolol,2358,resolved,small_molecule,True,True,True
+7674,Opipramol,2351,resolved,small_molecule,True,True,True
+7773,Oxacillin,2350,resolved,small_molecule,True,True,True
+40003,zotepine,2343,resolved,small_molecule,True,True,True
+76895,Reteplase,2267,encodable_unmapped,small_molecule_unmapped,False,True,True
+40575,zileuton,2264,resolved,small_molecule,True,True,True
+640062,regadenoson,2249,resolved,small_molecule,True,True,True
+2837,Copper,2246,unencodable,inorganic,False,True,True
+29275,manidipine,2231,resolved,small_molecule,True,True,True
+1488564,dapagliflozin,2223,resolved,small_molecule,True,True,True
+1311190,Gold,2219,unencodable,inorganic,False,True,True
+5882,Interferon gamma-1b,2212,unencodable,biologic,False,True,True
+8175,Phenylpropanolamine,2205,resolved,small_molecule,True,True,True
+3014,Cyproterone,2204,resolved,small_molecule,True,True,True
+3551,distigmine,2189,resolved,small_molecule,True,True,True
+2449,Choline,2187,resolved,small_molecule,True,True,True
+877015,levoleucovorin,2184,resolved,small_molecule,True,True,True
+7906,Paraffin,2184,encodable_unmapped,small_molecule_unmapped,False,True,True
+2106,Carnitine,2170,resolved,small_molecule,True,True,True
+1364479,lomitapide,2155,resolved,small_molecule,True,True,True
+59308,CHROMIUM PICOLINATE,2141,unencodable,combination,False,True,True
+4025,Ergotamine,2138,resolved,small_molecule,True,True,True
+10588,Tiapride,2136,resolved,small_molecule,True,True,True
+33055,pentaerythritol,2130,resolved,small_molecule,True,True,True
+29787,methyl salicylate,2108,resolved,small_molecule,True,True,True
+8353,Piribedil,2107,resolved,small_molecule,True,True,True
+349908,"CALCIUM CARBONATE, PRECIPITATED",2085,resolved,small_molecule,True,True,True
+4256,Factor VIIa,2079,unencodable,biologic,False,True,True
+1359091,"TOCOPHERYL NICOTINATE, D-.ALPHA.",2061,resolved,small_molecule,True,True,True
+2189,Cefoxitin,2050,resolved,small_molecule,True,True,True
+880350,krill oil,2045,unencodable,combination,False,True,True
+33764,Pirarubicin,2028,resolved,small_molecule,True,True,True
+4440,Flavoxate,2024,resolved,small_molecule,True,True,True
+28395,lactitol,2004,resolved,small_molecule,True,True,True
+42736,Dexrazoxane,2002,resolved,small_molecule,True,True,True
+83171,Cidofovir,1997,resolved,small_molecule,True,True,True
+10109,Streptomycin,1995,resolved,small_molecule,True,True,True
+7405,Niacinamide,1995,resolved,small_molecule,True,True,True
+2496,Chromium,1981,unencodable,inorganic,False,True,True
+2129,Castor Oil,1967,unencodable,combination,False,True,True
+1546277,bicarbonate ion,1953,resolved,small_molecule,True,True,True
+618278,Azelate,1932,resolved,small_molecule,True,True,True
+85248,alosetron,1921,resolved,small_molecule,True,True,True
+299635,alefacept,1914,encodable_unmapped,small_molecule_unmapped,False,True,True
+91601,Lymphocyte immune globulin,1898,unencodable,vaccine,False,True,True
+9991,Spiramycin,1898,resolved,small_molecule,True,True,True
+4094,Estriol,1889,resolved,small_molecule,True,True,True
+8570,Polyvinyl Alcohol,1888,encodable_unmapped,small_molecule_unmapped,False,True,True
+7975,Penicillamine,1877,resolved,small_molecule,True,True,True
+411,Air,1867,encodable_unmapped,small_molecule_unmapped,False,True,True
+1439816,riociguat,1863,resolved,small_molecule,True,True,True
+1952,Camphor,1862,resolved,small_molecule,True,True,True
+733003,Plerixafor,1826,resolved,small_molecule,True,True,True
+8766,periciazine,1826,resolved,small_molecule,True,True,True
+68092,lanreotide,1825,resolved,small_molecule,True,True,True
+1373037,turmeric oil,1825,unencodable,combination,False,True,True
+203223,digoxin antibodies Fab fragments,1807,encodable_unmapped,small_molecule_unmapped,False,True,True
+31447,nabilone,1797,resolved,small_molecule,True,True,True
+6759,Mepivacaine,1781,resolved,small_molecule,True,True,True
+3363,Zalcitabine,1778,resolved,small_molecule,True,True,True
+84959,imiglucerase,1766,encodable_unmapped,small_molecule_unmapped,False,True,True
+28382,lacidipine,1748,resolved,small_molecule,True,True,True
+10734,Tranylcypromine,1748,resolved,small_molecule,True,True,True
+6964,Mifepristone,1742,resolved,small_molecule,True,True,True
+8011,Pentostatin,1742,resolved,small_molecule,True,True,True
+69722,Zanamivir,1740,resolved,small_molecule,True,True,True
+602811,Lactobacillus rhamnosus GG,1734,encodable_unmapped,small_molecule_unmapped,False,True,True
+78904,Chlormadinone,1727,resolved,small_molecule,True,True,True
+235496,"Sodium Phosphate, Monobasic",1716,resolved,small_molecule,True,True,True
+33724,pinaverium,1711,resolved,small_molecule,True,True,True
+1982,Canrenone,1705,resolved,small_molecule,True,True,True
+24812,felbamate,1702,resolved,small_molecule,True,True,True
+1492727,apremilast,1699,resolved,small_molecule,True,True,True
+10869,Tropicamide,1690,resolved,small_molecule,True,True,True
+1110783,pimobendan,1687,resolved,small_molecule,True,True,True
+60842,reboxetine,1686,resolved,small_molecule,True,True,True
+974779,obinutuzumab,1686,unencodable,biologic,False,True,True
+10528,Thrombin,1680,encodable_unmapped,small_molecule_unmapped,False,True,True
+25193,flupirtine,1652,resolved,small_molecule,True,True,True
+18880,benfluorex,1643,resolved,small_molecule,True,True,True
+7426,Nimodipine,1642,resolved,small_molecule,True,True,True
+19737,bromfenac,1641,resolved,small_molecule,True,True,True
+6466,Lomustine,1633,resolved,small_molecule,True,True,True
+17311,alizapride,1623,resolved,small_molecule,True,True,True
+29899,methylnaltrexone,1616,resolved,small_molecule,True,True,True
+196319,Palifermin,1575,encodable_unmapped,small_molecule_unmapped,False,True,True
+16689,aceclofenac,1559,resolved,small_molecule,True,True,True
+41208,halobetasol,1544,resolved,small_molecule,True,True,True
+6465,Lofepramine,1541,resolved,small_molecule,True,True,True
+298665,nepafenac,1539,resolved,small_molecule,True,True,True
+314683,"Insulin, Zinc, Human",1522,unencodable,biologic,False,True,True
+1430438,Afatinib,1518,resolved,small_molecule,True,True,True
+341018,anidulafungin,1514,resolved,small_molecule,True,True,True
+34296,potassium bicarbonate,1496,resolved,small_molecule,True,True,True
+278739,pegvisomant,1478,encodable_unmapped,small_molecule_unmapped,False,True,True
+658708,ecallantide,1451,unencodable,biologic,False,True,True
+34530,Procaterol,1442,resolved,small_molecule,True,True,True
+73137,tirofiban,1441,resolved,small_molecule,True,True,True
+1813,Levobunolol,1418,resolved,small_molecule,True,True,True
+283753,Perflutren,1410,resolved,small_molecule,True,True,True
+3274,Dextran 70,1409,encodable_unmapped,small_molecule_unmapped,False,True,True
+968804,Cytarabine liposome,1409,resolved,small_molecule,True,True,True
+853491,canakinumab,1402,unencodable,biologic,False,True,True
+3155,Nordazepam,1387,resolved,small_molecule,True,True,True
+4257,Factor VIII,1385,unencodable,biologic,False,True,True
+53692,nilvadipine,1374,resolved,small_molecule,True,True,True
+1112973,belatacept,1363,encodable_unmapped,small_molecule_unmapped,False,True,True
+1311261,Maltose,1361,resolved,small_molecule,True,True,True
+8331,Pimozide,1357,resolved,small_molecule,True,True,True
+3143,prasterone,1350,resolved,small_molecule,True,True,True
+10223,Sulfur,1343,unencodable,inorganic,False,True,True
+138099,gemifloxacin,1339,resolved,small_molecule,True,True,True
+3392,Diflucortolone,1330,resolved,small_molecule,True,True,True
+18752,bamifylline,1326,resolved,small_molecule,True,True,True
+9949,Soybean Oil,1302,unencodable,combination,False,True,True
+4135,Ethosuximide,1301,resolved,small_molecule,True,True,True
+29495,menatetrenone,1298,resolved,small_molecule,True,True,True
+4550,Fosfomycin,1291,resolved,small_molecule,True,True,True
+69036,rufinamide,1290,resolved,small_molecule,True,True,True
+1372540,Cytosine,1284,resolved,small_molecule,True,True,True
+7821,Oxytetracycline,1282,resolved,small_molecule,True,True,True
+21766,crotamiton,1276,resolved,small_molecule,True,True,True
+1009,Antithrombin III,1248,encodable_unmapped,small_molecule_unmapped,False,True,True
+10635,Tolbutamide,1241,resolved,small_molecule,True,True,True
+1091,Arginine,1240,resolved,small_molecule,True,True,True
+36345,selenium sulfide,1231,unencodable,inorganic,False,True,True
+5254,Heptaminol,1228,resolved,small_molecule,True,True,True
+618060,Thioctate,1224,resolved,small_molecule,True,True,True
+20823,chlorocresol,1222,resolved,small_molecule,True,True,True
+29528,mequitazine,1213,resolved,small_molecule,True,True,True
+8352,Pirenzepine,1204,resolved,small_molecule,True,True,True
+83947,tazarotene,1197,resolved,small_molecule,True,True,True
+2116,Carteolol,1182,resolved,small_molecule,True,True,True
+2549,Cinnarizine,1173,resolved,small_molecule,True,True,True
+4451,Flucytosine,1173,resolved,small_molecule,True,True,True
+72610,troglitazone,1152,resolved,small_molecule,True,True,True
+3007,Cycloserine,1145,resolved,small_molecule,True,True,True
+4127,Ethionamide,1138,resolved,small_molecule,True,True,True
+41967,salmon oil,1132,unencodable,combination,False,True,True
+430,Albendazole,1119,resolved,small_molecule,True,True,True
+4986,Chorionic Gonadotropin,1114,resolved,small_molecule,True,True,True
+1248798,peginesatide,1108,encodable_unmapped,small_molecule_unmapped,False,True,True
+1311089,defibrotide,1107,encodable_unmapped,small_molecule_unmapped,False,True,True
+38893,troxerutin,1106,resolved,small_molecule,True,True,True
+9511,Saccharomyces cerevisiae,1088,encodable_unmapped,small_molecule_unmapped,False,True,True
+237162,Dexketoprofen,1076,resolved,small_molecule,True,True,True
+1370983,chondroitin sulfate (chicken),1065,encodable_unmapped,small_molecule_unmapped,False,True,True
+237116,Grape Seed Extract,1065,unencodable,combination,False,True,True
+857917,"Influenza Virus Vaccine, Inactivated A-Brisbane-59-2007, IVR-148 (H1N1) strain",1065,unencodable,vaccine,False,True,True
+38409,Toremifene,1065,resolved,small_molecule,True,True,True
+259280,Tenecteplase,1060,encodable_unmapped,small_molecule_unmapped,False,True,True
+10391,Tetracaine,1059,resolved,small_molecule,True,True,True
+30121,Moclobemide,1056,resolved,small_molecule,True,True,True
+35465,Rho(D) Immune Globulin,1052,unencodable,vaccine,False,True,True
+28818,lithium sulfate,1033,resolved,small_molecule,True,True,True
+1112990,ezogabine,1032,resolved,small_molecule,True,True,True
+1242987,vismodegib,1023,resolved,small_molecule,True,True,True
+1424911,dabrafenib,1014,resolved,small_molecule,True,True,True
+739,Amsacrine,996,resolved,small_molecule,True,True,True
+1433868,dolutegravir,986,resolved,small_molecule,True,True,True
+1436,Bepridil,983,resolved,small_molecule,True,True,True
+5531,Hetastarch,981,encodable_unmapped,small_molecule_unmapped,False,True,True
+38508,treosulfan,971,resolved,small_molecule,True,True,True
+1307619,bosutinib,968,resolved,small_molecule,True,True,True
+114200,Citrate,959,resolved,small_molecule,True,True,True
+2625,Cloxacillin,959,resolved,small_molecule,True,True,True
+10639,Tolperisone,955,resolved,small_molecule,True,True,True
+1011650,Pegloticase,949,encodable_unmapped,small_molecule_unmapped,False,True,True
+90613,85 Strontium,939,unencodable,inorganic,False,True,True
+3001,Cyclopentolate,935,resolved,small_molecule,True,True,True
+19768,bromopride,934,resolved,small_molecule,True,True,True
+57257,tixocortol,932,resolved,small_molecule,True,True,True
+228080,pirenoxine,931,resolved,small_molecule,True,True,True
+72937,tolcapone,922,resolved,small_molecule,True,True,True
+26397,arbekacin,908,resolved,small_molecule,True,True,True
+2592,Clofazimine,905,resolved,small_molecule,True,True,True
+1425099,trametinib,897,resolved,small_molecule,True,True,True
+7779,Oxandrolone,893,resolved,small_molecule,True,True,True
+6069,Ivermectin,892,encodable_unmapped,small_molecule_unmapped,False,True,True
+2620,clothiapine,888,resolved,small_molecule,True,True,True
+62349,Ethacrynate,881,resolved,small_molecule,True,True,True
+21099,cifenline,878,resolved,small_molecule,True,True,True
+631657,"insulin human, rDNA origin",878,unencodable,biologic,False,True,True
+3409,Dihydralazine,873,resolved,small_molecule,True,True,True
+569,Eflornithine,867,resolved,small_molecule,True,True,True
+3319,Diatrizoate,861,resolved,small_molecule,True,True,True
+59839,penciclovir,859,resolved,small_molecule,True,True,True
+3154,Demeclocycline,854,resolved,small_molecule,True,True,True
+76469,"BCG, Live, Connaught Strain",849,encodable_unmapped,small_molecule_unmapped,False,True,True
+1356135,Ginko biloba leaf oil,848,unencodable,combination,False,True,True
+23370,diphenidol,848,resolved,small_molecule,True,True,True
+1300701,lorcaserin,838,resolved,small_molecule,True,True,True
+35623,Riluzole,834,resolved,small_molecule,True,True,True
+2382,Proguanil,832,resolved,small_molecule,True,True,True
+8004,Pentobarbital,831,resolved,small_molecule,True,True,True
+8042,Perazine,821,resolved,small_molecule,True,True,True
+797752,Hepatitis B Surface Antigen Vaccine,819,unencodable,vaccine,False,True,True
+73178,iloperidone,817,resolved,small_molecule,True,True,True
+1111103,fidaxomicin,817,resolved,small_molecule,True,True,True
+33770,piretanide,812,resolved,small_molecule,True,True,True
+155122,Phenolphthalein,804,resolved,small_molecule,True,True,True
+83816,Delavirdine,801,resolved,small_molecule,True,True,True
+8263,Phosphorus,801,unencodable,inorganic,False,True,True
+39841,xylometazoline,790,resolved,small_molecule,True,True,True
+42405,Muromonab-CD3,788,encodable_unmapped,small_molecule_unmapped,False,True,True
+7442,Nitric Oxide,788,unencodable,inorganic,False,True,True
+2596,Clomiphene,787,resolved,small_molecule,True,True,True
+1731071,fosaprepitant,787,resolved,small_molecule,True,True,True
+1054,Aprindine,779,resolved,small_molecule,True,True,True
+4582,Tegafur,777,resolved,small_molecule,True,True,True
+18516,attapulgite,775,encodable_unmapped,small_molecule_unmapped,False,True,True
+233272,bexarotene,774,resolved,small_molecule,True,True,True
+7004,Mitotane,770,resolved,small_molecule,True,True,True
+2635,Coal Tar,766,encodable_unmapped,small_molecule_unmapped,False,True,True
+6878,Methylene blue,765,resolved,small_molecule,True,True,True
+140480,icodextrin,758,encodable_unmapped,small_molecule_unmapped,False,True,True
+89781,"belladonna extract, USP",753,unencodable,combination,False,True,True
+7833,aminosalicylic acid,747,resolved,small_molecule,True,True,True
+4890,Glutathione,747,resolved,small_molecule,True,True,True
+8373,Pizotyline,745,resolved,small_molecule,True,True,True
+47461,butenafine,744,resolved,small_molecule,True,True,True
+118886,Verteporfin,740,encodable_unmapped,small_molecule_unmapped,False,True,True
+6694,Mefloquine,738,resolved,small_molecule,True,True,True
+27130,cefpirome,726,resolved,small_molecule,True,True,True
+24272,eprazinone,725,resolved,small_molecule,True,True,True
+1148138,icatibant,719,resolved,small_molecule,True,True,True
+392509,Laronidase,714,encodable_unmapped,small_molecule_unmapped,False,True,True
+6054,Isoproterenol,713,resolved,small_molecule,True,True,True
+318,Adenosine Triphosphate,709,resolved,small_molecule,True,True,True
+236782,Saccharomyces boulardii,707,encodable_unmapped,small_molecule_unmapped,False,True,True
+386938,Follitropin Alfa,707,encodable_unmapped,small_molecule_unmapped,False,True,True
+8597,Potassium Iodide,703,unencodable,inorganic,False,True,True
+9518,salicylamide,699,resolved,small_molecule,True,True,True
+114817,roxatidine,698,resolved,small_molecule,True,True,True
+33290,phenol,698,resolved,small_molecule,True,True,True
+8132,Pheniramine,696,resolved,small_molecule,True,True,True
+34905,proparacaine,695,resolved,small_molecule,True,True,True
+52105,lithium citrate,692,resolved,small_molecule,True,True,True
+6111,Karaya Gum,691,encodable_unmapped,small_molecule_unmapped,False,True,True
+21183,Citric Acid,683,resolved,small_molecule,True,True,True
+16695,acemetacin,678,resolved,small_molecule,True,True,True
+10553,Thymol,676,resolved,small_molecule,True,True,True
+1544460,idelalisib,673,resolved,small_molecule,True,True,True
+10995,Uracil,663,resolved,small_molecule,True,True,True
+106212,Calamine,659,unencodable,inorganic,False,True,True
+21116,Eucalyptol,654,resolved,small_molecule,True,True,True
+4459,Flunarizine,648,resolved,small_molecule,True,True,True
+11149,Vasopressin (USP),647,encodable_unmapped,small_molecule_unmapped,False,True,True
+6099,Kanamycin,645,resolved,small_molecule,True,True,True
+9853,Sodium,645,unencodable,inorganic,False,True,True
+108074,Clobetasone,644,resolved,small_molecule,True,True,True
+1363352,hydroxyethyl starch 130-0.4,634,encodable_unmapped,small_molecule_unmapped,False,True,True
+6674,Mechlorethamine,633,resolved,small_molecule,True,True,True
+29151,magaldrate,631,resolved,small_molecule,True,True,True
+10471,Thiethylperazine,624,resolved,small_molecule,True,True,True
+10362,Teniposide,621,resolved,small_molecule,True,True,True
+279950,parecoxib,621,resolved,small_molecule,True,True,True
+52364,Magnesium Salicylate,619,unencodable,combination,False,True,True
+33431,pholcodine,619,resolved,small_molecule,True,True,True
+19143,Beta Carotene,617,resolved,small_molecule,True,True,True
+37534,Tadenan,616,resolved,small_molecule,True,True,True
+5992,Iron-Dextran Complex,614,unencodable,combination,False,True,True
+108088,Alclometasone,614,resolved,small_molecule,True,True,True
+1356552,perampanel,610,resolved,small_molecule,True,True,True
+1243041,ivacaftor,608,resolved,small_molecule,True,True,True
+1919,calcium phosphate,599,resolved,small_molecule,True,True,True
+24506,vinpocetine,599,resolved,small_molecule,True,True,True
+1227,Auranofin,596,unencodable,combination,False,True,True
+1455099,vortioxetine,591,resolved,small_molecule,True,True,True
+10464,Thiamylal,589,resolved,small_molecule,True,True,True
+618597,Eicosapentaenoate,589,resolved,small_molecule,True,True,True
+644101,idursulfase,587,encodable_unmapped,small_molecule_unmapped,False,True,True
+28627,levocabastine,581,resolved,small_molecule,True,True,True
+11055,Urokinase,579,encodable_unmapped,small_molecule_unmapped,False,True,True
+1311214,Serotonin,575,resolved,small_molecule,True,True,True
+54236,oxatomide,573,resolved,small_molecule,True,True,True
+1547545,pembrolizumab,572,unencodable,biologic,False,True,True
+37255,Succinic Acid,552,resolved,small_molecule,True,True,True
+37790,tenoxicam,552,resolved,small_molecule,True,True,True
+237057,lepirudin,551,unencodable,biologic,False,True,True
+1441660,oxalate,548,resolved,small_molecule,True,True,True
+3350,Clodronic Acid,542,resolved,small_molecule,True,True,True
+578033,galsulfase,540,encodable_unmapped,small_molecule_unmapped,False,True,True
+6805,Metaraminol,540,resolved,small_molecule,True,True,True
+70598,fumarate,539,resolved,small_molecule,True,True,True
+8761,Propantheline,538,resolved,small_molecule,True,True,True
+214470,denileukin diftitox,534,encodable_unmapped,small_molecule_unmapped,False,True,True
+29008,lycopene,528,resolved,small_molecule,True,True,True
+1091643,azilsartan,526,resolved,small_molecule,True,True,True
+29523,meprednisone,523,resolved,small_molecule,True,True,True
+1314344,Coenzyme A,523,resolved,small_molecule,True,True,True
+253174,"Hepatitis A Vaccine, Inactivated",521,unencodable,vaccine,False,True,True
+1044977,Panthenol,520,resolved,small_molecule,True,True,True
+1244607,tafluprost,520,resolved,small_molecule,True,True,True
+10106,Streptokinase,515,encodable_unmapped,small_molecule_unmapped,False,True,True
+2890,Cosyntropin,505,unencodable,biologic,False,True,True
+4335,fenspiride,505,resolved,small_molecule,True,True,True
+58939,COLLAGENASE,501,resolved,small_molecule,True,True,True
+10169,Sulfacetamide,488,resolved,small_molecule,True,True,True
+152610,certoparin,487,encodable_unmapped,small_molecule_unmapped,False,True,True
+1102270,Rilpivirine,477,resolved,small_molecule,True,True,True
+39990,zofenopril,475,resolved,small_molecule,True,True,True
+1482913,Technetium Tc 99m Sestamibi,471,unencodable,combination,False,True,True
+1044584,tesamorelin,469,unencodable,biologic,False,True,True
+498509,pegaptanib,469,encodable_unmapped,small_molecule_unmapped,False,True,True
+1606218,daclatasvir,463,resolved,small_molecule,True,True,True
+33094,Peppermint oil,460,unencodable,combination,False,True,True
+17627,alverine,458,resolved,small_molecule,True,True,True
+31930,nomegestrol,457,resolved,small_molecule,True,True,True
+308814,Brown mixture,455,encodable_unmapped,small_molecule_unmapped,False,True,True
+1433693,ferric carboxymaltose,453,encodable_unmapped,small_molecule_unmapped,False,True,True
+31805,nilutamide,451,resolved,small_molecule,True,True,True
+24441,etifoxine,450,resolved,small_molecule,True,True,True
+34693,Propylene glycol,448,resolved,small_molecule,True,True,True
+33199,Permethrin,445,resolved,small_molecule,True,True,True
+1546438,glycopyrronium,443,resolved,small_molecule,True,True,True
+1292422,Varicella-Zoster Virus Vaccine Live (Oka-Merck) strain,443,unencodable,vaccine,False,True,True
+259453,Levobupivacaine,439,resolved,small_molecule,True,True,True
+19777,bromperidol,438,resolved,small_molecule,True,True,True
+1311370,Sodium succinate,435,resolved,small_molecule,True,True,True
+91311,Diflorasone,435,resolved,small_molecule,True,True,True
+618442,Tiaprofenate,431,resolved,small_molecule,True,True,True
+1001,Antipyrine,420,resolved,small_molecule,True,True,True
+139994,Oprelvekin,420,encodable_unmapped,small_molecule_unmapped,False,True,True
+31563,Nedocromil,419,resolved,small_molecule,True,True,True
+25357,follitropin beta,419,encodable_unmapped,small_molecule_unmapped,False,True,True
+2372,Chlormethiazole,415,resolved,small_molecule,True,True,True
+7518,Norgestrel,415,resolved,small_molecule,True,True,True
+2404,Chlorpropamide,409,resolved,small_molecule,True,True,True
+743,Amylases,393,encodable_unmapped,small_molecule_unmapped,False,True,True
+7244,Nandrolone,383,resolved,small_molecule,True,True,True
+474128,telbivudine,382,resolved,small_molecule,True,True,True
+25138,Fluorescein,382,resolved,small_molecule,True,True,True
+38876,tropatepine,381,resolved,small_molecule,True,True,True
+20220,carbinoxamine,378,resolved,small_molecule,True,True,True
+8701,Procaine,375,resolved,small_molecule,True,True,True
+1364105,pasireotide,370,resolved,small_molecule,True,True,True
+6672,Mebendazole,370,resolved,small_molecule,True,True,True
+37415,sultamicillin,370,resolved,small_molecule,True,True,True
+662019,Pralatrexate,367,resolved,small_molecule,True,True,True
+34318,potassium perchlorate,354,resolved,small_molecule,True,True,True
+36122,phenyl salicylate,350,resolved,small_molecule,True,True,True
+1426865,lysozyme,348,unencodable,biologic,False,True,True
+38866,trolamine salicylate,342,unencodable,combination,False,True,True
+168,Acetic Acid,341,resolved,small_molecule,True,True,True
+4024,"ergoloid mesylates, USP",341,encodable_unmapped,small_molecule_unmapped,False,True,True
+3327,Diazoxide,337,resolved,small_molecule,True,True,True
+59639,Atosiban,336,resolved,small_molecule,True,True,True
+6765,tiopronin,336,resolved,small_molecule,True,True,True
+877510,romidepsin,331,resolved,small_molecule,True,True,True
+1597876,nivolumab,328,unencodable,biologic,False,True,True
+1000492,resveratrol,328,resolved,small_molecule,True,True,True
+1306284,cobicistat,327,resolved,small_molecule,True,True,True
+636827,guaiacolsulfonate,325,resolved,small_molecule,True,True,True
+259351,ALPHA-D-GALACTOSIDASE ENZYME,324,unencodable,biologic,False,True,True
+38610,triclofos,323,resolved,small_molecule,True,True,True
+1487514,umeclidinium,322,resolved,small_molecule,True,True,True
+8948,Purified Protein Derivative of Tuberculin,318,unencodable,biologic,False,True,True
+6883,Methylergonovine,317,resolved,small_molecule,True,True,True
+284637,HYLAN G-F 20,314,encodable_unmapped,small_molecule_unmapped,False,True,True
+6513,Lymecycline,313,resolved,small_molecule,True,True,True
+6211,Lactose,312,resolved,small_molecule,True,True,True
+1331,Barium Sulfate,310,resolved,small_molecule,True,True,True
+1592254,pirfenidone,307,resolved,small_molecule,True,True,True
+1242806,ingenol mebutate,305,resolved,small_molecule,True,True,True
+11645,deferiprone,305,resolved,small_molecule,True,True,True
+239,Aclarubicin,302,resolved,small_molecule,True,True,True
+10337,Taurine,300,resolved,small_molecule,True,True,True
+6398,Lincomycin,299,resolved,small_molecule,True,True,True
+1364468,teduglutide,298,unencodable,biologic,False,True,True
+47686,carbamide peroxide,296,resolved,small_molecule,True,True,True
+32385,olsalazine,295,resolved,small_molecule,True,True,True
+1309388,Oil of ginger,295,unencodable,combination,False,True,True
+8886,Protriptyline,292,resolved,small_molecule,True,True,True
+4112,Ethamsylate,291,resolved,small_molecule,True,True,True
+3706,Dydrogesterone,290,resolved,small_molecule,True,True,True
+58300,Zinc Gluconate,288,unencodable,combination,False,True,True
+1370971,Ospemifene,285,resolved,small_molecule,True,True,True
+819911,besifloxacin,284,resolved,small_molecule,True,True,True
+1428835,ferric hydroxide,284,unencodable,inorganic,False,True,True
+8699,Probucol,282,resolved,small_molecule,True,True,True
+618365,"synthetic conjugated estrogens, B",281,encodable_unmapped,small_molecule_unmapped,False,True,True
+29155,magnesium carbonate,276,resolved,small_molecule,True,True,True
+21232,clidinium,273,resolved,small_molecule,True,True,True
+8687,Primaquine,271,resolved,small_molecule,True,True,True
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,271,unencodable,combination,False,True,True
+78903,Capreomycin,267,unencodable,combination,False,True,True
+1603350,panobinostat,267,resolved,small_molecule,True,True,True
+8050,Perhexiline,266,resolved,small_molecule,True,True,True
+4385,Fibrinogen,265,encodable_unmapped,small_molecule_unmapped,False,True,True
+2955,Curcumin,259,resolved,small_molecule,True,True,True
+4182,Etretinate,256,resolved,small_molecule,True,True,True
+25734,Gestodene,255,resolved,small_molecule,True,True,True
+7966,Pemoline,246,resolved,small_molecule,True,True,True
+423,Ajmaline,246,resolved,small_molecule,True,True,True
+5095,Halothane,244,resolved,small_molecule,True,True,True
+32526,orgotein,244,unencodable,inorganic,False,True,True
+9392,Ritodrine,243,resolved,small_molecule,True,True,True
+8871,Prothionamide,239,resolved,small_molecule,True,True,True
+10803,Trifluridine,237,resolved,small_molecule,True,True,True
+25793,gliquidone,234,resolved,small_molecule,True,True,True
+57047,terizidone,232,resolved,small_molecule,True,True,True
+70599,gluconate,231,resolved,small_molecule,True,True,True
+3022,Cysteamine,217,resolved,small_molecule,True,True,True
+798268,"L1 protein, Human papillomavirus type 6 Vaccine",216,unencodable,vaccine,False,True,True
+402316,Miglustat,214,resolved,small_molecule,True,True,True
+1314364,ethylene glycol,213,resolved,small_molecule,True,True,True
+89785,Methscopolamine,210,resolved,small_molecule,True,True,True
+2373,Chlormezanone,206,resolved,small_molecule,True,True,True
+1512,Betaine,205,resolved,small_molecule,True,True,True
+35825,ganirelix,202,unencodable,biologic,False,True,True
+38365,tofisopam,201,resolved,small_molecule,True,True,True
+10240,sulthiame,198,resolved,small_molecule,True,True,True
+31819,nitazoxanide,195,resolved,small_molecule,True,True,True
+1150096,Bifidobacterium longum,191,encodable_unmapped,small_molecule_unmapped,False,True,True
+4952,thyrotropin alfa,190,encodable_unmapped,small_molecule_unmapped,False,True,True
+22178,cytomegalovirus immune globulin,190,unencodable,vaccine,False,True,True
+196239,raltitrexed,184,resolved,small_molecule,True,True,True
+7891,Pantothenic Acid,184,resolved,small_molecule,True,True,True
+17665,amezinium,183,resolved,small_molecule,True,True,True
+107051,Horse antihuman thymocyte gamma globulin,183,unencodable,biologic,False,True,True
+10173,Sulfadoxine,182,resolved,small_molecule,True,True,True
+1312375,Influenza A virus,181,encodable_unmapped,small_molecule_unmapped,False,True,True
+8984,Pyrantel,180,resolved,small_molecule,True,True,True
+17804,Amorolfine,180,resolved,small_molecule,True,True,True
+56790,succinylated gelatin,179,encodable_unmapped,small_molecule_unmapped,False,True,True
+1040005,ceftaroline,179,resolved,small_molecule,True,True,True
+22968,dienogest,178,resolved,small_molecule,True,True,True
+7701,Ornidazole,177,resolved,small_molecule,True,True,True
+14845,apraclonidine,176,resolved,small_molecule,True,True,True
+10633,Tolazamide,176,resolved,small_molecule,True,True,True
+3389,Diethylpropion,175,resolved,small_molecule,True,True,True
+24853,Fenoldopam,174,resolved,small_molecule,True,True,True
+597392,Human vaccinia immune globulin,173,unencodable,vaccine,False,True,True
+4249,factor IX,173,unencodable,biologic,False,True,True
+2239,Cephradine,170,resolved,small_molecule,True,True,True
+57330,tranilast,170,resolved,small_molecule,True,True,True
+1359,Belladonna Alkaloids,168,encodable_unmapped,small_molecule_unmapped,False,True,True
+1591922,ledipasvir,168,resolved,small_molecule,True,True,True
+1592255,Lactobacillus casei,167,encodable_unmapped,small_molecule_unmapped,False,True,True
+753340,Sapropterin,166,resolved,small_molecule,True,True,True
+642274,retapamulin,166,resolved,small_molecule,True,True,True
+2037,Carbon Monoxide,165,unencodable,inorganic,False,True,True
+6923,Metyrapone,163,resolved,small_molecule,True,True,True
+46967,beractant,159,encodable_unmapped,small_molecule_unmapped,False,True,True
+6529,Lynestrenol,159,resolved,small_molecule,True,True,True
+37855,testosterone 17-phenylpropionate,159,resolved,small_molecule,True,True,True
+125921,ginger root,158,encodable_unmapped,small_molecule_unmapped,False,True,True
+3478,Dinoprostone,155,resolved,small_molecule,True,True,True
+7456,Nitrogen,155,unencodable,inorganic,False,True,True
+2714,Collagen,154,encodable_unmapped,small_molecule_unmapped,False,True,True
+30077,mivacurium,154,resolved,small_molecule,True,True,True
+233562,helicidine,153,encodable_unmapped,small_molecule_unmapped,False,True,True
+10636,Tolmetin,152,resolved,small_molecule,True,True,True
+3416,Dihydroergocristine,148,resolved,small_molecule,True,True,True
+19959,acrivastine,148,resolved,small_molecule,True,True,True
+5464,Hyaluronidase,146,encodable_unmapped,small_molecule_unmapped,False,True,True
+42527,Amphotericin,145,resolved,small_molecule,True,True,True
+6826,Methazolamide,144,resolved,small_molecule,True,True,True
+2236,Cephalothin,143,resolved,small_molecule,True,True,True
+26143,Glycyrrhizic Acid,142,resolved,small_molecule,True,True,True
+34299,potassium bromide,142,unencodable,inorganic,False,True,True
+4125,Ethiodized Oil,141,unencodable,combination,False,True,True
+1431738,asparaginase Erwinia chrysanthemi,141,encodable_unmapped,small_molecule_unmapped,False,True,True
+34369,prednicarbate,139,resolved,small_molecule,True,True,True
+18751,bambuterol,137,resolved,small_molecule,True,True,True
+1535922,ramucirumab,136,unencodable,biologic,False,True,True
+6837,Methionine,135,resolved,small_molecule,True,True,True
+16817,acipimox,133,resolved,small_molecule,True,True,True
+7337,Netilmicin,132,resolved,small_molecule,True,True,True
+6383,Luteinizing Hormone,132,encodable_unmapped,small_molecule_unmapped,False,True,True
+62400,pantothenate,132,resolved,small_molecule,True,True,True
+81647,phenylbutyrate,127,resolved,small_molecule,True,True,True
+25806,calcium glubionate,125,unencodable,combination,False,True,True
+1309250,olive oil,125,unencodable,combination,False,True,True
+623,Ambenonium,124,resolved,small_molecule,True,True,True
+229369,dalfopristin,124,resolved,small_molecule,True,True,True
+81638,Strontium-89,123,unencodable,inorganic,False,True,True
+997602,Citicoline,122,resolved,small_molecule,True,True,True
+1309230,orange oil,122,unencodable,combination,False,True,True
+4419,Fish Oils,121,unencodable,combination,False,True,True
+6084,Josamycin,120,resolved,small_molecule,True,True,True
+56443,Sodium Acetate,119,resolved,small_molecule,True,True,True
+9386,Rimantadine,118,resolved,small_molecule,True,True,True
+3268,Dexfenfluramine,116,resolved,small_molecule,True,True,True
+1318915,Potassium Ion,116,unencodable,inorganic,False,True,True
+68147,cetrorelix,116,resolved,small_molecule,True,True,True
+7019,Molindone,115,resolved,small_molecule,True,True,True
+5021,Griseofulvin,114,resolved,small_molecule,True,True,True
+68905,borage oil,113,unencodable,combination,False,True,True
+3920,Enflurane,113,resolved,small_molecule,True,True,True
+235996,Erwinia asparaginase,111,encodable_unmapped,small_molecule_unmapped,False,True,True
+234449,iodine-131-tositumomab,108,unencodable,biologic,False,True,True
+20492,ceftibuten,107,resolved,small_molecule,True,True,True
+7247,Naphazoline,106,resolved,small_molecule,True,True,True
+973,Antilymphocyte Immunoglobulin,106,unencodable,biologic,False,True,True
+221050,"BCG, Live, Tice Strain",103,encodable_unmapped,small_molecule_unmapped,False,True,True
+31782,nifuroxazide,103,resolved,small_molecule,True,True,True
+2399,Chlorphenesin,102,resolved,small_molecule,True,True,True
+93108,"Insulin, Zinc, Pork",102,unencodable,biologic,False,True,True
+4716,Gelatin,101,encodable_unmapped,small_molecule_unmapped,False,True,True
+27084,homatropine,101,resolved,small_molecule,True,True,True
+142407,Calcium ascorbate,101,unencodable,combination,False,True,True
+7892,Papain,98,encodable_unmapped,small_molecule_unmapped,False,True,True
+214468,Daunorubicin Liposomal,97,unencodable,combination,False,True,True
+1597381,dasabuvir,96,resolved,small_molecule,True,True,True
+237115,GRAPE SEED,96,encodable_unmapped,small_molecule_unmapped,False,True,True
+153974,Chloride Ion,96,unencodable,inorganic,False,True,True
+1373,Benperidol,95,resolved,small_molecule,True,True,True
+2178,Cefamandole,95,resolved,small_molecule,True,True,True
+196342,SAMARIUM Sm153,95,unencodable,inorganic,False,True,True
+820,Anethole Trithione,95,resolved,small_molecule,True,True,True
+55681,rimexolone,94,resolved,small_molecule,True,True,True
+9624,Secobarbital,93,resolved,small_molecule,True,True,True
+1489543,ANTIOXIDANT 119,93,unencodable,biologic,False,True,True
+27946,isometheptene,93,resolved,small_molecule,True,True,True
+5973,Ioxaglate,93,resolved,small_molecule,True,True,True
+8463,podofilox,92,resolved,small_molecule,True,True,True
+592464,Articaine,92,resolved,small_molecule,True,True,True
+8516,Polyethylene Glycols,91,encodable_unmapped,small_molecule_unmapped,False,True,True
+10612,Tinidazole,91,resolved,small_molecule,True,True,True
+87639,iobitridol,90,resolved,small_molecule,True,True,True
+10114,Streptozocin,90,resolved,small_molecule,True,True,True
+898492,collagenase Clostridium histolyticum,89,encodable_unmapped,small_molecule_unmapped,False,True,True
+235935,DOBESILIC ACID,89,resolved,small_molecule,True,True,True
+55018,Dibasic potassium phosphate,89,resolved,small_molecule,True,True,True
+18469,sparfloxacin,87,resolved,small_molecule,True,True,True
+221109,"Insulin, Regular, Pork",86,unencodable,biologic,False,True,True
+1312358,Aldosterone,86,resolved,small_molecule,True,True,True
+6761,Meptazinol,86,resolved,small_molecule,True,True,True
+21660,cortivazol,81,resolved,small_molecule,True,True,True
+477468,Morphine Liposomal,79,encodable_unmapped,small_molecule_unmapped,False,True,True
+39085,ubiquinol,79,resolved,small_molecule,True,True,True
+47858,methsuximide,78,resolved,small_molecule,True,True,True
+480639,alvimopan,78,resolved,small_molecule,True,True,True
+7533,Noscapine,77,resolved,small_molecule,True,True,True
+798306,"tetanus toxoid vaccine, inactivated",74,unencodable,vaccine,False,True,True
+8160,Phenylbutazone,74,resolved,small_molecule,True,True,True
+3384,Diethylcarbamazine,73,resolved,small_molecule,True,True,True
+1364504,bedaquiline,73,resolved,small_molecule,True,True,True
+1362699,Indium,73,unencodable,inorganic,False,True,True
+6371,Levamisole,72,resolved,small_molecule,True,True,True
+34316,potassium nitrate,72,resolved,small_molecule,True,True,True
+263010,tositumomab,72,unencodable,biologic,False,True,True
+46241,aluminum chloride,71,resolved,small_molecule,True,True,True
+10032,Stanozolol,71,resolved,small_molecule,True,True,True
+7909,Paraldehyde,71,resolved,small_molecule,True,True,True
+1607976,ferric pyrophosphate,71,unencodable,combination,False,True,True
+253157,Bee pollen,70,encodable_unmapped,small_molecule_unmapped,False,True,True
+4500,Flurandrenolide,69,resolved,small_molecule,True,True,True
+89821,Witch Hazel,69,encodable_unmapped,small_molecule_unmapped,False,True,True
+1309477,Tea Leaf Oil,68,unencodable,combination,False,True,True
+1652103,asunaprevir,68,resolved,small_molecule,True,True,True
+10898,Tryptophan,68,resolved,small_molecule,True,True,True
+39918,zeaxanthin,68,resolved,small_molecule,True,True,True
+594680,docosanol,68,resolved,small_molecule,True,True,True
+860178,rimabotulinumtoxinB,68,unencodable,biologic,False,True,True
+31476,naftifine,67,resolved,small_molecule,True,True,True
+42547,Aurothiomalate,67,resolved,small_molecule,True,True,True
+3829,Enalaprilat,66,resolved,small_molecule,True,True,True
+5784,Indoramin,66,resolved,small_molecule,True,True,True
+41996,sertindole,65,resolved,small_molecule,True,True,True
+17599,althiazide,65,resolved,small_molecule,True,True,True
+1999,Carbachol,65,resolved,small_molecule,True,True,True
+797541,Isopropyl Alcohol,64,resolved,small_molecule,True,True,True
+1424174,RADIUM CHLORIDE RA-223,64,encodable_unmapped,small_molecule_unmapped,False,True,True
+5301,Hexetidine,64,resolved,small_molecule,True,True,True
+2580,Clenbuterol,64,resolved,small_molecule,True,True,True
+33272,phendimetrazine,63,resolved,small_molecule,True,True,True
+7418,Niflumic Acid,62,resolved,small_molecule,True,True,True
+19850,bunazosin,61,resolved,small_molecule,True,True,True
+9884,Sodium Iodide,61,unencodable,inorganic,False,True,True
+10637,Tolnaftate,61,resolved,small_molecule,True,True,True
+56570,somatrem,60,resolved,small_molecule,True,True,True
+36685,sodium carbonate,60,resolved,small_molecule,True,True,True
+1309239,Coconut Oil,60,unencodable,combination,False,True,True
+9060,Quercetin,60,resolved,small_molecule,True,True,True
+25082,flopropione,58,resolved,small_molecule,True,True,True
+1000082,alcaftadine,58,resolved,small_molecule,True,True,True
+1433212,levomilnacipran,57,resolved,small_molecule,True,True,True
+1825,Buserelin,57,resolved,small_molecule,True,True,True
+236381,Poractant alfa,57,encodable_unmapped,small_molecule_unmapped,False,True,True
+42769,Licorice,57,encodable_unmapped,small_molecule_unmapped,False,True,True
+5499,Hydrogen Peroxide,56,unencodable,inorganic,False,True,True
+76887,quinagolide,56,resolved,small_molecule,True,True,True
+6818,Methandrostenolone,55,resolved,small_molecule,True,True,True
+37546,talinolol,54,resolved,small_molecule,True,True,True
+35617,rifapentine,54,resolved,small_molecule,True,True,True
+6833,Methenolone,54,resolved,small_molecule,True,True,True
+1545653,empagliflozin,53,resolved,small_molecule,True,True,True
+8156,Phenylalanine,53,resolved,small_molecule,True,True,True
+69440,policosanol,52,encodable_unmapped,small_molecule_unmapped,False,True,True
+2182,Cefmetazole,52,resolved,small_molecule,True,True,True
+18346,artesunate,50,resolved,small_molecule,True,True,True
+4488,Floxuridine,50,resolved,small_molecule,True,True,True
+1494066,miltefosine,50,resolved,small_molecule,True,True,True
+36726,sodium thiosulfate,48,resolved,small_molecule,True,True,True
+58295,Zinc Acetate,47,resolved,small_molecule,True,True,True
+6102,Kaolin,47,encodable_unmapped,small_molecule_unmapped,False,True,True
+4169,Etilefrine,47,resolved,small_molecule,True,True,True
+193,Acetylcarnitine,46,resolved,small_molecule,True,True,True
+19295,bifonazole,46,resolved,small_molecule,True,True,True
+10122,Strontium,45,unencodable,inorganic,False,True,True
+18889,Benoxinate,45,resolved,small_molecule,True,True,True
+1483317,Hypochlorite,45,unencodable,inorganic,False,True,True
+1310568,Methanol,44,unencodable,inorganic,False,True,True
+24305,erdosteine,44,resolved,small_molecule,True,True,True
+10591,Ticarcillin,44,resolved,small_molecule,True,True,True
+7813,Oxymetholone,44,resolved,small_molecule,True,True,True
+105655,Ferrous glycine sulfate,43,resolved,small_molecule,True,True,True
+2898,coumarin,43,resolved,small_molecule,True,True,True
+847728,lumefantrine,43,resolved,small_molecule,True,True,True
+9260,Reserpine,43,resolved,small_molecule,True,True,True
+8347,Pipobroman,43,resolved,small_molecule,True,True,True
+25284,fosfestrol,42,resolved,small_molecule,True,True,True
+5333,Histamine,42,resolved,small_molecule,True,True,True
+134404,Urofollitropin,41,resolved,small_molecule,True,True,True
+202912,Interferon Alfa-n1,41,unencodable,biologic,False,True,True
+214688,Magnesium lactate,41,resolved,small_molecule,True,True,True
+3024,Cysteine,41,resolved,small_molecule,True,True,True
+1306286,elvitegravir,40,resolved,small_molecule,True,True,True
+23161,aldioxa,40,resolved,small_molecule,True,True,True
+84990,gadobutrol,39,resolved,small_molecule,True,True,True
+18343,artemether,38,resolved,small_molecule,True,True,True
+1534770,Yttrium,37,unencodable,inorganic,False,True,True
+26344,guar gum,37,encodable_unmapped,small_molecule_unmapped,False,True,True
+8628,Praziquantel,37,resolved,small_molecule,True,True,True
+2567,Citrulline,37,resolved,small_molecule,True,True,True
+19008,benzthiazide,36,resolved,small_molecule,True,True,True
+32649,oxitropium,35,resolved,small_molecule,True,True,True
+284110,FE HEME POLYPEPTIDE,35,unencodable,biologic,False,True,True
+6384,Gonadorelin,35,resolved,small_molecule,True,True,True
+1538097,vedolizumab,35,unencodable,biologic,False,True,True
+236268,biclotymol,34,resolved,small_molecule,True,True,True
+32987,pectin,34,resolved,small_molecule,True,True,True
+473837,telavancin,33,unencodable,biologic,False,True,True
+487252,Spirulina,32,encodable_unmapped,small_molecule_unmapped,False,True,True
+1535457,ceritinib,32,resolved,small_molecule,True,True,True
+323994,ALFALFA OIL,31,unencodable,combination,False,True,True
+4328,Fenfluramine,31,resolved,small_molecule,True,True,True
+32926,paregoric,31,encodable_unmapped,small_molecule_unmapped,False,True,True
+1311067,Barium,31,unencodable,inorganic,False,True,True
+274403,mecasermin,30,encodable_unmapped,small_molecule_unmapped,False,True,True
+4103,Estrone,30,resolved,small_molecule,True,True,True
+52103,Lithium acetate,30,resolved,small_molecule,True,True,True
+2051,Carboprost,30,resolved,small_molecule,True,True,True
+6758,Mephobarbital,30,resolved,small_molecule,True,True,True
+6847,Methohexital,30,resolved,small_molecule,True,True,True
+59203,Potassium chlorate,29,resolved,small_molecule,True,True,True
+61455,mizolastine,29,resolved,small_molecule,True,True,True
+1597371,ombitasvir,28,resolved,small_molecule,True,True,True
+89890,Yellow Fever Vaccine,28,unencodable,vaccine,False,True,True
+797635,Neisseria meningitidis serogroup Y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,28,unencodable,vaccine,False,True,True
+2388,Chlorophyll,27,resolved,small_molecule,True,True,True
+1102188,ferrous bisglycinate,27,resolved,small_molecule,True,True,True
+21247,clobutinol,27,resolved,small_molecule,True,True,True
+1546455,hypericin,27,resolved,small_molecule,True,True,True
+32633,oxetorone,26,resolved,small_molecule,True,True,True
+3390,Diethylstilbestrol,26,resolved,small_molecule,True,True,True
+70589,Benzoate,25,resolved,small_molecule,True,True,True
+73,Docosahexaenoate,25,resolved,small_molecule,True,True,True
+7704,Ornithine,25,resolved,small_molecule,True,True,True
+1242127,glucarpidase,24,unencodable,inorganic,False,True,True
+1489914,ELOSULFASE ALFA,24,encodable_unmapped,small_molecule_unmapped,False,True,True
+486456,methylfolic acid,24,encodable_unmapped,small_molecule_unmapped,False,True,True
+34625,promestriene,24,resolved,small_molecule,True,True,True
+4021,Ergonovine,24,resolved,small_molecule,True,True,True
+1592737,nintedanib,23,resolved,small_molecule,True,True,True
+19044,benzyl benzoate,23,resolved,small_molecule,True,True,True
+20861,chloropyramine,23,resolved,small_molecule,True,True,True
+223779,Potassium bitartrate,23,resolved,small_molecule,True,True,True
+627,Amdinocillin Pivoxil,23,resolved,small_molecule,True,True,True
+1421151,gadoterate meglumine,22,unencodable,combination,False,True,True
+285156,Lactobacillus reuteri,22,encodable_unmapped,small_molecule_unmapped,False,True,True
+7934,Paromomycin,22,resolved,small_molecule,True,True,True
+7801,Oxprenolol,21,resolved,small_molecule,True,True,True
+57048,terlipressin,21,resolved,small_molecule,True,True,True
+1431224,GRAPEFRUIT JUICE,21,encodable_unmapped,small_molecule_unmapped,False,True,True
+81971,Canrenoic Acid,20,resolved,small_molecule,True,True,True
+114052,Pregnenolone,20,resolved,small_molecule,True,True,True
+59636,buclizine,19,resolved,small_molecule,True,True,True
+901805,velaglucerase alfa,18,encodable_unmapped,small_molecule_unmapped,False,True,True
+73107,Levosimendan,18,resolved,small_molecule,True,True,True
+4331,Fenoprofen,18,resolved,small_molecule,True,True,True
+8610,Povidone,18,encodable_unmapped,small_molecule_unmapped,False,True,True
+155060,Pyroglutamate,18,resolved,small_molecule,True,True,True
+6904,Methyltestosterone,18,resolved,small_molecule,True,True,True
+42635,Dextran,17,encodable_unmapped,small_molecule_unmapped,False,True,True
+1482502,eslicarbazepine,17,resolved,small_molecule,True,True,True
+50975,histrelin,17,resolved,small_molecule,True,True,True
+9061,Quinacrine,17,resolved,small_molecule,True,True,True
+10849,Triprolidine,17,resolved,small_molecule,True,True,True
+27100,omacetaxine mepesuccinate,16,resolved,small_molecule,True,True,True
+1358977,CRANBERRY JUICE,16,encodable_unmapped,small_molecule_unmapped,False,True,True
+1311280,Platinum,16,unencodable,inorganic,False,True,True
+9009,Pyrilamine,16,resolved,small_molecule,True,True,True
+798361,Hepatitis A Vaccine (Inactivated) Strain HM175,16,unencodable,vaccine,False,True,True
+5833,Inositol,16,resolved,small_molecule,True,True,True
+1437983,HYPROMELLOSE 2910 (10000 MPA.S),16,encodable_unmapped,small_molecule_unmapped,False,True,True
+28656,Nafarelin,15,resolved,small_molecule,True,True,True
+10735,Trapidil,15,resolved,small_molecule,True,True,True
+38298,tioconazole,15,resolved,small_molecule,True,True,True
+1441386,bazedoxifene,15,resolved,small_molecule,True,True,True
+3637,Doxapram,15,resolved,small_molecule,True,True,True
+10795,Triclosan,15,resolved,small_molecule,True,True,True
+233603,clevidipine,15,resolved,small_molecule,True,True,True
+25437,fusafungin,15,resolved,small_molecule,True,True,True
+28872,lomefloxacin,15,resolved,small_molecule,True,True,True
+388084,Lutropin alfa,15,encodable_unmapped,small_molecule_unmapped,False,True,True
+5942,Clioquinol,15,resolved,small_molecule,True,True,True
+2286,Cetylpyridinium,15,resolved,small_molecule,True,True,True
+1440046,lipegfilgrastim,14,encodable_unmapped,small_molecule_unmapped,False,True,True
+5084,Halcinonide,14,resolved,small_molecule,True,True,True
+5033,Guanabenz,14,resolved,small_molecule,True,True,True
+10256,Suramin,14,resolved,small_molecule,True,True,True
+6911,Methysergide,14,resolved,small_molecule,True,True,True
+1599,Bismuth,13,unencodable,inorganic,False,True,True
+3455,Dimethyl Sulfoxide,13,resolved,small_molecule,True,True,True
+1307840,cetostearyl alcohol,13,encodable_unmapped,small_molecule_unmapped,False,True,True
+25953,Glutathione Disulfide,12,resolved,small_molecule,True,True,True
+23744,dyclonine,12,resolved,small_molecule,True,True,True
+3417,Dihydroergocryptine,12,resolved,small_molecule,True,True,True
+46795,barbexaclone,11,unencodable,combination,False,True,True
+9549,Samarium,11,unencodable,inorganic,False,True,True
+24468,ethenzamide,11,resolved,small_molecule,True,True,True
+1309342,"Insulin, Pork",11,unencodable,biologic,False,True,True
+10437,Theobromine,11,resolved,small_molecule,True,True,True
+4919,Glycine,11,resolved,small_molecule,True,True,True
+89778,Echothiophate,11,resolved,small_molecule,True,True,True
+8149,Phenoxybenzamine,10,resolved,small_molecule,True,True,True
+10798,Trientine,10,resolved,small_molecule,True,True,True
+720,Amodiaquine,10,resolved,small_molecule,True,True,True
+1312602,hydroxycitric acid,9,resolved,small_molecule,True,True,True
+1546451,Iothalamic Acid,9,resolved,small_molecule,True,True,True
+802624,gadoxetate,9,resolved,small_molecule,True,True,True
+1311138,sodium bromide,9,unencodable,inorganic,False,True,True
+2594,Clofibrate,8,resolved,small_molecule,True,True,True
+314517,belladonna leaf extract,8,unencodable,combination,False,True,True
+1484278,Trenbolone,8,resolved,small_molecule,True,True,True
+1099660,Xylazine,8,resolved,small_molecule,True,True,True
+3429,Dihydrotachysterol,8,resolved,small_molecule,True,True,True
+7974,Penfluridol,7,resolved,small_molecule,True,True,True
+1599276,Sulfur Hexafluoride,7,resolved,small_molecule,True,True,True
+9789,Silver Nitrate,7,resolved,small_molecule,True,True,True
+36435,sertaconazole,7,resolved,small_molecule,True,True,True
+33742,Pipecuronium,7,resolved,small_molecule,True,True,True
+1344,BCG Vaccine,7,unencodable,vaccine,False,True,True
+1433887,Choline Fenofibrate,6,unencodable,combination,False,True,True
+59087,Eucalyptus oil,6,unencodable,combination,False,True,True
+29998,ocriplasmin,5,encodable_unmapped,small_molecule_unmapped,False,True,True
+27985,isopropyl myristate,5,resolved,small_molecule,True,True,True
+10878,Trypan Blue,5,resolved,small_molecule,True,True,True
+38655,triflusal,4,resolved,small_molecule,True,True,True
+49626,Enoximone,4,resolved,small_molecule,True,True,True
+712,Ammonium Chloride,4,unencodable,inorganic,False,True,True
+24608,etofenamate,3,resolved,small_molecule,True,True,True
+1310550,Butane,3,resolved,small_molecule,True,True,True
+38557,tribenoside,3,resolved,small_molecule,True,True,True
+194,Acetylcholine,3,resolved,small_molecule,True,True,True
+1291301,avanafil,2,resolved,small_molecule,True,True,True
+353110,fibrinolysis inhibitor,2,unencodable,biologic,False,True,True
+1429928,diethylene glycol,1,resolved,small_molecule,True,True,True

@@ -1,0 +1,223 @@
+meddra_id,name,frequency,band,severity,reason
+10062885,Social stay hospitalisation,9,extreme,moderate,no usable (structure-covered) pair flags this label
+10062941,Pearson's syndrome,4,extreme,moderate,no usable (structure-covered) pair flags this label
+10068791,Administration site abscess,4,extreme,moderate,no usable (structure-covered) pair flags this label
+10064110,Sternitis,4,extreme,moderate,no usable (structure-covered) pair flags this label
+10060737,Congenital nephrotic syndrome,4,extreme,serious,no usable (structure-covered) pair flags this label
+10064135,Polyneuropathy chronic,4,extreme,moderate,no usable (structure-covered) pair flags this label
+10027761,Mixed hepatocellular cholangiocarcinoma,4,extreme,severe,no usable (structure-covered) pair flags this label
+10053810,"Blood 1,25-dihydroxycholecalciferol increased",4,extreme,moderate,no usable (structure-covered) pair flags this label
+10057863,Selective IgG subclass deficiency,4,extreme,moderate,no usable (structure-covered) pair flags this label
+10074442,Abdominal hernia perforation,3,extreme,severe,no usable (structure-covered) pair flags this label
+10074566,Stoma complication,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10031299,Osteosis,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10074494,Hepatic vascular thrombosis,3,extreme,serious,no usable (structure-covered) pair flags this label
+10007135,Candida nappy rash,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10069801,Cardiac complication associated with device,3,extreme,serious,no usable (structure-covered) pair flags this label
+10073309,Exposure to contaminated water,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10002713,Anthrax,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10066214,Administration site infection,3,extreme,moderate,no usable (structure-covered) pair flags this label
+10070179,Denys-Drash syndrome,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10013003,Dilatation intrahepatic duct congenital,2,extreme,serious,no usable (structure-covered) pair flags this label
+10008260,Cervical discharge,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10068415,Hepatitis B virus test,2,extreme,serious,no usable (structure-covered) pair flags this label
+10053480,Physical breast examination abnormal,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10038317,Removal of ambulatory peritoneal catheter,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10013810,Dumping syndrome,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10068122,Splenic vein occlusion,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10019223,Headache postoperative,2,extreme,mild,no usable (structure-covered) pair flags this label
+10048893,Rib hypoplasia,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10059110,Vaginoplasty,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10050098,Application site cold feeling,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10040037,Sensory neuropathy hereditary,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10005584,Blood immunoglobulin A abnormal,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10053943,Haematopoietic stem cell mobilisation,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10048244,Yellow nail syndrome,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10073174,Injection site plaque,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10066812,C-telopeptide,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10044726,Tuberculin test,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10069204,Electrocauterisation,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10070648,Vessel puncture site swelling,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10062029,Keratitis viral,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10052608,Skin cosmetic procedure,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10058386,Bursal operation,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10062224,Urethral operation,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10061746,Cartilage neoplasm,2,extreme,severe,no usable (structure-covered) pair flags this label
+10061426,Antibody test negative,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10064775,Arteriovenous graft aneurysm,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10067745,Intestinal mucosal atrophy,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10053357,Indwelling catheter management,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10074672,Meningoencephalitis viral,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10058673,Onychomalacia,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10072280,Oesophageal mucosa erythema,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10036912,Prostate cancer stage 0,2,extreme,severe,no usable (structure-covered) pair flags this label
+10062041,Lung infiltration malignant,2,extreme,severe,no usable (structure-covered) pair flags this label
+10074004,Catheter site mass,2,extreme,moderate,no usable (structure-covered) pair flags this label
+10074682,Brain empyema,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10050825,Polymorphonuclear chromatin clumping,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10001985,Amoebic colitis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10011476,Cryoglobulins,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10021538,Implant expulsion,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10039938,Semen viscosity decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10065818,Vaginal perforation,1,extreme,severe,no usable (structure-covered) pair flags this label
+10065309,Premenstrual cramps,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10072955,Nutritional supplementation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10068500,Natural killer T cell count decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10014965,Ependymitis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10044686,Trisomy 13,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10041579,Spinal meningioma benign,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057440,Epiglottic mass,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10015698,Expiratory reserve volume decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10005513,Blood ethanol,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10002012,Amputation revision,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10007194,Capillary fragility increased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10065264,Procollagen type I C-terminal propeptide increased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10066111,Shunt blood flow excessive,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10003071,Aquagenic pruritus,1,extreme,mild,no usable (structure-covered) pair flags this label
+10063803,Cervix erythema,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10051878,Thyroid gland abscess,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10028924,Neonatal candida infection,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064457,Colposcopy abnormal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10061271,Malignant soft tissue neoplasm,1,extreme,severe,no usable (structure-covered) pair flags this label
+10045515,Undifferentiated sarcoma,1,extreme,severe,no usable (structure-covered) pair flags this label
+10016584,Fibrin decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10007904,Cellulitis enterococcal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10002240,Anaplastic thyroid cancer,1,extreme,severe,no usable (structure-covered) pair flags this label
+10047742,Vulval cancer metastatic,1,extreme,severe,no usable (structure-covered) pair flags this label
+10048541,Intravenous catheter management,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10072888,Anti-interferon antibody positive,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10008598,Cholangiogram,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052072,Fibrosing colonopathy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057007,Jejunectomy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10056563,Glomus jugulare tumour,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10046887,Vaginal cancer metastatic,1,extreme,severe,no usable (structure-covered) pair flags this label
+10048875,Synoviorthesis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10034828,Pharyngeal neoplasm benign,1,extreme,severe,no usable (structure-covered) pair flags this label
+10061088,Connective tissue neoplasm,1,extreme,severe,no usable (structure-covered) pair flags this label
+10067684,Iris bombe,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10062487,Bronchitis pneumococcal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10042137,Stomatitis radiation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10070519,Vaginal prolapse repair,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10065568,Lateral patellar compression syndrome,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10048607,Bleeding peripartum,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10028661,Myringoplasty,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10073361,Mucinous adenocarcinoma of appendix,1,extreme,severe,no usable (structure-covered) pair flags this label
+10069726,Cerebellopontine angle tumour,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10014877,Enteritis leukopenic,1,extreme,serious,no usable (structure-covered) pair flags this label
+10070560,Gastric banding reversal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10010070,Colposuspension,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10069520,Adverse event following immunisation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10002581,Anorectal stenosis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10069650,Tendon necrosis,1,extreme,severe,no usable (structure-covered) pair flags this label
+10000507,Acne infantile,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10072753,Transmission of an infectious agent via product,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10049468,Intestinal stoma site bleeding,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10026871,Massage,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10061430,Arthritis allergic,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10065570,Tenolysis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10000501,Acne conglobata,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10035671,Pneumonia blastomyces,1,extreme,serious,no usable (structure-covered) pair flags this label
+10071044,VIth nerve paresis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10054222,Flavobacterium infection,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10066828,Upper airway necrosis,1,extreme,severe,no usable (structure-covered) pair flags this label
+10059046,Application site alopecia,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064778,Venous ligation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052348,Left ventricular heave,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10063852,Implant site calcification,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064489,Corneal exfoliation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10037207,Psychological factor affecting medical condition,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10059228,Haemoglobin urine,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10022427,Insertion of ambulatory peritoneal catheter,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10070463,Arthrotomy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10005699,Blood parathyroid hormone,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10050123,Temporomandibular joint surgery,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10071251,Tongue cancer recurrent,1,extreme,severe,no usable (structure-covered) pair flags this label
+10070568,Thyroid C-cell hyperplasia,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10046463,Urethral repair,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10069201,Smoke sensitivity,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10046713,Urostomy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10070469,Wrong device dispensed,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10016575,Fibrin abnormal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10021979,Inflammatory carcinoma of breast stage IV,1,extreme,severe,no usable (structure-covered) pair flags this label
+10041915,Stapedectomy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10073998,Catheter site hypersensitivity,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10018842,Haematocrit normal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057074,Enterostomy closure,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057433,Scleral graft,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10019118,Hand repair operation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10050350,Lung cyst benign,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064255,Endometrial metaplasia,1,extreme,severe,no usable (structure-covered) pair flags this label
+10010808,Contraception,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10073360,Appendix cancer,1,extreme,severe,no usable (structure-covered) pair flags this label
+10070707,Perineal erythema,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052219,Basophil percentage decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10059422,Parasitic test positive,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064935,Matrix metalloproteinase-3 increased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10041197,Smallpox,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10056415,Uterus evacuation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10070384,Coxsackie virus test positive,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10063925,Phototherapy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064227,Vaginal flatulence,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10049865,Achromotrichia acquired,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10048801,Congenital thymus absence,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10005447,Blood corticosterone decreased,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10064196,Blood count,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057437,Epiglottic cyst,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10028535,Myelodysplastic syndrome unclassifiable,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10006594,Burglary victim,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10015099,Epithelioid sarcoma,1,extreme,severe,no usable (structure-covered) pair flags this label
+10048670,Urogenital prolapse,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10053267,Rectal fistula repair,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10062579,Necrotising panniculitis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10072228,Tooth pulp haemorrhage,1,extreme,severe,no usable (structure-covered) pair flags this label
+10063162,Acoustic neuritis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10038047,Rectal cancer stage 0,1,extreme,severe,no usable (structure-covered) pair flags this label
+10052168,Bone cyst excision,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10075046,Hyperferritinaemia,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10069772,Eyeglasses therapy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052306,Periprosthetic osteolysis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10036073,Polyglandular autoimmune syndrome type II,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10060969,Arthropod infestation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057604,Bursa calcification,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10056305,Hypopharyngeal neoplasm,1,extreme,severe,no usable (structure-covered) pair flags this label
+10059232,Epileptic psychosis,1,extreme,serious,no usable (structure-covered) pair flags this label
+10061112,Dust inhalation pneumopathy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10034813,Pharyngeal cancer recurrent,1,extreme,severe,no usable (structure-covered) pair flags this label
+10069432,Hashimoto's encephalopathy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10073235,Bone prosthesis insertion,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052093,Somogyi phenomenon,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10012364,Depilation,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10038878,Retinal melanoma,1,extreme,severe,no usable (structure-covered) pair flags this label
+10020171,HIV infection CDC Group IV subgroup E,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10056302,Hepatic dysplasia,1,extreme,serious,no usable (structure-covered) pair flags this label
+10052914,Chondrectomy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10062902,Peripheral nerve transposition,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10066779,Nail picking,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10062521,Genital infection male,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10052456,Paraovarian cyst,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10018185,Genitourinary chlamydia infection,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10057436,Vitreous injury,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10016907,"Follicle centre lymphoma, follicular grade I, II, III stage I",1,extreme,severe,no usable (structure-covered) pair flags this label
+10061073,Congenital pharyngeal anomaly,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10061009,Bilirubin excretion disorder,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10073324,Keratinising squamous cell carcinoma of nasopharynx,1,extreme,severe,no usable (structure-covered) pair flags this label
+10074539,Gastrointestinal anastomotic complication,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10047190,Vein wall hypertrophy,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10048251,Yolk sac tumour site unspecified,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10034792,pH urine abnormal,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10053542,Urine albumin/creatinine ratio,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10043279,Teratoma of testis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10062839,Cerebrospinal fluid rhinorrhoea,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10061509,Scleral degeneration,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10049502,Urethral cyst,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10047176,Vector-borne transmission of infection,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10018184,Genitalia external painful,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10059626,Fahr's disease,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10015759,Extra-osseous Ewing's sarcoma,1,extreme,severe,no usable (structure-covered) pair flags this label
+10003922,B-cell unclassifiable lymphoma high grade,1,extreme,severe,no usable (structure-covered) pair flags this label
+10028503,Mycosis fungoides stage I,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10049172,Eosinophilic pustulosis,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10015279,Erythroid maturation arrest,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10040483,Sexual inhibition,1,extreme,moderate,no usable (structure-covered) pair flags this label
+10068378,Hepatitis C RNA decreased,1,extreme,serious,no usable (structure-covered) pair flags this label
+10068099,Trochanteric syndrome,1,extreme,moderate,no usable (structure-covered) pair flags this label

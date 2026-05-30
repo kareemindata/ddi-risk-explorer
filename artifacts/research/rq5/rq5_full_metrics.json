@@ -1,0 +1,210 @@
+{
+  "stage": "full-data multi-modal",
+  "split": "cold",
+  "results": {
+    "A_threshold_delete": {
+      "micro_auroc": 0.8931324015092519,
+      "macro_auroc": 0.6250836079384278,
+      "micro_ap": 0.35133957447404646,
+      "macro_ap": 0.07142336902772183,
+      "per_band_ap": {
+        "common": 0.07142336902772183
+      },
+      "serious_rare_ap": NaN,
+      "recall_at_k": 0.1428185434856897,
+      "precision_at_k": 0.674047619047619,
+      "missed_serious_rate": 0.9669207493548637,
+      "rare_AP>0.05": 0,
+      "rare_AP>0.1": 0,
+      "rare_AP>0.2": 0
+    },
+    "B_fulldata_id_name_cat": {
+      "micro_auroc": 0.9550562464330693,
+      "macro_auroc": 0.5651836869541151,
+      "micro_ap": 0.33265484025607334,
+      "macro_ap": 0.022700648022840175,
+      "per_band_ap": {
+        "absent": 0.00011442748768878899,
+        "common": 0.051116141140605295,
+        "extreme": 0.000536574676593524,
+        "mid": 0.0013832160401375461,
+        "rare": 0.0006735200170159534
+      },
+      "serious_rare_ap": 0.0007216124367479646,
+      "recall_at_k": 0.14328048650199632,
+      "precision_at_k": 0.674953121144831,
+      "missed_serious_rate": 0.9662983583550021,
+      "rare_AP>0.05": 3,
+      "rare_AP>0.1": 1,
+      "rare_AP>0.2": 0
+    },
+    "C_fulldata_hybrid": {
+      "micro_auroc": 0.9572627952303138,
+      "macro_auroc": 0.584086524092651,
+      "micro_ap": 0.3502484273729037,
+      "macro_ap": 0.03118569510623825,
+      "per_band_ap": {
+        "absent": 0.0004619899232450807,
+        "common": 0.0701414898857027,
+        "extreme": 0.0006029297657331523,
+        "mid": 0.002154705083721035,
+        "rare": 0.0009286111495677907
+      },
+      "serious_rare_ap": 0.0006041256486127996,
+      "recall_at_k": 0.1436180714457303,
+      "precision_at_k": 0.6761509992598075,
+      "missed_serious_rate": 0.967631351572715,
+      "rare_AP>0.05": 1,
+      "rare_AP>0.1": 1,
+      "rare_AP>0.2": 0
+    },
+    "D_graph_only_ablation": {
+      "micro_auroc": 0.9548790304627213,
+      "macro_auroc": 0.5919078377691842,
+      "micro_ap": 0.3448564436775527,
+      "macro_ap": 0.030189158180233162,
+      "per_band_ap": {
+        "absent": 0.0004543009781606737,
+        "common": 0.06638962456004979,
+        "extreme": 0.0006811664114611011,
+        "mid": 0.002248338756182831,
+        "rare": 0.0011052554704755876
+      },
+      "serious_rare_ap": 0.0007366990343260431,
+      "recall_at_k": 0.1378616029155046,
+      "precision_at_k": 0.6905734670799469,
+      "missed_serious_rate": 0.9691099267383724,
+      "rare_AP>0.05": 6,
+      "rare_AP>0.1": 2,
+      "rare_AP>0.2": 0
+    },
+    "E_fulldata_hybrid_asl": {
+      "micro_auroc": 0.9564272596499013,
+      "macro_auroc": 0.6203537784199847,
+      "micro_ap": 0.3371944127931639,
+      "macro_ap": 0.030357987393951274,
+      "per_band_ap": {
+        "absent": 0.0018434361888308025,
+        "common": 0.06493308475210825,
+        "extreme": 0.0019683582699108067,
+        "mid": 0.005314791222947561,
+        "rare": 0.003898498364972963
+      },
+      "serious_rare_ap": 0.0020263493105226603,
+      "recall_at_k": 0.14202345736062472,
+      "precision_at_k": 0.6695127066370591,
+      "missed_serious_rate": 0.9679266985834352,
+      "rare_AP>0.05": 44,
+      "rare_AP>0.1": 31,
+      "rare_AP>0.2": 9
+    }
+  },
+  "costs": {
+    "A_threshold_delete": {
+      "epochs_run": 9,
+      "best_val_loss": 0.1249,
+      "runtime_sec": 12.9,
+      "batch_size": 4096,
+      "n_out_labels": 4684,
+      "n_train_pairs": 119810,
+      "n_test_pairs": 54040,
+      "n_params": 1901756,
+      "gpu_mem_mb": 423.8,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "loss": "bce"
+    },
+    "B_fulldata_id_name_cat": {
+      "epochs_run": 11,
+      "best_val_loss": 0.04888,
+      "runtime_sec": 41.8,
+      "batch_size": 4096,
+      "n_out_labels": 12725,
+      "n_train_pairs": 119810,
+      "n_test_pairs": 54040,
+      "n_params": 3935269,
+      "gpu_mem_mb": 979.0,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "loss": "bce"
+    },
+    "C_fulldata_hybrid": {
+      "epochs_run": 12,
+      "best_val_loss": 0.04854,
+      "runtime_sec": 45.5,
+      "batch_size": 4096,
+      "n_out_labels": 12725,
+      "n_train_pairs": 119810,
+      "n_test_pairs": 54040,
+      "n_params": 3968293,
+      "gpu_mem_mb": 979.9,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "loss": "bce"
+    },
+    "D_graph_only_ablation": {
+      "epochs_run": 17,
+      "best_val_loss": 0.05247,
+      "runtime_sec": 47.5,
+      "batch_size": 4096,
+      "n_out_labels": 12725,
+      "n_train_pairs": 88201,
+      "n_test_pairs": 40973,
+      "n_params": 3699253,
+      "gpu_mem_mb": 974.7,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "loss": "bce"
+    },
+    "E_fulldata_hybrid_asl": {
+      "epochs_run": 8,
+      "best_val_loss": 0.00818,
+      "runtime_sec": 44.6,
+      "batch_size": 4096,
+      "n_out_labels": 12725,
+      "n_train_pairs": 119810,
+      "n_test_pairs": 54040,
+      "n_params": 3968293,
+      "gpu_mem_mb": 4143.4,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "loss": "asl"
+    }
+  },
+  "counts": {
+    "A_threshold_delete": {
+      "retained_labels": 4684,
+      "trainable_labels": 4684,
+      "absent_from_train": 0,
+      "evaluated_labels": 4684,
+      "serious_rare_evaluated": 0
+    },
+    "B_fulldata_id_name_cat": {
+      "retained_labels": 12725,
+      "trainable_labels": 12268,
+      "absent_from_train": 457,
+      "evaluated_labels": 10773,
+      "serious_rare_evaluated": 771
+    },
+    "C_fulldata_hybrid": {
+      "retained_labels": 12725,
+      "trainable_labels": 12268,
+      "absent_from_train": 457,
+      "evaluated_labels": 10773,
+      "serious_rare_evaluated": 771
+    },
+    "D_graph_only_ablation": {
+      "retained_labels": 12725,
+      "trainable_labels": 12268,
+      "absent_from_train": 457,
+      "evaluated_labels": 10565,
+      "serious_rare_evaluated": 724
+    },
+    "E_fulldata_hybrid_asl": {
+      "retained_labels": 12725,
+      "trainable_labels": 12268,
+      "absent_from_train": 457,
+      "evaluated_labels": 10773,
+      "serious_rare_evaluated": 771
+    }
+  },
+  "absent_band": {
+    "labels": 457,
+    "serious": 97
+  }
+}

@@ -1,11 +1,20 @@
 #!/usr/bin/env python
-"""SMILES QC gate (runs AFTER resolve_drug_structures.py, BEFORE RQ5).
+"""SMILES QC gate — scopes the GRAPH BRANCH ONLY (does NOT halt full RQ5).
+
+IMPORTANT (full-data RQ5): this gate measures the quality + coverage of the
+molecular-GRAPH branch. It does NOT remove any pair from the RQ5 system. Under
+the full-data multi-modal design, drugs without a valid molecular graph
+(inorganic electrolytes, biologics, vaccines, fixed-dose combinations,
+unresolved small molecules) are NOT discarded -- they are routed through the
+id / name-text / category branches. So a 'FAIL' here only means the graph branch
+covers fewer pairs than the bar; the full RQ5 dataset still includes all 211,989
+pairs (see scripts/prep_rq5_fulldata.py). The gate's verdict is graph-branch
+documentation, never a halt of the full system.
 
 Validates the raw RxNorm->SMILES mapping with RDKit, strips salts, excludes
 combinations/biologics/invalids (each with a reason + count), canonicalizes,
-detects duplicate structures, recomputes coverage on the VALIDATED set, updates
-the mapping provenance with raw-vs-validated coverage, and halts RQ5 if the
-validated pair coverage is below the gate.
+detects duplicate structures, recomputes graph-branch coverage on the VALIDATED
+set, and updates the mapping provenance with raw-vs-validated coverage.
 
 Run:
     python scripts/qc_smiles.py --pair-coverage

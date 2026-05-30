@@ -1,0 +1,45 @@
+{
+  "n_pairs": 157889,
+  "n_reachable_labels": 12503,
+  "n_unreachable_labels": 222,
+  "label_reachability": 0.9826,
+  "splits": {
+    "cold_drug": {
+      "train": 86420,
+      "test": 46204,
+      "valid": 25265
+    },
+    "random": {
+      "train": 118417,
+      "test": 23683,
+      "valid": 15789
+    }
+  },
+  "split_config": {
+    "strategy": "cold_drug_primary",
+    "test_drug_frac": 0.15,
+    "val_drug_frac": 0.1,
+    "seed": 42
+  },
+  "feature": "frozen GINE pooled emb per drug; pair=[e1,e2,|e1-e2|,e1*e2]=512d",
+  "encoder_checkpoint": "artifacts/checkpoints/model.pt",
+  "label_matrix": {
+    "file": "rq5_labels.npz",
+    "shape": [
+      157889,
+      12503
+    ],
+    "nnz": 34654606
+  },
+  "bands_by": "train frequency",
+  "artifacts": {
+    "split": "rq5_train_val_test_split.csv",
+    "band_index": "rq5_label_band_index.csv",
+    "reachable": "rq5_reachable_labels.csv",
+    "unreachable": "rq5_unreachable_labels.csv",
+    "excluded_pairs": "rq5_excluded_pairs_ledger.csv",
+    "embeddings": "rq5_drug_embeddings.npz",
+    "labels": "rq5_labels.npz",
+    "pair_order": "rq5_pair_order.csv"
+  }
+}

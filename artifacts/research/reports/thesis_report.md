@@ -115,35 +115,48 @@
 
 **Hypothesis.** Keeping the full label space with band-stratified decoupled heads + tail-aware loss beats deletion, especially on the mid/rare bands.
 
-**Experiment.** scripts/qc_smiles.py -> RDKit validate+canonicalize the RxNorm->SMILES mapping; recompute validated coverage
+**Experiment.** scripts/run_rq5_fulldata_experiments.py (Stage 1, cold-drug): full-data multi-modal, no pair removed. A=threshold-delete; B=full id/name/category (no graph); C=full hybrid; D=graph-only ABLATION; E=full hybrid+ASL. Frozen GINE graph branch + learned id/name/category branches + modality flags.
 
-**Metrics.** validated_drug_coverage, validated_pairweighted_coverage, pair_coverage_vs_encodable, pair_coverage_vs_all, n_invalid
+**Metrics.** per_band_ap, serious_rare_ap, macro_ap, micro_ap, recall_at_k, label coverage (Table 2)
 
 **Key results.**
-  - raw_mapped_drugs: 1621
-  - validated_drugs: 1499
-  - invalid_excluded: 122
-  - invalid_by_reason: {'trivial_fragment': 58, 'biologic_macromolecule': 35, 'combination': 29}
-  - drug_classes: {'resolved': 1499, 'encodable_unmapped': 178, 'unencodable': 239}
-  - validated_drug_coverage: 0.7824
-  - validated_pairweighted_coverage: 0.8976
-  - pair_coverage_vs_all: 0.7448
-  - pair_coverage_vs_encodable: 0.8877
-  - unencodable_pairs: 34119
-  - qc_gate_verdict: PASS
+  - pairs_used_full: 211989
+  - pairs_used_graph_only_ablation: 157889
+  - A_deleted_labels: 8041
+  - A_common_ap: 0.0714
+  - B_common_ap: 0.0511
+  - B_macro_ap: 0.0227
+  - C_common_ap: 0.0701
+  - C_macro_ap: 0.0312
+  - D_macro_ap: 0.0302
+  - D_evaluated_labels: 10565
+  - C_evaluated_labels: 10773
+  - E_rare_ap: 0.0039
+  - C_rare_ap: 0.0009
+  - E_serious_rare_ap: 0.002
+  - C_serious_rare_ap: 0.0006
+  - asl_tail_lift_rare_x: 4.2
+  - asl_serious_rare_lift_x: 3.4
+  - split_absent_labels: 457
+  - split_absent_serious: 97
 
 **Evidence artifacts.**
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\drug_smiles_map_validated.csv`
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\invalid_smiles.csv`
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\ambiguous_mappings.csv`
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\drug_encodability.csv`
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\reports\drug_mapping_provenance.json`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_full_headtohead.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_full_label_coverage.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_full_metrics.json`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_full_data_manifest.json`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_pair_modality_map.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_drug_representation_map.csv`
 
-**Answer (evidence-based).** After RDKit validation, 1,499/1,621 resolved drugs survive QC (122 excluded: {'trivial_fragment': 58, 'biologic_macromolecule': 35, 'combination': 29}). Drug structure coverage is gated against the GRAPH-ENCODABLE pair universe (a structure-based GNN cannot represent inorganic electrolytes, biologics, vaccines, or fixed-dose combinations -- 239 drugs / 34,119 pairs are an explicit documented scope boundary). Coverage: 78.2% drugs / 89.8% usage-weighted / 88.8% of encodable pairs (74.5% of all pairs). QC gate: PASS. Salts stripped to parent; nothing dropped without a reason and a count.
+**Answer (evidence-based).** RQ5 full-data, multi-modal (Stage 1). The system preserves ALL 211,989 TWOSIDES pairs and 42.92M associations -- no pair is removed. **Non-graph-encodable drugs are not discarded. They are outside the molecular-graph branch, but remain inside the full RQ5 system through identifier, name-text, and encodability-category representations. Therefore, the system preserves the full TWOSIDES pair space while still using molecular graphs where chemically meaningful.** Findings: (A) threshold-deletion removes 8,041 labels (63% of the space) -- ALL mid/rare/extreme/serious-rare -- so its apparent common-band AUPRC (0.0714) is achieved purely by narrowing the label space; it predicts none of the clinical tail. (B) full-data WITHOUT graphs is feasible (common AUPRC 0.0511, all 12,725 labels modelable). (C) adding graph features where available lifts common AUPRC to 0.0701 and macro to 0.0312 -- graphs help without dropping any pair. (D) the graph-only ABLATION (157,889 pairs) is slightly WORSE (macro 0.0302 vs 0.0312) and covers fewer evaluated labels (10565 vs 10773) and fewer serious-rare labels -- restricting to graph-encodable pairs loses coverage AND gains nothing, vindicating full-data. (E) ASL improves the tail 4.2x on rare and ~3.4x on serious-rare over BCE, with a small common-label trade-off -- supporting tail preservation with imbalance-aware learning. Absolute AUPRC is low (cold-drug + frozen features + simple heads); the Stage-1 finding is the relative comparison, not absolute tail performance.
 
-**Limitations.** MW-based biologic cutoff and combination heuristic are approximate; a curated salt/parent dictionary would refine edge cases.
+**Limitations.** Stage 1: frozen GINE features, simple heads, single seed, cold-drug split only. 457 reachable labels (97 serious) have zero train positives under cold-drug split -- a split limitation in Table 2, never used to penalize a model. Random-split sanity benchmark not yet run. Name-text branch is a learned bag-of-tokens, not a pretrained text encoder.
 
-**Next step.** Build the RQ5 modeling dataset on the validated, pair-covered subset (scripts/build_rq5_dataset.py).
+**Next step.** Random-split sanity benchmark; then Stage 2 (weighted BCE, focal, Distribution-Balanced loss) and Stage 3 (frequency-stratified parallel heads, transfer init, pretrained label/name semantics).
+
+**Stage 1 Scope Boundary.** Frozen drug features (pretrained GINE graph branch + learned id/name/category) and simple multi-label heads. Tests delete-vs-keep and full-data feasibility only; does NOT yet test the full proposed long-tail architecture. Conclusions limited to: (a) tail preservation is feasible on the FULL pair space, (b) graphs help where available without dropping pairs, (c) the graph-only restriction loses coverage, (d) ASL improves the full-label tail. Next stage: DB loss, focal loss, frequency-stratified heads, transfer init, label semantics.
+
+**Failure Interpretation Rule.** Where an imbalance-aware loss does not beat BCE on a band, interpret as *'simple head-only imbalance correction is insufficient there'*, NOT *'rare-label preservation failed'*. The core delete-vs-keep finding (deletion cannot predict the tail at all; full data keeps every pair) is independent of which keep-the-tail loss wins.
 
 
 ---

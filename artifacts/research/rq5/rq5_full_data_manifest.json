@@ -1,0 +1,47 @@
+{
+  "principle": "no pair removed; non-graph drugs routed via id/name/category",
+  "n_pairs": 211989,
+  "n_associations": 42919390,
+  "n_drugs": 1916,
+  "n_drugs_with_graph": 1499,
+  "n_reachable_labels": 12725,
+  "modality_counts": {
+    "two_graph": 157889,
+    "one_graph": 50031,
+    "no_graph": 4069
+  },
+  "split": {
+    "strategy": "cold_drug",
+    "train": 119810,
+    "test": 54040,
+    "valid": 38139,
+    "test_drug_frac": 0.15,
+    "val_drug_frac": 0.1
+  },
+  "fine_category_counts": {
+    "small_molecule": 1499,
+    "small_molecule_unmapped": 178,
+    "biologic": 99,
+    "combination": 62,
+    "inorganic": 58,
+    "vaccine": 20
+  },
+  "representations": [
+    "graph(if available)",
+    "rxnorm_id",
+    "name_tokens",
+    "fine_category",
+    "has_graph_flags"
+  ],
+  "artifacts": {
+    "pairs": "rq5_full_pairs_dataset.csv",
+    "modality_map": "rq5_pair_modality_map.csv",
+    "drug_representation_map": "rq5_drug_representation_map.csv",
+    "labels": "rq5_full_labels.npz",
+    "pair_order": "rq5_full_pair_order.csv",
+    "graph_emb": "rq5_drug_graph_emb.npz",
+    "id_vocab": "rq5_drug_id_vocab.csv",
+    "name_tokens": "rq5_drug_name_tokens.json",
+    "band_index": "rq5_full_label_band_index.csv"
+  }
+}

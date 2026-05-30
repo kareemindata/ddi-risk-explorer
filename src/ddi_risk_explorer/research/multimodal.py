@@ -1,0 +1,131 @@
+"""Modality-aware multi-modal drug-pair model (full-data RQ5).
+
+No drug is dropped. Each drug is represented by whichever modalities it has:
+  * graph    : frozen GINE pooled embedding (graph-encodable small molecules only)
+  * id       : learned RxNorm-id embedding (memorizes seen drugs)
+  * name     : learned bag-of-name-tokens embedding (generalizes via shared tokens)
+  * category : learned encodability-category embedding (small_molecule / inorganic /
+               biologic / vaccine / combination / unmapped)
+  * has_graph flag : an explicit missing-modality indicator
+
+When a drug has no graph, the graph slot is zeroed and has_graph=0, so the model
+learns to fall back on id/name/category. The same architecture serves every arm
+by toggling which modalities are active:
+  A/B (no graph) -> use_graph=False ; C/E (hybrid) -> all on ; D (graph-only) ->
+  graph branch only, restricted to two-graph pairs.
+
+Per forward step the model computes ALL drug representations once (cheap: ~1,916
+drugs), then gathers the two drugs of each pair -> pair feature [r1,r2,|r1-r2|,
+r1*r2] -> multi-label head.
+"""
+
+from __future__ import annotations
+
+import torch
+import torch.nn as nn
+
+
+class MultiModalDrugModel(nn.Module):
+    def __init__(self, n_drugs: int, n_tokens: int, n_categories: int, n_labels: int,
+                 graph_dim: int = 128, id_dim: int = 64, name_dim: int = 64,
+                 cat_dim: int = 16, rep_dim: int = 128, hidden: int = 512,
+                 dropout: float = 0.2,
+                 use_graph: bool = True, use_id: bool = True,
+                 use_name: bool = True, use_cat: bool = True):
+        super().__init__()
+        assert use_graph or use_id or use_name or use_cat, "need >=1 modality"
+        self.use_graph, self.use_id = use_graph, use_id
+        self.use_name, self.use_cat = use_name, use_cat
+
+        if use_graph:
+            self.graph_proj = nn.Linear(graph_dim, graph_dim)
+        if use_id:
+            self.id_emb = nn.Embedding(n_drugs, id_dim)
+        if use_name:
+            self.name_emb = nn.EmbeddingBag(n_tokens, name_dim, mode="mean")
+        if use_cat:
+            self.cat_emb = nn.Embedding(n_categories, cat_dim)
+
+        in_dim = ((graph_dim + 1) if use_graph else 0) + (id_dim if use_id else 0) \
+            + (name_dim if use_name else 0) + (cat_dim if use_cat else 0)
+        self.fuse = nn.Sequential(
+            nn.Linear(in_dim, rep_dim), nn.LayerNorm(rep_dim), nn.ELU(), nn.Dropout(dropout))
+        self.head = nn.Sequential(
+            nn.Linear(rep_dim * 4, hidden), nn.LayerNorm(hidden), nn.ELU(), nn.Dropout(dropout),
+            nn.Linear(hidden, hidden // 2), nn.LayerNorm(hidden // 2), nn.ELU(), nn.Dropout(dropout),
+            nn.Linear(hidden // 2, n_labels),
+        )
+
+    def drug_reps(self, feats: dict) -> torch.Tensor:
+        """Compute (n_drugs, rep_dim) representations from the fixed per-drug inputs.
+        feats: graph_emb(n,128), has_graph(n,1), id_idx(n,), name_input(flat),
+               name_offsets(n,), cat_idx(n,)."""
+        parts = []
+        if self.use_graph:
+            g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]  # zero when absent
+            parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
+        if self.use_id:
+            parts.append(self.id_emb(feats["id_idx"]))
+        if self.use_name:
+            parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
+        if self.use_cat:
+            parts.append(self.cat_emb(feats["cat_idx"]))
+        return self.fuse(torch.cat(parts, dim=-1))
+
+    def forward(self, feats: dict, d1_idx: torch.Tensor, d2_idx: torch.Tensor):
+        reps = self.drug_reps(feats)
+        r1, r2 = reps[d1_idx], reps[d2_idx]
+        pair = torch.cat([r1, r2, (r1 - r2).abs(), r1 * r2], dim=-1)
+        return self.head(pair)
+
+
+def build_drug_feature_tensors(rep_map, id_vocab, name_tokens_json, graph_emb_npz,
+                               categories: list[str], device):
+    """Assemble the fixed per-drug input tensors (order = id_vocab order).
+    Returns (feats dict, drug_row_of: rxnorm_id -> int, n_tokens, n_categories)."""
+    import json
+    import numpy as np
+    import pandas as pd
+
+    ids = list(id_vocab.keys())
+    n = len(ids)
+    row_of = {rid: i for i, rid in enumerate(ids)}
+
+    # graph embeddings (zeros where absent) + has_graph flag
+    graph_dim = 128
+    G = np.zeros((n, graph_dim), dtype=np.float32)
+    has_g = np.zeros((n, 1), dtype=np.float32)
+    if graph_emb_npz.exists():
+        z = np.load(graph_emb_npz, allow_pickle=True)
+        gmap = {str(k): v for k, v in zip(z["ids"], z["emb"])}
+        for rid, i in row_of.items():
+            if rid in gmap:
+                G[i] = gmap[rid]; has_g[i, 0] = 1.0
+
+    # name tokens -> EmbeddingBag flat input + offsets
+    nt = json.loads(Path(name_tokens_json).read_text()) if isinstance(name_tokens_json, (str, Path)) else name_tokens_json
+    tok_vocab = nt["token_vocab"]; drug_tokens = nt["drug_tokens"]
+    flat, offsets = [], []
+    for rid in ids:
+        offsets.append(len(flat))
+        toks = drug_tokens.get(rid, [tok_vocab.get("<unk>", 1)]) or [tok_vocab.get("<unk>", 1)]
+        flat.extend(toks)
+
+    # category index
+    cat_index = {c: i for i, c in enumerate(categories)}
+    cat_of = dict(zip(rep_map["rxnorm_id"], rep_map["fine_category"]))
+    cat_idx = np.array([cat_index.get(cat_of.get(rid, ""), 0) for rid in ids], dtype=np.int64)
+
+    feats = {
+        "graph_emb": torch.tensor(G, device=device),
+        "has_graph": torch.tensor(has_g, device=device),
+        "id_idx": torch.arange(n, device=device),
+        "name_input": torch.tensor(flat, dtype=torch.long, device=device),
+        "name_offsets": torch.tensor(offsets, dtype=torch.long, device=device),
+        "cat_idx": torch.tensor(cat_idx, device=device),
+    }
+    return feats, row_of, len(tok_vocab), len(categories)
+
+
+# late import to keep module import cheap
+from pathlib import Path  # noqa: E402

@@ -1,0 +1,6 @@
+Model,Split,Label Space,Pairs,Loss,Trainable Labels,Deleted Labels,Common AUPRC,Mid AUPRC,Rare AUPRC,Extreme AUPRC,Serious-Rare AUPRC,Macro AUPRC,Micro AUPRC,Recall@K,Runtime(s)
+A_threshold_delete,cold,common only,ALL (full data),bce,4684,8041,0.0714,deleted-by-design,deleted-by-design,deleted-by-design,deleted-by-design,0.0714,0.3513,0.1428,12.9
+B_fulldata_id_name_cat,cold,all reachable,ALL (full data),bce,12268,0,0.0511,0.0014,0.0007,0.0005,0.0007,0.0227,0.3327,0.1433,41.8
+C_fulldata_hybrid,cold,all reachable,ALL (full data),bce,12268,0,0.0701,0.0022,0.0009,0.0006,0.0006,0.0312,0.3502,0.1436,45.5
+D_graph_only_ablation,cold,all reachable,two-graph only (ablation),bce,12268,0,0.0664,0.0022,0.0011,0.0007,0.0007,0.0302,0.3449,0.1379,47.5
+E_fulldata_hybrid_asl,cold,all reachable,ALL (full data),asl,12268,0,0.0649,0.0053,0.0039,0.0020,0.0020,0.0304,0.3372,0.1420,44.6

@@ -1,0 +1,8 @@
+{
+  "role": "ABLATION ONLY \u2014 not the main RQ5 claim",
+  "scope": "pairs where BOTH drugs are graph-encodable (modality=two_graph)",
+  "n_pairs_graph_only": 157889,
+  "n_pairs_full": 211989,
+  "fraction_of_full": 0.7448,
+  "purpose": "quantify what is gained/lost by restricting to molecular graphs"
+}

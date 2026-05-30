@@ -34,6 +34,7 @@ class RQAnswer:
     answer: str = ""
     limitations: str = ""
     next_step: str = ""
+    addendum: str = ""   # extra labeled markdown sections (e.g. scope boundary)
 
     def validate(self) -> None:
         if not self.key_results:
@@ -57,6 +58,7 @@ class RQAnswer:
             f"**Answer (evidence-based).** {self.answer}\n\n"
             f"**Limitations.** {self.limitations}\n\n"
             f"**Next step.** {self.next_step}\n"
+            + (f"\n{self.addendum}\n" if self.addendum else "")
         )
 
 

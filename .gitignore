@@ -47,3 +47,7 @@ scratch_*
 # RQ5 modeling dataset: big regenerable files (rebuild via build_rq5_dataset.py)
 artifacts/research/rq5/rq5_associations.csv
 artifacts/research/rq5/rq5_pairs.csv
+
+# Large regenerable RQ5 label matrices (rebuild via prep scripts)
+artifacts/research/rq5/rq5_full_labels.npz
+artifacts/research/rq5/rq5_labels.npz
