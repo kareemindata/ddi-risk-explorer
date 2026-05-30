@@ -1,0 +1,6 @@
+Model,Total Reachable Labels,Trainable Labels,Deleted by Threshold,Absent from Train,Evaluated Labels,Serious-Rare Evaluated Labels,Pairs Used
+A_threshold_delete,12725,4940,7785,0,4940,0,190791
+B_fulldata_id_name_cat,12725,12425,0,300,10620,700,190791
+C_fulldata_hybrid,12725,12425,0,300,10620,700,190791
+D_graph_only_ablation,12725,12425,0,300,10373,655,142015
+E_fulldata_hybrid_asl,12725,12425,0,300,10620,700,190791

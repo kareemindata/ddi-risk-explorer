@@ -139,6 +139,11 @@
   - asl_serious_rare_lift_x: 3.4
   - split_absent_labels: 457
   - split_absent_serious: 97
+  - random_C_macro_ap: 0.2372
+  - random_C_micro_ap: 0.6983
+  - random_C_vs_B_vs_D_macro: [0.2302, 0.2372, 0.1918]
+  - random_E_serious_rare_ap: 0.0944
+  - random_C_serious_rare_ap: 0.0659
 
 **Evidence artifacts.**
   - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\rq5\rq5_full_headtohead.csv`
@@ -157,6 +162,17 @@
 **Stage 1 Scope Boundary.** Frozen drug features (pretrained GINE graph branch + learned id/name/category) and simple multi-label heads. Tests delete-vs-keep and full-data feasibility only; does NOT yet test the full proposed long-tail architecture. Conclusions limited to: (a) tail preservation is feasible on the FULL pair space, (b) graphs help where available without dropping pairs, (c) the graph-only restriction loses coverage, (d) ASL improves the full-label tail. Next stage: DB loss, focal loss, frequency-stratified heads, transfer init, label semantics.
 
 **Failure Interpretation Rule.** Where an imbalance-aware loss does not beat BCE on a band, interpret as *'simple head-only imbalance correction is insufficient there'*, NOT *'rare-label preservation failed'*. The core delete-vs-keep finding (deletion cannot predict the tail at all; full data keeps every pair) is independent of which keep-the-tail loss wins.
+
+**Cold vs Random Split Interpretation.** Random-split performance is expected to be higher because train and test share drug identities and distributional structure. Therefore, random split is used only as a benchmark sanity check. Cold-drug split remains the main evidence for generalization to unseen drugs. Stability of the delete-vs-keep pattern across both splits strengthens the Stage 1 conclusion, but random split does not replace cold-drug evidence.
+
+The five locked questions, answered across both splits:
+1. Same qualitative pattern? YES. Both splits reproduce it.
+2. ASL still improves rare/extreme/serious-rare vs BCE? YES on both (cold serious-rare 0.002 vs 0.0006; random 0.0944 vs 0.0659). Larger lift on cold, where the tail is harder.
+3. Threshold-delete still artificially strong via narrowing? YES. On both splits arm A's high common-band macro is computed over the retained common labels only after deleting ~61-63% of the label space; it predicts none of the clinical tail.
+4. Graph-only remains an ablation? YES. Arm D is never the main system (cold macro 0.0302 vs hybrid 0.0312; random 0.1918 vs 0.2372) and covers fewer labels.
+5. Full-data hybrid preferred no-drop direction? YES. Hybrid (C) is best of the keep-all BCE arms on both splits and keeps every pair.
+
+Honest nuance: the B-vs-D ordering flips by split -- on cold-drug, graph-only (D) beats id/name/category (B) because the id embedding is useless for UNSEEN drugs while molecular structure generalizes; on random, B beats D because id memorizes SEEN drugs. This flip is exactly why the hybrid wins on both: it uses graph where it generalizes and id/name where it memorizes. No claim is split-contradicted; the result is directionally stable.
 
 
 ---

@@ -36,7 +36,8 @@ sys.path.insert(0, str(ROOT))
 
 import torch  # noqa: E402
 
-from src.ddi_risk_explorer.research.config import ResearchConfig, SEVERITY_WEIGHTS  # noqa: E402
+from src.ddi_risk_explorer.research.config import (  # noqa: E402
+    ResearchConfig, SEVERITY_WEIGHTS, band_of)
 from src.ddi_risk_explorer.research import losses as L, metrics as M  # noqa: E402
 from src.ddi_risk_explorer.research.multimodal import (  # noqa: E402
     MultiModalDrugModel, build_drug_feature_tensors)
@@ -176,7 +177,7 @@ def evaluate_arm(prob, Yte, cols, band_index):
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--arms", nargs="+", default=list(ARMS), choices=list(ARMS))
-    p.add_argument("--split", choices=["cold"], default="cold")
+    p.add_argument("--split", choices=["cold", "random"], default="cold")
     args = p.parse_args()
     cfg = ResearchConfig(); device = torch.device(cfg.resolve_device())
     torch.manual_seed(42); np.random.seed(42)
@@ -197,7 +198,25 @@ def main() -> int:
 
     d1 = pairs["ID1"].map(row_of).to_numpy()
     d2 = pairs["ID2"].map(row_of).to_numpy()
-    split = pairs["split"].to_numpy()
+
+    # split: cold-drug (primary, from prep) OR random pair-level (sanity benchmark)
+    if args.split == "random":
+        rng = np.random.default_rng(42)
+        idx = np.arange(len(pairs)); rng.shuffle(idx)
+        n_test, n_val = int(0.15 * len(idx)), int(0.10 * len(idx))
+        split = np.array(["train"] * len(pairs), dtype=object)
+        split[idx[:n_test]] = "test"; split[idx[n_test:n_test + n_val]] = "valid"
+    else:
+        split = pairs["split"].to_numpy()
+
+    # Recompute label train-frequency + band ON THIS SPLIT (band is a function of
+    # the split's training prevalence, so cold and random must each use their own).
+    train_rows = np.where(split == "train")[0]
+    tf = np.asarray(Y[train_rows].sum(0)).ravel()
+    band_index = band_index.sort_values("col").reset_index(drop=True)
+    band_index["train_freq"] = tf[band_index["col"].to_numpy()].astype(int)
+    band_index["band"] = [band_of(int(x)) for x in band_index["train_freq"]]
+
     common_cols = band_index.loc[band_index["train_freq"] >= THRESHOLD, "col"].to_numpy()
     all_cols = np.arange(Y.shape[1])
     n_deleted_by_threshold = Y.shape[1] - len(common_cols)
@@ -222,8 +241,9 @@ def main() -> int:
         if torch.cuda.is_available():
             cost["gpu_mem_mb"] = round(torch.cuda.max_memory_allocated() / 1e6, 1)
         results[name], costs[name], counts_all[name] = metrics, {**cost, "gpu": gpu, "loss": spec["loss"]}, counts
+        sfx = "" if args.split == "cold" else f"_{args.split}"
         per_label_df.sort_values("ap", ascending=False).to_csv(
-            RQ5 / f"rq5_full_perlabel_ap_{name}.csv", index=False)
+            RQ5 / f"rq5_full_perlabel_ap_{name}{sfx}.csv", index=False)
         log.info("  %s macroAP=%.4f microAP=%.4f serious_rare_AP=%.4f recall@%d=%.4f",
                  name, metrics["macro_ap"], metrics["micro_ap"], metrics["serious_rare_ap"],
                  TOPK, metrics["recall_at_k"])
@@ -256,10 +276,11 @@ def main() -> int:
                    "Evaluated Labels": ct["evaluated_labels"],
                    "Serious-Rare Evaluated Labels": ct["serious_rare_evaluated"],
                    "Pairs Used": c["n_train_pairs"] + c["n_test_pairs"]})
+    sfx = "" if args.split == "cold" else f"_{args.split}"
     table1 = pd.DataFrame(t1); table2 = pd.DataFrame(t2)
-    table1.to_csv(RQ5 / "rq5_full_headtohead.csv", index=False)
-    table2.to_csv(RQ5 / "rq5_full_label_coverage.csv", index=False)
-    (RQ5 / "rq5_full_metrics.json").write_text(json.dumps(
+    table1.to_csv(RQ5 / f"rq5_full_headtohead{sfx}.csv", index=False)
+    table2.to_csv(RQ5 / f"rq5_full_label_coverage{sfx}.csv", index=False)
+    (RQ5 / f"rq5_full_metrics{sfx}.json").write_text(json.dumps(
         {"stage": "full-data multi-modal", "split": args.split, "results": results,
          "costs": costs, "counts": counts_all,
          "absent_band": {"labels": n_absent, "serious": n_absent_serious}}, indent=2, default=str))
@@ -272,13 +293,14 @@ def main() -> int:
     print("\n[Table 2] Label coverage")
     print(table2.to_string(index=False))
     print(f"\n  [split limitation] {n_absent} reachable labels ({n_absent_serious} serious/"
-          f"severe/fatal) have ZERO train positives under the cold-drug split -> untrainable "
+          f"severe/fatal) have ZERO train positives under the {args.split} split -> untrainable "
           "by ANY arm; a split limitation, excluded from per-band columns, never a penalty.")
     print("\nTraining cost:")
     for n, c in costs.items():
         print(f"  {n}: {c['epochs_run']}ep {c['runtime_sec']}s {c.get('gpu_mem_mb','?')}MB "
               f"{c['n_out_labels']} labels gpu={c['gpu']}")
-    print(f"\n[Table 1]->{RQ5/'rq5_full_headtohead.csv'}  [Table 2]->{RQ5/'rq5_full_label_coverage.csv'}")
+    print(f"\n[Table 1]->{RQ5/('rq5_full_headtohead'+sfx+'.csv')}  "
+          f"[Table 2]->{RQ5/('rq5_full_label_coverage'+sfx+'.csv')}")
     return 0
 
 

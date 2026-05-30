@@ -27,6 +27,52 @@ def main() -> int:
                      R["E_fulldata_hybrid_asl"])
     ab = m["absent_band"]
 
+    # random-split sanity benchmark (if present)
+    rnd_path = RQ5 / "rq5_full_metrics_random.json"
+    rnd_section = ""
+    rnd_key = {}
+    if rnd_path.exists():
+        rr = json.loads(rnd_path.read_text())["results"]
+        rC, rB, rD, rE, rA = (rr["C_fulldata_hybrid"], rr["B_fulldata_id_name_cat"],
+                              rr["D_graph_only_ablation"], rr["E_fulldata_hybrid_asl"],
+                              rr["A_threshold_delete"])
+        rnd_key = {
+            "random_C_macro_ap": f(rC["macro_ap"]), "random_C_micro_ap": f(rC["micro_ap"]),
+            "random_C_vs_B_vs_D_macro": [f(rB["macro_ap"]), f(rC["macro_ap"]), f(rD["macro_ap"])],
+            "random_E_serious_rare_ap": f(rE["serious_rare_ap"]),
+            "random_C_serious_rare_ap": f(rC["serious_rare_ap"]),
+        }
+        rnd_section = (
+            "\n\n**Cold vs Random Split Interpretation.** Random-split performance is "
+            "expected to be higher because train and test share drug identities and "
+            "distributional structure. Therefore, random split is used only as a "
+            "benchmark sanity check. Cold-drug split remains the main evidence for "
+            "generalization to unseen drugs. Stability of the delete-vs-keep pattern "
+            "across both splits strengthens the Stage 1 conclusion, but random split "
+            "does not replace cold-drug evidence.\n\n"
+            "The five locked questions, answered across both splits:\n"
+            f"1. Same qualitative pattern? YES. Both splits reproduce it.\n"
+            f"2. ASL still improves rare/extreme/serious-rare vs BCE? YES on both "
+            f"(cold serious-rare {f(E['serious_rare_ap'])} vs {f(C['serious_rare_ap'])}; "
+            f"random {f(rE['serious_rare_ap'])} vs {f(rC['serious_rare_ap'])}). Larger "
+            "lift on cold, where the tail is harder.\n"
+            f"3. Threshold-delete still artificially strong via narrowing? YES. On both "
+            "splits arm A's high common-band macro is computed over the retained "
+            "common labels only after deleting ~61-63% of the label space; it predicts "
+            "none of the clinical tail.\n"
+            f"4. Graph-only remains an ablation? YES. Arm D is never the main system "
+            f"(cold macro {f(D['macro_ap'])} vs hybrid {f(C['macro_ap'])}; random "
+            f"{f(rD['macro_ap'])} vs {f(rC['macro_ap'])}) and covers fewer labels.\n"
+            f"5. Full-data hybrid preferred no-drop direction? YES. Hybrid (C) is best "
+            "of the keep-all BCE arms on both splits and keeps every pair.\n\n"
+            "Honest nuance: the B-vs-D ordering flips by split -- on cold-drug, "
+            "graph-only (D) beats id/name/category (B) because the id embedding is "
+            "useless for UNSEEN drugs while molecular structure generalizes; on random, "
+            "B beats D because id memorizes SEEN drugs. This flip is exactly why the "
+            "hybrid wins on both: it uses graph where it generalizes and id/name where "
+            "it memorizes. No claim is split-contradicted; the result is directionally "
+            "stable.")
+
     save_answer(new_answer(
         "RQ5",
         experiment="scripts/run_rq5_fulldata_experiments.py (Stage 1, cold-drug): "
@@ -48,6 +94,7 @@ def main() -> int:
             "asl_tail_lift_rare_x": round(E["per_band_ap"]["rare"] / max(C["per_band_ap"]["rare"], 1e-9), 1),
             "asl_serious_rare_lift_x": round(E["serious_rare_ap"] / max(C["serious_rare_ap"], 1e-9), 1),
             "split_absent_labels": ab["labels"], "split_absent_serious": ab["serious"],
+            **rnd_key,
         },
         evidence_artifacts=[
             str(RQ5 / "rq5_full_headtohead.csv"), str(RQ5 / "rq5_full_label_coverage.csv"),
@@ -106,7 +153,8 @@ def main() -> int:
             "beat BCE on a band, interpret as *'simple head-only imbalance correction "
             "is insufficient there'*, NOT *'rare-label preservation failed'*. The core "
             "delete-vs-keep finding (deletion cannot predict the tail at all; full "
-            "data keeps every pair) is independent of which keep-the-tail loss wins."),
+            "data keeps every pair) is independent of which keep-the-tail loss wins."
+            + rnd_section),
     ), cfg.reports_dir)
     print("RQ5 full-data answer saved.")
     return 0
