@@ -148,9 +148,23 @@ def ingest(raw_path: Path, limit: int | None = None,
             set(rename) | {"A", "B", "C", "D", "PRR"}
         ),
     )
+    n_embedded_headers = 0
     for ci, chunk in enumerate(reader):
         chunk = chunk.rename(columns=rename)
         chunk = chunk.dropna(subset=["ID1", "ID2", "Y"])
+        # The source file repeats its own header row every ~1000 lines (with the
+        # ORIGINAL column names as values). Drop those embedded-header rows, else
+        # they pollute the label space ('condition_meddra_id' as a fake SE) and
+        # break numeric parsing of A/B/C/D downstream.
+        embedded = chunk["ID1"].eq("drug_1_rxnorn_id") | chunk["Y"].eq("condition_meddra_id")
+        if embedded.any():
+            n_embedded_headers += int(embedded.sum())
+            chunk = chunk[~embedded]
+        # A/B/C/D must be numeric; coerce + drop any remaining malformed rows.
+        for col in ("A", "B", "C", "D"):
+            if col in chunk.columns:
+                chunk[col] = pd.to_numeric(chunk[col], errors="coerce")
+        chunk = chunk.dropna(subset=[c for c in ("A", "B", "C", "D") if c in chunk.columns])
         # accumulate stats
         for y, nm in zip(chunk["Y"], chunk["Side Effect Name"]):
             se_freq[y] = se_freq.get(y, 0) + 1
@@ -169,6 +183,9 @@ def ingest(raw_path: Path, limit: int | None = None,
         if limit and n_rows >= limit:
             log.info("hit --limit %d, stopping ingest early", limit)
             break
+
+    if n_embedded_headers:
+        log.info("dropped %d embedded source-header rows", n_embedded_headers)
 
     # name map
     NAME_MAP.write_text(json.dumps(se_name, indent=2, ensure_ascii=False))

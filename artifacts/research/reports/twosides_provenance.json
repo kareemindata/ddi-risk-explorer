@@ -3,7 +3,7 @@
   "local_raw": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\raw\\TWOSIDES.csv.xz",
   "sha256": "791c3629ba76b33a9e88fb483f22995e1e92b1a568523432be78d653bbf81836",
   "bytes": 387702456,
-  "ingested_rows": 42920391,
+  "ingested_rows": 42920390,
   "partial_limit": null,
   "schema_out": [
     "ID1",
@@ -18,15 +18,15 @@
   ],
   "clean_csv": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\twosides_clean.csv",
   "name_map": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\twosides_se_name_map.json",
-  "n_side_effects": 12726,
-  "n_drug_pairs": 211990,
+  "n_side_effects": 12725,
+  "n_drug_pairs": 211989,
   "max_label_freq": 164167,
   "min_label_freq": 1,
   "band_counts": {
     "common": 5313,
     "mid": 1989,
     "rare": 2324,
-    "extreme": 3100
+    "extreme": 3099
   },
-  "n_named": 12726
+  "n_named": 12725
 }

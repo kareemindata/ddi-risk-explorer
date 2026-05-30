@@ -1,14 +1,14 @@
 name,frequency,band,severity
-Lymphoma AIDS related,1,extreme,severe
-Hantavirus pulmonary infection,1,extreme,serious
-Adrenal cortex dysplasia,1,extreme,serious
-Gastrointestinal stromal cancer,1,extreme,severe
+Hepatitis C RNA decreased,1,extreme,serious
 Kidney ablation,1,extreme,serious
+Angiogram pulmonary abnormal,1,extreme,serious
+Enteritis leukopenic,1,extreme,serious
 Cardiac enzymes,1,extreme,serious
 Lichen myxoedematosus,1,extreme,serious
-Cerebral infarction foetal,1,extreme,severe
-Rhabdoid tumour of the kidney,1,extreme,serious
 Mucinous adenocarcinoma of appendix,1,extreme,severe
+Metastases to reproductive organ,1,extreme,severe
+Gastrointestinal stromal cancer,1,extreme,severe
+Ovarian low malignant potential tumour,1,extreme,severe
 Connective tissue neoplasm,1,extreme,severe
 Pharyngeal neoplasm benign,1,extreme,severe
 Vaginal cancer metastatic,1,extreme,severe
@@ -16,26 +16,26 @@ Benign neoplasm of conjunctiva,1,extreme,severe
 Necrotising ulcerative periodontitis,1,extreme,serious
 Pulmonary endarterectomy,1,extreme,serious
 Bladder necrosis,1,extreme,severe
-Angiogram pulmonary abnormal,1,extreme,serious
-Tendon necrosis,1,extreme,severe
-Metastases to the respiratory system,1,extreme,severe
-Jejunal ulcer perforation,1,extreme,severe
-Renal arteritis,1,extreme,serious
-Tongue cancer recurrent,1,extreme,severe
-"Bladder cancer stage I, with cancer in situ",1,extreme,severe
-Paranasal sinus benign neoplasm,1,extreme,severe
-B-cell lymphoma refractory,1,extreme,severe
-Epithelioid sarcoma,1,extreme,severe
+Ovarian epithelial cancer stage III,1,extreme,severe
+Adrenal cortex dysplasia,1,extreme,serious
+Bladder transitional cell carcinoma stage IV,1,extreme,severe
+Hantavirus pulmonary infection,1,extreme,serious
+Mycobacterium kansasii pneumonia,1,extreme,serious
+Adenosquamous carcinoma of the cervix,1,extreme,severe
+Hepaticojejunostomy,1,extreme,serious
+Congenital anomaly of adrenal gland,1,extreme,serious
+Kaposi's sarcoma AIDS related,1,extreme,severe
+Postpartum venous thrombosis,1,extreme,serious
 Tongue carcinoma stage IV,1,extreme,severe
 Sinus cancer metastatic,1,extreme,severe
 Gastrinoma malignant,1,extreme,severe
-Hepatic vein stenosis,1,extreme,serious
 Upper airway necrosis,1,extreme,severe
-Ovarian epithelial cancer stage III,1,extreme,severe
-Ovarian low malignant potential tumour,1,extreme,severe
-Metastases to reproductive organ,1,extreme,severe
+Hepatic vein stenosis,1,extreme,serious
 Pneumonia blastomyces,1,extreme,serious
-Retinal melanoma,1,extreme,severe
 Ovarian cancer stage I,1,extreme,severe
+Jejunal ulcer perforation,1,extreme,severe
+Metastases to the respiratory system,1,extreme,severe
+Tendon necrosis,1,extreme,severe
+Rhabdoid tumour of the kidney,1,extreme,serious
 Adrenal cortex atrophy,1,extreme,serious
 Vulval cancer metastatic,1,extreme,severe

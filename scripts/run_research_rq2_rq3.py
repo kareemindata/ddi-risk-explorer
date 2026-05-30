@@ -55,6 +55,8 @@ def build_label_index(cfg: ResearchConfig, chunksize: int = 4_000_000) -> pd.Dat
     n = 0
     for chunk in reader:
         chunk = chunk.dropna(subset=["Y"])
+        # drop any embedded source-header rows that may exist in a stale CSV
+        chunk = chunk[chunk["Y"] != "condition_meddra_id"]
         vc = chunk["Y"].value_counts()
         for k, v in vc.items():
             freq[k] = freq.get(k, 0) + int(v)

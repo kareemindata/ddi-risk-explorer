@@ -1,8 +1,8 @@
 {
   "source_path": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\twosides_clean.csv",
-  "n_rows": 42920391,
-  "n_unique_pairs": 211990,
-  "n_unique_side_effects": 12726,
+  "n_rows": 42920390,
+  "n_unique_pairs": 211989,
+  "n_unique_side_effects": 12725,
   "n_labels_without_name": 0,
   "unnamed_fraction": 0.0,
   "max_label_freq": 164167,
@@ -12,7 +12,7 @@
     "common": 5313,
     "mid": 1989,
     "rare": 2324,
-    "extreme": 3100
+    "extreme": 3099
   },
   "top_frequent": [
     [
@@ -145,22 +145,22 @@
       "code": "C1",
       "name": "rows present",
       "passed": true,
-      "detail": "42920391 rows",
-      "value": 42920391
+      "detail": "42920390 rows",
+      "value": 42920390
     },
     {
       "code": "C2",
       "name": "drug pairs >= min",
       "passed": true,
-      "detail": "211990 unique pairs (min 5000)",
-      "value": 211990
+      "detail": "211989 unique pairs (min 5000)",
+      "value": 211989
     },
     {
       "code": "C3",
       "name": "side effects >= min",
       "passed": true,
-      "detail": "12726 labels (min 1000)",
-      "value": 12726
+      "detail": "12725 labels (min 1000)",
+      "value": 12725
     },
     {
       "code": "C4",
@@ -173,7 +173,7 @@
       "code": "C5",
       "name": "labels have readable names",
       "passed": true,
-      "detail": "0 of 12726 labels unnamed (0.0%; tolerance 0%)",
+      "detail": "0 of 12725 labels unnamed (0.0%; tolerance 0%)",
       "value": 0.0
     },
     {

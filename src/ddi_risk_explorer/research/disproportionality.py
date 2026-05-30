@@ -153,3 +153,62 @@ def signal_table(a, b, c, d, cutoffs) -> list[Signal]:
     a label can be rare (small a+c) yet a strong signal (high PRR/IC025)."""
     return [compute_signal(int(a[j]), int(b[j]), int(c[j]), int(d[j]), cutoffs)
             for j in range(len(a))]
+
+
+# --------------------------------------------------------------------------
+# Vectorized signals — for scoring tens of millions of contingency rows
+# (the full TWOSIDES file already ships A/B/C/D per association).
+# --------------------------------------------------------------------------
+
+def signals_from_arrays(a, b, c, d, cutoffs) -> dict:
+    """Vectorized PRR / ROR-lower-CI / IC / IC025 / signal mask over numpy arrays.
+
+    Mirrors the scalar functions above but runs on whole columns at once.
+    Returns a dict of float arrays + a boolean `is_signal` array.
+    """
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    c = np.asarray(c, dtype=np.float64)
+    d = np.asarray(d, dtype=np.float64)
+    n = a + b + c + d
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        # PRR
+        prr = (a / (a + b)) / (c / (c + d))
+
+        # ROR with Haldane correction where any cell is 0
+        zero = (a == 0) | (b == 0) | (c == 0) | (d == 0)
+        aa = np.where(zero, a + 0.5, a)
+        bb = np.where(zero, b + 0.5, b)
+        cc = np.where(zero, c + 0.5, c)
+        dd = np.where(zero, d + 0.5, d)
+        ror = (aa * dd) / (bb * cc)
+        se = np.sqrt(1 / aa + 1 / bb + 1 / cc + 1 / dd)
+        ror_lo = np.exp(np.log(ror) - 1.96 * se)
+
+        # IC + IC025 (BCPNN shrinkage; gamma=alpha=1)
+        n_pair = a + b
+        n_se = a + c
+        p1 = (n_pair + 1.0) / (n + 2.0)
+        p2 = (n_se + 1.0) / (n + 2.0)
+        p12 = (a + 1.0) / (n + 2.0)
+        ic = np.log2(p12 / (p1 * p2))
+        ln2sq = np.log(2.0) ** 2
+        var = (1.0 / ln2sq) * (
+            (n - a + 0.5) / ((a + 0.5) * (1 + n + 1.0))
+            + (n - n_pair + 0.5) / ((n_pair + 0.5) * (1 + n + 2.0))
+            + (n - n_se + 0.5) / ((n_se + 0.5) * (1 + n + 2.0))
+        )
+        ic025 = ic - 1.96 * np.sqrt(np.maximum(var, 0.0))
+
+    is_signal = (
+        (a >= cutoffs.prr_min_a)
+        & (prr >= cutoffs.prr_min)
+        & (ror_lo >= cutoffs.ror_lower_ci_min)
+        & (ic025 >= cutoffs.ic025_min)
+    )
+    # clean non-finite
+    for arr in (prr, ror_lo, ic, ic025):
+        np.nan_to_num(arr, copy=False, nan=0.0, posinf=0.0, neginf=0.0)
+    return {"prr": prr, "ror_lo": ror_lo, "ic": ic, "ic025": ic025,
+            "is_signal": is_signal}

@@ -1,0 +1,3 @@
+deleted_by_freq_cut,has signal,no signal
+freq<200 (DELETED),2525,4887
+freq>=200 (kept),5292,21

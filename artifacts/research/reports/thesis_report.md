@@ -1,56 +1,29 @@
-# Long-Tailed DDI — RQ2/RQ3 Evidence (real TWOSIDES)
+# Long-Tailed DDI — RQ6 Evidence (real TWOSIDES)
 
 > Every section below is generated from computed results. An RQ with no evidence is rejected by `RQAnswer.validate()`.
 
-### RQ2 — Is frequency thresholding legitimate for sensitive healthcare data?
+### RQ6 — Should disproportionality replace raw frequency as the filtering criterion?
 
-**Hypothesis.** Raw-frequency thresholding inflates headline metrics while deleting the clinically important tail; it is legitimate only as a documented sensitivity analysis.
+**Hypothesis.** Disproportionality (PRR/ROR/IC025) flags rare-but-real signals that a frequency cut deletes; it is the stronger scientific inclusion rule.
 
-**Experiment.** scripts/run_research_rq2_rq3.py -> rq2_threshold_sweep over grid (1, 5, 10, 25, 50, 100, 200) on 12,726 labels / 42.9M rows
+**Experiment.** scripts/run_research_rq6.py -> signals_from_arrays over all 42.9M (pair,SE) contingency rows; aggregate per side effect; cross-tab frequency-deletion x disproportionality-signal
 
-**Metrics.** labels_removed, pct_label_space_removed, pct_positive_rows_retained, pct_serious_removed
-
-**Key results.**
-  - threshold_200_labels_removed: 7413
-  - threshold_200_pct_label_space_removed: 58.25
-  - threshold_200_pct_positive_rows_retained: 99.3503
-  - threshold_200_pct_serious_removed: 58.49
-  - threshold_200_serious_labels_removed: 1457
-
-**Evidence artifacts.**
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\tables\rq2_threshold_sweep.csv`
-
-**Answer (evidence-based).** A >=200 frequency cut deletes 7,413 of 12,726 labels (58.25% of the label space) while retaining 99.3503% of positive rows. It removes 1,457 serious/severe/fatal side effects (58.49% of all serious labels). Because the cut barely touches the row count but erases most of the label space, it inflates aggregate row-weighted metrics while hiding tail failure. Thresholding is legitimate ONLY as a documented sensitivity analysis, not a silent default.
-
-**Limitations.** Severity is a keyword heuristic; an expert MedDRA-IME map would sharpen the serious-label counts.
-
-**Next step.** RQ6: replace the cut with disproportionality (PRR/IC025), which the data already carries (A/B/C/D/PRR columns).
-
-
----
-
-### RQ3 — Should rare side effects be called 'outliers'?
-
-**Hypothesis.** The rare tail contains real serious ADRs (cancer, organ failure, fatal events), so 'outlier' mislabels a clinical safety decision as data cleaning.
-
-**Experiment.** scripts/run_research_rq2_rq3.py -> rq3_severity_of_tail: severity x band crosstab + serious-rare enumeration
-
-**Metrics.** n_serious_in_tail, frac_tail_serious
+**Metrics.** n_signal_pairs, max_ic025, max_prr, deleted_but_signal_count
 
 **Key results.**
-  - rare_extreme_tail_labels: 5424
-  - serious_in_tail: 1071
-  - frac_tail_serious: 0.1975
+  - labels_deleted_by_freq200: 7412
+  - deleted_but_strong_signal: 2525
+  - pct_of_deleted_that_are_signals: 34.1
 
 **Evidence artifacts.**
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\tables\rq3_severity_by_band.csv`
-  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\tables\rq3_serious_rare_examples.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\tables\rq6_freq_vs_signal_crosstab.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\tables\rq6_deleted_but_signal_examples.csv`
 
-**Answer (evidence-based).** The rare+extreme tail holds 5,424 side effects, of which 1,071 (19.7%) are serious/severe/fatal real conditions (e.g. organ failure, oncologic and cardiac events). These are low-FREQUENCY, not low-IMPORTANCE; calling them 'outliers' mislabels a clinical-safety decision as data cleaning. 'Rare event' is the correct framing, 'outlier' is not.
+**Answer (evidence-based).** Of the 7,412 side effects a >=200 frequency cut deletes, 2,525 are strong disproportionality SIGNALS (PRR>=2, IC025>0, A>=3) in >=1 real drug pair. Frequency filtering therefore discards statistically-supported signals that disproportionality keeps -- it is the scientifically weaker inclusion rule. The defensible rule combines a disproportionality signal (reliability) with severity weighting (importance).
 
-**Limitations.** Keyword severity may both over- and under-call specific PTs; directionally robust but not a substitute for clinical coding.
+**Limitations.** TWOSIDES is FAERS-derived (confounding-by-indication, reporting bias); a signal is evidence of disproportionate reporting, not proven causation. IC025 here uses the BCPNN shrinkage approximation.
 
-**Next step.** RQ7: severity-weighted evaluation so a missed serious-rare ADR costs more than a missed common nuisance SE.
+**Next step.** RQ5: train the long-tail model on the full (signal-inclusive) label set and compare to the threshold baseline per band.
 
 
 ---
