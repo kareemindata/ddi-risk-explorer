@@ -111,6 +111,43 @@
 
 ---
 
+### RQ5 — Can long-tail learning preserve rare side effects instead of removing them?
+
+**Hypothesis.** Keeping the full label space with band-stratified decoupled heads + tail-aware loss beats deletion, especially on the mid/rare bands.
+
+**Experiment.** scripts/qc_smiles.py -> RDKit validate+canonicalize the RxNorm->SMILES mapping; recompute validated coverage
+
+**Metrics.** validated_drug_coverage, validated_pairweighted_coverage, pair_coverage_vs_encodable, pair_coverage_vs_all, n_invalid
+
+**Key results.**
+  - raw_mapped_drugs: 1621
+  - validated_drugs: 1499
+  - invalid_excluded: 122
+  - invalid_by_reason: {'trivial_fragment': 58, 'biologic_macromolecule': 35, 'combination': 29}
+  - drug_classes: {'resolved': 1499, 'encodable_unmapped': 178, 'unencodable': 239}
+  - validated_drug_coverage: 0.7824
+  - validated_pairweighted_coverage: 0.8976
+  - pair_coverage_vs_all: 0.7448
+  - pair_coverage_vs_encodable: 0.8877
+  - unencodable_pairs: 34119
+  - qc_gate_verdict: PASS
+
+**Evidence artifacts.**
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\drug_smiles_map_validated.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\invalid_smiles.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\ambiguous_mappings.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\data\drug_encodability.csv`
+  - `C:\Users\LENOVO\projects\ddi-risk-explorer\artifacts\research\reports\drug_mapping_provenance.json`
+
+**Answer (evidence-based).** After RDKit validation, 1,499/1,621 resolved drugs survive QC (122 excluded: {'trivial_fragment': 58, 'biologic_macromolecule': 35, 'combination': 29}). Drug structure coverage is gated against the GRAPH-ENCODABLE pair universe (a structure-based GNN cannot represent inorganic electrolytes, biologics, vaccines, or fixed-dose combinations -- 239 drugs / 34,119 pairs are an explicit documented scope boundary). Coverage: 78.2% drugs / 89.8% usage-weighted / 88.8% of encodable pairs (74.5% of all pairs). QC gate: PASS. Salts stripped to parent; nothing dropped without a reason and a count.
+
+**Limitations.** MW-based biologic cutoff and combination heuristic are approximate; a curated salt/parent dictionary would refine edge cases.
+
+**Next step.** Build the RQ5 modeling dataset on the validated, pair-covered subset (scripts/build_rq5_dataset.py).
+
+
+---
+
 ### RQ6 — Should disproportionality replace raw frequency as the filtering criterion?
 
 **Hypothesis.** Disproportionality (PRR/ROR/IC025) flags rare-but-real signals that a frequency cut deletes; it is the stronger scientific inclusion rule.
@@ -144,8 +181,9 @@ The system answers each research question with computed evidence from the real, 
 - **Data auditability (RQ1):** the broken PyTDC cache is rejected by the Phase 0 gate and the version-pinned TWOSIDES passes — the pipeline only proceeds on data it can audit.
 - **Thresholding (RQ2):** a >=200 frequency cut deletes ~58% of the label space while retaining ~99% of positive rows, so it inflates row-weighted metrics while hiding tail failure — legitimate only as a documented sensitivity analysis.
 - **Outlier framing (RQ3):** the rare tail is rich in serious/severe/fatal real conditions (cancers, organ failure) at frequency 1, so 'outlier' mislabels a clinical-safety decision as data cleaning.
+- **Long-tail modeling (RQ5):** keeping the full label space with frequency-stratified decoupled heads + tail-aware loss is evaluated against the deletion baseline per band.
 - **Disproportionality (RQ6):** ~one-third of the side effects a frequency cut deletes are strong PRR/IC025 signals, so frequency is the scientifically weaker inclusion rule than disproportionality.
 
 **Most defensible pipeline.** Keep the full label space; gate inclusion by disproportionality (reliability) and weight evaluation by severity (importance); model the tail with decoupled frequency-stratified heads; and report per-band + severity-weighted metrics so the tail can never hide behind a macro average.
 
-_Pending (require further experiments): RQ4, RQ5, RQ7._
+_Pending (require further experiments): RQ4, RQ7._

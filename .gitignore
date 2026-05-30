@@ -43,3 +43,7 @@ desktop.ini
 *.bak
 *.orig
 scratch_*
+
+# RQ5 modeling dataset: big regenerable files (rebuild via build_rq5_dataset.py)
+artifacts/research/rq5/rq5_associations.csv
+artifacts/research/rq5/rq5_pairs.csv

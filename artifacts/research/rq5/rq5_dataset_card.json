@@ -1,0 +1,29 @@
+{
+  "usable_pairs": 157889,
+  "total_pairs_seen": 157889,
+  "associations_included": 34655305,
+  "associations_excluded": 8265085,
+  "drugs_total": 1916,
+  "drugs_valid": 1499,
+  "labels_total": 12725,
+  "labels_reachable_in_usable_pairs": 12503,
+  "label_reachability": 0.9826,
+  "schema": {
+    "rq5_pairs.csv": [
+      "pair_id",
+      "ID1",
+      "ID2",
+      "SMILES1",
+      "SMILES2"
+    ],
+    "rq5_associations.csv": [
+      "pair_id",
+      "label_meddra_id",
+      "label_name",
+      "frequency_band",
+      "severity_band",
+      "is_disproportionality_signal"
+    ],
+    "canonical_view": "rq5_associations JOIN rq5_pairs ON pair_id"
+  }
+}

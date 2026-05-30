@@ -1,0 +1,16 @@
+level,reason,count
+drug,resolved+validated (INCLUDED),1499
+drug,excluded (unmapped or failed QC),417
+drug,unmapped:unresolved_small_molecule,178
+drug,unmapped:biologic_macromolecule,64
+drug,unmapped:mixture_or_combination,33
+drug,unmapped:biologic_vaccine,20
+drug,qc_excluded:trivial_fragment,58
+drug,qc_excluded:biologic_macromolecule,35
+drug,qc_excluded:combination,29
+pair,"usable (both drugs valid, INCLUDED)",157889
+pair,excluded (>=1 drug unresolved),54100
+association,INCLUDED,34655305
+association,excluded: drug1 unresolved,3061224
+association,excluded: drug2 unresolved,4681437
+association,excluded: both unresolved,522424

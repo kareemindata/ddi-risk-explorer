@@ -1,0 +1,1917 @@
+rxnorm_id,class,name,n_pair_rows
+1191,resolved,Aspirin,932218
+161,resolved,Acetaminophen,905851
+4603,resolved,Furosemide,819747
+7646,resolved,Omeprazole,773916
+10582,resolved,levothyroxine,728678
+8640,resolved,Prednisone,657452
+6918,resolved,Metoprolol,647058
+17767,resolved,Amlodipine,638174
+36567,resolved,Simvastatin,619628
+435,resolved,Albuterol,588579
+83367,resolved,atorvastatin,584978
+29046,resolved,Lisinopril,576850
+40790,resolved,pantoprazole,571006
+283742,resolved,Esomeprazole,555042
+25480,resolved,gabapentin,553803
+5489,resolved,Hydrocodone,550898
+11289,resolved,Warfarin,536771
+6470,resolved,Lorazepam,529020
+39993,resolved,zolpidem,521040
+6809,resolved,Metformin,514582
+5487,resolved,Hydrochlorothiazide,499306
+596,resolved,Alprazolam,499036
+8591,unencodable,Potassium Chloride,491559
+7804,resolved,Oxycodone,481468
+17128,resolved,lansoprazole,481152
+4511,resolved,Folic Acid,475254
+2598,resolved,Clonazepam,439363
+3264,resolved,Dexamethasone,436704
+10689,resolved,Tramadol,432626
+5640,resolved,Ibuprofen,431029
+7052,resolved,Morphine,425804
+1202,resolved,Atenolol,422772
+41126,resolved,fluticasone,399503
+32968,resolved,clopidogrel,399255
+9143,resolved,Ranitidine,398327
+4337,resolved,Fentanyl,393487
+26225,resolved,Ondansetron,391426
+11253,encodable_unmapped,Vitamin D,390792
+519,resolved,Allopurinol,380089
+36437,resolved,Sertraline,378583
+6851,resolved,Methotrexate,368803
+6915,resolved,Metoclopramide,356709
+2556,resolved,Citalopram,355045
+3322,resolved,Diazepam,351963
+187832,resolved,pregabalin,350607
+6902,resolved,Methylprednisolone,345274
+704,resolved,Amitriptyline,342339
+3407,resolved,Digoxin,341428
+82003,resolved,Docusate,337575
+69749,resolved,valsartan,336184
+2551,resolved,Ciprofloxacin,334312
+82122,resolved,Levofloxacin,334045
+1895,unencodable,Calcium,333944
+4450,resolved,Fluconazole,333203
+9997,resolved,Spironolactone,330734
+35296,resolved,Ramipril,330519
+321988,resolved,Escitalopram,330369
+32937,resolved,Paroxetine,329977
+140587,resolved,celecoxib,329965
+3498,resolved,Diphenhydramine,329095
+4278,resolved,Famotidine,328559
+10180,resolved,Sulfamethoxazole,327760
+8745,resolved,Promethazine,325991
+20352,resolved,carvedilol,324679
+72625,resolved,duloxetine,324390
+39786,resolved,venlafaxine,318811
+8638,resolved,prednisolone,318305
+42347,resolved,Bupropion,314548
+4493,resolved,Fluoxetine,314521
+10737,resolved,Trazodone,310229
+3443,resolved,Diltiazem,306206
+1897,resolved,Calcium Carbonate,303694
+301542,resolved,rosuvastatin,302359
+4917,resolved,Nitroglycerin,299481
+36117,resolved,salmeterol,298735
+51272,resolved,quetiapine,297825
+88249,resolved,montelukast,289770
+52175,resolved,Losartan,286891
+46041,resolved,Alendronate,278373
+77655,resolved,zoledronic acid,275121
+342369,resolved,lenalidomide,273093
+21949,resolved,cyclobenzaprine,270475
+274783,unencodable,Insulin Glargine,269030
+327361,unencodable,adalimumab,268027
+7258,resolved,Naproxen,267484
+1819,resolved,Buprenorphine,267135
+3827,resolved,Enalapril,263387
+281,resolved,Acyclovir,259842
+67108,encodable_unmapped,Enoxaparin,259369
+69120,resolved,tiotropium,256345
+20610,resolved,Cetirizine,253365
+5553,resolved,Hydroxyzine,251482
+42463,resolved,Pravastatin,247571
+3355,resolved,Diclofenac,247342
+77492,resolved,tamsulosin,246795
+723,resolved,Amoxicillin,245851
+2599,resolved,Clonidine,243098
+8704,resolved,Prochlorperazine,242541
+5224,unencodable,heparin,241652
+18631,resolved,Azithromycin,241258
+40254,resolved,Valproate,236734
+5492,resolved,Hydrocortisone,234867
+6387,resolved,Lidocaine,234488
+6922,resolved,Metronidazole,233564
+87636,resolved,fexofenadine,233074
+28889,resolved,Loratadine,232603
+8588,unencodable,Potassium,229781
+10355,resolved,Temazepam,227025
+10829,resolved,Trimethoprim,222272
+3002,resolved,Cyclophosphamide,221446
+15996,resolved,Mirtazapine,219632
+4099,resolved,"Estrogens, Conjugated (USP)",218763
+232158,resolved,rofecoxib,218502
+3423,resolved,Hydromorphone,218496
+8785,resolved,Propoxyphene,217831
+703,resolved,Amiodarone,217132
+11124,resolved,Vancomycin,214814
+2670,resolved,Codeine,214065
+19484,resolved,Bisoprolol,213509
+1151,resolved,Ascorbic Acid,211269
+114979,resolved,rabeprazole,209983
+8703,resolved,Fenofibrate,209278
+7213,resolved,Ipratropium,206138
+7417,resolved,Nifedipine,205756
+6057,resolved,Isosorbide,203570
+24947,resolved,ferrous sulfate,201290
+35636,resolved,Risperidone,197396
+11246,resolved,Vitamin A,196874
+6582,unencodable,Magnesium Oxide,196024
+221147,encodable_unmapped,POLYETHYLENE GLYCOL 3350,195441
+4821,resolved,Glipizide,194838
+341248,resolved,ezetimibe,191374
+11170,resolved,Verapamil,191231
+214354,resolved,candesartan,190503
+61381,resolved,olanzapine,190041
+41493,resolved,meloxicam,189764
+4815,resolved,Glyburide,188145
+5032,resolved,Guaifenesin,186603
+38404,resolved,topiramate,185324
+2231,resolved,Cephalexin,185233
+4083,resolved,Estradiol,183983
+25789,resolved,glimepiride,182107
+11248,resolved,Vitamin B 12,181897
+3008,resolved,Cyclosporine,181765
+1292,resolved,Baclofen,180552
+105694,resolved,Epoetin Alfa,180188
+25255,resolved,formoterol,178108
+6218,resolved,Lactulose,177876
+28439,resolved,lamotrigine,176524
+6468,resolved,Loperamide,175768
+8787,resolved,Propranolol,174248
+10759,resolved,Triamcinolone,172626
+19831,resolved,Budesonide,171468
+108118,resolved,Mometasone,168953
+7597,resolved,Nystatin,166673
+2002,resolved,Carbamazepine,166254
+83818,resolved,irbesartan,165303
+48203,resolved,Clavulanate,165263
+2193,resolved,Ceftriaxone,164765
+42316,resolved,Tacrolimus,164726
+321064,resolved,olmesartan,164621
+33738,resolved,pioglitazone,164454
+2101,resolved,Carisoprodol,163427
+73645,resolved,valacyclovir,162683
+90176,unencodable,Iron,162304
+86009,unencodable,Insulin Lispro,159276
+51428,unencodable,"Insulin, Aspart, Human",158667
+2582,resolved,Clindamycin,156801
+5521,resolved,Hydroxychloroquine,155770
+9863,unencodable,Sodium Chloride,155337
+214555,encodable_unmapped,Etanercept,155155
+21212,resolved,Clarithromycin,153878
+5093,resolved,Haloperidol,151532
+18867,resolved,benazepril,151481
+3640,resolved,Doxycycline,149282
+32675,resolved,oxybutynin,146966
+3639,resolved,Doxorubicin,146751
+121191,unencodable,rituximab,145238
+7393,resolved,Niacin,144831
+191831,unencodable,infliximab,143876
+114477,resolved,Levetiracetam,143461
+57258,resolved,tizanidine,143279
+6574,unencodable,Magnesium,142365
+8183,resolved,Phenytoin,142322
+68149,resolved,mycophenolate mofetil,141824
+6813,resolved,Methadone,141563
+73056,resolved,Risedronate,141548
+84857,resolved,anastrozole,141394
+136411,resolved,sildenafil,141325
+139462,resolved,moxifloxacin,138526
+11256,resolved,Vitamin E,137862
+84108,resolved,rosiglitazone,137646
+40001,resolved,zopiclone,136635
+283838,encodable_unmapped,darbepoetin alfa,136628
+38413,resolved,torsemide,135930
+89013,resolved,aripiprazole,135854
+49276,resolved,Doxazosin,133951
+68442,encodable_unmapped,Filgrastim,133159
+6472,resolved,Lovastatin,130444
+10156,encodable_unmapped,Sucralfate,129682
+4124,resolved,Ethinyl Estradiol,129591
+593411,resolved,sitagliptin,129151
+253337,unencodable,bevacizumab,128335
+7806,unencodable,Oxygen,127990
+1605101,unencodable,"insulin, isophane",125704
+6960,resolved,Midazolam,125348
+119565,resolved,tolterodine,124407
+591622,resolved,varenicline,122019
+1256,resolved,Azathioprine,121898
+72962,resolved,docetaxel,120989
+56946,resolved,Paclitaxel,120916
+11473,resolved,pamidronate,119564
+6581,unencodable,Magnesium Hydroxide,118689
+72302,resolved,ropinirole,118404
+1596,resolved,Bisacodyl,117534
+32915,unencodable,Teriparatide,117516
+6676,resolved,Meclizine,117242
+36387,encodable_unmapped,"sennosides, USP",116870
+9344,resolved,Ribavirin,116498
+11202,resolved,Vincristine,116467
+221166,resolved,standardized senna concentrate,114711
+40048,resolved,Carboplatin,114697
+2358,resolved,Chlorhexidine,113974
+75917,unencodable,Interferon beta-1a,113883
+8339,resolved,Piperacillin,113131
+9899,resolved,Sodium Oxybate,113094
+1827,resolved,Buspirone,113065
+3626,resolved,Domperidone,112237
+253182,unencodable,"Regular Insulin, Human",109842
+37418,resolved,Sumatriptan,109678
+4492,resolved,Fluorouracil,108032
+7454,resolved,Nitrofurantoin,108003
+10432,resolved,Thalidomide,107976
+746741,resolved,Pramipexole,107900
+194000,resolved,capecitabine,107287
+52582,resolved,mesalamine,106971
+8896,resolved,Pseudoephedrine,106304
+6703,resolved,Megestrol,106114
+10438,resolved,Theophylline,105713
+358258,resolved,bortezomib,105467
+4719,resolved,Gemfibrozil,105268
+73494,resolved,telmisartan,105263
+1808,resolved,Bumetanide,105217
+4845,resolved,Glucosamine,104258
+461016,resolved,Eszopiclone,103481
+5470,resolved,Hydralazine,103324
+135447,resolved,donepezil,102622
+30125,resolved,modafinil,101525
+35208,resolved,quinapril,100665
+3361,resolved,Dicyclomine,100484
+7531,resolved,Nortriptyline,98556
+27169,resolved,leflunomide,98429
+6058,resolved,Isosorbide Dinitrate,98158
+25025,resolved,Finasteride,97673
+12574,resolved,gemcitabine,97590
+237159,resolved,Levalbuterol,97503
+3500,resolved,Diphenoxylate,97261
+2400,resolved,Chlorpheniramine,96982
+35827,resolved,Ketorolac,96736
+2418,resolved,Cholecalciferol,96528
+1244014,resolved,vitamin D3,96439
+26237,resolved,Granisetron,96360
+6901,resolved,Methylphenidate,95823
+1894,resolved,Calcitriol,95671
+1514,resolved,Betamethasone,95519
+6916,resolved,Metolazone,95046
+19860,resolved,butalbital,94843
+37798,resolved,Terazosin,94193
+59078,resolved,metaxalone,93777
+6313,resolved,Leucovorin,93750
+10763,resolved,Triamterene,93462
+6375,resolved,Levodopa,92532
+2555,resolved,Cisplatin,92439
+85762,resolved,Ritonavir,91827
+6754,resolved,Meperidine,91500
+8782,resolved,Propofol,91275
+10379,resolved,Testosterone,91258
+2626,resolved,Clozapine,91024
+43611,resolved,latanoprost,90835
+4053,resolved,Erythromycin,90814
+60548,unencodable,exenatide,90125
+2683,resolved,Colchicine,90081
+54552,resolved,Perindopril,89559
+36676,resolved,Sodium Bicarbonate,89154
+2623,resolved,Clotrimazole,88884
+2194,resolved,Cefuroxime,87304
+42351,resolved,Lithium Carbonate,87203
+3992,resolved,Epinephrine,87199
+1347,resolved,Beclomethasone,86092
+6845,resolved,Methocarbamol,85609
+6718,resolved,Melphalan,84147
+4018,resolved,Ergocalciferol,83439
+214824,encodable_unmapped,sevelamer,82876
+9071,resolved,Quinine,82404
+1998,resolved,Captopril,82211
+7407,resolved,Nicotine,81455
+29561,resolved,meropenem,81048
+1037042,resolved,dabigatran etexilate,80779
+4179,resolved,Etoposide,80092
+2180,resolved,Cefazolin,80090
+3041,resolved,Cytarabine,79871
+32624,resolved,oxcarbazepine,79843
+9524,resolved,Sulfasalazine,79587
+2541,resolved,Cimetidine,79320
+10324,resolved,Tamoxifen,78884
+11251,unencodable,Vitamin B Complex,78834
+28908,resolved,loxoprofen,78191
+115698,resolved,ziprasidone,77582
+31555,resolved,nebivolol,77405
+31448,resolved,nabumetone,76123
+357977,resolved,sunitinib,75707
+5781,resolved,Indomethacin,75652
+10454,resolved,Thiamine,75584
+18993,resolved,benzonatate,75408
+4816,resolved,Gliclazide,75116
+42375,resolved,Leuprolide,74991
+68244,resolved,Lamivudine,73773
+6185,resolved,Labetalol,73494
+6585,resolved,Magnesium Sulfate,73057
+6691,resolved,Medroxyprogesterone,72815
+3638,resolved,Doxepin,72760
+275635,resolved,desloratadine,72728
+484348,encodable_unmapped,Omega-3 Acid Ethyl Esters (USP),72656
+278567,resolved,valdecoxib,72530
+7781,resolved,Oxazepam,72340
+9947,resolved,Sotalol,72237
+115264,resolved,Ibandronate,71859
+72143,resolved,Raloxifene,71797
+4316,resolved,Felodipine,71642
+20481,resolved,cefepime,71045
+322167,resolved,Solifenacin,70303
+50166,resolved,Fosinopril,68998
+153970,resolved,Hyoscyamine,68768
+6142,resolved,Ketoprofen,68400
+24605,resolved,Etodolac,68031
+1749,resolved,Bromazepam,67528
+72965,resolved,letrozole,67508
+18603,resolved,azelastine,66960
+338036,encodable_unmapped,pegfilgrastim,66556
+1116632,resolved,Ticagrelor,66181
+120608,unencodable,peginterferon alfa-2a,65743
+300195,resolved,tenofovir disoproxil,65493
+4850,resolved,Glucose,64843
+1596450,resolved,Gentamicin,64743
+70618,resolved,Penicillin,63946
+224905,unencodable,trastuzumab,63743
+1886,resolved,Caffeine,63627
+42331,resolved,Misoprostol,63308
+62427,resolved,Ursodeoxycholate,62892
+993449,unencodable,denosumab,62696
+5764,resolved,Indapamide,62591
+121243,resolved,voriconazole,62481
+12062,resolved,Alfacalcidol,62287
+6719,resolved,Memantine,62227
+3521,resolved,Dipyridamole,61141
+1100699,resolved,Linagliptin,61064
+1223,resolved,Atropine,60955
+337525,resolved,erlotinib,60219
+139825,unencodable,insulin detemir,59854
+3288,resolved,Dextroamphetamine,59788
+32592,resolved,oxaliplatin,59681
+41127,resolved,fluvastatin,59548
+21406,resolved,coenzyme Q10,59387
+620,resolved,Amantadine,58291
+190376,resolved,linezolid,58175
+1114195,resolved,rivaroxaban,57722
+8928,resolved,Psyllium,57688
+75207,resolved,bosentan,56554
+6135,resolved,Ketoconazole,56508
+42954,resolved,Vitamin B6,56163
+214342,resolved,calcium acetate,55762
+2403,resolved,Chlorpromazine,55497
+1908,unencodable,Calcium Gluconate,55496
+2356,resolved,Chlordiazepoxide,55118
+8134,resolved,Phenobarbital,54715
+42372,resolved,Mupirocin,54361
+47613,unencodable,Calcium Citrate,54322
+197,resolved,Acetylcysteine,53882
+2019,resolved,Carbidopa,53696
+228790,resolved,Dutasteride,53573
+3628,resolved,Dopamine,53437
+6711,resolved,Melatonin,53247
+282388,resolved,imatinib,53086
+6448,unencodable,Lithium,53054
+21107,resolved,cilostazol,52614
+141704,resolved,everolimus,52347
+10600,resolved,Timolol,52262
+4301,encodable_unmapped,Omega-3 Fatty Acids,52262
+3109,resolved,Daunorubicin,52224
+6038,resolved,isoniazid,51872
+10767,resolved,Triazolam,51853
+37801,resolved,terbinafine,51841
+2590,resolved,Clobetasol,51830
+73044,resolved,repaglinide,51681
+253453,unencodable,peginterferon alfa-2b,51491
+358263,resolved,tadalafil,51474
+354770,unencodable,natalizumab,51043
+6980,resolved,Minocycline,50683
+50097,resolved,fluindione,50204
+134615,resolved,brimonidine,50109
+1424,resolved,Benztropine,50036
+19790,resolved,brotizolam,49342
+734064,resolved,Desvenlafaxine,48742
+1012892,resolved,fingolimod,48724
+37617,resolved,tazobactam,48686
+28031,resolved,Itraconazole,48575
+24698,resolved,fludarabine,48561
+2473,encodable_unmapped,Chondroitin Sulfates,48423
+732,resolved,Amphotericin B,48306
+67109,encodable_unmapped,Dalteparin,47877
+2878,resolved,Cortisone,47627
+612,unencodable,Aluminum Hydroxide,47004
+9384,resolved,Rifampin,46716
+6205,encodable_unmapped,Lactobacillus acidophilus,46615
+495881,resolved,sorafenib,46539
+8120,resolved,Phenazopyridine,46451
+10572,encodable_unmapped,thyroid (USP),46423
+51499,resolved,irinotecan,46355
+31748,resolved,Nicorandil,45938
+6406,encodable_unmapped,Lipase,45933
+183379,resolved,rivastigmine,45903
+2191,resolved,Ceftazidime,45127
+9601,resolved,Scopolamine,44935
+228476,resolved,gatifloxacin,44858
+135391,resolved,olopatadine,44322
+407990,resolved,cinacalcet,44215
+275891,resolved,valganciclovir,44100
+11413,resolved,Zidovudine,43865
+39541,resolved,vinorelbine,43832
+258494,resolved,exemestane,43669
+612865,unencodable,tocilizumab,43582
+358274,resolved,ambrisentan,43531
+190521,resolved,abacavir,42935
+2353,resolved,clorazepate,42404
+733,resolved,Ampicillin,42319
+614373,resolved,deferasirox,42207
+6579,unencodable,Magnesium Chloride,41872
+36118,unencodable,salmon calcitonin,41648
+139778,resolved,tegaserod,41464
+29421,resolved,mecobalamin,41457
+325646,resolved,aliskiren,41447
+70561,resolved,palonosetron,41332
+1901,unencodable,Calcium Chloride,41173
+897018,resolved,dalfampridine,40829
+83008,resolved,bicalutamide,40814
+8691,resolved,Primidone,40404
+7512,resolved,Norepinephrine,40266
+1369,resolved,Bendroflumethiazide,40143
+8375,encodable_unmapped,placebo,39796
+114202,resolved,Lactate,39456
+17300,resolved,alfuzosin,39280
+816346,resolved,dexlansoprazole,38982
+1102261,resolved,telaprevir,38968
+8356,resolved,Piroxicam,38955
+195085,resolved,efavirenz,38821
+10627,resolved,Tobramycin,38678
+5691,resolved,Imipramine,38664
+7226,resolved,Nadolol,38601
+88014,resolved,rizatriptan,38482
+684879,resolved,pyridoxine,37947
+35302,resolved,Sirolimus,37776
+318341,unencodable,cetuximab,37626
+7617,resolved,Octreotide,37454
+38454,resolved,trandolapril,37421
+72257,unencodable,interferon beta-1b,37381
+4460,resolved,Flunitrazepam,37309
+1606853,encodable_unmapped,polyethylene glycol 9000,37283
+73710,resolved,paricalcitol,37165
+9796,resolved,Simethicone,37011
+68446,resolved,pemetrexed,37009
+8727,resolved,Progesterone,37006
+3289,resolved,Dextromethorphan,36971
+623033,resolved,lubiprostone,36892
+2409,resolved,Chlorthalidone,36583
+135056,resolved,lercanidipine,36456
+7623,resolved,Ofloxacin,36375
+356887,resolved,levocetirizine,36088
+25037,resolved,cefdinir,36086
+5666,unencodable,Immunoglobulin G,36049
+141626,encodable_unmapped,colesevelam,36000
+4441,resolved,Flecainide,35866
+283809,resolved,travoprost,35817
+709271,unencodable,certolizumab pegol,35801
+283810,resolved,bimatoprost,35774
+2447,encodable_unmapped,Cholestyramine Resin,35556
+7396,resolved,Nicardipine,35255
+4452,resolved,Fludrocortisone,35155
+8013,resolved,Pentoxifylline,35127
+358255,resolved,aprepitant,35127
+10402,resolved,dronabinol,35118
+2023,resolved,Carbocysteine,34871
+39998,resolved,zonisamide,34840
+103,resolved,mercaptopurine,34689
+302379,unencodable,omalizumab,34478
+480167,resolved,lapatinib,34336
+11416,unencodable,Zinc,34277
+4678,resolved,Ganciclovir,34043
+7688,resolved,metaproterenol,33637
+644,resolved,Amiloride,33514
+3523,resolved,Dipyrone,33463
+60207,resolved,dorzolamide,33344
+8150,resolved,Phenprocoumon,33167
+8163,resolved,Phenylephrine,32695
+7984,resolved,Penicillin V,32607
+321208,unencodable,fondaparinux,32604
+154,resolved,Acenocoumarol,32555
+5552,resolved,hydroxyurea,32378
+282357,resolved,fulvestrant,32228
+828529,encodable_unmapped,"Albumin Human, USP",32223
+614391,encodable_unmapped,abatacept,32089
+25120,resolved,flunisolide,32039
+641,resolved,Amikacin,31523
+37776,resolved,temozolomide,30964
+1362746,resolved,geranylgeranylacetone,30942
+7242,resolved,Naloxone,30749
+325887,resolved,micafungin,30676
+343047,resolved,Atazanavir,30497
+31565,resolved,nefazodone,30485
+56512,encodable_unmapped,Sodium polystyrene sulfonate,30393
+24941,resolved,Ferrous fumarate,30301
+44,resolved,Mesna,30200
+641465,resolved,armodafinil,30043
+42355,resolved,Fluvoxamine,29338
+1373478,resolved,dimethyl fumarate,29283
+10594,resolved,Ticlopidine,29210
+10167,resolved,Sulbactam,29184
+74667,resolved,zaleplon,29159
+3616,resolved,Dobutamine,29078
+719872,resolved,raltegravir,29028
+1588,resolved,Biotin,28851
+1102129,resolved,boceprevir,28588
+42319,resolved,Nizatidine,28510
+6984,resolved,Minoxidil,28379
+68091,resolved,Dolasetron,28166
+662281,resolved,nilotinib,28037
+10814,resolved,liothyronine,27866
+6404,unencodable,Linseed Oil,27608
+22697,resolved,dexchlorpheniramine,27487
+3108,resolved,Dapsone,27485
+37925,resolved,orlistat,27474
+274332,resolved,nateglinide,27415
+10368,resolved,Terbutaline,27212
+50610,resolved,Goserelin,27084
+6373,resolved,Levonorgestrel,27037
+38400,resolved,atomoxetine,26980
+591781,unencodable,eculizumab,26977
+7145,resolved,Mycophenolic Acid,26912
+3995,resolved,Epirubicin,26827
+596205,resolved,ramelteon,26820
+214582,encodable_unmapped,Glatiramer,26649
+107044,unencodable,Rabbit anti-human T-lymphocyte globulin,26593
+1815,resolved,Bupivacaine,26512
+35829,resolved,ranolazine,26440
+167,resolved,Acetazolamide,26311
+2597,resolved,Clomipramine,26147
+4110,resolved,Ethambutol,26136
+260101,resolved,Oseltamivir,26064
+7824,resolved,Oxytocin,26040
+7994,resolved,Pentamidine,25991
+460132,resolved,darunavir,25861
+6963,resolved,Midodrine,25773
+136198,resolved,darifenacin,25739
+7440,resolved,Nitrazepam,25724
+475968,unencodable,liraglutide,25251
+1251,resolved,Azacitidine,25136
+298869,resolved,eplerenone,25024
+3364,resolved,Didanosine,24763
+306674,resolved,vardenafil,24721
+4501,resolved,Flurazepam,24532
+233698,resolved,dronedarone,24460
+57021,unencodable,Teicoplanin,24252
+59763,resolved,Stavudine,24240
+1828,resolved,Busulfan,23978
+149,resolved,Acebutolol,23964
+7715,resolved,Orphenadrine,23953
+140108,resolved,Caspofungin,23917
+8328,resolved,Pilocarpine,23896
+6064,resolved,Isotretinoin,23866
+214525,encodable_unmapped,doxorubicin liposome,23816
+5657,resolved,Ifosfamide,23754
+22299,unencodable,Daptomycin,23716
+10811,resolved,Trihexyphenidyl,23650
+7005,resolved,Mitoxantrone,23602
+61148,encodable_unmapped,Somatropin,23335
+1589,resolved,Biperiden,23246
+16681,resolved,Acarbose,23205
+10395,resolved,Tetracycline,23173
+214549,encodable_unmapped,"Estrogens, Esterified (USP)",23162
+1712,encodable_unmapped,Botulinum Toxin Type A,23110
+20063,encodable_unmapped,calcium polycarbophil,23076
+135091,resolved,mosapride,23031
+8629,resolved,Prazosin,22970
+8001,resolved,Pentazocine,22958
+21241,resolved,clobazam,22929
+24942,unencodable,ferrous gluconate,22872
+6628,resolved,Mannitol,22702
+6932,resolved,Miconazole,22640
+10237,resolved,Sulindac,22628
+588250,resolved,milnacipran,22603
+343048,resolved,Treprostinil,22572
+10691,resolved,Tranexamic Acid,22548
+8152,resolved,Phentermine,22271
+236594,resolved,amphotericin B liposomal,22059
+11636,resolved,drospirenone,22054
+73689,resolved,febuxostat,21757
+10826,resolved,Trimetazidine,21534
+53654,resolved,Nevirapine,21415
+70167,encodable_unmapped,lenograstim,21149
+2186,resolved,Cefotaxime,21131
+10239,resolved,Sulpiride,21066
+7514,resolved,Norethindrone,21042
+8754,resolved,Propafenone,20972
+24909,encodable_unmapped,iron sucrose,20583
+3013,resolved,Cyproheptadine,20445
+135775,resolved,zolmitriptan,20164
+8814,resolved,Epoprostenol,19997
+68139,resolved,Rocuronium,19984
+8308,resolved,Vitamin K 1,19906
+679314,resolved,paliperidone,19901
+8076,resolved,Perphenazine,19884
+22892,unencodable,dichloralphenazone,19829
+3444,unencodable,Dimenhydrinate,19781
+69646,encodable_unmapped,tinzaparin,19757
+4462,resolved,Fluocinonide,19713
+32613,resolved,oxaprozin,19545
+114970,resolved,zafirlukast,19345
+475342,resolved,dasatinib,19268
+39230,resolved,urapidil,19205
+1310594,encodable_unmapped,polyethylene glycol 4000,19200
+28894,resolved,lormetazepam,18966
+44151,resolved,clofarabine,18875
+857974,resolved,saxagliptin,18841
+49247,resolved,dofetilide,18817
+231049,resolved,eletriptan,18743
+276237,resolved,emtricitabine,18655
+11258,resolved,Vitamin K,18524
+54987,resolved,Potassium Acetate,18315
+134547,resolved,bendamustine,18273
+117055,unencodable,alemtuzumab,18272
+68099,resolved,famciclovir,18188
+236778,resolved,Trospium,18116
+595060,unencodable,ranibizumab,18107
+25486,unencodable,Gadopentetate Dimeglumine,18017
+4637,resolved,Galantamine,17879
+234416,resolved,lanthanum carbonate,17817
+30257,resolved,moxonidine,17600
+6876,resolved,Methyldopa,17512
+1307404,unencodable,linaclotide,17426
+105695,encodable_unmapped,epoetin beta,17191
+613391,resolved,prasugrel,16886
+4955,resolved,Glycopyrrolate,16848
+2977,resolved,Cyclizine,16793
+117466,resolved,Tenofovir,16774
+448,resolved,Ethanol,16773
+6130,resolved,Ketamine,16771
+52769,resolved,Milrinone,16709
+7814,resolved,Oxymorphone,16617
+6835,resolved,Methimazole,16578
+23088,resolved,dihydrocodeine,16541
+4910,resolved,Glycerin,16535
+7285,resolved,Nefopam,16525
+274964,resolved,ciclesonide,16465
+35255,resolved,Cisapride,16402
+1156,encodable_unmapped,ASPARAGINASE,16368
+54993,resolved,potassium citrate,16320
+31914,resolved,tiagabine,16145
+36453,resolved,sevoflurane,16139
+46303,resolved,Amisulpride,16000
+6929,resolved,Mianserin,15892
+8410,encodable_unmapped,alteplase,15807
+40138,resolved,Iloprost,15806
+623400,resolved,lacosamide,15734
+3403,resolved,Digitoxin,15716
+328134,resolved,gefitinib,15681
+3251,resolved,desmopressin,15548
+1309210,unencodable,Oil of garlic,15496
+819300,unencodable,golimumab,15188
+4077,resolved,Estazolam,15136
+71535,resolved,Vecuronium,15113
+6760,resolved,Meprobamate,15103
+307296,resolved,etoricoxib,14974
+1291,resolved,Bacitracin,14961
+38685,resolved,trimethobenzamide,14750
+8611,encodable_unmapped,Povidone-Iodine,14736
+714438,resolved,pazopanib,14729
+56795,resolved,Sufentanil,14726
+274786,resolved,telithromycin,14717
+1085787,resolved,butylscopolamine,14607
+805452,encodable_unmapped,romiplostim,14587
+1374,resolved,Benserazide,14535
+60212,resolved,Atovaquone,14503
+21877,resolved,cyamemazine,14444
+1236136,resolved,Tocopherol,14412
+9641,unencodable,Selenium,14387
+861634,resolved,pitavastatin,14231
+60307,resolved,entacapone,14162
+196102,unencodable,basiliximab,14107
+33767,resolved,pirbuterol,14055
+6926,resolved,Mexiletine,14044
+8987,resolved,Pyrazinamide,13918
+797195,resolved,fesoterodine,13915
+2578,resolved,Clemastine,13712
+1622,resolved,Bleomycin,13687
+10753,resolved,Tretinoin,13619
+1511,resolved,BETAHISTINE,13594
+2176,resolved,Cefaclor,13559
+1092437,unencodable,belimumab,13557
+2011,resolved,carbazochrome,13552
+2653,resolved,Cocaine,13552
+42612,resolved,Cromolyn,13551
+55679,resolved,rilmenidine,13449
+8825,encodable_unmapped,Protamine Sulfate (USP),13394
+7299,resolved,Neomycin,13380
+19257,resolved,Bethanechol,13377
+263034,unencodable,panitumumab,13335
+8091,encodable_unmapped,Petrolatum,13314
+10154,resolved,Succinylcholine,13289
+10772,resolved,Trichlormethiazide,13263
+42781,resolved,Vitamin K 2,13159
+139896,unencodable,enfuvirtide,13090
+1369713,resolved,pomalidomide,13084
+282446,resolved,posaconazole,13068
+1056,unencodable,Aprotinin,13012
+1357536,resolved,tofacitinib,12914
+400008,unencodable,"Insulin, Glulisine, Human",12792
+5650,resolved,Idarubicin,12722
+7435,resolved,Nisoldipine,12688
+33688,resolved,picosulfate sodium,12643
+1193326,resolved,ruxolitinib,12597
+319864,resolved,Cisatracurium,12585
+8196,resolved,Phloroglucinol,12523
+194881,resolved,brinzolamide,12459
+11002,resolved,Urea,12344
+10390,resolved,Tetrabenazine,12328
+41144,resolved,gadodiamide,12323
+47579,resolved,cabergoline,12315
+1418,resolved,Benzoyl Peroxide,12307
+134527,resolved,Nelfinavir,12252
+1150094,encodable_unmapped,Bifidobacterium lactis,12211
+195088,resolved,lopinavir,12167
+52356,unencodable,magnesium citrate,12001
+9000,resolved,Pyridostigmine,11972
+285148,encodable_unmapped,Bifidobacterium bifidum,11951
+3489,resolved,Diosmin,11938
+105669,unencodable,Polysaccharide iron complex,11930
+5509,resolved,hydroquinone,11927
+3648,resolved,Droperidol,11924
+35619,resolved,rifaximin,11888
+10510,resolved,Thiothixene,11878
+475969,resolved,etravirine,11706
+625,resolved,Ambroxol,11702
+83395,resolved,Saquinavir,11504
+1091836,resolved,Roflumilast,11482
+20489,resolved,cefpodoxime,11476
+700810,resolved,Lisdexamfetamine,11243
+100278,encodable_unmapped,Lactobacillus casei rhamnosus,11241
+325642,resolved,ertapenem,11223
+9639,resolved,Selegiline,11218
+787390,resolved,tapentadol,11191
+2540,resolved,Cilastatin,11100
+1307298,resolved,enzalutamide,11068
+37985,resolved,tetrazepam,11021
+657797,resolved,temsirolimus,10884
+5690,resolved,Imipenem,10875
+22396,resolved,deflazacort,10874
+1364430,resolved,apixaban,10869
+7243,resolved,Naltrexone,10844
+3247,resolved,Desipramine,10743
+36108,resolved,Salsalate,10735
+720825,resolved,silodosin,10732
+3254,resolved,Desonide,10720
+57308,resolved,Topotecan,10650
+44281,resolved,cevimeline,10650
+9793,resolved,silver sulfadiazine,10646
+4496,resolved,Fluphenazine,10608
+1272,resolved,Aztreonam,10583
+36717,resolved,sodium selenate,10558
+27334,encodable_unmapped,hypromellose,10550
+11198,resolved,Vinblastine,10519
+10800,resolved,Trifluoperazine,10499
+228833,resolved,gadoversetamide,10442
+1100072,resolved,abiraterone,10441
+10502,resolved,Thioridazine,10392
+52177,resolved,loteprednol etabonate,10360
+8627,resolved,Prazepam,10305
+1086769,resolved,vilazodone,10304
+6873,encodable_unmapped,Methylcellulose,10216
+38967,resolved,tulobuterol,10213
+33747,resolved,estropipate,10195
+4502,resolved,Flurbiprofen,10092
+7238,resolved,Nalbuphine,10068
+8718,resolved,Procyclidine,10055
+155046,encodable_unmapped,Pentosan Polysulfate,10052
+2685,encodable_unmapped,Colestipol,10040
+6972,unencodable,Mineral Oil,10038
+7517,resolved,Norfloxacin,10025
+4177,resolved,Etomidate,9998
+11516,resolved,Doxercalciferol,9985
+9002,resolved,Pyridoxal,9963
+29365,resolved,calcipotriene,9947
+1310520,resolved,teriflunomide,9845
+62356,resolved,Folate,9804
+1841,resolved,Butorphanol,9772
+1525,resolved,Bezafibrate,9763
+4100,resolved,Estrogens,9742
+11359,resolved,Lutein,9733
+7812,resolved,Oxymetazoline,9713
+10825,resolved,Trimeprazine,9704
+235379,encodable_unmapped,Pancrelipase,9681
+3966,resolved,Ephedrine,9672
+31994,resolved,norgestimate,9634
+725,resolved,Amphetamine,9632
+711942,resolved,eltrombopag,9627
+73032,resolved,remifentanil,9593
+7315,resolved,Neostigmine,9504
+190353,unencodable,Daclizumab,9500
+3743,resolved,Econazole,9462
+53694,resolved,nimesulide,9433
+40114,resolved,Guanfacine,9411
+75635,resolved,eptifibatide,9352
+9068,resolved,Quinidine,9326
+34132,encodable_unmapped,pegaspargase,9307
+1520,resolved,Betaxolol,9288
+321952,resolved,Pimecrolimus,9265
+6026,resolved,Isoflurane,9194
+39954,resolved,Zinc Sulfate,9189
+6475,resolved,Loxapine,9189
+7023,resolved,Molsidomine,9151
+39684,resolved,epinastine,9148
+18651,resolved,azosemide,9061
+4333,resolved,Fenoterol,9056
+1484911,resolved,sofosbuvir,9032
+6536,resolved,Lysine,9028
+847083,unencodable,ustekinumab,9027
+3098,resolved,Dacarbazine,9000
+6750,resolved,Menthol,8988
+11295,unencodable,Water,8924
+5880,unencodable,Interferon Alfa-2b,8910
+32863,resolved,pantethine,8864
+5514,resolved,Hydroxocobalamin,8831
+1094833,unencodable,ipilimumab,8822
+70727,encodable_unmapped,Fiber,8794
+9794,resolved,Silymarin,8787
+1426454,unencodable,Immunoglobulin A,8782
+689,unencodable,Aminophylline,8759
+1294580,unencodable,Gemtuzumab ozogamicin,8749
+91516,resolved,Cyanocobalamin Co57,8691
+33910,resolved,Isradipine,8687
+358262,resolved,fosamprenavir,8631
+33562,resolved,Foscarnet,8551
+304962,resolved,arformoterol,8546
+37935,resolved,tetrahydrozoline,8521
+1760,resolved,Bromocriptine,8498
+23163,resolved,dihydroxyaluminum sodium carbonate,8484
+2177,resolved,Cefadroxil,8430
+194337,resolved,Vorinostat,8428
+134748,resolved,rasagiline,8405
+119771,resolved,doripenem,8370
+113608,resolved,Fusidate,8340
+1753,resolved,Bromhexine,8330
+29410,resolved,mebeverine,8329
+139953,unencodable,Pramlintide,8318
+261435,unencodable,Sodium ferric gluconate complex,8314
+1311287,unencodable,Calcitonin,8268
+125933,encodable_unmapped,Cranberry preparation,8263
+2105,resolved,Carmustine,8261
+2346,resolved,Chlorambucil,8234
+10493,resolved,Thiopental,8229
+1399,resolved,Benzocaine,8220
+36709,resolved,sodium phosphate,8219
+5956,resolved,Iohexol,8195
+616739,resolved,Rotigotine,8133
+30225,resolved,morniflumate,8018
+164,resolved,Acetate,7976
+2393,resolved,Chloroquine,7846
+7883,resolved,Pancuronium,7803
+19478,resolved,bismuth subsalicylate,7787
+8686,resolved,Prilocaine,7731
+8698,resolved,Probenecid,7712
+5281,resolved,Hesperidin,7678
+338817,encodable_unmapped,agalsidase beta,7647
+36514,resolved,sibutramine,7578
+30009,resolved,miglitol,7560
+1309227,unencodable,"cinnamon oil, leaf",7549
+596554,resolved,vildagliptin,7498
+9873,unencodable,Sodium Fluoride,7340
+114176,resolved,Zuclopenthixol,7300
+24524,resolved,ethyl loflazepate,7272
+997261,encodable_unmapped,sipuleucel-T,7264
+69634,encodable_unmapped,sargramostim,7221
+1649480,resolved,ivabradine,7197
+7980,resolved,Penicillin G,7181
+2410,resolved,Chlorzoxazone,7155
+784649,resolved,Asenapine,7130
+2438,resolved,Cholesterol,7117
+324072,encodable_unmapped,dimethicone,7106
+1300786,resolved,mirabegron,7077
+1992,resolved,Capsaicin,7071
+35780,resolved,ropivacaine,7042
+358257,resolved,tolvaptan,7011
+30131,resolved,moexipril,6979
+1302966,resolved,carfilzomib,6853
+384455,resolved,tigecycline,6844
+20498,resolved,Celiprolol,6844
+5966,resolved,Iopamidol,6836
+10473,resolved,Thiotepa,6786
+1147220,resolved,Vemurafenib,6765
+27392,resolved,tropisetron,6678
+83929,unencodable,abciximab,6616
+5228,unencodable,Heparinoids,6598
+2709,resolved,Colistin,6574
+60245,resolved,imidapril,6568
+2669,unencodable,Cod Liver Oil,6565
+4832,unencodable,Glucagon,6480
+236344,unencodable,Saw palmetto extract,6476
+25126,resolved,fluocinolone,6470
+55672,resolved,Rifabutin,6455
+296,resolved,Adenosine,6453
+1364347,resolved,ponatinib,6390
+3634,resolved,Dothiepin,6383
+1114326,resolved,indacaterol,6381
+729596,encodable_unmapped,Methoxy polyethylene glycol-epoetin beta,6355
+114289,resolved,Indinavir,6336
+1310171,unencodable,Gadolinium,6259
+1767,resolved,Brompheniramine,6259
+8536,encodable_unmapped,Polymyxin B,6249
+3102,resolved,Danazol,6238
+306266,resolved,entecavir,6237
+1385,resolved,Benzbromarone,6234
+17305,encodable_unmapped,alginic acid,6222
+3418,resolved,Dihydroergotamine,6218
+236719,resolved,"Sodium Phosphate, Dibasic",6192
+1242999,resolved,axitinib,6185
+2396,resolved,Chlorothiazide,6165
+4089,resolved,Estramustine,6161
+21090,resolved,ciclopirox,6138
+142131,unencodable,Magnesium Aspartate,6129
+67031,encodable_unmapped,Nadroparin,6070
+236809,unencodable,Ginkgo biloba extract,6065
+637366,encodable_unmapped,WHEAT DEXTRIN,6057
+1298944,unencodable,pertuzumab,6046
+257844,resolved,Mefenamate,5986
+2622,resolved,clotiazepam,5965
+14851,resolved,Vigabatrin,5926
+62372,encodable_unmapped,hyaluronate,5915
+598,resolved,Alprostadil,5887
+19552,resolved,cefprozil,5876
+18747,resolved,balsalazide,5865
+141366,resolved,naratriptan,5834
+15657,resolved,decitabine,5829
+56466,resolved,sodium citrate,5823
+11423,unencodable,Zinc Oxide,5799
+6146,resolved,Ketotifen,5790
+66958,unencodable,Pristinamycin,5772
+25033,resolved,Cefixime,5769
+618970,resolved,Canrenoate,5769
+10834,resolved,Trimipramine,5756
+38252,resolved,tianeptine,5699
+7476,encodable_unmapped,Nitroprusside,5692
+16818,resolved,Acitretin,5651
+3105,resolved,Dantrolene,5628
+25483,resolved,gadoteridol,5552
+1148495,resolved,crizotinib,5548
+620216,resolved,maraviroc,5487
+8514,encodable_unmapped,Polyethylene Glycol 400,5406
+42955,resolved,Levocarnitine,5390
+68503,unencodable,ziconotide,5387
+8702,resolved,Procarbazine,5376
+265323,resolved,MYCOPHENOLATE,5365
+1043,resolved,Apomorphine,5361
+9478,resolved,Roxithromycin,5277
+60819,unencodable,bivalirudin,5273
+283821,encodable_unmapped,Rasburicase,5273
+121047,resolved,Propionate,5255
+99,resolved,6-Aminocaproic Acid,5234
+337623,encodable_unmapped,Dornase Alfa,5231
+228783,resolved,frovatriptan,5220
+37806,resolved,terconazole,5106
+9525,resolved,Salicylic Acid,5015
+33739,resolved,pipamperone,5014
+3541,resolved,Disopyramide,5007
+1218,resolved,Atracurium,4992
+2062,encodable_unmapped,Carboxymethylcellulose,4874
+100213,encodable_unmapped,Bifidobacterium Infantis,4872
+42682,resolved,Etidronate,4843
+48937,resolved,Dexmedetomidine,4841
+11204,resolved,Vindesine,4813
+337523,resolved,ixabepilone,4778
+55685,resolved,risedronic acid,4767
+5933,unencodable,Iodine,4744
+21311,resolved,cloxazolam,4742
+1442981,resolved,Ibrutinib,4661
+8351,resolved,Piracetam,4661
+3304,resolved,Heroin,4655
+11371,resolved,Xipamide,4635
+535,encodable_unmapped,alpha 1-Antitrypsin,4629
+3554,resolved,Disulfiram,4614
+1425,resolved,Benzydamine,4571
+190548,resolved,tipranavir,4562
+7486,resolved,Nitrous Oxide,4560
+89903,resolved,Potassium gluconate,4538
+4126,resolved,Amifostine,4498
+2188,resolved,Cefotiam,4497
+104129,encodable_unmapped,Ispaghula husk,4487
+722,resolved,Amoxapine,4481
+55175,resolved,propiverine,4477
+72435,encodable_unmapped,anakinra,4436
+9346,resolved,Riboflavin,4430
+1442132,resolved,Macitentan,4424
+19666,unencodable,Nesiritide,4414
+6832,resolved,Methenamine,4393
+596723,resolved,cerivastatin,4382
+34347,resolved,pramoxine,4365
+1232150,encodable_unmapped,aflibercept,4364
+22701,resolved,dexpanthenol,4358
+10819,resolved,Trimebutine,4352
+82819,resolved,acamprosate,4335
+35185,resolved,quazepam,4304
+9945,resolved,Sorbitol,4286
+3100,resolved,Dactinomycin,4286
+27729,unencodable,iodixanol,4284
+7895,resolved,Papaverine,4273
+7398,resolved,Nicergoline,4248
+72236,resolved,fosphenytoin,4240
+10485,resolved,Thioguanine,4235
+6646,resolved,Maprotiline,4229
+19836,resolved,buflomedil,4203
+1040028,resolved,lurasidone,4199
+15202,resolved,argatroban,4173
+287637,resolved,Calcium Aspartate,4159
+3642,resolved,Doxylamine,4141
+3131,resolved,Deferoxamine,4105
+8047,resolved,Pergolide,4054
+712566,unencodable,ofatumumab,4053
+262307,resolved,Felbinac,4051
+475230,unencodable,degarelix,4042
+4508,resolved,Flutamide,4036
+253166,resolved,"synthetic conjugated estrogens, A",4035
+14584,resolved,Etonogestrel,4029
+1304974,resolved,icosapent ethyl,4014
+235535,encodable_unmapped,Carbomer,4004
+10597,resolved,Tilidine,3964
+279645,resolved,almotriptan,3959
+8214,resolved,Lecithin,3947
+52358,unencodable,MAGNESIUM GLUCONATE,3946
+2020,resolved,Carbimazole,3933
+9010,resolved,Pyrimethamine,3881
+6816,resolved,Methamphetamine,3857
+1147320,unencodable,brentuximab vedotin,3855
+596724,resolved,anagrelide,3827
+18330,unencodable,arsenic trioxide,3827
+3393,resolved,Diflunisal,3823
+7441,resolved,Nitrendipine,3813
+2348,resolved,Chloramphenicol,3812
+4491,resolved,Fluorometholone,3803
+1546356,resolved,dabigatran,3794
+23043,resolved,difluprednate,3781
+3449,resolved,Dimethindene,3771
+83515,resolved,eprosartan,3742
+6204,encodable_unmapped,Lactobacillus,3741
+27340,resolved,desflurane,3728
+262323,unencodable,ibritumomab tiuxetan,3701
+78484,encodable_unmapped,danaparoid,3671
+7880,resolved,Pancreatin,3663
+996051,resolved,cabazitaxel,3655
+6852,resolved,Methotrimeprazine,3637
+1045453,resolved,eribulin,3581
+632,resolved,Mitomycin,3568
+70223,encodable_unmapped,Aldesleukin,3553
+38782,resolved,Triptorelin,3548
+3356,resolved,Dicloxacillin,3532
+38574,resolved,trichloroacetaldehyde,3517
+4448,resolved,Floxacillin,3509
+8742,resolved,Promazine,3473
+232540,encodable_unmapped,red yeast rice,3466
+29170,resolved,magnesium trisilicate,3460
+8123,resolved,Phenelzine,3434
+23796,resolved,ebastine,3413
+49737,resolved,esmolol,3407
+1599832,encodable_unmapped,C1 esterase inhibitor,3402
+8589,unencodable,Potassium Aspartate,3393
+16738,resolved,racecadotril,3375
+1482790,resolved,simeprevir,3373
+6606,resolved,Malathion,3355
+1363268,resolved,cabozantinib,3354
+5879,unencodable,Interferon Alfa-2a,3344
+59744,unencodable,interferon alfacon-1,3335
+1371041,unencodable,ado-trastuzumab emtansine,3334
+47622,resolved,calcium lactate,3320
+3255,resolved,Desoximetasone,3303
+8794,resolved,Propylthiouracil,3279
+2406,resolved,Chlorprothixene,3252
+42627,resolved,Deoxycholate,3248
+4885,resolved,Glutamine,3247
+1011,unencodable,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",3214
+22656,resolved,Desogestrel,3211
+59943,resolved,imiquimod,3199
+23247,resolved,methylsulfonylmethane,3156
+4495,resolved,Flupenthixol,3153
+52885,encodable_unmapped,monofluorophosphate,3153
+27792,resolved,ioversol,3152
+34322,resolved,potassium phosphate,3150
+857953,unencodable,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",3137
+1303851,unencodable,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",3137
+1304122,unencodable,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",3137
+1427022,unencodable,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",3137
+352374,encodable_unmapped,drotrecogin alfa,3132
+1373458,resolved,canagliflozin,3127
+272,unencodable,Activated Charcoal,3099
+37416,resolved,sultopride,3091
+21102,resolved,Cilazapril,3074
+27781,resolved,iopromide,3058
+21149,resolved,ciprofibrate,2984
+10171,resolved,Sulfadiazine,2968
+228656,resolved,Amprenavir,2959
+29954,resolved,metopimazine,2950
+38085,resolved,thiocolchicoside,2936
+1312397,resolved,regorafenib,2931
+44157,resolved,Cladribine,2876
+863035,resolved,bepotastine,2874
+480,resolved,Alfentanil,2819
+55244,resolved,prothipendyl,2798
+8770,resolved,propiomazine,2795
+473387,unencodable,ferumoxytol,2793
+11194,resolved,Vidarabine,2782
+22696,resolved,dexbrompheniramine,2766
+60223,resolved,adapalene,2762
+4457,resolved,Flumazenil,2760
+7236,resolved,Nafronyl,2743
+194279,unencodable,palivizumab,2737
+83682,resolved,cefditoren,2723
+41397,encodable_unmapped,Lactase,2715
+1303098,resolved,aclidinium,2705
+38260,resolved,tibolone,2692
+7676,encodable_unmapped,Opium,2676
+352372,resolved,dexmethylphenidate,2650
+27403,resolved,ifenprodil,2638
+8700,resolved,Procainamide,2589
+7233,resolved,Nafcillin,2579
+2184,resolved,Cefoperazone,2568
+376,unencodable,Corticotropin,2563
+356988,unencodable,efalizumab,2559
+1889,resolved,Calcifediol,2537
+21842,unencodable,cuprous oxide,2521
+274771,resolved,nelarabine,2490
+1098413,resolved,Vandetanib,2473
+203219,unencodable,Evening primrose oil,2449
+16521,resolved,adefovir,2427
+20890,resolved,lornoxicam,2384
+1489913,resolved,Droxidopa,2382
+629565,encodable_unmapped,alglucosidase alfa,2376
+1368001,resolved,alogliptin,2374
+1424884,resolved,vilanterol,2374
+854974,unencodable,pneumococcal capsular polysaccharide type 9V vaccine,2371
+8332,resolved,Pindolol,2358
+7674,resolved,Opipramol,2351
+7773,resolved,Oxacillin,2350
+40003,resolved,zotepine,2343
+76895,encodable_unmapped,Reteplase,2267
+40575,resolved,zileuton,2264
+640062,resolved,regadenoson,2249
+2837,unencodable,Copper,2246
+29275,resolved,manidipine,2231
+1488564,resolved,dapagliflozin,2223
+1311190,unencodable,Gold,2219
+5882,unencodable,Interferon gamma-1b,2212
+8175,resolved,Phenylpropanolamine,2205
+3014,resolved,Cyproterone,2204
+3551,resolved,distigmine,2189
+2449,resolved,Choline,2187
+7906,encodable_unmapped,Paraffin,2184
+877015,resolved,levoleucovorin,2184
+2106,resolved,Carnitine,2170
+1364479,resolved,lomitapide,2155
+59308,unencodable,CHROMIUM PICOLINATE,2141
+4025,resolved,Ergotamine,2138
+10588,resolved,Tiapride,2136
+33055,resolved,pentaerythritol,2130
+29787,resolved,methyl salicylate,2108
+8353,resolved,Piribedil,2107
+349908,resolved,"CALCIUM CARBONATE, PRECIPITATED",2085
+4256,unencodable,Factor VIIa,2079
+1359091,resolved,"TOCOPHERYL NICOTINATE, D-.ALPHA.",2061
+2189,resolved,Cefoxitin,2050
+880350,unencodable,krill oil,2045
+33764,resolved,Pirarubicin,2028
+4440,resolved,Flavoxate,2024
+28395,resolved,lactitol,2004
+42736,resolved,Dexrazoxane,2002
+83171,resolved,Cidofovir,1997
+10109,resolved,Streptomycin,1995
+7405,resolved,Niacinamide,1995
+2496,unencodable,Chromium,1981
+2129,unencodable,Castor Oil,1967
+1546277,resolved,bicarbonate ion,1953
+618278,resolved,Azelate,1932
+85248,resolved,alosetron,1921
+299635,encodable_unmapped,alefacept,1914
+91601,unencodable,Lymphocyte immune globulin,1898
+9991,resolved,Spiramycin,1898
+4094,resolved,Estriol,1889
+8570,encodable_unmapped,Polyvinyl Alcohol,1888
+7975,resolved,Penicillamine,1877
+411,encodable_unmapped,Air,1867
+1439816,resolved,riociguat,1863
+1952,resolved,Camphor,1862
+8766,resolved,periciazine,1826
+733003,resolved,Plerixafor,1826
+1373037,unencodable,turmeric oil,1825
+68092,resolved,lanreotide,1825
+203223,encodable_unmapped,digoxin antibodies Fab fragments,1807
+31447,resolved,nabilone,1797
+6759,resolved,Mepivacaine,1781
+3363,resolved,Zalcitabine,1778
+84959,encodable_unmapped,imiglucerase,1766
+10734,resolved,Tranylcypromine,1748
+28382,resolved,lacidipine,1748
+6964,resolved,Mifepristone,1742
+8011,resolved,Pentostatin,1742
+69722,resolved,Zanamivir,1740
+602811,encodable_unmapped,Lactobacillus rhamnosus GG,1734
+78904,resolved,Chlormadinone,1727
+235496,resolved,"Sodium Phosphate, Monobasic",1716
+33724,resolved,pinaverium,1711
+1982,resolved,Canrenone,1705
+24812,resolved,felbamate,1702
+1492727,resolved,apremilast,1699
+10869,resolved,Tropicamide,1690
+1110783,resolved,pimobendan,1687
+974779,unencodable,obinutuzumab,1686
+60842,resolved,reboxetine,1686
+10528,encodable_unmapped,Thrombin,1680
+25193,resolved,flupirtine,1652
+18880,resolved,benfluorex,1643
+7426,resolved,Nimodipine,1642
+19737,resolved,bromfenac,1641
+6466,resolved,Lomustine,1633
+17311,resolved,alizapride,1623
+29899,resolved,methylnaltrexone,1616
+196319,encodable_unmapped,Palifermin,1575
+16689,resolved,aceclofenac,1559
+41208,resolved,halobetasol,1544
+6465,resolved,Lofepramine,1541
+298665,resolved,nepafenac,1539
+314683,unencodable,"Insulin, Zinc, Human",1522
+1430438,resolved,Afatinib,1518
+341018,resolved,anidulafungin,1514
+34296,resolved,potassium bicarbonate,1496
+278739,encodable_unmapped,pegvisomant,1478
+658708,unencodable,ecallantide,1451
+34530,resolved,Procaterol,1442
+73137,resolved,tirofiban,1441
+1813,resolved,Levobunolol,1418
+283753,resolved,Perflutren,1410
+968804,resolved,Cytarabine liposome,1409
+3274,encodable_unmapped,Dextran 70,1409
+853491,unencodable,canakinumab,1402
+3155,resolved,Nordazepam,1387
+4257,unencodable,Factor VIII,1385
+53692,resolved,nilvadipine,1374
+1112973,encodable_unmapped,belatacept,1363
+1311261,resolved,Maltose,1361
+8331,resolved,Pimozide,1357
+3143,resolved,prasterone,1350
+10223,unencodable,Sulfur,1343
+138099,resolved,gemifloxacin,1339
+3392,resolved,Diflucortolone,1330
+18752,resolved,bamifylline,1326
+9949,unencodable,Soybean Oil,1302
+4135,resolved,Ethosuximide,1301
+29495,resolved,menatetrenone,1298
+4550,resolved,Fosfomycin,1291
+69036,resolved,rufinamide,1290
+1372540,resolved,Cytosine,1284
+7821,resolved,Oxytetracycline,1282
+21766,resolved,crotamiton,1276
+1009,encodable_unmapped,Antithrombin III,1248
+10635,resolved,Tolbutamide,1241
+1091,resolved,Arginine,1240
+36345,unencodable,selenium sulfide,1231
+5254,resolved,Heptaminol,1228
+618060,resolved,Thioctate,1224
+20823,resolved,chlorocresol,1222
+29528,resolved,mequitazine,1213
+8352,resolved,Pirenzepine,1204
+83947,resolved,tazarotene,1197
+2116,resolved,Carteolol,1182
+4451,resolved,Flucytosine,1173
+2549,resolved,Cinnarizine,1173
+72610,resolved,troglitazone,1152
+3007,resolved,Cycloserine,1145
+4127,resolved,Ethionamide,1138
+41967,unencodable,salmon oil,1132
+430,resolved,Albendazole,1119
+4986,resolved,Chorionic Gonadotropin,1114
+1248798,encodable_unmapped,peginesatide,1108
+1311089,encodable_unmapped,defibrotide,1107
+38893,resolved,troxerutin,1106
+9511,encodable_unmapped,Saccharomyces cerevisiae,1088
+237162,resolved,Dexketoprofen,1076
+38409,resolved,Toremifene,1065
+1370983,encodable_unmapped,chondroitin sulfate (chicken),1065
+237116,unencodable,Grape Seed Extract,1065
+857917,unencodable,"Influenza Virus Vaccine, Inactivated A-Brisbane-59-2007, IVR-148 (H1N1) strain",1065
+259280,encodable_unmapped,Tenecteplase,1060
+10391,resolved,Tetracaine,1059
+30121,resolved,Moclobemide,1056
+35465,unencodable,Rho(D) Immune Globulin,1052
+28818,resolved,lithium sulfate,1033
+1112990,resolved,ezogabine,1032
+1242987,resolved,vismodegib,1023
+1424911,resolved,dabrafenib,1014
+739,resolved,Amsacrine,996
+1433868,resolved,dolutegravir,986
+1436,resolved,Bepridil,983
+5531,encodable_unmapped,Hetastarch,981
+38508,resolved,treosulfan,971
+1307619,resolved,bosutinib,968
+2625,resolved,Cloxacillin,959
+114200,resolved,Citrate,959
+10639,resolved,Tolperisone,955
+1011650,encodable_unmapped,Pegloticase,949
+90613,unencodable,85 Strontium,939
+3001,resolved,Cyclopentolate,935
+19768,resolved,bromopride,934
+57257,resolved,tixocortol,932
+228080,resolved,pirenoxine,931
+72937,resolved,tolcapone,922
+26397,resolved,arbekacin,908
+2592,resolved,Clofazimine,905
+1425099,resolved,trametinib,897
+7779,resolved,Oxandrolone,893
+6069,encodable_unmapped,Ivermectin,892
+2620,resolved,clothiapine,888
+62349,resolved,Ethacrynate,881
+631657,unencodable,"insulin human, rDNA origin",878
+21099,resolved,cifenline,878
+3409,resolved,Dihydralazine,873
+569,resolved,Eflornithine,867
+3319,resolved,Diatrizoate,861
+59839,resolved,penciclovir,859
+3154,resolved,Demeclocycline,854
+76469,encodable_unmapped,"BCG, Live, Connaught Strain",849
+23370,resolved,diphenidol,848
+1356135,unencodable,Ginko biloba leaf oil,848
+1300701,resolved,lorcaserin,838
+35623,resolved,Riluzole,834
+2382,resolved,Proguanil,832
+8004,resolved,Pentobarbital,831
+8042,resolved,Perazine,821
+797752,unencodable,Hepatitis B Surface Antigen Vaccine,819
+73178,resolved,iloperidone,817
+1111103,resolved,fidaxomicin,817
+33770,resolved,piretanide,812
+155122,resolved,Phenolphthalein,804
+83816,resolved,Delavirdine,801
+8263,unencodable,Phosphorus,801
+39841,resolved,xylometazoline,790
+42405,encodable_unmapped,Muromonab-CD3,788
+7442,unencodable,Nitric Oxide,788
+1731071,resolved,fosaprepitant,787
+2596,resolved,Clomiphene,787
+1054,resolved,Aprindine,779
+4582,resolved,Tegafur,777
+18516,encodable_unmapped,attapulgite,775
+233272,resolved,bexarotene,774
+7004,resolved,Mitotane,770
+2635,encodable_unmapped,Coal Tar,766
+6878,resolved,Methylene blue,765
+140480,encodable_unmapped,icodextrin,758
+89781,unencodable,"belladonna extract, USP",753
+4890,resolved,Glutathione,747
+7833,resolved,aminosalicylic acid,747
+8373,resolved,Pizotyline,745
+47461,resolved,butenafine,744
+118886,encodable_unmapped,Verteporfin,740
+6694,resolved,Mefloquine,738
+27130,resolved,cefpirome,726
+24272,resolved,eprazinone,725
+1148138,resolved,icatibant,719
+392509,encodable_unmapped,Laronidase,714
+6054,resolved,Isoproterenol,713
+318,resolved,Adenosine Triphosphate,709
+236782,encodable_unmapped,Saccharomyces boulardii,707
+386938,encodable_unmapped,Follitropin Alfa,707
+8597,unencodable,Potassium Iodide,703
+9518,resolved,salicylamide,699
+114817,resolved,roxatidine,698
+33290,resolved,phenol,698
+8132,resolved,Pheniramine,696
+34905,resolved,proparacaine,695
+52105,resolved,lithium citrate,692
+6111,encodable_unmapped,Karaya Gum,691
+21183,resolved,Citric Acid,683
+16695,resolved,acemetacin,678
+10553,resolved,Thymol,676
+1544460,resolved,idelalisib,673
+10995,resolved,Uracil,663
+106212,unencodable,Calamine,659
+21116,resolved,Eucalyptol,654
+4459,resolved,Flunarizine,648
+11149,encodable_unmapped,Vasopressin (USP),647
+6099,resolved,Kanamycin,645
+9853,unencodable,Sodium,645
+108074,resolved,Clobetasone,644
+1363352,encodable_unmapped,hydroxyethyl starch 130-0.4,634
+6674,resolved,Mechlorethamine,633
+29151,resolved,magaldrate,631
+10471,resolved,Thiethylperazine,624
+279950,resolved,parecoxib,621
+10362,resolved,Teniposide,621
+52364,unencodable,Magnesium Salicylate,619
+33431,resolved,pholcodine,619
+19143,resolved,Beta Carotene,617
+37534,resolved,Tadenan,616
+5992,unencodable,Iron-Dextran Complex,614
+108088,resolved,Alclometasone,614
+1356552,resolved,perampanel,610
+1243041,resolved,ivacaftor,608
+1919,resolved,calcium phosphate,599
+24506,resolved,vinpocetine,599
+1227,unencodable,Auranofin,596
+1455099,resolved,vortioxetine,591
+10464,resolved,Thiamylal,589
+618597,resolved,Eicosapentaenoate,589
+644101,encodable_unmapped,idursulfase,587
+28627,resolved,levocabastine,581
+11055,encodable_unmapped,Urokinase,579
+1311214,resolved,Serotonin,575
+54236,resolved,oxatomide,573
+1547545,unencodable,pembrolizumab,572
+37255,resolved,Succinic Acid,552
+37790,resolved,tenoxicam,552
+237057,unencodable,lepirudin,551
+1441660,resolved,oxalate,548
+3350,resolved,Clodronic Acid,542
+6805,resolved,Metaraminol,540
+578033,encodable_unmapped,galsulfase,540
+70598,resolved,fumarate,539
+8761,resolved,Propantheline,538
+214470,encodable_unmapped,denileukin diftitox,534
+29008,resolved,lycopene,528
+1091643,resolved,azilsartan,526
+29523,resolved,meprednisone,523
+1314344,resolved,Coenzyme A,523
+253174,unencodable,"Hepatitis A Vaccine, Inactivated",521
+1244607,resolved,tafluprost,520
+1044977,resolved,Panthenol,520
+10106,encodable_unmapped,Streptokinase,515
+2890,unencodable,Cosyntropin,505
+4335,resolved,fenspiride,505
+58939,resolved,COLLAGENASE,501
+10169,resolved,Sulfacetamide,488
+152610,encodable_unmapped,certoparin,487
+1102270,resolved,Rilpivirine,477
+39990,resolved,zofenopril,475
+1482913,unencodable,Technetium Tc 99m Sestamibi,471
+498509,encodable_unmapped,pegaptanib,469
+1044584,unencodable,tesamorelin,469
+1606218,resolved,daclatasvir,463
+33094,unencodable,Peppermint oil,460
+17627,resolved,alverine,458
+31930,resolved,nomegestrol,457
+308814,encodable_unmapped,Brown mixture,455
+1433693,encodable_unmapped,ferric carboxymaltose,453
+31805,resolved,nilutamide,451
+24441,resolved,etifoxine,450
+34693,resolved,Propylene glycol,448
+33199,resolved,Permethrin,445
+1292422,unencodable,Varicella-Zoster Virus Vaccine Live (Oka-Merck) strain,443
+1546438,resolved,glycopyrronium,443
+259453,resolved,Levobupivacaine,439
+19777,resolved,bromperidol,438
+1311370,resolved,Sodium succinate,435
+91311,resolved,Diflorasone,435
+618442,resolved,Tiaprofenate,431
+1001,resolved,Antipyrine,420
+139994,encodable_unmapped,Oprelvekin,420
+25357,encodable_unmapped,follitropin beta,419
+31563,resolved,Nedocromil,419
+2372,resolved,Chlormethiazole,415
+7518,resolved,Norgestrel,415
+2404,resolved,Chlorpropamide,409
+743,encodable_unmapped,Amylases,393
+7244,resolved,Nandrolone,383
+474128,resolved,telbivudine,382
+25138,resolved,Fluorescein,382
+38876,resolved,tropatepine,381
+20220,resolved,carbinoxamine,378
+8701,resolved,Procaine,375
+6672,resolved,Mebendazole,370
+1364105,resolved,pasireotide,370
+37415,resolved,sultamicillin,370
+662019,resolved,Pralatrexate,367
+34318,resolved,potassium perchlorate,354
+36122,resolved,phenyl salicylate,350
+1426865,unencodable,lysozyme,348
+38866,unencodable,trolamine salicylate,342
+168,resolved,Acetic Acid,341
+4024,encodable_unmapped,"ergoloid mesylates, USP",341
+3327,resolved,Diazoxide,337
+6765,resolved,tiopronin,336
+59639,resolved,Atosiban,336
+877510,resolved,romidepsin,331
+1000492,resolved,resveratrol,328
+1597876,unencodable,nivolumab,328
+1306284,resolved,cobicistat,327
+636827,resolved,guaiacolsulfonate,325
+259351,unencodable,ALPHA-D-GALACTOSIDASE ENZYME,324
+38610,resolved,triclofos,323
+1487514,resolved,umeclidinium,322
+8948,unencodable,Purified Protein Derivative of Tuberculin,318
+6883,resolved,Methylergonovine,317
+284637,encodable_unmapped,HYLAN G-F 20,314
+6513,resolved,Lymecycline,313
+6211,resolved,Lactose,312
+1331,resolved,Barium Sulfate,310
+1592254,resolved,pirfenidone,307
+11645,resolved,deferiprone,305
+1242806,resolved,ingenol mebutate,305
+239,resolved,Aclarubicin,302
+10337,resolved,Taurine,300
+6398,resolved,Lincomycin,299
+1364468,unencodable,teduglutide,298
+47686,resolved,carbamide peroxide,296
+1309388,unencodable,Oil of ginger,295
+32385,resolved,olsalazine,295
+8886,resolved,Protriptyline,292
+4112,resolved,Ethamsylate,291
+3706,resolved,Dydrogesterone,290
+58300,unencodable,Zinc Gluconate,288
+1370971,resolved,Ospemifene,285
+1428835,unencodable,ferric hydroxide,284
+819911,resolved,besifloxacin,284
+8699,resolved,Probucol,282
+618365,encodable_unmapped,"synthetic conjugated estrogens, B",281
+29155,resolved,magnesium carbonate,276
+21232,resolved,clidinium,273
+314504,unencodable,ANTI-INHIBITOR COAGULANT COMPLEX,271
+8687,resolved,Primaquine,271
+78903,unencodable,Capreomycin,267
+1603350,resolved,panobinostat,267
+8050,resolved,Perhexiline,266
+4385,encodable_unmapped,Fibrinogen,265
+2955,resolved,Curcumin,259
+4182,resolved,Etretinate,256
+25734,resolved,Gestodene,255
+7966,resolved,Pemoline,246
+423,resolved,Ajmaline,246
+5095,resolved,Halothane,244
+32526,unencodable,orgotein,244
+9392,resolved,Ritodrine,243
+8871,resolved,Prothionamide,239
+10803,resolved,Trifluridine,237
+25793,resolved,gliquidone,234
+57047,resolved,terizidone,232
+70599,resolved,gluconate,231
+3022,resolved,Cysteamine,217
+798268,unencodable,"L1 protein, Human papillomavirus type 6 Vaccine",216
+402316,resolved,Miglustat,214
+1314364,resolved,ethylene glycol,213
+89785,resolved,Methscopolamine,210
+2373,resolved,Chlormezanone,206
+1512,resolved,Betaine,205
+35825,unencodable,ganirelix,202
+38365,resolved,tofisopam,201
+10240,resolved,sulthiame,198
+31819,resolved,nitazoxanide,195
+1150096,encodable_unmapped,Bifidobacterium longum,191
+4952,encodable_unmapped,thyrotropin alfa,190
+22178,unencodable,cytomegalovirus immune globulin,190
+7891,resolved,Pantothenic Acid,184
+196239,resolved,raltitrexed,184
+17665,resolved,amezinium,183
+107051,unencodable,Horse antihuman thymocyte gamma globulin,183
+10173,resolved,Sulfadoxine,182
+1312375,encodable_unmapped,Influenza A virus,181
+8984,resolved,Pyrantel,180
+17804,resolved,Amorolfine,180
+56790,encodable_unmapped,succinylated gelatin,179
+1040005,resolved,ceftaroline,179
+22968,resolved,dienogest,178
+7701,resolved,Ornidazole,177
+14845,resolved,apraclonidine,176
+10633,resolved,Tolazamide,176
+3389,resolved,Diethylpropion,175
+24853,resolved,Fenoldopam,174
+4249,unencodable,factor IX,173
+597392,unencodable,Human vaccinia immune globulin,173
+57330,resolved,tranilast,170
+2239,resolved,Cephradine,170
+1591922,resolved,ledipasvir,168
+1359,encodable_unmapped,Belladonna Alkaloids,168
+1592255,encodable_unmapped,Lactobacillus casei,167
+753340,resolved,Sapropterin,166
+642274,resolved,retapamulin,166
+2037,unencodable,Carbon Monoxide,165
+6923,resolved,Metyrapone,163
+37855,resolved,testosterone 17-phenylpropionate,159
+6529,resolved,Lynestrenol,159
+46967,encodable_unmapped,beractant,159
+125921,encodable_unmapped,ginger root,158
+7456,unencodable,Nitrogen,155
+3478,resolved,Dinoprostone,155
+30077,resolved,mivacurium,154
+2714,encodable_unmapped,Collagen,154
+233562,encodable_unmapped,helicidine,153
+10636,resolved,Tolmetin,152
+3416,resolved,Dihydroergocristine,148
+19959,resolved,acrivastine,148
+5464,encodable_unmapped,Hyaluronidase,146
+42527,resolved,Amphotericin,145
+6826,resolved,Methazolamide,144
+2236,resolved,Cephalothin,143
+26143,resolved,Glycyrrhizic Acid,142
+34299,unencodable,potassium bromide,142
+1431738,encodable_unmapped,asparaginase Erwinia chrysanthemi,141
+4125,unencodable,Ethiodized Oil,141
+34369,resolved,prednicarbate,139
+18751,resolved,bambuterol,137
+1535922,unencodable,ramucirumab,136
+6837,resolved,Methionine,135
+16817,resolved,acipimox,133
+62400,resolved,pantothenate,132
+6383,encodable_unmapped,Luteinizing Hormone,132
+7337,resolved,Netilmicin,132
+81647,resolved,phenylbutyrate,127
+1309250,unencodable,olive oil,125
+25806,unencodable,calcium glubionate,125
+229369,resolved,dalfopristin,124
+623,resolved,Ambenonium,124
+81638,unencodable,Strontium-89,123
+997602,resolved,Citicoline,122
+1309230,unencodable,orange oil,122
+4419,unencodable,Fish Oils,121
+6084,resolved,Josamycin,120
+56443,resolved,Sodium Acetate,119
+9386,resolved,Rimantadine,118
+1318915,unencodable,Potassium Ion,116
+3268,resolved,Dexfenfluramine,116
+68147,resolved,cetrorelix,116
+7019,resolved,Molindone,115
+5021,resolved,Griseofulvin,114
+68905,unencodable,borage oil,113
+3920,resolved,Enflurane,113
+235996,encodable_unmapped,Erwinia asparaginase,111
+234449,unencodable,iodine-131-tositumomab,108
+20492,resolved,ceftibuten,107
+7247,resolved,Naphazoline,106
+973,unencodable,Antilymphocyte Immunoglobulin,106
+221050,encodable_unmapped,"BCG, Live, Tice Strain",103
+31782,resolved,nifuroxazide,103
+2399,resolved,Chlorphenesin,102
+93108,unencodable,"Insulin, Zinc, Pork",102
+4716,encodable_unmapped,Gelatin,101
+27084,resolved,homatropine,101
+142407,unencodable,Calcium ascorbate,101
+7892,encodable_unmapped,Papain,98
+214468,unencodable,Daunorubicin Liposomal,97
+153974,unencodable,Chloride Ion,96
+1597381,resolved,dasabuvir,96
+237115,encodable_unmapped,GRAPE SEED,96
+1373,resolved,Benperidol,95
+196342,unencodable,SAMARIUM Sm153,95
+2178,resolved,Cefamandole,95
+820,resolved,Anethole Trithione,95
+55681,resolved,rimexolone,94
+27946,resolved,isometheptene,93
+9624,resolved,Secobarbital,93
+5973,resolved,Ioxaglate,93
+1489543,unencodable,ANTIOXIDANT 119,93
+8463,resolved,podofilox,92
+592464,resolved,Articaine,92
+10612,resolved,Tinidazole,91
+8516,encodable_unmapped,Polyethylene Glycols,91
+87639,resolved,iobitridol,90
+10114,resolved,Streptozocin,90
+235935,resolved,DOBESILIC ACID,89
+55018,resolved,Dibasic potassium phosphate,89
+898492,encodable_unmapped,collagenase Clostridium histolyticum,89
+18469,resolved,sparfloxacin,87
+6761,resolved,Meptazinol,86
+221109,unencodable,"Insulin, Regular, Pork",86
+1312358,resolved,Aldosterone,86
+21660,resolved,cortivazol,81
+477468,encodable_unmapped,Morphine Liposomal,79
+39085,resolved,ubiquinol,79
+47858,resolved,methsuximide,78
+480639,resolved,alvimopan,78
+7533,resolved,Noscapine,77
+8160,resolved,Phenylbutazone,74
+798306,unencodable,"tetanus toxoid vaccine, inactivated",74
+1362699,unencodable,Indium,73
+3384,resolved,Diethylcarbamazine,73
+1364504,resolved,bedaquiline,73
+34316,resolved,potassium nitrate,72
+263010,unencodable,tositumomab,72
+6371,resolved,Levamisole,72
+46241,resolved,aluminum chloride,71
+10032,resolved,Stanozolol,71
+7909,resolved,Paraldehyde,71
+1607976,unencodable,ferric pyrophosphate,71
+253157,encodable_unmapped,Bee pollen,70
+4500,resolved,Flurandrenolide,69
+89821,encodable_unmapped,Witch Hazel,69
+860178,unencodable,rimabotulinumtoxinB,68
+10898,resolved,Tryptophan,68
+594680,resolved,docosanol,68
+39918,resolved,zeaxanthin,68
+1652103,resolved,asunaprevir,68
+1309477,unencodable,Tea Leaf Oil,68
+31476,resolved,naftifine,67
+42547,resolved,Aurothiomalate,67
+3829,resolved,Enalaprilat,66
+5784,resolved,Indoramin,66
+1999,resolved,Carbachol,65
+17599,resolved,althiazide,65
+41996,resolved,sertindole,65
+1424174,encodable_unmapped,RADIUM CHLORIDE RA-223,64
+797541,resolved,Isopropyl Alcohol,64
+5301,resolved,Hexetidine,64
+2580,resolved,Clenbuterol,64
+33272,resolved,phendimetrazine,63
+7418,resolved,Niflumic Acid,62
+10637,resolved,Tolnaftate,61
+9884,unencodable,Sodium Iodide,61
+19850,resolved,bunazosin,61
+9060,resolved,Quercetin,60
+36685,resolved,sodium carbonate,60
+1309239,unencodable,Coconut Oil,60
+56570,resolved,somatrem,60
+1000082,resolved,alcaftadine,58
+25082,resolved,flopropione,58
+42769,encodable_unmapped,Licorice,57
+1825,resolved,Buserelin,57
+236381,encodable_unmapped,Poractant alfa,57
+1433212,resolved,levomilnacipran,57
+5499,unencodable,Hydrogen Peroxide,56
+76887,resolved,quinagolide,56
+6818,resolved,Methandrostenolone,55
+37546,resolved,talinolol,54
+6833,resolved,Methenolone,54
+35617,resolved,rifapentine,54
+1545653,resolved,empagliflozin,53
+8156,resolved,Phenylalanine,53
+2182,resolved,Cefmetazole,52
+69440,encodable_unmapped,policosanol,52
+1494066,resolved,miltefosine,50
+4488,resolved,Floxuridine,50
+18346,resolved,artesunate,50
+36726,resolved,sodium thiosulfate,48
+4169,resolved,Etilefrine,47
+6102,encodable_unmapped,Kaolin,47
+58295,resolved,Zinc Acetate,47
+19295,resolved,bifonazole,46
+193,resolved,Acetylcarnitine,46
+1483317,unencodable,Hypochlorite,45
+18889,resolved,Benoxinate,45
+10122,unencodable,Strontium,45
+24305,resolved,erdosteine,44
+10591,resolved,Ticarcillin,44
+7813,resolved,Oxymetholone,44
+1310568,unencodable,Methanol,44
+8347,resolved,Pipobroman,43
+9260,resolved,Reserpine,43
+2898,resolved,coumarin,43
+105655,resolved,Ferrous glycine sulfate,43
+847728,resolved,lumefantrine,43
+5333,resolved,Histamine,42
+25284,resolved,fosfestrol,42
+202912,unencodable,Interferon Alfa-n1,41
+214688,resolved,Magnesium lactate,41
+3024,resolved,Cysteine,41
+134404,resolved,Urofollitropin,41
+23161,resolved,aldioxa,40
+1306286,resolved,elvitegravir,40
+84990,resolved,gadobutrol,39
+18343,resolved,artemether,38
+1534770,unencodable,Yttrium,37
+26344,encodable_unmapped,guar gum,37
+2567,resolved,Citrulline,37
+8628,resolved,Praziquantel,37
+19008,resolved,benzthiazide,36
+1538097,unencodable,vedolizumab,35
+32649,resolved,oxitropium,35
+284110,unencodable,FE HEME POLYPEPTIDE,35
+6384,resolved,Gonadorelin,35
+236268,resolved,biclotymol,34
+32987,resolved,pectin,34
+473837,unencodable,telavancin,33
+487252,encodable_unmapped,Spirulina,32
+1535457,resolved,ceritinib,32
+323994,unencodable,ALFALFA OIL,31
+1311067,unencodable,Barium,31
+32926,encodable_unmapped,paregoric,31
+4328,resolved,Fenfluramine,31
+4103,resolved,Estrone,30
+6847,resolved,Methohexital,30
+274403,encodable_unmapped,mecasermin,30
+52103,resolved,Lithium acetate,30
+6758,resolved,Mephobarbital,30
+2051,resolved,Carboprost,30
+59203,resolved,Potassium chlorate,29
+61455,resolved,mizolastine,29
+1597371,resolved,ombitasvir,28
+89890,unencodable,Yellow Fever Vaccine,28
+797635,unencodable,Neisseria meningitidis serogroup Y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,28
+1102188,resolved,ferrous bisglycinate,27
+2388,resolved,Chlorophyll,27
+21247,resolved,clobutinol,27
+1546455,resolved,hypericin,27
+3390,resolved,Diethylstilbestrol,26
+32633,resolved,oxetorone,26
+70589,resolved,Benzoate,25
+7704,resolved,Ornithine,25
+73,resolved,Docosahexaenoate,25
+1489914,encodable_unmapped,ELOSULFASE ALFA,24
+4021,resolved,Ergonovine,24
+1242127,unencodable,glucarpidase,24
+486456,encodable_unmapped,methylfolic acid,24
+34625,resolved,promestriene,24
+19044,resolved,benzyl benzoate,23
+223779,resolved,Potassium bitartrate,23
+20861,resolved,chloropyramine,23
+627,resolved,Amdinocillin Pivoxil,23
+1592737,resolved,nintedanib,23
+285156,encodable_unmapped,Lactobacillus reuteri,22
+7934,resolved,Paromomycin,22
+1421151,unencodable,gadoterate meglumine,22
+7801,resolved,Oxprenolol,21
+1431224,encodable_unmapped,GRAPEFRUIT JUICE,21
+57048,resolved,terlipressin,21
+81971,resolved,Canrenoic Acid,20
+114052,resolved,Pregnenolone,20
+59636,resolved,buclizine,19
+6904,resolved,Methyltestosterone,18
+73107,resolved,Levosimendan,18
+4331,resolved,Fenoprofen,18
+901805,encodable_unmapped,velaglucerase alfa,18
+8610,encodable_unmapped,Povidone,18
+155060,resolved,Pyroglutamate,18
+10849,resolved,Triprolidine,17
+42635,encodable_unmapped,Dextran,17
+1482502,resolved,eslicarbazepine,17
+9061,resolved,Quinacrine,17
+50975,resolved,histrelin,17
+798361,unencodable,Hepatitis A Vaccine (Inactivated) Strain HM175,16
+1358977,encodable_unmapped,CRANBERRY JUICE,16
+1311280,unencodable,Platinum,16
+5833,resolved,Inositol,16
+1437983,encodable_unmapped,HYPROMELLOSE 2910 (10000 MPA.S),16
+9009,resolved,Pyrilamine,16
+27100,resolved,omacetaxine mepesuccinate,16
+28872,resolved,lomefloxacin,15
+10735,resolved,Trapidil,15
+28656,resolved,Nafarelin,15
+25437,resolved,fusafungin,15
+3637,resolved,Doxapram,15
+1441386,resolved,bazedoxifene,15
+5942,resolved,Clioquinol,15
+2286,resolved,Cetylpyridinium,15
+38298,resolved,tioconazole,15
+10795,resolved,Triclosan,15
+388084,encodable_unmapped,Lutropin alfa,15
+233603,resolved,clevidipine,15
+10256,resolved,Suramin,14
+5084,resolved,Halcinonide,14
+1440046,encodable_unmapped,lipegfilgrastim,14
+5033,resolved,Guanabenz,14
+6911,resolved,Methysergide,14
+3455,resolved,Dimethyl Sulfoxide,13
+1307840,encodable_unmapped,cetostearyl alcohol,13
+1599,unencodable,Bismuth,13
+3417,resolved,Dihydroergocryptine,12
+25953,resolved,Glutathione Disulfide,12
+23744,resolved,dyclonine,12
+4919,resolved,Glycine,11
+24468,resolved,ethenzamide,11
+89778,resolved,Echothiophate,11
+46795,unencodable,barbexaclone,11
+9549,unencodable,Samarium,11
+1309342,unencodable,"Insulin, Pork",11
+10437,resolved,Theobromine,11
+8149,resolved,Phenoxybenzamine,10
+10798,resolved,Trientine,10
+720,resolved,Amodiaquine,10
+1312602,resolved,hydroxycitric acid,9
+802624,resolved,gadoxetate,9
+1546451,resolved,Iothalamic Acid,9
+1311138,unencodable,sodium bromide,9
+3429,resolved,Dihydrotachysterol,8
+2594,resolved,Clofibrate,8
+314517,unencodable,belladonna leaf extract,8
+1484278,resolved,Trenbolone,8
+1099660,resolved,Xylazine,8
+7974,resolved,Penfluridol,7
+1599276,resolved,Sulfur Hexafluoride,7
+1344,unencodable,BCG Vaccine,7
+33742,resolved,Pipecuronium,7
+36435,resolved,sertaconazole,7
+9789,resolved,Silver Nitrate,7
+1433887,unencodable,Choline Fenofibrate,6
+59087,unencodable,Eucalyptus oil,6
+27985,resolved,isopropyl myristate,5
+29998,encodable_unmapped,ocriplasmin,5
+10878,resolved,Trypan Blue,5
+712,unencodable,Ammonium Chloride,4
+38655,resolved,triflusal,4
+49626,resolved,Enoximone,4
+38557,resolved,tribenoside,3
+24608,resolved,etofenamate,3
+1310550,resolved,Butane,3
+194,resolved,Acetylcholine,3
+353110,unencodable,fibrinolysis inhibitor,2
+1291301,resolved,avanafil,2
+1429928,resolved,diethylene glycol,1

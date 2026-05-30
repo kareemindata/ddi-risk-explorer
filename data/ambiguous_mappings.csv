@@ -1,0 +1,59 @@
+canonical_smiles,n_rxnorm_ids,rxnorm_ids,names,total_pair_rows
+C#CC1(O)CCC2C3CCC4=CC(=O)CCC4C3CCC21CC,2,6373;7518,Levonorgestrel;Norgestrel,27452
+C=C1CCC(O)CC1=CC=C1CCCC2(C)C1CCC2C(C)CCCC(C)C,2,2418;1244014,Cholecalciferol;vitamin D3,192967
+C=CC1CN2CCC1CC2C(O)c1ccnc2ccc(OC)cc12,2,9071;9068,Quinine;Quinidine,91730
+CC(=CCC1=C(C)C(=O)c2ccccc2C1=O)CCCC(C)CCCC(C)CCCC(C)C,2,8308;11258,Vitamin K 1;Vitamin K,38430
+CC(=O)[O-],6,214342;54987;164;56443;58295;52103,calcium acetate;Potassium Acetate;Acetate;Sodium Acetate;Zinc Acetate;Lithium acetate,82249
+CC(C(=O)O)c1cccc(C(=O)c2ccccc2)c1,2,6142;237162,Ketoprofen;Dexketoprofen,69476
+CC(C)(C)NCC(O)c1ccc(O)c(CO)c1,2,435;237159,Albuterol;Levalbuterol,686082
+CC(C)(CO)C(O)C(=O)NCCCO,2,22701;1044977,dexpanthenol;Panthenol,4878
+CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O,2,6064;10753,Isotretinoin;Tretinoin,37485
+CC(N)Cc1ccccc1,2,3288;725,Dextroamphetamine;Amphetamine,69420
+CC(O)C(=O)[O-],3,114202;47622;214688,Lactate;calcium lactate;Magnesium lactate,42817
+CC1(C)SC2C(NC(=O)Cc3ccccc3)C(=O)N2C1C(=O)O,2,70618;7980,Penicillin;Penicillin G,71127
+CC12CCC(=O)C=C1C=CC1C2CCC2(C)C1CCC2(O)CCC(=O)O,2,618970;81971,Canrenoate;Canrenoic Acid,5789
+CC12CCC3C(=CCc4cc(OS(=O)(=O)[O-])ccc43)C1CCC2=O,2,4100;253166,"Estrogens;synthetic conjugated estrogens, A",13777
+CC1=C2N=C(C=C3N=C(C(C)=C4[N-]C(C(CC(N)=O)C4(C)CCC(=O)NCC(C)OP(=O)([O-])OC4C(CO)OC(n5cnc6cc(C)c(C)cc65)C4O)C4(C)N=C1C(CCC(N)=O)C4(C)CC(N)=O)C(CCC(N)=O)C3(C)C)C(CCC(N)=O)C2(C)CC(N)=O,3,11248;5514;91516,Vitamin B 12;Hydroxocobalamin;Cyanocobalamin Co57,199419
+CC1C=CC=CC=CC=CC=CC=CC=CC(OC2OC(C)C(O)C(N)C2O)CC2OC(O)(CC(O)CC(O)C(O)CCC(O)CC(O)CC(=O)OC(C)C(C)C1O)CC(O)C2C(=O)O,3,732;236594;42527,Amphotericin B;amphotericin B liposomal;Amphotericin,70510
+CC1CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO,2,3264;1514,Dexamethasone;Betamethasone,532223
+CC1COc2c(N3CCN(C)CC3)c(F)cc3c(=O)c(C(=O)O)cn1c23,2,82122;7623,Levofloxacin;Ofloxacin,370420
+CCCCCCCCCCCCCCCCCCCCCCO,2,37534;594680,Tadenan;docosanol,684
+CCCCN1CCCCC1C(=O)Nc1c(C)cccc1C,2,1815;259453,Bupivacaine;Levobupivacaine,26951
+CCN(CC)C(=O)C1(c2ccccc2)CC1CN,2,588250;1433212,milnacipran;levomilnacipran,22660
+CCNC(C)Cc1cccc(C(F)(F)F)c1,2,3268;4328,Dexfenfluramine;Fenfluramine,147
+CN(C)CCC(c1ccc(Br)cc1)c1ccccn1,2,1767;22696,Brompheniramine;dexbrompheniramine,9025
+CN(C)CCC(c1ccc(Cl)cc1)c1ccccn1,2,2400;22697,Chlorpheniramine;dexchlorpheniramine,124469
+CN(C)CCCC1(c2ccc(F)cc2)OCc2cc(C#N)ccc21,2,2556;321988,Citalopram;Escitalopram,685414
+CN1C2CCC1CC(OC(=O)C(CO)c1ccccc1)C2,2,153970;1223,Hyoscyamine;Atropine,129723
+CN1CCN(C(=O)OC2c3nccnc3C(=O)N2c2ccc(Cl)cn2)CC1,2,40001;461016,zopiclone;Eszopiclone,240116
+CNC(C)C(O)c1ccccc1,2,8896;3966,Pseudoephedrine;Ephedrine,115976
+COC(=O)C(c1ccccc1)C1CCCCN1,2,6901;352372,Methylphenidate;dexmethylphenidate,98473
+COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1,2,25255;304962,formoterol;arformoterol,186654
+COc1ccc(CC2c3cc(OC)c(OC)cc3CC[N+]2(C)CCC(=O)OCCCCCOC(=O)CC[N+]2(C)CCc3cc(OC)c(OC)cc3C2Cc2ccc(OC)c(OC)c2)cc1OC,2,319864;1218,Cisatracurium;Atracurium,17577
+COc1ccc2nc(S(=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1,2,7646;283742,Omeprazole;Esomeprazole,1328958
+COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)CC(O)(C(=O)CO)CC3OC1CC(N)C(O)C(C)O1,2,3639;3995,Doxorubicin;Epirubicin,173578
+C[N+](C)(C)CC(O)CC(=O)[O-],2,42955;2106,Levocarnitine;Carnitine,7560
+C[N+]1(C)CCC(OC(=O)C(O)(c2ccccc2)C2CCCC2)C1,2,4955;1546438,Glycopyrrolate;glycopyrronium,17291
+Cc1c(OCC(F)(F)F)ccnc1CS(=O)c1nc2ccccc2[nH]1,2,17128;816346,lansoprazole;dexlansoprazole,520134
+NC(=O)CS(=O)C(c1ccccc1)c1ccccc1,2,30125;641465,modafinil;armodafinil,131568
+NC(N)=O,2,11002;47686,Urea;carbamide peroxide,12640
+NCC(=O)[O-],2,105655;1102188,Ferrous glycine sulfate;ferrous bisglycinate,70
+Nc1ccn(C2OC(CO)C(O)C2O)c(=O)n1,2,3041;968804,Cytarabine;Cytarabine liposome,81280
+Nc1nc2c(c(=O)[nH]1)N(C=O)C(CNc1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1)CN2,2,6313;877015,Leucovorin;levoleucovorin,95934
+Nc1nc2ncc(CNc3ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc3)nc2c(=O)[nH]1,2,4511;62356,Folic Acid;Folate,485058
+Nc1ncnc2c1ncn2C1OC(CO)C(O)C1O,2,296;11194,Adenosine;Vidarabine,9235
+O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,2,20610;356887,Cetirizine;levocetirizine,289453
+O=C([O-])C(O)C(O)C(O)C(O)CO,2,89903;70599,Potassium gluconate;gluconate,4769
+O=C([O-])C=CC(=O)[O-],2,24941;70598,Ferrous fumarate;fumarate,30840
+O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-],4,54993;56466;114200;52105,potassium citrate;sodium citrate;Citrate;lithium citrate,23794
+O=C([O-])O,3,36676;1546277;34296,Sodium Bicarbonate;bicarbonate ion;potassium bicarbonate,92603
+O=C([O-])[O-],7,1897;42351;234416;23163;349908;29155;36685,"Calcium Carbonate;Lithium Carbonate;lanthanum carbonate;dihydroxyaluminum sodium carbonate;CALCIUM CARBONATE, PRECIPITATED;magnesium carbonate;sodium carbonate",419619
+O=P(O)(O)C(O)(Cc1cccnc1)P(=O)(O)O,2,73056;55685,Risedronate;risedronic acid,146315
+O=P([O-])(O)O,2,34322;235496,"potassium phosphate;Sodium Phosphate, Monobasic",4866
+O=P([O-])([O-])O,2,236719;55018,"Sodium Phosphate, Dibasic;Dibasic potassium phosphate",6281
+O=P([O-])([O-])[O-],2,36709;1919,sodium phosphate;calcium phosphate,8818
+O=S(=O)(O)c1cc(O)ccc1O,2,4112;235935,Ethamsylate;DOBESILIC ACID,380
+O=S(=O)([O-])[O-],6,24947;6585;39954;28818;29151;1331,ferrous sulfate;Magnesium Sulfate;Zinc Sulfate;lithium sulfate;magaldrate;Barium Sulfate,285510
+O=[N+]([O-])[O-],2,34316;9789,potassium nitrate;Silver Nitrate,79
+OCC(O)C(O)C(O)C(O)CO,2,6628;9945,Mannitol;Sorbitol,26988
+OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O,2,1311261;6211,Maltose;Lactose,1673

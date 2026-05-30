@@ -1,0 +1,84 @@
+{
+  "inventory": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_inventory.csv",
+  "smiles_map": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_smiles_map.csv",
+  "failures": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_resolution_failures.csv",
+  "pubchem_cache": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\pubchem_name_smiles_cache.json",
+  "gate_config": {
+    "min_drug_coverage": 0.7,
+    "min_pair_coverage": 0.8,
+    "min_pairweighted_drug_coverage": 0.85
+  },
+  "coverage": {
+    "n_drugs": 1916,
+    "n_drugs_mapped": 1621,
+    "drug_coverage": 0.8460334029227558,
+    "pairweighted_drug_coverage": 0.9422458999091108,
+    "source_counts": {
+      "pubchem": 1621
+    },
+    "failure_counts": {
+      "unresolved_small_molecule": 178,
+      "biologic_macromolecule": 64,
+      "mixture_or_combination": 33,
+      "biologic_vaccine": 20
+    },
+    "n_pairs_total": 211989,
+    "n_pairs_usable": 176474,
+    "pair_coverage": 0.8324677223818217,
+    "verdict": "PASS",
+    "gate": {
+      "drug_coverage>=min": true,
+      "pairweighted_drug_coverage>=min": true,
+      "pair_coverage>=min": true
+    }
+  },
+  "validated_qc": {
+    "qc_config": {
+      "biologic_mw_cutoff": 1500.0,
+      "min_combo_heavy_atoms": 7,
+      "min_heavy_atoms": 3
+    },
+    "gate_config": {
+      "min_validated_drug_coverage": 0.65,
+      "min_validated_pairweighted_coverage": 0.8,
+      "min_validated_pair_coverage": 0.75
+    },
+    "stats": {
+      "n_input": 1621,
+      "n_valid": 1499,
+      "n_invalid": 122,
+      "invalid_by_reason": {
+        "trivial_fragment": 58,
+        "biologic_macromolecule": 35,
+        "combination": 29
+      },
+      "n_duplicate_structures": 58,
+      "n_mixtures_kept_as_salt": 77
+    },
+    "validated_drug_coverage": 0.7823590814196242,
+    "validated_pairweighted_coverage": 0.8976301357000717,
+    "drug_classes": {
+      "resolved": 1499,
+      "encodable_unmapped": 178,
+      "unencodable": 239
+    },
+    "pair_coverage_vs_all": 0.744798079145616,
+    "pair_coverage_vs_encodable": 0.8876651487041097,
+    "dual_pair_counts": {
+      "total_pairs": 211989,
+      "resolved_pairs": 157889,
+      "encodable_pairs": 177870,
+      "coverage_vs_all": 0.744798079145616,
+      "coverage_vs_encodable": 0.8876651487041097,
+      "unencodable_pairs": 34119
+    },
+    "gated_metric": "pair_coverage_vs_encodable",
+    "artifacts": {
+      "validated": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_smiles_map_validated.csv",
+      "invalid": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\invalid_smiles.csv",
+      "ambiguous": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\ambiguous_mappings.csv",
+      "encodability": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_encodability.csv"
+    },
+    "verdict": "PASS"
+  }
+}

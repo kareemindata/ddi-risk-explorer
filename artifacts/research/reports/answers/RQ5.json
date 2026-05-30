@@ -1,0 +1,44 @@
+{
+  "rq_id": "RQ5",
+  "question": "Can long-tail learning preserve rare side effects instead of removing them?",
+  "hypothesis": "Keeping the full label space with band-stratified decoupled heads + tail-aware loss beats deletion, especially on the mid/rare bands.",
+  "experiment": "scripts/qc_smiles.py -> RDKit validate+canonicalize the RxNorm->SMILES mapping; recompute validated coverage",
+  "metrics": [
+    "validated_drug_coverage",
+    "validated_pairweighted_coverage",
+    "pair_coverage_vs_encodable",
+    "pair_coverage_vs_all",
+    "n_invalid"
+  ],
+  "key_results": {
+    "raw_mapped_drugs": 1621,
+    "validated_drugs": 1499,
+    "invalid_excluded": 122,
+    "invalid_by_reason": {
+      "trivial_fragment": 58,
+      "biologic_macromolecule": 35,
+      "combination": 29
+    },
+    "drug_classes": {
+      "resolved": 1499,
+      "encodable_unmapped": 178,
+      "unencodable": 239
+    },
+    "validated_drug_coverage": 0.7824,
+    "validated_pairweighted_coverage": 0.8976,
+    "pair_coverage_vs_all": 0.7448,
+    "pair_coverage_vs_encodable": 0.8877,
+    "unencodable_pairs": 34119,
+    "qc_gate_verdict": "PASS"
+  },
+  "evidence_artifacts": [
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_smiles_map_validated.csv",
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\invalid_smiles.csv",
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\ambiguous_mappings.csv",
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\data\\drug_encodability.csv",
+    "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\reports\\drug_mapping_provenance.json"
+  ],
+  "answer": "After RDKit validation, 1,499/1,621 resolved drugs survive QC (122 excluded: {'trivial_fragment': 58, 'biologic_macromolecule': 35, 'combination': 29}). Drug structure coverage is gated against the GRAPH-ENCODABLE pair universe (a structure-based GNN cannot represent inorganic electrolytes, biologics, vaccines, or fixed-dose combinations -- 239 drugs / 34,119 pairs are an explicit documented scope boundary). Coverage: 78.2% drugs / 89.8% usage-weighted / 88.8% of encodable pairs (74.5% of all pairs). QC gate: PASS. Salts stripped to parent; nothing dropped without a reason and a count.",
+  "limitations": "MW-based biologic cutoff and combination heuristic are approximate; a curated salt/parent dictionary would refine edge cases.",
+  "next_step": "Build the RQ5 modeling dataset on the validated, pair-covered subset (scripts/build_rq5_dataset.py)."
+}

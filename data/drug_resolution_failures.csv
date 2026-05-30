@@ -1,0 +1,296 @@
+rxnorm_id,name,n_pair_rows,failure_reason
+11253,Vitamin D,390792,unresolved_small_molecule
+327361,adalimumab,268027,biologic_macromolecule
+67108,Enoxaparin,259369,unresolved_small_molecule
+5224,heparin,241652,biologic_macromolecule
+221147,POLYETHYLENE GLYCOL 3350,195441,unresolved_small_molecule
+214555,Etanercept,155155,unresolved_small_molecule
+121191,rituximab,145238,biologic_macromolecule
+191831,infliximab,143876,biologic_macromolecule
+283838,darbepoetin alfa,136628,unresolved_small_molecule
+68442,Filgrastim,133159,unresolved_small_molecule
+10156,Sucralfate,129682,unresolved_small_molecule
+253337,bevacizumab,128335,biologic_macromolecule
+36387,"sennosides, USP",116870,unresolved_small_molecule
+75917,Interferon beta-1a,113883,biologic_macromolecule
+214824,sevelamer,82876,unresolved_small_molecule
+11251,Vitamin B Complex,78834,mixture_or_combination
+484348,Omega-3 Acid Ethyl Esters (USP),72656,unresolved_small_molecule
+338036,pegfilgrastim,66556,unresolved_small_molecule
+120608,peginterferon alfa-2a,65743,biologic_macromolecule
+224905,trastuzumab,63743,biologic_macromolecule
+993449,denosumab,62696,biologic_macromolecule
+4301,Omega-3 Fatty Acids,52262,unresolved_small_molecule
+253453,peginterferon alfa-2b,51491,biologic_macromolecule
+354770,natalizumab,51043,biologic_macromolecule
+2473,Chondroitin Sulfates,48423,unresolved_small_molecule
+67109,Dalteparin,47877,unresolved_small_molecule
+6205,Lactobacillus acidophilus,46615,unresolved_small_molecule
+10572,thyroid (USP),46423,unresolved_small_molecule
+6406,Lipase,45933,unresolved_small_molecule
+612865,tocilizumab,43582,biologic_macromolecule
+8375,placebo,39796,unresolved_small_molecule
+318341,cetuximab,37626,biologic_macromolecule
+72257,interferon beta-1b,37381,biologic_macromolecule
+1606853,polyethylene glycol 9000,37283,unresolved_small_molecule
+5666,Immunoglobulin G,36049,biologic_macromolecule
+141626,colesevelam,36000,unresolved_small_molecule
+709271,certolizumab pegol,35801,biologic_macromolecule
+2447,Cholestyramine Resin,35556,unresolved_small_molecule
+302379,omalizumab,34478,biologic_macromolecule
+828529,"Albumin Human, USP",32223,unresolved_small_molecule
+614391,abatacept,32089,unresolved_small_molecule
+56512,Sodium polystyrene sulfonate,30393,unresolved_small_molecule
+6404,Linseed Oil,27608,mixture_or_combination
+591781,eculizumab,26977,biologic_macromolecule
+214582,Glatiramer,26649,unresolved_small_molecule
+107044,Rabbit anti-human T-lymphocyte globulin,26593,biologic_macromolecule
+214525,doxorubicin liposome,23816,unresolved_small_molecule
+61148,Somatropin,23335,unresolved_small_molecule
+214549,"Estrogens, Esterified (USP)",23162,unresolved_small_molecule
+1712,Botulinum Toxin Type A,23110,unresolved_small_molecule
+20063,calcium polycarbophil,23076,unresolved_small_molecule
+70167,lenograstim,21149,unresolved_small_molecule
+24909,iron sucrose,20583,unresolved_small_molecule
+69646,tinzaparin,19757,unresolved_small_molecule
+1310594,polyethylene glycol 4000,19200,unresolved_small_molecule
+117055,alemtuzumab,18272,biologic_macromolecule
+595060,ranibizumab,18107,biologic_macromolecule
+105695,epoetin beta,17191,unresolved_small_molecule
+1156,ASPARAGINASE,16368,unresolved_small_molecule
+8410,alteplase,15807,unresolved_small_molecule
+1309210,Oil of garlic,15496,mixture_or_combination
+819300,golimumab,15188,biologic_macromolecule
+8611,Povidone-Iodine,14736,unresolved_small_molecule
+805452,romiplostim,14587,unresolved_small_molecule
+196102,basiliximab,14107,biologic_macromolecule
+1092437,belimumab,13557,biologic_macromolecule
+8825,Protamine Sulfate (USP),13394,unresolved_small_molecule
+263034,panitumumab,13335,biologic_macromolecule
+8091,Petrolatum,13314,unresolved_small_molecule
+400008,"Insulin, Glulisine, Human",12792,biologic_macromolecule
+1150094,Bifidobacterium lactis,12211,unresolved_small_molecule
+285148,Bifidobacterium bifidum,11951,unresolved_small_molecule
+105669,Polysaccharide iron complex,11930,mixture_or_combination
+100278,Lactobacillus casei rhamnosus,11241,unresolved_small_molecule
+27334,hypromellose,10550,unresolved_small_molecule
+6873,Methylcellulose,10216,unresolved_small_molecule
+155046,Pentosan Polysulfate,10052,unresolved_small_molecule
+2685,Colestipol,10040,unresolved_small_molecule
+6972,Mineral Oil,10038,mixture_or_combination
+235379,Pancrelipase,9681,unresolved_small_molecule
+190353,Daclizumab,9500,biologic_macromolecule
+34132,pegaspargase,9307,unresolved_small_molecule
+847083,ustekinumab,9027,biologic_macromolecule
+1094833,ipilimumab,8822,biologic_macromolecule
+70727,Fiber,8794,unresolved_small_molecule
+1426454,Immunoglobulin A,8782,biologic_macromolecule
+1294580,Gemtuzumab ozogamicin,8749,biologic_macromolecule
+261435,Sodium ferric gluconate complex,8314,mixture_or_combination
+125933,Cranberry preparation,8263,unresolved_small_molecule
+338817,agalsidase beta,7647,unresolved_small_molecule
+1309227,"cinnamon oil, leaf",7549,mixture_or_combination
+997261,sipuleucel-T,7264,unresolved_small_molecule
+69634,sargramostim,7221,unresolved_small_molecule
+324072,dimethicone,7106,unresolved_small_molecule
+83929,abciximab,6616,biologic_macromolecule
+5228,Heparinoids,6598,biologic_macromolecule
+2669,Cod Liver Oil,6565,mixture_or_combination
+236344,Saw palmetto extract,6476,mixture_or_combination
+729596,Methoxy polyethylene glycol-epoetin beta,6355,unresolved_small_molecule
+8536,Polymyxin B,6249,unresolved_small_molecule
+17305,alginic acid,6222,unresolved_small_molecule
+67031,Nadroparin,6070,unresolved_small_molecule
+236809,Ginkgo biloba extract,6065,mixture_or_combination
+637366,WHEAT DEXTRIN,6057,unresolved_small_molecule
+1298944,pertuzumab,6046,biologic_macromolecule
+62372,hyaluronate,5915,unresolved_small_molecule
+7476,Nitroprusside,5692,unresolved_small_molecule
+8514,Polyethylene Glycol 400,5406,unresolved_small_molecule
+283821,Rasburicase,5273,unresolved_small_molecule
+337623,Dornase Alfa,5231,unresolved_small_molecule
+2062,Carboxymethylcellulose,4874,unresolved_small_molecule
+100213,Bifidobacterium Infantis,4872,unresolved_small_molecule
+535,alpha 1-Antitrypsin,4629,unresolved_small_molecule
+104129,Ispaghula husk,4487,unresolved_small_molecule
+72435,anakinra,4436,unresolved_small_molecule
+1232150,aflibercept,4364,unresolved_small_molecule
+712566,ofatumumab,4053,biologic_macromolecule
+235535,Carbomer,4004,unresolved_small_molecule
+1147320,brentuximab vedotin,3855,biologic_macromolecule
+6204,Lactobacillus,3741,unresolved_small_molecule
+262323,ibritumomab tiuxetan,3701,biologic_macromolecule
+78484,danaparoid,3671,unresolved_small_molecule
+70223,Aldesleukin,3553,unresolved_small_molecule
+232540,red yeast rice,3466,unresolved_small_molecule
+1599832,C1 esterase inhibitor,3402,unresolved_small_molecule
+5879,Interferon Alfa-2a,3344,biologic_macromolecule
+59744,interferon alfacon-1,3335,biologic_macromolecule
+1371041,ado-trastuzumab emtansine,3334,biologic_macromolecule
+1011,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",3214,biologic_vaccine
+52885,monofluorophosphate,3153,unresolved_small_molecule
+1427022,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",3137,biologic_vaccine
+857953,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",3137,biologic_vaccine
+1304122,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",3137,biologic_vaccine
+1303851,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",3137,biologic_vaccine
+352374,drotrecogin alfa,3132,unresolved_small_molecule
+194279,palivizumab,2737,biologic_macromolecule
+41397,Lactase,2715,unresolved_small_molecule
+7676,Opium,2676,unresolved_small_molecule
+356988,efalizumab,2559,biologic_macromolecule
+203219,Evening primrose oil,2449,mixture_or_combination
+629565,alglucosidase alfa,2376,unresolved_small_molecule
+854974,pneumococcal capsular polysaccharide type 9V vaccine,2371,biologic_vaccine
+76895,Reteplase,2267,unresolved_small_molecule
+5882,Interferon gamma-1b,2212,biologic_macromolecule
+7906,Paraffin,2184,unresolved_small_molecule
+4256,Factor VIIa,2079,biologic_macromolecule
+880350,krill oil,2045,mixture_or_combination
+2129,Castor Oil,1967,mixture_or_combination
+299635,alefacept,1914,unresolved_small_molecule
+91601,Lymphocyte immune globulin,1898,biologic_vaccine
+8570,Polyvinyl Alcohol,1888,unresolved_small_molecule
+411,Air,1867,unresolved_small_molecule
+1373037,turmeric oil,1825,mixture_or_combination
+203223,digoxin antibodies Fab fragments,1807,unresolved_small_molecule
+84959,imiglucerase,1766,unresolved_small_molecule
+602811,Lactobacillus rhamnosus GG,1734,unresolved_small_molecule
+974779,obinutuzumab,1686,biologic_macromolecule
+10528,Thrombin,1680,unresolved_small_molecule
+196319,Palifermin,1575,unresolved_small_molecule
+314683,"Insulin, Zinc, Human",1522,biologic_macromolecule
+278739,pegvisomant,1478,unresolved_small_molecule
+3274,Dextran 70,1409,unresolved_small_molecule
+853491,canakinumab,1402,biologic_macromolecule
+4257,Factor VIII,1385,biologic_macromolecule
+1112973,belatacept,1363,unresolved_small_molecule
+9949,Soybean Oil,1302,mixture_or_combination
+1009,Antithrombin III,1248,unresolved_small_molecule
+41967,salmon oil,1132,mixture_or_combination
+1248798,peginesatide,1108,unresolved_small_molecule
+1311089,defibrotide,1107,unresolved_small_molecule
+9511,Saccharomyces cerevisiae,1088,unresolved_small_molecule
+1370983,chondroitin sulfate (chicken),1065,unresolved_small_molecule
+237116,Grape Seed Extract,1065,mixture_or_combination
+857917,"Influenza Virus Vaccine, Inactivated A-Brisbane-59-2007, IVR-148 (H1N1) strain",1065,biologic_vaccine
+259280,Tenecteplase,1060,unresolved_small_molecule
+35465,Rho(D) Immune Globulin,1052,biologic_vaccine
+5531,Hetastarch,981,unresolved_small_molecule
+1011650,Pegloticase,949,unresolved_small_molecule
+6069,Ivermectin,892,unresolved_small_molecule
+76469,"BCG, Live, Connaught Strain",849,unresolved_small_molecule
+1356135,Ginko biloba leaf oil,848,mixture_or_combination
+797752,Hepatitis B Surface Antigen Vaccine,819,biologic_vaccine
+42405,Muromonab-CD3,788,unresolved_small_molecule
+18516,attapulgite,775,unresolved_small_molecule
+2635,Coal Tar,766,unresolved_small_molecule
+140480,icodextrin,758,unresolved_small_molecule
+89781,"belladonna extract, USP",753,mixture_or_combination
+118886,Verteporfin,740,unresolved_small_molecule
+392509,Laronidase,714,unresolved_small_molecule
+236782,Saccharomyces boulardii,707,unresolved_small_molecule
+386938,Follitropin Alfa,707,unresolved_small_molecule
+6111,Karaya Gum,691,unresolved_small_molecule
+11149,Vasopressin (USP),647,unresolved_small_molecule
+1363352,hydroxyethyl starch 130-0.4,634,unresolved_small_molecule
+5992,Iron-Dextran Complex,614,mixture_or_combination
+644101,idursulfase,587,unresolved_small_molecule
+11055,Urokinase,579,unresolved_small_molecule
+1547545,pembrolizumab,572,biologic_macromolecule
+578033,galsulfase,540,unresolved_small_molecule
+214470,denileukin diftitox,534,unresolved_small_molecule
+253174,"Hepatitis A Vaccine, Inactivated",521,biologic_vaccine
+10106,Streptokinase,515,unresolved_small_molecule
+152610,certoparin,487,unresolved_small_molecule
+498509,pegaptanib,469,unresolved_small_molecule
+33094,Peppermint oil,460,mixture_or_combination
+308814,Brown mixture,455,unresolved_small_molecule
+1433693,ferric carboxymaltose,453,unresolved_small_molecule
+1292422,Varicella-Zoster Virus Vaccine Live (Oka-Merck) strain,443,biologic_vaccine
+139994,Oprelvekin,420,unresolved_small_molecule
+25357,follitropin beta,419,unresolved_small_molecule
+743,Amylases,393,unresolved_small_molecule
+4024,"ergoloid mesylates, USP",341,unresolved_small_molecule
+1597876,nivolumab,328,biologic_macromolecule
+259351,ALPHA-D-GALACTOSIDASE ENZYME,324,biologic_macromolecule
+8948,Purified Protein Derivative of Tuberculin,318,biologic_macromolecule
+284637,HYLAN G-F 20,314,unresolved_small_molecule
+1309388,Oil of ginger,295,mixture_or_combination
+618365,"synthetic conjugated estrogens, B",281,unresolved_small_molecule
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,271,mixture_or_combination
+4385,Fibrinogen,265,unresolved_small_molecule
+798268,"L1 protein, Human papillomavirus type 6 Vaccine",216,biologic_vaccine
+1150096,Bifidobacterium longum,191,unresolved_small_molecule
+4952,thyrotropin alfa,190,unresolved_small_molecule
+22178,cytomegalovirus immune globulin,190,biologic_vaccine
+107051,Horse antihuman thymocyte gamma globulin,183,biologic_macromolecule
+1312375,Influenza A virus,181,unresolved_small_molecule
+56790,succinylated gelatin,179,unresolved_small_molecule
+597392,Human vaccinia immune globulin,173,biologic_vaccine
+4249,factor IX,173,biologic_macromolecule
+1359,Belladonna Alkaloids,168,unresolved_small_molecule
+1592255,Lactobacillus casei,167,unresolved_small_molecule
+46967,beractant,159,unresolved_small_molecule
+125921,ginger root,158,unresolved_small_molecule
+2714,Collagen,154,unresolved_small_molecule
+233562,helicidine,153,unresolved_small_molecule
+5464,Hyaluronidase,146,unresolved_small_molecule
+4125,Ethiodized Oil,141,mixture_or_combination
+1431738,asparaginase Erwinia chrysanthemi,141,unresolved_small_molecule
+1535922,ramucirumab,136,biologic_macromolecule
+6383,Luteinizing Hormone,132,unresolved_small_molecule
+1309250,olive oil,125,mixture_or_combination
+1309230,orange oil,122,mixture_or_combination
+4419,Fish Oils,121,mixture_or_combination
+68905,borage oil,113,mixture_or_combination
+235996,Erwinia asparaginase,111,unresolved_small_molecule
+234449,iodine-131-tositumomab,108,biologic_macromolecule
+973,Antilymphocyte Immunoglobulin,106,biologic_macromolecule
+221050,"BCG, Live, Tice Strain",103,unresolved_small_molecule
+93108,"Insulin, Zinc, Pork",102,biologic_macromolecule
+4716,Gelatin,101,unresolved_small_molecule
+7892,Papain,98,unresolved_small_molecule
+237115,GRAPE SEED,96,unresolved_small_molecule
+8516,Polyethylene Glycols,91,unresolved_small_molecule
+898492,collagenase Clostridium histolyticum,89,unresolved_small_molecule
+477468,Morphine Liposomal,79,unresolved_small_molecule
+798306,"tetanus toxoid vaccine, inactivated",74,biologic_vaccine
+263010,tositumomab,72,biologic_macromolecule
+253157,Bee pollen,70,unresolved_small_molecule
+89821,Witch Hazel,69,unresolved_small_molecule
+1309477,Tea Leaf Oil,68,mixture_or_combination
+860178,rimabotulinumtoxinB,68,biologic_macromolecule
+1424174,RADIUM CHLORIDE RA-223,64,unresolved_small_molecule
+1309239,Coconut Oil,60,mixture_or_combination
+236381,Poractant alfa,57,unresolved_small_molecule
+42769,Licorice,57,unresolved_small_molecule
+69440,policosanol,52,unresolved_small_molecule
+6102,Kaolin,47,unresolved_small_molecule
+202912,Interferon Alfa-n1,41,biologic_macromolecule
+26344,guar gum,37,unresolved_small_molecule
+284110,FE HEME POLYPEPTIDE,35,biologic_macromolecule
+1538097,vedolizumab,35,biologic_macromolecule
+487252,Spirulina,32,unresolved_small_molecule
+323994,ALFALFA OIL,31,mixture_or_combination
+32926,paregoric,31,unresolved_small_molecule
+274403,mecasermin,30,unresolved_small_molecule
+89890,Yellow Fever Vaccine,28,biologic_vaccine
+797635,Neisseria meningitidis serogroup Y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,28,biologic_vaccine
+1489914,ELOSULFASE ALFA,24,unresolved_small_molecule
+486456,methylfolic acid,24,unresolved_small_molecule
+285156,Lactobacillus reuteri,22,unresolved_small_molecule
+1431224,GRAPEFRUIT JUICE,21,unresolved_small_molecule
+901805,velaglucerase alfa,18,unresolved_small_molecule
+8610,Povidone,18,unresolved_small_molecule
+42635,Dextran,17,unresolved_small_molecule
+1358977,CRANBERRY JUICE,16,unresolved_small_molecule
+798361,Hepatitis A Vaccine (Inactivated) Strain HM175,16,biologic_vaccine
+1437983,HYPROMELLOSE 2910 (10000 MPA.S),16,unresolved_small_molecule
+388084,Lutropin alfa,15,unresolved_small_molecule
+1440046,lipegfilgrastim,14,unresolved_small_molecule
+1307840,cetostearyl alcohol,13,unresolved_small_molecule
+1309342,"Insulin, Pork",11,biologic_macromolecule
+314517,belladonna leaf extract,8,mixture_or_combination
+1344,BCG Vaccine,7,biologic_vaccine
+59087,Eucalyptus oil,6,mixture_or_combination
+29998,ocriplasmin,5,unresolved_small_molecule

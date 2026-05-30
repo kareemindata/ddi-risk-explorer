@@ -1,0 +1,1917 @@
+rxnorm_id,name,n_pair_rows
+1191,Aspirin,932218
+161,Acetaminophen,905851
+4603,Furosemide,819747
+7646,Omeprazole,773916
+10582,levothyroxine,728678
+8640,Prednisone,657452
+6918,Metoprolol,647058
+17767,Amlodipine,638174
+36567,Simvastatin,619628
+435,Albuterol,588579
+83367,atorvastatin,584978
+29046,Lisinopril,576850
+40790,pantoprazole,571006
+283742,Esomeprazole,555042
+25480,gabapentin,553803
+5489,Hydrocodone,550898
+11289,Warfarin,536771
+6470,Lorazepam,529020
+39993,zolpidem,521040
+6809,Metformin,514582
+5487,Hydrochlorothiazide,499306
+596,Alprazolam,499036
+8591,Potassium Chloride,491559
+7804,Oxycodone,481468
+17128,lansoprazole,481152
+4511,Folic Acid,475254
+2598,Clonazepam,439363
+3264,Dexamethasone,436704
+10689,Tramadol,432626
+5640,Ibuprofen,431029
+7052,Morphine,425804
+1202,Atenolol,422772
+41126,fluticasone,399503
+32968,clopidogrel,399255
+9143,Ranitidine,398327
+4337,Fentanyl,393487
+26225,Ondansetron,391426
+11253,Vitamin D,390792
+519,Allopurinol,380089
+36437,Sertraline,378583
+6851,Methotrexate,368803
+6915,Metoclopramide,356709
+2556,Citalopram,355045
+3322,Diazepam,351963
+187832,pregabalin,350607
+6902,Methylprednisolone,345274
+704,Amitriptyline,342339
+3407,Digoxin,341428
+82003,Docusate,337575
+69749,valsartan,336184
+2551,Ciprofloxacin,334312
+82122,Levofloxacin,334045
+1895,Calcium,333944
+4450,Fluconazole,333203
+9997,Spironolactone,330734
+35296,Ramipril,330519
+321988,Escitalopram,330369
+32937,Paroxetine,329977
+140587,celecoxib,329965
+3498,Diphenhydramine,329095
+4278,Famotidine,328559
+10180,Sulfamethoxazole,327760
+8745,Promethazine,325991
+20352,carvedilol,324679
+72625,duloxetine,324390
+39786,venlafaxine,318811
+8638,prednisolone,318305
+42347,Bupropion,314548
+4493,Fluoxetine,314521
+10737,Trazodone,310229
+3443,Diltiazem,306206
+1897,Calcium Carbonate,303694
+301542,rosuvastatin,302359
+4917,Nitroglycerin,299481
+36117,salmeterol,298735
+51272,quetiapine,297825
+88249,montelukast,289770
+52175,Losartan,286891
+46041,Alendronate,278373
+77655,zoledronic acid,275121
+342369,lenalidomide,273093
+21949,cyclobenzaprine,270475
+274783,Insulin Glargine,269030
+327361,adalimumab,268027
+7258,Naproxen,267484
+1819,Buprenorphine,267135
+3827,Enalapril,263387
+281,Acyclovir,259842
+67108,Enoxaparin,259369
+69120,tiotropium,256345
+20610,Cetirizine,253365
+5553,Hydroxyzine,251482
+42463,Pravastatin,247571
+3355,Diclofenac,247342
+77492,tamsulosin,246795
+723,Amoxicillin,245851
+2599,Clonidine,243098
+8704,Prochlorperazine,242541
+5224,heparin,241652
+18631,Azithromycin,241258
+40254,Valproate,236734
+5492,Hydrocortisone,234867
+6387,Lidocaine,234488
+6922,Metronidazole,233564
+87636,fexofenadine,233074
+28889,Loratadine,232603
+8588,Potassium,229781
+10355,Temazepam,227025
+10829,Trimethoprim,222272
+3002,Cyclophosphamide,221446
+15996,Mirtazapine,219632
+4099,"Estrogens, Conjugated (USP)",218763
+232158,rofecoxib,218502
+3423,Hydromorphone,218496
+8785,Propoxyphene,217831
+703,Amiodarone,217132
+11124,Vancomycin,214814
+2670,Codeine,214065
+19484,Bisoprolol,213509
+1151,Ascorbic Acid,211269
+114979,rabeprazole,209983
+8703,Fenofibrate,209278
+7213,Ipratropium,206138
+7417,Nifedipine,205756
+6057,Isosorbide,203570
+24947,ferrous sulfate,201290
+35636,Risperidone,197396
+11246,Vitamin A,196874
+6582,Magnesium Oxide,196024
+221147,POLYETHYLENE GLYCOL 3350,195441
+4821,Glipizide,194838
+341248,ezetimibe,191374
+11170,Verapamil,191231
+214354,candesartan,190503
+61381,olanzapine,190041
+41493,meloxicam,189764
+4815,Glyburide,188145
+5032,Guaifenesin,186603
+38404,topiramate,185324
+2231,Cephalexin,185233
+4083,Estradiol,183983
+25789,glimepiride,182107
+11248,Vitamin B 12,181897
+3008,Cyclosporine,181765
+1292,Baclofen,180552
+105694,Epoetin Alfa,180188
+25255,formoterol,178108
+6218,Lactulose,177876
+28439,lamotrigine,176524
+6468,Loperamide,175768
+8787,Propranolol,174248
+10759,Triamcinolone,172626
+19831,Budesonide,171468
+108118,Mometasone,168953
+7597,Nystatin,166673
+2002,Carbamazepine,166254
+83818,irbesartan,165303
+48203,Clavulanate,165263
+2193,Ceftriaxone,164765
+42316,Tacrolimus,164726
+321064,olmesartan,164621
+33738,pioglitazone,164454
+2101,Carisoprodol,163427
+73645,valacyclovir,162683
+90176,Iron,162304
+86009,Insulin Lispro,159276
+51428,"Insulin, Aspart, Human",158667
+2582,Clindamycin,156801
+5521,Hydroxychloroquine,155770
+9863,Sodium Chloride,155337
+214555,Etanercept,155155
+21212,Clarithromycin,153878
+5093,Haloperidol,151532
+18867,benazepril,151481
+3640,Doxycycline,149282
+32675,oxybutynin,146966
+3639,Doxorubicin,146751
+121191,rituximab,145238
+7393,Niacin,144831
+191831,infliximab,143876
+114477,Levetiracetam,143461
+57258,tizanidine,143279
+6574,Magnesium,142365
+8183,Phenytoin,142322
+68149,mycophenolate mofetil,141824
+6813,Methadone,141563
+73056,Risedronate,141548
+84857,anastrozole,141394
+136411,sildenafil,141325
+139462,moxifloxacin,138526
+11256,Vitamin E,137862
+84108,rosiglitazone,137646
+40001,zopiclone,136635
+283838,darbepoetin alfa,136628
+38413,torsemide,135930
+89013,aripiprazole,135854
+49276,Doxazosin,133951
+68442,Filgrastim,133159
+6472,Lovastatin,130444
+10156,Sucralfate,129682
+4124,Ethinyl Estradiol,129591
+593411,sitagliptin,129151
+253337,bevacizumab,128335
+7806,Oxygen,127990
+1605101,"insulin, isophane",125704
+6960,Midazolam,125348
+119565,tolterodine,124407
+591622,varenicline,122019
+1256,Azathioprine,121898
+72962,docetaxel,120989
+56946,Paclitaxel,120916
+11473,pamidronate,119564
+6581,Magnesium Hydroxide,118689
+72302,ropinirole,118404
+1596,Bisacodyl,117534
+32915,Teriparatide,117516
+6676,Meclizine,117242
+36387,"sennosides, USP",116870
+9344,Ribavirin,116498
+11202,Vincristine,116467
+221166,standardized senna concentrate,114711
+40048,Carboplatin,114697
+2358,Chlorhexidine,113974
+75917,Interferon beta-1a,113883
+8339,Piperacillin,113131
+9899,Sodium Oxybate,113094
+1827,Buspirone,113065
+3626,Domperidone,112237
+253182,"Regular Insulin, Human",109842
+37418,Sumatriptan,109678
+4492,Fluorouracil,108032
+7454,Nitrofurantoin,108003
+10432,Thalidomide,107976
+746741,Pramipexole,107900
+194000,capecitabine,107287
+52582,mesalamine,106971
+8896,Pseudoephedrine,106304
+6703,Megestrol,106114
+10438,Theophylline,105713
+358258,bortezomib,105467
+4719,Gemfibrozil,105268
+73494,telmisartan,105263
+1808,Bumetanide,105217
+4845,Glucosamine,104258
+461016,Eszopiclone,103481
+5470,Hydralazine,103324
+135447,donepezil,102622
+30125,modafinil,101525
+35208,quinapril,100665
+3361,Dicyclomine,100484
+7531,Nortriptyline,98556
+27169,leflunomide,98429
+6058,Isosorbide Dinitrate,98158
+25025,Finasteride,97673
+12574,gemcitabine,97590
+237159,Levalbuterol,97503
+3500,Diphenoxylate,97261
+2400,Chlorpheniramine,96982
+35827,Ketorolac,96736
+2418,Cholecalciferol,96528
+1244014,vitamin D3,96439
+26237,Granisetron,96360
+6901,Methylphenidate,95823
+1894,Calcitriol,95671
+1514,Betamethasone,95519
+6916,Metolazone,95046
+19860,butalbital,94843
+37798,Terazosin,94193
+59078,metaxalone,93777
+6313,Leucovorin,93750
+10763,Triamterene,93462
+6375,Levodopa,92532
+2555,Cisplatin,92439
+85762,Ritonavir,91827
+6754,Meperidine,91500
+8782,Propofol,91275
+10379,Testosterone,91258
+2626,Clozapine,91024
+43611,latanoprost,90835
+4053,Erythromycin,90814
+60548,exenatide,90125
+2683,Colchicine,90081
+54552,Perindopril,89559
+36676,Sodium Bicarbonate,89154
+2623,Clotrimazole,88884
+2194,Cefuroxime,87304
+42351,Lithium Carbonate,87203
+3992,Epinephrine,87199
+1347,Beclomethasone,86092
+6845,Methocarbamol,85609
+6718,Melphalan,84147
+4018,Ergocalciferol,83439
+214824,sevelamer,82876
+9071,Quinine,82404
+1998,Captopril,82211
+7407,Nicotine,81455
+29561,meropenem,81048
+1037042,dabigatran etexilate,80779
+4179,Etoposide,80092
+2180,Cefazolin,80090
+3041,Cytarabine,79871
+32624,oxcarbazepine,79843
+9524,Sulfasalazine,79587
+2541,Cimetidine,79320
+10324,Tamoxifen,78884
+11251,Vitamin B Complex,78834
+28908,loxoprofen,78191
+115698,ziprasidone,77582
+31555,nebivolol,77405
+31448,nabumetone,76123
+357977,sunitinib,75707
+5781,Indomethacin,75652
+10454,Thiamine,75584
+18993,benzonatate,75408
+4816,Gliclazide,75116
+42375,Leuprolide,74991
+68244,Lamivudine,73773
+6185,Labetalol,73494
+6585,Magnesium Sulfate,73057
+6691,Medroxyprogesterone,72815
+3638,Doxepin,72760
+275635,desloratadine,72728
+484348,Omega-3 Acid Ethyl Esters (USP),72656
+278567,valdecoxib,72530
+7781,Oxazepam,72340
+9947,Sotalol,72237
+115264,Ibandronate,71859
+72143,Raloxifene,71797
+4316,Felodipine,71642
+20481,cefepime,71045
+322167,Solifenacin,70303
+50166,Fosinopril,68998
+153970,Hyoscyamine,68768
+6142,Ketoprofen,68400
+24605,Etodolac,68031
+1749,Bromazepam,67528
+72965,letrozole,67508
+18603,azelastine,66960
+338036,pegfilgrastim,66556
+1116632,Ticagrelor,66181
+120608,peginterferon alfa-2a,65743
+300195,tenofovir disoproxil,65493
+4850,Glucose,64843
+1596450,Gentamicin,64743
+70618,Penicillin,63946
+224905,trastuzumab,63743
+1886,Caffeine,63627
+42331,Misoprostol,63308
+62427,Ursodeoxycholate,62892
+993449,denosumab,62696
+5764,Indapamide,62591
+121243,voriconazole,62481
+12062,Alfacalcidol,62287
+6719,Memantine,62227
+3521,Dipyridamole,61141
+1100699,Linagliptin,61064
+1223,Atropine,60955
+337525,erlotinib,60219
+139825,insulin detemir,59854
+3288,Dextroamphetamine,59788
+32592,oxaliplatin,59681
+41127,fluvastatin,59548
+21406,coenzyme Q10,59387
+620,Amantadine,58291
+190376,linezolid,58175
+1114195,rivaroxaban,57722
+8928,Psyllium,57688
+75207,bosentan,56554
+6135,Ketoconazole,56508
+42954,Vitamin B6,56163
+214342,calcium acetate,55762
+2403,Chlorpromazine,55497
+1908,Calcium Gluconate,55496
+2356,Chlordiazepoxide,55118
+8134,Phenobarbital,54715
+42372,Mupirocin,54361
+47613,Calcium Citrate,54322
+197,Acetylcysteine,53882
+2019,Carbidopa,53696
+228790,Dutasteride,53573
+3628,Dopamine,53437
+6711,Melatonin,53247
+282388,imatinib,53086
+6448,Lithium,53054
+21107,cilostazol,52614
+141704,everolimus,52347
+4301,Omega-3 Fatty Acids,52262
+10600,Timolol,52262
+3109,Daunorubicin,52224
+6038,isoniazid,51872
+10767,Triazolam,51853
+37801,terbinafine,51841
+2590,Clobetasol,51830
+73044,repaglinide,51681
+253453,peginterferon alfa-2b,51491
+358263,tadalafil,51474
+354770,natalizumab,51043
+6980,Minocycline,50683
+50097,fluindione,50204
+134615,brimonidine,50109
+1424,Benztropine,50036
+19790,brotizolam,49342
+734064,Desvenlafaxine,48742
+1012892,fingolimod,48724
+37617,tazobactam,48686
+28031,Itraconazole,48575
+24698,fludarabine,48561
+2473,Chondroitin Sulfates,48423
+732,Amphotericin B,48306
+67109,Dalteparin,47877
+2878,Cortisone,47627
+612,Aluminum Hydroxide,47004
+9384,Rifampin,46716
+6205,Lactobacillus acidophilus,46615
+495881,sorafenib,46539
+8120,Phenazopyridine,46451
+10572,thyroid (USP),46423
+51499,irinotecan,46355
+31748,Nicorandil,45938
+6406,Lipase,45933
+183379,rivastigmine,45903
+2191,Ceftazidime,45127
+9601,Scopolamine,44935
+228476,gatifloxacin,44858
+135391,olopatadine,44322
+407990,cinacalcet,44215
+275891,valganciclovir,44100
+11413,Zidovudine,43865
+39541,vinorelbine,43832
+258494,exemestane,43669
+612865,tocilizumab,43582
+358274,ambrisentan,43531
+190521,abacavir,42935
+2353,clorazepate,42404
+733,Ampicillin,42319
+614373,deferasirox,42207
+6579,Magnesium Chloride,41872
+36118,salmon calcitonin,41648
+139778,tegaserod,41464
+29421,mecobalamin,41457
+325646,aliskiren,41447
+70561,palonosetron,41332
+1901,Calcium Chloride,41173
+897018,dalfampridine,40829
+83008,bicalutamide,40814
+8691,Primidone,40404
+7512,Norepinephrine,40266
+1369,Bendroflumethiazide,40143
+8375,placebo,39796
+114202,Lactate,39456
+17300,alfuzosin,39280
+816346,dexlansoprazole,38982
+1102261,telaprevir,38968
+8356,Piroxicam,38955
+195085,efavirenz,38821
+10627,Tobramycin,38678
+5691,Imipramine,38664
+7226,Nadolol,38601
+88014,rizatriptan,38482
+684879,pyridoxine,37947
+35302,Sirolimus,37776
+318341,cetuximab,37626
+7617,Octreotide,37454
+38454,trandolapril,37421
+72257,interferon beta-1b,37381
+4460,Flunitrazepam,37309
+1606853,polyethylene glycol 9000,37283
+73710,paricalcitol,37165
+9796,Simethicone,37011
+68446,pemetrexed,37009
+8727,Progesterone,37006
+3289,Dextromethorphan,36971
+623033,lubiprostone,36892
+2409,Chlorthalidone,36583
+135056,lercanidipine,36456
+7623,Ofloxacin,36375
+356887,levocetirizine,36088
+25037,cefdinir,36086
+5666,Immunoglobulin G,36049
+141626,colesevelam,36000
+4441,Flecainide,35866
+283809,travoprost,35817
+709271,certolizumab pegol,35801
+283810,bimatoprost,35774
+2447,Cholestyramine Resin,35556
+7396,Nicardipine,35255
+4452,Fludrocortisone,35155
+358255,aprepitant,35127
+8013,Pentoxifylline,35127
+10402,dronabinol,35118
+2023,Carbocysteine,34871
+39998,zonisamide,34840
+103,mercaptopurine,34689
+302379,omalizumab,34478
+480167,lapatinib,34336
+11416,Zinc,34277
+4678,Ganciclovir,34043
+7688,metaproterenol,33637
+644,Amiloride,33514
+3523,Dipyrone,33463
+60207,dorzolamide,33344
+8150,Phenprocoumon,33167
+8163,Phenylephrine,32695
+7984,Penicillin V,32607
+321208,fondaparinux,32604
+154,Acenocoumarol,32555
+5552,hydroxyurea,32378
+282357,fulvestrant,32228
+828529,"Albumin Human, USP",32223
+614391,abatacept,32089
+25120,flunisolide,32039
+641,Amikacin,31523
+37776,temozolomide,30964
+1362746,geranylgeranylacetone,30942
+7242,Naloxone,30749
+325887,micafungin,30676
+343047,Atazanavir,30497
+31565,nefazodone,30485
+56512,Sodium polystyrene sulfonate,30393
+24941,Ferrous fumarate,30301
+44,Mesna,30200
+641465,armodafinil,30043
+42355,Fluvoxamine,29338
+1373478,dimethyl fumarate,29283
+10594,Ticlopidine,29210
+10167,Sulbactam,29184
+74667,zaleplon,29159
+3616,Dobutamine,29078
+719872,raltegravir,29028
+1588,Biotin,28851
+1102129,boceprevir,28588
+42319,Nizatidine,28510
+6984,Minoxidil,28379
+68091,Dolasetron,28166
+662281,nilotinib,28037
+10814,liothyronine,27866
+6404,Linseed Oil,27608
+22697,dexchlorpheniramine,27487
+3108,Dapsone,27485
+37925,orlistat,27474
+274332,nateglinide,27415
+10368,Terbutaline,27212
+50610,Goserelin,27084
+6373,Levonorgestrel,27037
+38400,atomoxetine,26980
+591781,eculizumab,26977
+7145,Mycophenolic Acid,26912
+3995,Epirubicin,26827
+596205,ramelteon,26820
+214582,Glatiramer,26649
+107044,Rabbit anti-human T-lymphocyte globulin,26593
+1815,Bupivacaine,26512
+35829,ranolazine,26440
+167,Acetazolamide,26311
+2597,Clomipramine,26147
+4110,Ethambutol,26136
+260101,Oseltamivir,26064
+7824,Oxytocin,26040
+7994,Pentamidine,25991
+460132,darunavir,25861
+6963,Midodrine,25773
+136198,darifenacin,25739
+7440,Nitrazepam,25724
+475968,liraglutide,25251
+1251,Azacitidine,25136
+298869,eplerenone,25024
+3364,Didanosine,24763
+306674,vardenafil,24721
+4501,Flurazepam,24532
+233698,dronedarone,24460
+57021,Teicoplanin,24252
+59763,Stavudine,24240
+1828,Busulfan,23978
+149,Acebutolol,23964
+7715,Orphenadrine,23953
+140108,Caspofungin,23917
+8328,Pilocarpine,23896
+6064,Isotretinoin,23866
+214525,doxorubicin liposome,23816
+5657,Ifosfamide,23754
+22299,Daptomycin,23716
+10811,Trihexyphenidyl,23650
+7005,Mitoxantrone,23602
+61148,Somatropin,23335
+1589,Biperiden,23246
+16681,Acarbose,23205
+10395,Tetracycline,23173
+214549,"Estrogens, Esterified (USP)",23162
+1712,Botulinum Toxin Type A,23110
+20063,calcium polycarbophil,23076
+135091,mosapride,23031
+8629,Prazosin,22970
+8001,Pentazocine,22958
+21241,clobazam,22929
+24942,ferrous gluconate,22872
+6628,Mannitol,22702
+6932,Miconazole,22640
+10237,Sulindac,22628
+588250,milnacipran,22603
+343048,Treprostinil,22572
+10691,Tranexamic Acid,22548
+8152,Phentermine,22271
+236594,amphotericin B liposomal,22059
+11636,drospirenone,22054
+73689,febuxostat,21757
+10826,Trimetazidine,21534
+53654,Nevirapine,21415
+70167,lenograstim,21149
+2186,Cefotaxime,21131
+10239,Sulpiride,21066
+7514,Norethindrone,21042
+8754,Propafenone,20972
+24909,iron sucrose,20583
+3013,Cyproheptadine,20445
+135775,zolmitriptan,20164
+8814,Epoprostenol,19997
+68139,Rocuronium,19984
+8308,Vitamin K 1,19906
+679314,paliperidone,19901
+8076,Perphenazine,19884
+22892,dichloralphenazone,19829
+3444,Dimenhydrinate,19781
+69646,tinzaparin,19757
+4462,Fluocinonide,19713
+32613,oxaprozin,19545
+114970,zafirlukast,19345
+475342,dasatinib,19268
+39230,urapidil,19205
+1310594,polyethylene glycol 4000,19200
+28894,lormetazepam,18966
+44151,clofarabine,18875
+857974,saxagliptin,18841
+49247,dofetilide,18817
+231049,eletriptan,18743
+276237,emtricitabine,18655
+11258,Vitamin K,18524
+54987,Potassium Acetate,18315
+134547,bendamustine,18273
+117055,alemtuzumab,18272
+68099,famciclovir,18188
+236778,Trospium,18116
+595060,ranibizumab,18107
+25486,Gadopentetate Dimeglumine,18017
+4637,Galantamine,17879
+234416,lanthanum carbonate,17817
+30257,moxonidine,17600
+6876,Methyldopa,17512
+1307404,linaclotide,17426
+105695,epoetin beta,17191
+613391,prasugrel,16886
+4955,Glycopyrrolate,16848
+2977,Cyclizine,16793
+117466,Tenofovir,16774
+448,Ethanol,16773
+6130,Ketamine,16771
+52769,Milrinone,16709
+7814,Oxymorphone,16617
+6835,Methimazole,16578
+23088,dihydrocodeine,16541
+4910,Glycerin,16535
+7285,Nefopam,16525
+274964,ciclesonide,16465
+35255,Cisapride,16402
+1156,ASPARAGINASE,16368
+54993,potassium citrate,16320
+31914,tiagabine,16145
+36453,sevoflurane,16139
+46303,Amisulpride,16000
+6929,Mianserin,15892
+8410,alteplase,15807
+40138,Iloprost,15806
+623400,lacosamide,15734
+3403,Digitoxin,15716
+328134,gefitinib,15681
+3251,desmopressin,15548
+1309210,Oil of garlic,15496
+819300,golimumab,15188
+4077,Estazolam,15136
+71535,Vecuronium,15113
+6760,Meprobamate,15103
+307296,etoricoxib,14974
+1291,Bacitracin,14961
+38685,trimethobenzamide,14750
+8611,Povidone-Iodine,14736
+714438,pazopanib,14729
+56795,Sufentanil,14726
+274786,telithromycin,14717
+1085787,butylscopolamine,14607
+805452,romiplostim,14587
+1374,Benserazide,14535
+60212,Atovaquone,14503
+21877,cyamemazine,14444
+1236136,Tocopherol,14412
+9641,Selenium,14387
+861634,pitavastatin,14231
+60307,entacapone,14162
+196102,basiliximab,14107
+33767,pirbuterol,14055
+6926,Mexiletine,14044
+8987,Pyrazinamide,13918
+797195,fesoterodine,13915
+2578,Clemastine,13712
+1622,Bleomycin,13687
+10753,Tretinoin,13619
+1511,BETAHISTINE,13594
+2176,Cefaclor,13559
+1092437,belimumab,13557
+2653,Cocaine,13552
+2011,carbazochrome,13552
+42612,Cromolyn,13551
+55679,rilmenidine,13449
+8825,Protamine Sulfate (USP),13394
+7299,Neomycin,13380
+19257,Bethanechol,13377
+263034,panitumumab,13335
+8091,Petrolatum,13314
+10154,Succinylcholine,13289
+10772,Trichlormethiazide,13263
+42781,Vitamin K 2,13159
+139896,enfuvirtide,13090
+1369713,pomalidomide,13084
+282446,posaconazole,13068
+1056,Aprotinin,13012
+1357536,tofacitinib,12914
+400008,"Insulin, Glulisine, Human",12792
+5650,Idarubicin,12722
+7435,Nisoldipine,12688
+33688,picosulfate sodium,12643
+1193326,ruxolitinib,12597
+319864,Cisatracurium,12585
+8196,Phloroglucinol,12523
+194881,brinzolamide,12459
+11002,Urea,12344
+10390,Tetrabenazine,12328
+41144,gadodiamide,12323
+47579,cabergoline,12315
+1418,Benzoyl Peroxide,12307
+134527,Nelfinavir,12252
+1150094,Bifidobacterium lactis,12211
+195088,lopinavir,12167
+52356,magnesium citrate,12001
+9000,Pyridostigmine,11972
+285148,Bifidobacterium bifidum,11951
+3489,Diosmin,11938
+105669,Polysaccharide iron complex,11930
+5509,hydroquinone,11927
+3648,Droperidol,11924
+35619,rifaximin,11888
+10510,Thiothixene,11878
+475969,etravirine,11706
+625,Ambroxol,11702
+83395,Saquinavir,11504
+1091836,Roflumilast,11482
+20489,cefpodoxime,11476
+700810,Lisdexamfetamine,11243
+100278,Lactobacillus casei rhamnosus,11241
+325642,ertapenem,11223
+9639,Selegiline,11218
+787390,tapentadol,11191
+2540,Cilastatin,11100
+1307298,enzalutamide,11068
+37985,tetrazepam,11021
+657797,temsirolimus,10884
+5690,Imipenem,10875
+22396,deflazacort,10874
+1364430,apixaban,10869
+7243,Naltrexone,10844
+3247,Desipramine,10743
+36108,Salsalate,10735
+720825,silodosin,10732
+3254,Desonide,10720
+44281,cevimeline,10650
+57308,Topotecan,10650
+9793,silver sulfadiazine,10646
+4496,Fluphenazine,10608
+1272,Aztreonam,10583
+36717,sodium selenate,10558
+27334,hypromellose,10550
+11198,Vinblastine,10519
+10800,Trifluoperazine,10499
+228833,gadoversetamide,10442
+1100072,abiraterone,10441
+10502,Thioridazine,10392
+52177,loteprednol etabonate,10360
+8627,Prazepam,10305
+1086769,vilazodone,10304
+6873,Methylcellulose,10216
+38967,tulobuterol,10213
+33747,estropipate,10195
+4502,Flurbiprofen,10092
+7238,Nalbuphine,10068
+8718,Procyclidine,10055
+155046,Pentosan Polysulfate,10052
+2685,Colestipol,10040
+6972,Mineral Oil,10038
+7517,Norfloxacin,10025
+4177,Etomidate,9998
+11516,Doxercalciferol,9985
+9002,Pyridoxal,9963
+29365,calcipotriene,9947
+1310520,teriflunomide,9845
+62356,Folate,9804
+1841,Butorphanol,9772
+1525,Bezafibrate,9763
+4100,Estrogens,9742
+11359,Lutein,9733
+7812,Oxymetazoline,9713
+10825,Trimeprazine,9704
+235379,Pancrelipase,9681
+3966,Ephedrine,9672
+31994,norgestimate,9634
+725,Amphetamine,9632
+711942,eltrombopag,9627
+73032,remifentanil,9593
+7315,Neostigmine,9504
+190353,Daclizumab,9500
+3743,Econazole,9462
+53694,nimesulide,9433
+40114,Guanfacine,9411
+75635,eptifibatide,9352
+9068,Quinidine,9326
+34132,pegaspargase,9307
+1520,Betaxolol,9288
+321952,Pimecrolimus,9265
+6026,Isoflurane,9194
+6475,Loxapine,9189
+39954,Zinc Sulfate,9189
+7023,Molsidomine,9151
+39684,epinastine,9148
+18651,azosemide,9061
+4333,Fenoterol,9056
+1484911,sofosbuvir,9032
+6536,Lysine,9028
+847083,ustekinumab,9027
+3098,Dacarbazine,9000
+6750,Menthol,8988
+11295,Water,8924
+5880,Interferon Alfa-2b,8910
+32863,pantethine,8864
+5514,Hydroxocobalamin,8831
+1094833,ipilimumab,8822
+70727,Fiber,8794
+9794,Silymarin,8787
+1426454,Immunoglobulin A,8782
+689,Aminophylline,8759
+1294580,Gemtuzumab ozogamicin,8749
+91516,Cyanocobalamin Co57,8691
+33910,Isradipine,8687
+358262,fosamprenavir,8631
+33562,Foscarnet,8551
+304962,arformoterol,8546
+37935,tetrahydrozoline,8521
+1760,Bromocriptine,8498
+23163,dihydroxyaluminum sodium carbonate,8484
+2177,Cefadroxil,8430
+194337,Vorinostat,8428
+134748,rasagiline,8405
+119771,doripenem,8370
+113608,Fusidate,8340
+1753,Bromhexine,8330
+29410,mebeverine,8329
+139953,Pramlintide,8318
+261435,Sodium ferric gluconate complex,8314
+1311287,Calcitonin,8268
+125933,Cranberry preparation,8263
+2105,Carmustine,8261
+2346,Chlorambucil,8234
+10493,Thiopental,8229
+1399,Benzocaine,8220
+36709,sodium phosphate,8219
+5956,Iohexol,8195
+616739,Rotigotine,8133
+30225,morniflumate,8018
+164,Acetate,7976
+2393,Chloroquine,7846
+7883,Pancuronium,7803
+19478,bismuth subsalicylate,7787
+8686,Prilocaine,7731
+8698,Probenecid,7712
+5281,Hesperidin,7678
+338817,agalsidase beta,7647
+36514,sibutramine,7578
+30009,miglitol,7560
+1309227,"cinnamon oil, leaf",7549
+596554,vildagliptin,7498
+9873,Sodium Fluoride,7340
+114176,Zuclopenthixol,7300
+24524,ethyl loflazepate,7272
+997261,sipuleucel-T,7264
+69634,sargramostim,7221
+1649480,ivabradine,7197
+7980,Penicillin G,7181
+2410,Chlorzoxazone,7155
+784649,Asenapine,7130
+2438,Cholesterol,7117
+324072,dimethicone,7106
+1300786,mirabegron,7077
+1992,Capsaicin,7071
+35780,ropivacaine,7042
+358257,tolvaptan,7011
+30131,moexipril,6979
+1302966,carfilzomib,6853
+20498,Celiprolol,6844
+384455,tigecycline,6844
+5966,Iopamidol,6836
+10473,Thiotepa,6786
+1147220,Vemurafenib,6765
+27392,tropisetron,6678
+83929,abciximab,6616
+5228,Heparinoids,6598
+2709,Colistin,6574
+60245,imidapril,6568
+2669,Cod Liver Oil,6565
+4832,Glucagon,6480
+236344,Saw palmetto extract,6476
+25126,fluocinolone,6470
+55672,Rifabutin,6455
+296,Adenosine,6453
+1364347,ponatinib,6390
+3634,Dothiepin,6383
+1114326,indacaterol,6381
+729596,Methoxy polyethylene glycol-epoetin beta,6355
+114289,Indinavir,6336
+1767,Brompheniramine,6259
+1310171,Gadolinium,6259
+8536,Polymyxin B,6249
+3102,Danazol,6238
+306266,entecavir,6237
+1385,Benzbromarone,6234
+17305,alginic acid,6222
+3418,Dihydroergotamine,6218
+236719,"Sodium Phosphate, Dibasic",6192
+1242999,axitinib,6185
+2396,Chlorothiazide,6165
+4089,Estramustine,6161
+21090,ciclopirox,6138
+142131,Magnesium Aspartate,6129
+67031,Nadroparin,6070
+236809,Ginkgo biloba extract,6065
+637366,WHEAT DEXTRIN,6057
+1298944,pertuzumab,6046
+257844,Mefenamate,5986
+2622,clotiazepam,5965
+14851,Vigabatrin,5926
+62372,hyaluronate,5915
+598,Alprostadil,5887
+19552,cefprozil,5876
+18747,balsalazide,5865
+141366,naratriptan,5834
+15657,decitabine,5829
+56466,sodium citrate,5823
+11423,Zinc Oxide,5799
+6146,Ketotifen,5790
+66958,Pristinamycin,5772
+618970,Canrenoate,5769
+25033,Cefixime,5769
+10834,Trimipramine,5756
+38252,tianeptine,5699
+7476,Nitroprusside,5692
+16818,Acitretin,5651
+3105,Dantrolene,5628
+25483,gadoteridol,5552
+1148495,crizotinib,5548
+620216,maraviroc,5487
+8514,Polyethylene Glycol 400,5406
+42955,Levocarnitine,5390
+68503,ziconotide,5387
+8702,Procarbazine,5376
+265323,MYCOPHENOLATE,5365
+1043,Apomorphine,5361
+9478,Roxithromycin,5277
+60819,bivalirudin,5273
+283821,Rasburicase,5273
+121047,Propionate,5255
+99,6-Aminocaproic Acid,5234
+337623,Dornase Alfa,5231
+228783,frovatriptan,5220
+37806,terconazole,5106
+9525,Salicylic Acid,5015
+33739,pipamperone,5014
+3541,Disopyramide,5007
+1218,Atracurium,4992
+2062,Carboxymethylcellulose,4874
+100213,Bifidobacterium Infantis,4872
+42682,Etidronate,4843
+48937,Dexmedetomidine,4841
+11204,Vindesine,4813
+337523,ixabepilone,4778
+55685,risedronic acid,4767
+5933,Iodine,4744
+21311,cloxazolam,4742
+1442981,Ibrutinib,4661
+8351,Piracetam,4661
+3304,Heroin,4655
+11371,Xipamide,4635
+535,alpha 1-Antitrypsin,4629
+3554,Disulfiram,4614
+1425,Benzydamine,4571
+190548,tipranavir,4562
+7486,Nitrous Oxide,4560
+89903,Potassium gluconate,4538
+4126,Amifostine,4498
+2188,Cefotiam,4497
+104129,Ispaghula husk,4487
+722,Amoxapine,4481
+55175,propiverine,4477
+72435,anakinra,4436
+9346,Riboflavin,4430
+1442132,Macitentan,4424
+19666,Nesiritide,4414
+6832,Methenamine,4393
+596723,cerivastatin,4382
+34347,pramoxine,4365
+1232150,aflibercept,4364
+22701,dexpanthenol,4358
+10819,Trimebutine,4352
+82819,acamprosate,4335
+35185,quazepam,4304
+9945,Sorbitol,4286
+3100,Dactinomycin,4286
+27729,iodixanol,4284
+7895,Papaverine,4273
+7398,Nicergoline,4248
+72236,fosphenytoin,4240
+10485,Thioguanine,4235
+6646,Maprotiline,4229
+19836,buflomedil,4203
+1040028,lurasidone,4199
+15202,argatroban,4173
+287637,Calcium Aspartate,4159
+3642,Doxylamine,4141
+3131,Deferoxamine,4105
+8047,Pergolide,4054
+712566,ofatumumab,4053
+262307,Felbinac,4051
+475230,degarelix,4042
+4508,Flutamide,4036
+253166,"synthetic conjugated estrogens, A",4035
+14584,Etonogestrel,4029
+1304974,icosapent ethyl,4014
+235535,Carbomer,4004
+10597,Tilidine,3964
+279645,almotriptan,3959
+8214,Lecithin,3947
+52358,MAGNESIUM GLUCONATE,3946
+2020,Carbimazole,3933
+9010,Pyrimethamine,3881
+6816,Methamphetamine,3857
+1147320,brentuximab vedotin,3855
+18330,arsenic trioxide,3827
+596724,anagrelide,3827
+3393,Diflunisal,3823
+7441,Nitrendipine,3813
+2348,Chloramphenicol,3812
+4491,Fluorometholone,3803
+1546356,dabigatran,3794
+23043,difluprednate,3781
+3449,Dimethindene,3771
+83515,eprosartan,3742
+6204,Lactobacillus,3741
+27340,desflurane,3728
+262323,ibritumomab tiuxetan,3701
+78484,danaparoid,3671
+7880,Pancreatin,3663
+996051,cabazitaxel,3655
+6852,Methotrimeprazine,3637
+1045453,eribulin,3581
+632,Mitomycin,3568
+70223,Aldesleukin,3553
+38782,Triptorelin,3548
+3356,Dicloxacillin,3532
+38574,trichloroacetaldehyde,3517
+4448,Floxacillin,3509
+8742,Promazine,3473
+232540,red yeast rice,3466
+29170,magnesium trisilicate,3460
+8123,Phenelzine,3434
+23796,ebastine,3413
+49737,esmolol,3407
+1599832,C1 esterase inhibitor,3402
+8589,Potassium Aspartate,3393
+16738,racecadotril,3375
+1482790,simeprevir,3373
+6606,Malathion,3355
+1363268,cabozantinib,3354
+5879,Interferon Alfa-2a,3344
+59744,interferon alfacon-1,3335
+1371041,ado-trastuzumab emtansine,3334
+47622,calcium lactate,3320
+3255,Desoximetasone,3303
+8794,Propylthiouracil,3279
+2406,Chlorprothixene,3252
+42627,Deoxycholate,3248
+4885,Glutamine,3247
+1011,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",3214
+22656,Desogestrel,3211
+59943,imiquimod,3199
+23247,methylsulfonylmethane,3156
+52885,monofluorophosphate,3153
+4495,Flupenthixol,3153
+27792,ioversol,3152
+34322,potassium phosphate,3150
+1427022,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",3137
+857953,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",3137
+1304122,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",3137
+1303851,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",3137
+352374,drotrecogin alfa,3132
+1373458,canagliflozin,3127
+272,Activated Charcoal,3099
+37416,sultopride,3091
+21102,Cilazapril,3074
+27781,iopromide,3058
+21149,ciprofibrate,2984
+10171,Sulfadiazine,2968
+228656,Amprenavir,2959
+29954,metopimazine,2950
+38085,thiocolchicoside,2936
+1312397,regorafenib,2931
+44157,Cladribine,2876
+863035,bepotastine,2874
+480,Alfentanil,2819
+55244,prothipendyl,2798
+8770,propiomazine,2795
+473387,ferumoxytol,2793
+11194,Vidarabine,2782
+22696,dexbrompheniramine,2766
+60223,adapalene,2762
+4457,Flumazenil,2760
+7236,Nafronyl,2743
+194279,palivizumab,2737
+83682,cefditoren,2723
+41397,Lactase,2715
+1303098,aclidinium,2705
+38260,tibolone,2692
+7676,Opium,2676
+352372,dexmethylphenidate,2650
+27403,ifenprodil,2638
+8700,Procainamide,2589
+7233,Nafcillin,2579
+2184,Cefoperazone,2568
+376,Corticotropin,2563
+356988,efalizumab,2559
+1889,Calcifediol,2537
+21842,cuprous oxide,2521
+274771,nelarabine,2490
+1098413,Vandetanib,2473
+203219,Evening primrose oil,2449
+16521,adefovir,2427
+20890,lornoxicam,2384
+1489913,Droxidopa,2382
+629565,alglucosidase alfa,2376
+1368001,alogliptin,2374
+1424884,vilanterol,2374
+854974,pneumococcal capsular polysaccharide type 9V vaccine,2371
+8332,Pindolol,2358
+7674,Opipramol,2351
+7773,Oxacillin,2350
+40003,zotepine,2343
+76895,Reteplase,2267
+40575,zileuton,2264
+640062,regadenoson,2249
+2837,Copper,2246
+29275,manidipine,2231
+1488564,dapagliflozin,2223
+1311190,Gold,2219
+5882,Interferon gamma-1b,2212
+8175,Phenylpropanolamine,2205
+3014,Cyproterone,2204
+3551,distigmine,2189
+2449,Choline,2187
+877015,levoleucovorin,2184
+7906,Paraffin,2184
+2106,Carnitine,2170
+1364479,lomitapide,2155
+59308,CHROMIUM PICOLINATE,2141
+4025,Ergotamine,2138
+10588,Tiapride,2136
+33055,pentaerythritol,2130
+29787,methyl salicylate,2108
+8353,Piribedil,2107
+349908,"CALCIUM CARBONATE, PRECIPITATED",2085
+4256,Factor VIIa,2079
+1359091,"TOCOPHERYL NICOTINATE, D-.ALPHA.",2061
+2189,Cefoxitin,2050
+880350,krill oil,2045
+33764,Pirarubicin,2028
+4440,Flavoxate,2024
+28395,lactitol,2004
+42736,Dexrazoxane,2002
+83171,Cidofovir,1997
+10109,Streptomycin,1995
+7405,Niacinamide,1995
+2496,Chromium,1981
+2129,Castor Oil,1967
+1546277,bicarbonate ion,1953
+618278,Azelate,1932
+85248,alosetron,1921
+299635,alefacept,1914
+91601,Lymphocyte immune globulin,1898
+9991,Spiramycin,1898
+4094,Estriol,1889
+8570,Polyvinyl Alcohol,1888
+7975,Penicillamine,1877
+411,Air,1867
+1439816,riociguat,1863
+1952,Camphor,1862
+733003,Plerixafor,1826
+8766,periciazine,1826
+68092,lanreotide,1825
+1373037,turmeric oil,1825
+203223,digoxin antibodies Fab fragments,1807
+31447,nabilone,1797
+6759,Mepivacaine,1781
+3363,Zalcitabine,1778
+84959,imiglucerase,1766
+28382,lacidipine,1748
+10734,Tranylcypromine,1748
+6964,Mifepristone,1742
+8011,Pentostatin,1742
+69722,Zanamivir,1740
+602811,Lactobacillus rhamnosus GG,1734
+78904,Chlormadinone,1727
+235496,"Sodium Phosphate, Monobasic",1716
+33724,pinaverium,1711
+1982,Canrenone,1705
+24812,felbamate,1702
+1492727,apremilast,1699
+10869,Tropicamide,1690
+1110783,pimobendan,1687
+60842,reboxetine,1686
+974779,obinutuzumab,1686
+10528,Thrombin,1680
+25193,flupirtine,1652
+18880,benfluorex,1643
+7426,Nimodipine,1642
+19737,bromfenac,1641
+6466,Lomustine,1633
+17311,alizapride,1623
+29899,methylnaltrexone,1616
+196319,Palifermin,1575
+16689,aceclofenac,1559
+41208,halobetasol,1544
+6465,Lofepramine,1541
+298665,nepafenac,1539
+314683,"Insulin, Zinc, Human",1522
+1430438,Afatinib,1518
+341018,anidulafungin,1514
+34296,potassium bicarbonate,1496
+278739,pegvisomant,1478
+658708,ecallantide,1451
+34530,Procaterol,1442
+73137,tirofiban,1441
+1813,Levobunolol,1418
+283753,Perflutren,1410
+3274,Dextran 70,1409
+968804,Cytarabine liposome,1409
+853491,canakinumab,1402
+3155,Nordazepam,1387
+4257,Factor VIII,1385
+53692,nilvadipine,1374
+1112973,belatacept,1363
+1311261,Maltose,1361
+8331,Pimozide,1357
+3143,prasterone,1350
+10223,Sulfur,1343
+138099,gemifloxacin,1339
+3392,Diflucortolone,1330
+18752,bamifylline,1326
+9949,Soybean Oil,1302
+4135,Ethosuximide,1301
+29495,menatetrenone,1298
+4550,Fosfomycin,1291
+69036,rufinamide,1290
+1372540,Cytosine,1284
+7821,Oxytetracycline,1282
+21766,crotamiton,1276
+1009,Antithrombin III,1248
+10635,Tolbutamide,1241
+1091,Arginine,1240
+36345,selenium sulfide,1231
+5254,Heptaminol,1228
+618060,Thioctate,1224
+20823,chlorocresol,1222
+29528,mequitazine,1213
+8352,Pirenzepine,1204
+83947,tazarotene,1197
+2116,Carteolol,1182
+2549,Cinnarizine,1173
+4451,Flucytosine,1173
+72610,troglitazone,1152
+3007,Cycloserine,1145
+4127,Ethionamide,1138
+41967,salmon oil,1132
+430,Albendazole,1119
+4986,Chorionic Gonadotropin,1114
+1248798,peginesatide,1108
+1311089,defibrotide,1107
+38893,troxerutin,1106
+9511,Saccharomyces cerevisiae,1088
+237162,Dexketoprofen,1076
+1370983,chondroitin sulfate (chicken),1065
+237116,Grape Seed Extract,1065
+857917,"Influenza Virus Vaccine, Inactivated A-Brisbane-59-2007, IVR-148 (H1N1) strain",1065
+38409,Toremifene,1065
+259280,Tenecteplase,1060
+10391,Tetracaine,1059
+30121,Moclobemide,1056
+35465,Rho(D) Immune Globulin,1052
+28818,lithium sulfate,1033
+1112990,ezogabine,1032
+1242987,vismodegib,1023
+1424911,dabrafenib,1014
+739,Amsacrine,996
+1433868,dolutegravir,986
+1436,Bepridil,983
+5531,Hetastarch,981
+38508,treosulfan,971
+1307619,bosutinib,968
+114200,Citrate,959
+2625,Cloxacillin,959
+10639,Tolperisone,955
+1011650,Pegloticase,949
+90613,85 Strontium,939
+3001,Cyclopentolate,935
+19768,bromopride,934
+57257,tixocortol,932
+228080,pirenoxine,931
+72937,tolcapone,922
+26397,arbekacin,908
+2592,Clofazimine,905
+1425099,trametinib,897
+7779,Oxandrolone,893
+6069,Ivermectin,892
+2620,clothiapine,888
+62349,Ethacrynate,881
+21099,cifenline,878
+631657,"insulin human, rDNA origin",878
+3409,Dihydralazine,873
+569,Eflornithine,867
+3319,Diatrizoate,861
+59839,penciclovir,859
+3154,Demeclocycline,854
+76469,"BCG, Live, Connaught Strain",849
+1356135,Ginko biloba leaf oil,848
+23370,diphenidol,848
+1300701,lorcaserin,838
+35623,Riluzole,834
+2382,Proguanil,832
+8004,Pentobarbital,831
+8042,Perazine,821
+797752,Hepatitis B Surface Antigen Vaccine,819
+73178,iloperidone,817
+1111103,fidaxomicin,817
+33770,piretanide,812
+155122,Phenolphthalein,804
+83816,Delavirdine,801
+8263,Phosphorus,801
+39841,xylometazoline,790
+42405,Muromonab-CD3,788
+7442,Nitric Oxide,788
+2596,Clomiphene,787
+1731071,fosaprepitant,787
+1054,Aprindine,779
+4582,Tegafur,777
+18516,attapulgite,775
+233272,bexarotene,774
+7004,Mitotane,770
+2635,Coal Tar,766
+6878,Methylene blue,765
+140480,icodextrin,758
+89781,"belladonna extract, USP",753
+7833,aminosalicylic acid,747
+4890,Glutathione,747
+8373,Pizotyline,745
+47461,butenafine,744
+118886,Verteporfin,740
+6694,Mefloquine,738
+27130,cefpirome,726
+24272,eprazinone,725
+1148138,icatibant,719
+392509,Laronidase,714
+6054,Isoproterenol,713
+318,Adenosine Triphosphate,709
+236782,Saccharomyces boulardii,707
+386938,Follitropin Alfa,707
+8597,Potassium Iodide,703
+9518,salicylamide,699
+114817,roxatidine,698
+33290,phenol,698
+8132,Pheniramine,696
+34905,proparacaine,695
+52105,lithium citrate,692
+6111,Karaya Gum,691
+21183,Citric Acid,683
+16695,acemetacin,678
+10553,Thymol,676
+1544460,idelalisib,673
+10995,Uracil,663
+106212,Calamine,659
+21116,Eucalyptol,654
+4459,Flunarizine,648
+11149,Vasopressin (USP),647
+6099,Kanamycin,645
+9853,Sodium,645
+108074,Clobetasone,644
+1363352,hydroxyethyl starch 130-0.4,634
+6674,Mechlorethamine,633
+29151,magaldrate,631
+10471,Thiethylperazine,624
+10362,Teniposide,621
+279950,parecoxib,621
+52364,Magnesium Salicylate,619
+33431,pholcodine,619
+19143,Beta Carotene,617
+37534,Tadenan,616
+5992,Iron-Dextran Complex,614
+108088,Alclometasone,614
+1356552,perampanel,610
+1243041,ivacaftor,608
+1919,calcium phosphate,599
+24506,vinpocetine,599
+1227,Auranofin,596
+1455099,vortioxetine,591
+10464,Thiamylal,589
+618597,Eicosapentaenoate,589
+644101,idursulfase,587
+28627,levocabastine,581
+11055,Urokinase,579
+1311214,Serotonin,575
+54236,oxatomide,573
+1547545,pembrolizumab,572
+37255,Succinic Acid,552
+37790,tenoxicam,552
+237057,lepirudin,551
+1441660,oxalate,548
+3350,Clodronic Acid,542
+578033,galsulfase,540
+6805,Metaraminol,540
+70598,fumarate,539
+8761,Propantheline,538
+214470,denileukin diftitox,534
+29008,lycopene,528
+1091643,azilsartan,526
+29523,meprednisone,523
+1314344,Coenzyme A,523
+253174,"Hepatitis A Vaccine, Inactivated",521
+1044977,Panthenol,520
+1244607,tafluprost,520
+10106,Streptokinase,515
+2890,Cosyntropin,505
+4335,fenspiride,505
+58939,COLLAGENASE,501
+10169,Sulfacetamide,488
+152610,certoparin,487
+1102270,Rilpivirine,477
+39990,zofenopril,475
+1482913,Technetium Tc 99m Sestamibi,471
+1044584,tesamorelin,469
+498509,pegaptanib,469
+1606218,daclatasvir,463
+33094,Peppermint oil,460
+17627,alverine,458
+31930,nomegestrol,457
+308814,Brown mixture,455
+1433693,ferric carboxymaltose,453
+31805,nilutamide,451
+24441,etifoxine,450
+34693,Propylene glycol,448
+33199,Permethrin,445
+1546438,glycopyrronium,443
+1292422,Varicella-Zoster Virus Vaccine Live (Oka-Merck) strain,443
+259453,Levobupivacaine,439
+19777,bromperidol,438
+1311370,Sodium succinate,435
+91311,Diflorasone,435
+618442,Tiaprofenate,431
+1001,Antipyrine,420
+139994,Oprelvekin,420
+31563,Nedocromil,419
+25357,follitropin beta,419
+2372,Chlormethiazole,415
+7518,Norgestrel,415
+2404,Chlorpropamide,409
+743,Amylases,393
+7244,Nandrolone,383
+474128,telbivudine,382
+25138,Fluorescein,382
+38876,tropatepine,381
+20220,carbinoxamine,378
+8701,Procaine,375
+1364105,pasireotide,370
+6672,Mebendazole,370
+37415,sultamicillin,370
+662019,Pralatrexate,367
+34318,potassium perchlorate,354
+36122,phenyl salicylate,350
+1426865,lysozyme,348
+38866,trolamine salicylate,342
+168,Acetic Acid,341
+4024,"ergoloid mesylates, USP",341
+3327,Diazoxide,337
+59639,Atosiban,336
+6765,tiopronin,336
+877510,romidepsin,331
+1597876,nivolumab,328
+1000492,resveratrol,328
+1306284,cobicistat,327
+636827,guaiacolsulfonate,325
+259351,ALPHA-D-GALACTOSIDASE ENZYME,324
+38610,triclofos,323
+1487514,umeclidinium,322
+8948,Purified Protein Derivative of Tuberculin,318
+6883,Methylergonovine,317
+284637,HYLAN G-F 20,314
+6513,Lymecycline,313
+6211,Lactose,312
+1331,Barium Sulfate,310
+1592254,pirfenidone,307
+1242806,ingenol mebutate,305
+11645,deferiprone,305
+239,Aclarubicin,302
+10337,Taurine,300
+6398,Lincomycin,299
+1364468,teduglutide,298
+47686,carbamide peroxide,296
+32385,olsalazine,295
+1309388,Oil of ginger,295
+8886,Protriptyline,292
+4112,Ethamsylate,291
+3706,Dydrogesterone,290
+58300,Zinc Gluconate,288
+1370971,Ospemifene,285
+819911,besifloxacin,284
+1428835,ferric hydroxide,284
+8699,Probucol,282
+618365,"synthetic conjugated estrogens, B",281
+29155,magnesium carbonate,276
+21232,clidinium,273
+8687,Primaquine,271
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,271
+78903,Capreomycin,267
+1603350,panobinostat,267
+8050,Perhexiline,266
+4385,Fibrinogen,265
+2955,Curcumin,259
+4182,Etretinate,256
+25734,Gestodene,255
+7966,Pemoline,246
+423,Ajmaline,246
+5095,Halothane,244
+32526,orgotein,244
+9392,Ritodrine,243
+8871,Prothionamide,239
+10803,Trifluridine,237
+25793,gliquidone,234
+57047,terizidone,232
+70599,gluconate,231
+3022,Cysteamine,217
+798268,"L1 protein, Human papillomavirus type 6 Vaccine",216
+402316,Miglustat,214
+1314364,ethylene glycol,213
+89785,Methscopolamine,210
+2373,Chlormezanone,206
+1512,Betaine,205
+35825,ganirelix,202
+38365,tofisopam,201
+10240,sulthiame,198
+31819,nitazoxanide,195
+1150096,Bifidobacterium longum,191
+4952,thyrotropin alfa,190
+22178,cytomegalovirus immune globulin,190
+196239,raltitrexed,184
+7891,Pantothenic Acid,184
+17665,amezinium,183
+107051,Horse antihuman thymocyte gamma globulin,183
+10173,Sulfadoxine,182
+1312375,Influenza A virus,181
+8984,Pyrantel,180
+17804,Amorolfine,180
+56790,succinylated gelatin,179
+1040005,ceftaroline,179
+22968,dienogest,178
+7701,Ornidazole,177
+14845,apraclonidine,176
+10633,Tolazamide,176
+3389,Diethylpropion,175
+24853,Fenoldopam,174
+597392,Human vaccinia immune globulin,173
+4249,factor IX,173
+2239,Cephradine,170
+57330,tranilast,170
+1359,Belladonna Alkaloids,168
+1591922,ledipasvir,168
+1592255,Lactobacillus casei,167
+753340,Sapropterin,166
+642274,retapamulin,166
+2037,Carbon Monoxide,165
+6923,Metyrapone,163
+46967,beractant,159
+6529,Lynestrenol,159
+37855,testosterone 17-phenylpropionate,159
+125921,ginger root,158
+3478,Dinoprostone,155
+7456,Nitrogen,155
+2714,Collagen,154
+30077,mivacurium,154
+233562,helicidine,153
+10636,Tolmetin,152
+3416,Dihydroergocristine,148
+19959,acrivastine,148
+5464,Hyaluronidase,146
+42527,Amphotericin,145
+6826,Methazolamide,144
+2236,Cephalothin,143
+26143,Glycyrrhizic Acid,142
+34299,potassium bromide,142
+4125,Ethiodized Oil,141
+1431738,asparaginase Erwinia chrysanthemi,141
+34369,prednicarbate,139
+18751,bambuterol,137
+1535922,ramucirumab,136
+6837,Methionine,135
+16817,acipimox,133
+7337,Netilmicin,132
+6383,Luteinizing Hormone,132
+62400,pantothenate,132
+81647,phenylbutyrate,127
+25806,calcium glubionate,125
+1309250,olive oil,125
+623,Ambenonium,124
+229369,dalfopristin,124
+81638,Strontium-89,123
+997602,Citicoline,122
+1309230,orange oil,122
+4419,Fish Oils,121
+6084,Josamycin,120
+56443,Sodium Acetate,119
+9386,Rimantadine,118
+3268,Dexfenfluramine,116
+1318915,Potassium Ion,116
+68147,cetrorelix,116
+7019,Molindone,115
+5021,Griseofulvin,114
+68905,borage oil,113
+3920,Enflurane,113
+235996,Erwinia asparaginase,111
+234449,iodine-131-tositumomab,108
+20492,ceftibuten,107
+7247,Naphazoline,106
+973,Antilymphocyte Immunoglobulin,106
+221050,"BCG, Live, Tice Strain",103
+31782,nifuroxazide,103
+2399,Chlorphenesin,102
+93108,"Insulin, Zinc, Pork",102
+4716,Gelatin,101
+27084,homatropine,101
+142407,Calcium ascorbate,101
+7892,Papain,98
+214468,Daunorubicin Liposomal,97
+1597381,dasabuvir,96
+237115,GRAPE SEED,96
+153974,Chloride Ion,96
+1373,Benperidol,95
+2178,Cefamandole,95
+196342,SAMARIUM Sm153,95
+820,Anethole Trithione,95
+55681,rimexolone,94
+9624,Secobarbital,93
+1489543,ANTIOXIDANT 119,93
+27946,isometheptene,93
+5973,Ioxaglate,93
+8463,podofilox,92
+592464,Articaine,92
+8516,Polyethylene Glycols,91
+10612,Tinidazole,91
+87639,iobitridol,90
+10114,Streptozocin,90
+898492,collagenase Clostridium histolyticum,89
+235935,DOBESILIC ACID,89
+55018,Dibasic potassium phosphate,89
+18469,sparfloxacin,87
+221109,"Insulin, Regular, Pork",86
+1312358,Aldosterone,86
+6761,Meptazinol,86
+21660,cortivazol,81
+477468,Morphine Liposomal,79
+39085,ubiquinol,79
+47858,methsuximide,78
+480639,alvimopan,78
+7533,Noscapine,77
+798306,"tetanus toxoid vaccine, inactivated",74
+8160,Phenylbutazone,74
+3384,Diethylcarbamazine,73
+1364504,bedaquiline,73
+1362699,Indium,73
+6371,Levamisole,72
+34316,potassium nitrate,72
+263010,tositumomab,72
+46241,aluminum chloride,71
+10032,Stanozolol,71
+7909,Paraldehyde,71
+1607976,ferric pyrophosphate,71
+253157,Bee pollen,70
+4500,Flurandrenolide,69
+89821,Witch Hazel,69
+1309477,Tea Leaf Oil,68
+1652103,asunaprevir,68
+10898,Tryptophan,68
+39918,zeaxanthin,68
+594680,docosanol,68
+860178,rimabotulinumtoxinB,68
+31476,naftifine,67
+42547,Aurothiomalate,67
+3829,Enalaprilat,66
+5784,Indoramin,66
+41996,sertindole,65
+17599,althiazide,65
+1999,Carbachol,65
+797541,Isopropyl Alcohol,64
+1424174,RADIUM CHLORIDE RA-223,64
+5301,Hexetidine,64
+2580,Clenbuterol,64
+33272,phendimetrazine,63
+7418,Niflumic Acid,62
+19850,bunazosin,61
+9884,Sodium Iodide,61
+10637,Tolnaftate,61
+56570,somatrem,60
+36685,sodium carbonate,60
+1309239,Coconut Oil,60
+9060,Quercetin,60
+25082,flopropione,58
+1000082,alcaftadine,58
+1433212,levomilnacipran,57
+1825,Buserelin,57
+236381,Poractant alfa,57
+42769,Licorice,57
+5499,Hydrogen Peroxide,56
+76887,quinagolide,56
+6818,Methandrostenolone,55
+37546,talinolol,54
+35617,rifapentine,54
+6833,Methenolone,54
+1545653,empagliflozin,53
+8156,Phenylalanine,53
+69440,policosanol,52
+2182,Cefmetazole,52
+18346,artesunate,50
+4488,Floxuridine,50
+1494066,miltefosine,50
+36726,sodium thiosulfate,48
+58295,Zinc Acetate,47
+6102,Kaolin,47
+4169,Etilefrine,47
+193,Acetylcarnitine,46
+19295,bifonazole,46
+10122,Strontium,45
+18889,Benoxinate,45
+1483317,Hypochlorite,45
+1310568,Methanol,44
+24305,erdosteine,44
+10591,Ticarcillin,44
+7813,Oxymetholone,44
+105655,Ferrous glycine sulfate,43
+2898,coumarin,43
+847728,lumefantrine,43
+9260,Reserpine,43
+8347,Pipobroman,43
+25284,fosfestrol,42
+5333,Histamine,42
+134404,Urofollitropin,41
+202912,Interferon Alfa-n1,41
+214688,Magnesium lactate,41
+3024,Cysteine,41
+1306286,elvitegravir,40
+23161,aldioxa,40
+84990,gadobutrol,39
+18343,artemether,38
+1534770,Yttrium,37
+26344,guar gum,37
+8628,Praziquantel,37
+2567,Citrulline,37
+19008,benzthiazide,36
+32649,oxitropium,35
+284110,FE HEME POLYPEPTIDE,35
+6384,Gonadorelin,35
+1538097,vedolizumab,35
+236268,biclotymol,34
+32987,pectin,34
+473837,telavancin,33
+487252,Spirulina,32
+1535457,ceritinib,32
+323994,ALFALFA OIL,31
+4328,Fenfluramine,31
+32926,paregoric,31
+1311067,Barium,31
+274403,mecasermin,30
+4103,Estrone,30
+52103,Lithium acetate,30
+2051,Carboprost,30
+6758,Mephobarbital,30
+6847,Methohexital,30
+59203,Potassium chlorate,29
+61455,mizolastine,29
+1597371,ombitasvir,28
+89890,Yellow Fever Vaccine,28
+797635,Neisseria meningitidis serogroup Y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,28
+2388,Chlorophyll,27
+1102188,ferrous bisglycinate,27
+21247,clobutinol,27
+1546455,hypericin,27
+32633,oxetorone,26
+3390,Diethylstilbestrol,26
+70589,Benzoate,25
+73,Docosahexaenoate,25
+7704,Ornithine,25
+1242127,glucarpidase,24
+1489914,ELOSULFASE ALFA,24
+486456,methylfolic acid,24
+34625,promestriene,24
+4021,Ergonovine,24
+1592737,nintedanib,23
+19044,benzyl benzoate,23
+20861,chloropyramine,23
+223779,Potassium bitartrate,23
+627,Amdinocillin Pivoxil,23
+1421151,gadoterate meglumine,22
+285156,Lactobacillus reuteri,22
+7934,Paromomycin,22
+7801,Oxprenolol,21
+57048,terlipressin,21
+1431224,GRAPEFRUIT JUICE,21
+81971,Canrenoic Acid,20
+114052,Pregnenolone,20
+59636,buclizine,19
+901805,velaglucerase alfa,18
+73107,Levosimendan,18
+4331,Fenoprofen,18
+8610,Povidone,18
+155060,Pyroglutamate,18
+6904,Methyltestosterone,18
+42635,Dextran,17
+1482502,eslicarbazepine,17
+50975,histrelin,17
+9061,Quinacrine,17
+10849,Triprolidine,17
+27100,omacetaxine mepesuccinate,16
+1358977,CRANBERRY JUICE,16
+1311280,Platinum,16
+9009,Pyrilamine,16
+798361,Hepatitis A Vaccine (Inactivated) Strain HM175,16
+5833,Inositol,16
+1437983,HYPROMELLOSE 2910 (10000 MPA.S),16
+28656,Nafarelin,15
+10735,Trapidil,15
+38298,tioconazole,15
+1441386,bazedoxifene,15
+3637,Doxapram,15
+10795,Triclosan,15
+233603,clevidipine,15
+25437,fusafungin,15
+28872,lomefloxacin,15
+388084,Lutropin alfa,15
+5942,Clioquinol,15
+2286,Cetylpyridinium,15
+1440046,lipegfilgrastim,14
+5084,Halcinonide,14
+5033,Guanabenz,14
+10256,Suramin,14
+6911,Methysergide,14
+1599,Bismuth,13
+3455,Dimethyl Sulfoxide,13
+1307840,cetostearyl alcohol,13
+25953,Glutathione Disulfide,12
+23744,dyclonine,12
+3417,Dihydroergocryptine,12
+46795,barbexaclone,11
+9549,Samarium,11
+24468,ethenzamide,11
+1309342,"Insulin, Pork",11
+10437,Theobromine,11
+4919,Glycine,11
+89778,Echothiophate,11
+8149,Phenoxybenzamine,10
+10798,Trientine,10
+720,Amodiaquine,10
+1312602,hydroxycitric acid,9
+1546451,Iothalamic Acid,9
+802624,gadoxetate,9
+1311138,sodium bromide,9
+2594,Clofibrate,8
+314517,belladonna leaf extract,8
+1484278,Trenbolone,8
+1099660,Xylazine,8
+3429,Dihydrotachysterol,8
+7974,Penfluridol,7
+1599276,Sulfur Hexafluoride,7
+9789,Silver Nitrate,7
+36435,sertaconazole,7
+33742,Pipecuronium,7
+1344,BCG Vaccine,7
+1433887,Choline Fenofibrate,6
+59087,Eucalyptus oil,6
+29998,ocriplasmin,5
+27985,isopropyl myristate,5
+10878,Trypan Blue,5
+38655,triflusal,4
+49626,Enoximone,4
+712,Ammonium Chloride,4
+24608,etofenamate,3
+1310550,Butane,3
+38557,tribenoside,3
+194,Acetylcholine,3
+1291301,avanafil,2
+353110,fibrinolysis inhibitor,2
+1429928,diethylene glycol,1
