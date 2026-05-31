@@ -62,6 +62,10 @@ ARMS = {
     "C_fulldata_hybrid":       dict(labels="all",    pairs="all",  modes=ALL_MODES, loss="bce"),
     "D_graph_only_ablation":   dict(labels="all",    pairs="two_graph", modes=dict(use_graph=True, use_id=False, use_name=False, use_cat=False), loss="bce"),
     "E_fulldata_hybrid_asl":   dict(labels="all",    pairs="all",  modes=ALL_MODES, loss="asl"),
+    # Stage 2 (imbalance-aware losses on the main full-data hybrid system)
+    "F_fulldata_hybrid_weighted_bce": dict(labels="all", pairs="all", modes=ALL_MODES, loss="weighted_bce"),
+    "G_fulldata_hybrid_focal":        dict(labels="all", pairs="all", modes=ALL_MODES, loss="focal"),
+    "H_fulldata_hybrid_db":           dict(labels="all", pairs="all", modes=ALL_MODES, loss="db"),
 }
 
 
@@ -76,7 +80,7 @@ def train_arm(name, spec, feats, d1, d2, Y, split, pair_mask, cols, band_index,
         n_drugs=n_drugs, n_tokens=n_tokens, n_categories=len(CATEGORIES),
         n_labels=len(cols), **spec["modes"]).to(device)
     pos = torch.tensor(np.asarray(Ysub[tr].sum(0)).ravel(), dtype=torch.float)
-    crit = (L.AsymmetricLoss() if spec["loss"] == "asl" else L.BCELoss())
+    crit = L.build_loss(spec["loss"], pos_freq=pos, n_samples=int(len(tr))).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-5)
 
     d1t, d2t = torch.tensor(d1, device=device), torch.tensor(d2, device=device)
@@ -224,7 +228,16 @@ def main() -> int:
     n_absent_serious = int(band_index[(band_index["band"] == "absent") &
                            band_index["severity"].isin(["serious", "severe", "fatal"])].shape[0])
 
+    # Merge with any previously-computed arms (same split) so a partial re-run
+    # (e.g. only the Stage 2 losses) keeps the earlier deterministic arms.
     results, costs, counts_all = {}, {}, {}
+    sfx0 = "" if args.split == "cold" else f"_{args.split}"
+    prev = RQ5 / f"rq5_full_metrics{sfx0}.json"
+    if prev.exists():
+        pj = json.loads(prev.read_text())
+        results.update(pj.get("results", {})); costs.update(pj.get("costs", {}))
+        counts_all.update(pj.get("counts", {}))
+        log.info("merged %d previously-computed arms: %s", len(results), list(results))
     gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
     for name in args.arms:
         spec = ARMS[name]
@@ -256,7 +269,8 @@ def main() -> int:
         return "n/a" if (v is None or np.isnan(v)) else f"{v:.4f}"
 
     t1, t2 = [], []
-    for name in args.arms:
+    present = [a for a in ARMS if a in results]   # all arms present (ARMS order)
+    for name in present:
         r, c, ct, spec = results[name], costs[name], counts_all[name], ARMS[name]
         isA = name.startswith("A"); isD = name.startswith("D")
         t1.append({"Model": name, "Split": args.split,

@@ -1,0 +1,55 @@
+{
+  "selected": "E_fulldata_hybrid_asl",
+  "selected_loss": "ASL",
+  "sensitivity": "G_fulldata_hybrid_focal",
+  "ranking": [
+    {
+      "arm": "E_fulldata_hybrid_asl",
+      "loss": "ASL",
+      "sr": 0.0020263493105226603,
+      "recall": 0.14202345736062472,
+      "rare": 0.003898498364972963,
+      "extreme": 0.0019683582699108067,
+      "common": 0.06493308475210825,
+      "micro": 0.3371944127931639,
+      "stable": true,
+      "note": "stable"
+    },
+    {
+      "arm": "G_fulldata_hybrid_focal",
+      "loss": "Focal",
+      "sr": 0.001481759114022695,
+      "recall": 0.14374221196652434,
+      "rare": 0.002569673773565029,
+      "extreme": 0.0012879340398815268,
+      "common": 0.07238527020825741,
+      "micro": 0.34300616276269613,
+      "stable": true,
+      "note": "stable"
+    },
+    {
+      "arm": "H_fulldata_hybrid_db",
+      "loss": "Distribution-Balanced",
+      "sr": 0.0007648375514338286,
+      "recall": 0.14333371686630744,
+      "rare": 0.0011040206599074445,
+      "extreme": 0.0009007631048690123,
+      "common": 0.06408341967946557,
+      "micro": 0.3344921190793861,
+      "stable": true,
+      "note": "stable"
+    },
+    {
+      "arm": "C_fulldata_hybrid",
+      "loss": "BCE",
+      "sr": 0.0006041256486127996,
+      "recall": 0.1436180714457303,
+      "rare": 0.0009286111495677907,
+      "extreme": 0.0006029297657331523,
+      "common": 0.0701414898857027,
+      "micro": 0.3502484273729037,
+      "stable": true,
+      "note": "stable"
+    }
+  ]
+}
