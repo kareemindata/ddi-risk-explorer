@@ -100,6 +100,78 @@ def _multiseed_section() -> str:
     return "\n".join(md)
 
 
+def _final_conclusion_section() -> str:
+    """Part I: the final thesis-grade RQ5 robustness conclusion that integrates the
+    multi-seed result into the whole Stage 1-4 story. Pure prose + one consolidated
+    decision table; draws only on results already persisted in Parts A-H."""
+    if not (RQ5 / "rq5_multiseed_pairwise.csv").exists():
+        return ""
+    md = ["## RQ5 — Part I: Final Integrated Robustness Conclusion (post multi-seed)\n"]
+    md.append(
+        "**Full-data no-drop modeling is feasible.** ASL is the most stable conservative "
+        "clinical-tail baseline. Transfer-initialized stratified heads (Stage 3B) are the "
+        "strongest aggregate architecture on metrics that survive multi-seed testing, but "
+        "serious-rare superiority between ASL and 3B remains statistically unresolved under the "
+        "current frozen-feature/head-level setting. Therefore, the next scientific step is not "
+        "to declare a winner, but to improve signal quality through rich clinical label "
+        "semantics, encoder fine-tuning, and calibration, then re-test with multi-seed "
+        "confidence intervals.\n")
+
+    # I1. consolidated final decision table (built inline; no pipes inside cells)
+    md.append("### I1. Final decision table (after multi-seed)\n")
+    md.append("| Model / Variant | Final status after multi-seed | Evidence | Caveat |")
+    md.append("|---|---|---|---|")
+    rows = [
+        ("Threshold-delete (freq>=200)", "REFERENCE only (rejected)",
+         "deletes 58-63% of labels incl. the entire tail; predicts no deleted tail label",
+         "high common-band macro is computed only over the retained slice -- not a model win"),
+        ("Graph-only (two-graph pairs)", "ABLATION only",
+         "drops 25.5% of pairs; worse than full hybrid; loses tail coverage",
+         "single-seed; never the main system"),
+        ("Weighted-BCE", "REJECTED (unstable)",
+         "micro collapse (0.135 vs BCE 0.350); inverse-frequency over-weighting of the tail",
+         "single-seed; not carried into multi-seed"),
+        ("Stage 2 single-head ASL", "CONSERVATIVE clinical-tail baseline (retained)",
+         "most STABLE tail across 5 seeds (serious-rare std 0.0002); micro point-estimate leans ASL",
+         "serious-rare lead NOT statistically proven (paired CI includes 0, winners flip) -- retained on stability, not superiority"),
+        ("Stage 3A scratch stratified heads", "REJECTED (under-signaled)",
+         "worse than ASL on every metric; rare/extreme heads starved of positive signal",
+         "single-seed; its failure motivates the 3B transfer fix"),
+        ("Stage 3B transfer-init heads", "BEST AGGREGATE architecture (retained, qualified)",
+         "5-seed significant win on common + Precision@15; recovers the scratch signal 4-5x",
+         "serious-rare UNRESOLVED vs ASL; micro + Recall@15 NOT stable wins (micro leans ASL); macro marginal; higher tail variance (std 0.0010)"),
+        ("Stage 3C lexical label semantics", "REJECTED (lexical insufficient)",
+         "widened the tail gap (275 serious-rare helped / 546 hurt); lexical false-friends",
+         "single-seed; NAMES-only -- does NOT refute richer biomedical semantics"),
+        ("Focal (sensitivity arm)", "NOT selected (sensitivity comparison)",
+         "stable, common-favouring (best common among Stage-2 losses); tail below ASL",
+         "single-seed; carried only as a tradeoff sensitivity reference"),
+    ]
+    for r in rows:
+        md.append("| " + " | ".join(r) + " |")
+    md.append("")
+
+    # I2. superseded single-seed claims
+    md.append("### I2. Superseded single-seed claims\n")
+    md.append(
+        "- **ASL serious-rare winner** -> SUPERSEDED by unresolved CI (paired CI includes 0, "
+        "winners flip 3B 4 / ASL 1). ASL retained as the conservative STABLE baseline, not a winner.\n"
+        "- **3B micro / Recall@15 winner** -> SUPERSEDED by unresolved CI (micro point-estimate "
+        "actually leans ASL, 0.3249 vs 0.3105; Recall@15 delta within CI).\n"
+        "- **3B 'best aggregate' architecture** -> RETAINED only for the metrics that survived "
+        "seeds: common and Precision@15 (macro marginal). Not a blanket aggregate win.\n")
+
+    # I3. recommended next levers (fixed order)
+    md.append("### I3. Recommended next levers (in order)\n")
+    md.append(
+        "1. **Rich clinical label semantics** using MedDRA hierarchy, UMLS relations, "
+        "definitions, or biomedical encoders -- NOT lexical TF-IDF over names only.\n"
+        "2. **Encoder fine-tuning** instead of frozen-feature / head-only training.\n"
+        "3. **Serious-rare calibration and alert-threshold analysis.**\n"
+        "4. **Multi-seed confirmation after each major change** (every claim re-tested with CIs).\n")
+    return "\n".join(md)
+
+
 def main() -> int:
     cfg = ResearchConfig()
     full = json.loads((RQ5 / "rq5_full_metrics.json").read_text())["results"]
@@ -236,6 +308,11 @@ def main() -> int:
     msh = _multiseed_section()
     if msh:
         md.append(msh)
+
+    # I. final integrated robustness conclusion (Stage 1-4 story + decision table)
+    fcs = _final_conclusion_section()
+    if fcs:
+        md.append(fcs)
 
     (cfg.reports_dir / "rq5_synthesis.md").write_text("\n".join(md), encoding="utf-8")
     print(f"RQ5 synthesis -> {cfg.reports_dir / 'rq5_synthesis.md'}")
