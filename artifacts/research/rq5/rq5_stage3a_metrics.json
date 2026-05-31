@@ -1,0 +1,33 @@
+{
+  "stage": "3A stratified parallel heads + ASL",
+  "split": "cold",
+  "metrics": {
+    "common": 0.06060046212785006,
+    "mid": 0.001418586679413533,
+    "rare": 0.0004888401083137571,
+    "extreme": 0.00024747131794330995,
+    "serious_rare_ap": 0.0003773319635374865,
+    "macro_ap": 0.026752834791038304,
+    "micro_ap": 0.33328795066532835,
+    "recall_at_k": 0.13966255964743873,
+    "precision_at_k": 0.665605724154947,
+    "rare_AP>0.05": 3,
+    "rare_AP>0.1": 1,
+    "rare_AP>0.2": 0,
+    "gpu_mem_mb": 3378.3,
+    "runtime_sec": 36.2,
+    "epochs_run": 7
+  },
+  "stability": "stable",
+  "baseline_stage2_asl": {
+    "common": 0.06493308475210825,
+    "mid": 0.005314791222947561,
+    "rare": 0.003898498364972963,
+    "extreme": 0.0019683582699108067,
+    "serious_rare_ap": 0.0020263493105226603,
+    "macro_ap": 0.030357987393951274,
+    "micro_ap": 0.3371944127931639,
+    "recall_at_k": 0.14202345736062472,
+    "precision_at_k": 0.6695127066370591
+  }
+}

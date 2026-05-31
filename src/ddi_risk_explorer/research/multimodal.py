@@ -127,5 +127,103 @@ def build_drug_feature_tensors(rep_map, id_vocab, name_tokens_json, graph_emb_np
     return feats, row_of, len(tok_vocab), len(categories)
 
 
+class StratifiedMultiModalModel(nn.Module):
+    """Shared multi-modal representation + PARALLEL frequency-band heads (Stage 3A).
+
+    Identical drug representation to MultiModalDrugModel (graph + id + name +
+    category + modality flags), but instead of ONE head over all labels, there
+    are parallel band-specific heads (common / mid / rare / extreme). Every head
+    reads the SAME shared pair representation in parallel -- this is decoupling
+    (Kang et al. 2020), NOT a sequential cascade, so band errors do not compound.
+
+    Train: each head computes its loss on its band's label columns only.
+    Infer: the full (B, total_labels) logit matrix is reassembled by scattering
+    each head's outputs back to their global columns (no label hidden).
+    """
+
+    def __init__(self, n_drugs: int, n_tokens: int, n_categories: int,
+                 band_cols: dict, total_labels: int,
+                 graph_dim: int = 128, id_dim: int = 64, name_dim: int = 64,
+                 cat_dim: int = 16, rep_dim: int = 128, hidden: int = 512,
+                 dropout: float = 0.2, use_graph: bool = True, use_id: bool = True,
+                 use_name: bool = True, use_cat: bool = True):
+        super().__init__()
+        self.use_graph, self.use_id, self.use_name, self.use_cat = \
+            use_graph, use_id, use_name, use_cat
+        if use_graph:
+            self.graph_proj = nn.Linear(graph_dim, graph_dim)
+        if use_id:
+            self.id_emb = nn.Embedding(n_drugs, id_dim)
+        if use_name:
+            self.name_emb = nn.EmbeddingBag(n_tokens, name_dim, mode="mean")
+        if use_cat:
+            self.cat_emb = nn.Embedding(n_categories, cat_dim)
+        in_dim = ((graph_dim + 1) if use_graph else 0) + (id_dim if use_id else 0) \
+            + (name_dim if use_name else 0) + (cat_dim if use_cat else 0)
+        self.fuse = nn.Sequential(
+            nn.Linear(in_dim, rep_dim), nn.LayerNorm(rep_dim), nn.ELU(), nn.Dropout(dropout))
+
+        self.total_labels = total_labels
+        self.band_names = [b for b, c in band_cols.items() if len(c) > 0]
+        self.heads = nn.ModuleDict()
+        for band, cols in band_cols.items():
+            if len(cols) == 0:
+                continue
+            self.heads[band] = nn.Sequential(
+                nn.Linear(rep_dim * 4, hidden), nn.LayerNorm(hidden), nn.ELU(), nn.Dropout(dropout),
+                nn.Linear(hidden, hidden // 2), nn.LayerNorm(hidden // 2), nn.ELU(), nn.Dropout(dropout),
+                nn.Linear(hidden // 2, len(cols)))
+            self.register_buffer(f"idx_{band}",
+                                 torch.tensor(cols, dtype=torch.long), persistent=False)
+
+    def drug_reps(self, feats: dict) -> torch.Tensor:
+        parts = []
+        if self.use_graph:
+            g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]
+            parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
+        if self.use_id:
+            parts.append(self.id_emb(feats["id_idx"]))
+        if self.use_name:
+            parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
+        if self.use_cat:
+            parts.append(self.cat_emb(feats["cat_idx"]))
+        return self.fuse(torch.cat(parts, dim=-1))
+
+    def pair_rep(self, feats, d1_idx, d2_idx):
+        reps = self.drug_reps(feats)
+        r1, r2 = reps[d1_idx], reps[d2_idx]
+        return torch.cat([r1, r2, (r1 - r2).abs(), r1 * r2], dim=-1)
+
+    def forward_bands(self, feats, d1_idx, d2_idx) -> dict:
+        """Per-band logits dict (TRAIN): each head -> (B, |band|)."""
+        pr = self.pair_rep(feats, d1_idx, d2_idx)
+        return {band: head(pr) for band, head in self.heads.items()}
+
+    def forward(self, feats, d1_idx, d2_idx) -> torch.Tensor:
+        """Reassembled full (B, total_labels) logits (INFER)."""
+        pr = self.pair_rep(feats, d1_idx, d2_idx)
+        B = pr.shape[0]
+        full = torch.full((B, self.total_labels), -1e4, device=pr.device)
+        for band, head in self.heads.items():
+            full[:, getattr(self, f"idx_{band}")] = head(pr)
+        return full
+
+    def warm_start_band(self, source: str, target: str) -> None:
+        """Stage 3B hook: copy the SHARED trunk (all but final Linear) of the
+        source head into the target head; leave the final classifier fresh so it
+        is re-balanced, not inheriting head-class bias (Decoupling)."""
+        if source not in self.heads or target not in self.heads:
+            return
+        s, t = list(self.heads[source]), list(self.heads[target])
+        for sl, tl in zip(s[:-1], t[:-1]):
+            if type(sl) is type(tl) and hasattr(sl, "state_dict"):
+                try:
+                    tl.load_state_dict(sl.state_dict())
+                except Exception:
+                    pass
+        if isinstance(t[-1], nn.Linear):
+            nn.init.zeros_(t[-1].bias)
+
+
 # late import to keep module import cheap
 from pathlib import Path  # noqa: E402

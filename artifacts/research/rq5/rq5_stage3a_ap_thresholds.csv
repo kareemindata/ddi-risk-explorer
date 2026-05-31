@@ -1,0 +1,3 @@
+group,n_labels,AP>0.001,AP>0.005,AP>0.01,AP>0.05
+rare+extreme,4123,154,28,16,3
+serious-rare,821,30,6,3,0

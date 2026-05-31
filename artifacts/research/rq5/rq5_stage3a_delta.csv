@@ -1,0 +1,10 @@
+Metric,Stage2_ASL,Stage3A,Delta,Interpretation
+common,0.0649,0.0606,-0.0043,worse
+mid,0.0053,0.0014,-0.0039,worse
+rare,0.0039,0.0005,-0.0034,worse
+extreme,0.002,0.0002,-0.0017,worse
+serious_rare_ap,0.002,0.0004,-0.0016,worse
+macro_ap,0.0304,0.0268,-0.0036,worse
+micro_ap,0.3372,0.3333,-0.0039,worse
+recall_at_k,0.142,0.1397,-0.0024,worse
+precision_at_k,0.6695,0.6656,-0.0039,worse
