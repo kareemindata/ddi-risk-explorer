@@ -1,9 +1,10 @@
 #!/usr/bin/env python
-"""Build the final RQ5 Stage 1-3 synthesis (parts A-G) from committed metrics.
+"""Build the final RQ5 Stage 1-3 synthesis (parts A-H) from committed metrics.
 Writes reports/rq5_synthesis.md; build_thesis_report.py embeds it. No training."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -13,6 +14,90 @@ RQ5 = ROOT / "artifacts" / "research" / "rq5"
 
 def f4(x):
     return "n/a" if x is None else f"{x:.4f}"
+
+
+def _df_to_md(df) -> str:
+    import pandas as _pd
+    cols = list(df.columns)
+    out = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    for _, r in df.iterrows():
+        cells = ["" if _pd.isna(r[c]) else str(r[c]) for c in cols]
+        out.append("| " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def _multiseed_section() -> str:
+    """Part H: 5-seed CI robustness for the two serious contenders (ASL vs 3B).
+    Renders the committed multi-seed artifacts; draws no claim not backed by them."""
+    need = ["rq5_multiseed_summary.csv", "rq5_multiseed_pairwise.csv",
+            "rq5_multiseed_stability.csv", "rq5_multiseed_serious_rare.csv",
+            "rq5_multiseed_manifest.json", "rq5_multiseed_sanity.json"]
+    if not all((RQ5 / f).exists() for f in need):
+        return ""
+    summary = pd.read_csv(RQ5 / "rq5_multiseed_summary.csv")
+    pairwise = pd.read_csv(RQ5 / "rq5_multiseed_pairwise.csv")
+    stab = pd.read_csv(RQ5 / "rq5_multiseed_stability.csv")
+    srr = pd.read_csv(RQ5 / "rq5_multiseed_serious_rare.csv")
+    man = json.loads((RQ5 / "rq5_multiseed_manifest.json").read_text())
+    san = json.loads((RQ5 / "rq5_multiseed_sanity.json").read_text())
+    seeds = man.get("seeds", [])
+
+    # pull the decision-driving deltas
+    pw = {r["Metric"]: r for _, r in pairwise.iterrows()}
+    tail = ["serious_rare_ap", "rare", "extreme"]
+    tail_unresolved = all(pw[m]["Winner"] == "unresolved" for m in tail if m in pw)
+    flips = "FLIPS" in srr["Winner"].astype(str).values
+    agg_3b_wins = [m for m in ("common", "macro_ap", "micro_ap", "recall_at_k", "precision_at_k")
+                   if m in pw and pw[m]["Winner"] == "3B"]
+    agg_unres = [m for m in ("common", "macro_ap", "micro_ap", "recall_at_k", "precision_at_k")
+                 if m in pw and pw[m]["Winner"] == "unresolved"]
+
+    md = ["## RQ5 — Part H: Multi-Seed Robustness of ASL vs 3B (5 seeds, fixed cold-drug split)\n"]
+    md.append(
+        f"Both serious contenders were retrained on **{len(seeds)} training seeds** "
+        f"({seeds}) with the **same fixed cold-drug split, same label bands, and one "
+        "unified evaluation protocol** (per-label AP computed once; 'absent' labels kept as a "
+        "separate untrainable band, NOT folded into extreme; serious-rare = severity in "
+        "{serious,severe,fatal} AND band in {rare,extreme}). Only training/init randomness "
+        "varies. CIs are Student-t two-sided 95%; pairwise deltas are paired (3B − ASL).\n")
+    md.append(f"**Run-level sanity:** clean={san.get('clean')}; flags={san.get('flags') or 'none'}; "
+              f"no split/label drift ({san['drift']['no_split_drift'] and san['drift']['no_label_drift']}); "
+              "no loss explosions; no NaN/inf; predictions non-degenerate; all per-label AP files present.\n")
+
+    md.append("### H1. Multi-seed summary (mean ± 95% CI)\n")
+    md.append(_df_to_md(summary) + "\n")
+    md.append("### H2. Pairwise difference (3B − ASL), paired 95% CI\n")
+    md.append(_df_to_md(pairwise) + "\n")
+    md.append("### H3. Seed stability (mean / std / min / max)\n")
+    md.append(_df_to_md(stab) + "\n")
+    md.append("### H4. Serious-rare seed-by-seed winners\n")
+    md.append(_df_to_md(srr) + "\n")
+
+    md.append("### H5. Decision (decision rules applied verbatim)\n")
+    md.append(
+        "- **Clinical-tail superiority (serious-rare / rare / extreme): STATISTICALLY "
+        f"UNRESOLVED.** All three tail paired CIs include 0 ({'confirmed' if tail_unresolved else 'see H2'}); "
+        f"serious-rare winners {'FLIP across seeds (3B 4 / ASL 1)' if flips else 'do not flip'}. "
+        "3B's higher serious-rare mean is inflated by a single high-variance seed (1000: 0.0031 "
+        "vs its own 0.0007–0.0018 elsewhere); per-seed margins sit at the noise floor. Under the "
+        "locked rule (winners flip OR CIs overlap → unresolved), neither model is declared "
+        "superior on the clinical tail.\n"
+        f"- **Aggregate superiority (reported SEPARATELY): 3B is significantly better on "
+        f"{', '.join(agg_3b_wins) or 'none'}** (paired CI excludes 0). **NOT a stable win on "
+        f"{', '.join(agg_unres) or 'none'}** — micro's point-estimate actually leans ASL "
+        "(0.3249 vs 0.3105) with a wide CI from cross-seed micro bounce. Macro is a marginal "
+        "win (CI lower bound barely above 0).\n"
+        "- **Retained statuses:** ASL = CONSERVATIVE clinical-tail baseline (kept on STABILITY "
+        "grounds — serious-rare std 0.0002 vs 3B 0.0010; a safety-critical baseline is not "
+        "swapped on one high-variance seed when the difference is within noise). 3B = best "
+        "AGGREGATE architecture on the metrics that survive multi-seed testing (common, "
+        "Precision@15). **No aggregate result is used to imply clinical-tail superiority, and "
+        "no serious-rare result is used to imply aggregate superiority.**\n"
+        "- **Headline revision:** the single-seed synthesis statement that 'single-head ASL "
+        "remains best on the serious-rare clinical priority' and that 3B is best on "
+        "micro/Recall@15 are NOT supported by multi-seed evaluation; both are superseded by "
+        "this section.\n")
+    return "\n".join(md)
 
 
 def main() -> int:
@@ -76,15 +161,17 @@ def main() -> int:
          "best common/macro among Stage-2 losses", "tail below ASL", "sensitivity arm"),
         ("Distribution-Balanced", "stable but modest tail lift",
          "stable", "behind ASL on serious-rare/rare", "not selected"),
-        ("Single-head ASL", "best on the serious-rare CLINICAL PRIORITY",
-         "best serious-rare + rare/extreme band AUPRC; stable", "common slightly below hybrid; absolute AUPRC low",
-         "**DEPLOYABLE clinical-tail baseline**"),
+        ("Single-head ASL", "single-seed serious-rare lead is NOT seed-stable (multi-seed: unresolved)",
+         "most STABLE tail across 5 seeds (serious-rare std 0.0002); conservative safety choice",
+         "no statistically significant serious-rare/aggregate edge; absolute AUPRC low",
+         "**CONSERVATIVE clinical-tail baseline** (see Part H)"),
         ("Stratified scratch heads", "stratification ALONE insufficient",
          "stable, decoupled", "rare/extreme heads STARVED of positive signal -> worse than ASL",
          "REJECTED (under-signaled)"),
         ("Transfer-init stratified heads", "transfer recovers the scratch signal (4-5x)",
-         "**best aggregate** (macro/micro/common/R@15/P@15); no collapse; bias-leak-proof",
-         "still slightly behind ASL on serious-rare/rare band AUPRC", "**BEST AGGREGATE architecture**"),
+         "significantly best on common + Precision@15 across 5 seeds (macro marginal); bias-leak-proof",
+         "micro + Recall@15 NOT a stable win (multi-seed unresolved; micro point-estimate leans ASL); serious-rare unresolved",
+         "**BEST AGGREGATE architecture** on common/P@15 (see Part H)"),
         ("+ Lexical label semantics", "lexical name semantics WIDENS the tail gap",
          "helps a minority with lexical-clinical relatives", "couples labels to lexical false-friends; tail HURT (275 helped / 546 hurt)",
          "REJECTED (lexical insufficient)"),
@@ -95,10 +182,11 @@ def main() -> int:
 
     # C. statuses
     md.append("### C. Final recommended model statuses\n")
-    md.append("- **Clinical-tail baseline (deployable):** Stage 2 single-head ASL — best serious-rare + rare band AUPRC.\n"
-              "- **Best aggregate architecture:** Stage 3B transfer-initialized stratified heads — best macro/micro/common/Recall@15/Precision@15, but slightly behind ASL on serious-rare/rare.\n"
+    md.append("- **Conservative clinical-tail baseline:** Stage 2 single-head ASL — kept on STABILITY grounds (multi-seed serious-rare std 0.0002 vs 3B 0.0010); the single-seed serious-rare lead is NOT seed-stable (Part H: paired CI includes 0, winners flip 3B 4 / ASL 1).\n"
+              "- **Best aggregate architecture:** Stage 3B transfer-initialized stratified heads — statistically significant 5-seed win on common + Precision@15 (macro marginal). Micro and Recall@15 are NOT stable wins (multi-seed unresolved; micro point-estimate actually leans ASL).\n"
+              "- **Serious-rare / rare / extreme superiority:** STATISTICALLY UNRESOLVED across 5 seeds (Part H). Do not claim either model is definitively better on the clinical tail.\n"
               "- **Rejected variants:** Stage 3A scratch heads (under-signaled), Stage 3C lexical semantics (tail-harmful), weighted-BCE (unstable), graph-only (ablation), threshold-delete (label-space narrowing).\n"
-              "- **Future-work variants:** rich biomedical label semantics, encoder fine-tuning, multi-seed CIs.\n")
+              "- **Future-work variants:** rich biomedical label semantics, encoder fine-tuning.\n")
 
     # D + E
     md.append("### D. Final RQ5 question\n")
@@ -113,32 +201,41 @@ def main() -> int:
         f"(serious-rare {f4(full['E_fulldata_hybrid_asl']['serious_rare_ap'])} vs BCE "
         f"{f4(full['C_fulldata_hybrid']['serious_rare_ap'])}; rare {f4(fb('E_fulldata_hybrid_asl','rare'))} "
         f"vs {f4(fb('C_fulldata_hybrid','rare'))}).\n"
-        "- **Transfer-initialized stratified heads improve aggregate performance and "
-        "recover the failed scratch-head signal** (4-5x over scratch), becoming the best "
-        "aggregate architecture.\n"
-        "- **But the best serious-rare clinical-tail metric remains single-head ASL** — "
-        "head stratification, even with transfer, does not beat it on the clinical priority.\n"
+        "- **Transfer-initialized stratified heads recover the failed scratch-head signal** "
+        "(4-5x over scratch) and are the best aggregate architecture on the metrics that hold "
+        "up across seeds (common + Precision@15, macro marginal; micro/Recall@15 unresolved).\n"
+        "- **The ASL-vs-3B serious-rare tradeoff is NOT robust.** Multi-seed CIs (Part H) show "
+        "the serious-rare / rare / extreme difference is statistically unresolved (paired CI "
+        "includes 0; serious-rare winners flip across seeds, 3B 4 / ASL 1). The single-seed "
+        "claim that ASL is best on serious-rare does not survive multi-seed testing — but "
+        "neither does a 3B claim (its higher mean is driven by one high-variance seed). ASL is "
+        "retained as the CONSERVATIVE clinical-tail baseline on stability grounds, not because "
+        "it is proven superior.\n"
         "- **Lexical label-name semantics is insufficient and can WIDEN the tail gap** "
         "(net-harmful: 275 helped / 546 hurt among serious-rare labels).\n"
         "- **Richer biomedical label semantics and encoder fine-tuning are future work.**\n")
 
     # F. limitations
     md.append("### F. Limitations\n")
-    md.append("- Single seed (no confidence intervals yet).\n"
+    md.append("- Multi-seed CIs cover ONLY the two serious contenders (Stage 2 ASL, Stage 3B); single-seed only for the rejected variants (3A/3C) and the loss-comparison arms.\n"
               "- Frozen-feature / head-level experiments (encoder not fine-tuned).\n"
               "- Lexical-only label semantics (MedDRA names, no definitions).\n"
               "- No MedDRA definitions / ontology (UMLS) relations used.\n"
-              "- No multi-seed confidence intervals — small tail differences are not yet significance-tested.\n"
               "- Low absolute AUPRC in the cold-drug setting (honest hard inductive split).\n"
-              "- Serious-rare metrics are fragile: positives are extremely sparse (extreme band ~2 train positives/label).\n")
+              "- Serious-rare metrics are fragile: positives are extremely sparse (extreme band ~2 train positives/label) — confirmed by the high serious-rare seed variance in Part H.\n")
 
     # G. next levers
     md.append("### G. Next-lever recommendations\n")
-    md.append("1. Multi-seed confidence intervals for Stage 2 ASL and Stage 3B (confirm the small tail/aggregate gaps).\n"
-              "2. Rich clinical label semantics using MedDRA definitions / hierarchy / UMLS relations (replace lexical TF-IDF).\n"
-              "3. Encoder fine-tuning (unfreeze the GINE encoder; current results are frozen-feature).\n"
-              "4. Calibration + thresholding for serious-rare alerts (clinical decision support).\n"
+    md.append("1. Rich clinical label semantics using MedDRA definitions / hierarchy / UMLS relations (replace lexical TF-IDF).\n"
+              "2. Encoder fine-tuning (unfreeze the GINE encoder; current results are frozen-feature).\n"
+              "3. Calibration + thresholding for serious-rare alerts (clinical decision support).\n"
+              "4. Larger seed budget / variance-reduction for the serious-rare tail (Part H shows the per-seed margins sit at the noise floor).\n"
               "5. Optional random-split confirmation for Stage 3B only if needed.\n")
+
+    # H. multi-seed robustness (5 seeds) — supersedes single-seed serious-rare/aggregate claims
+    msh = _multiseed_section()
+    if msh:
+        md.append(msh)
 
     (cfg.reports_dir / "rq5_synthesis.md").write_text("\n".join(md), encoding="utf-8")
     print(f"RQ5 synthesis -> {cfg.reports_dir / 'rq5_synthesis.md'}")

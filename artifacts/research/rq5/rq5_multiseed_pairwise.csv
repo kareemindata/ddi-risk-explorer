@@ -1,0 +1,10 @@
+Metric,ASL_mean,3B_mean,Delta_mean,Delta_CI_halfwidth,Winner,Interpretation
+common,0.0656,0.0709,0.0053,0.0046,3B,3B better (CI excludes 0)
+mid,0.0025,0.0033,0.0008,0.0011,unresolved,CIs overlap 0 (not significant)
+rare,0.0014,0.002,0.0006,0.0015,unresolved,CIs overlap 0 (not significant)
+extreme,0.0008,0.0011,0.0003,0.0004,unresolved,CIs overlap 0 (not significant)
+serious_rare_ap,0.0008,0.0015,0.0007,0.0013,unresolved,CIs overlap 0 (not significant)
+macro_ap,0.0294,0.032,0.0026,0.0022,3B,3B better (CI excludes 0)
+micro_ap,0.3249,0.3105,-0.0144,0.0232,unresolved,CIs overlap 0 (not significant)
+recall_at_k,0.143,0.1435,0.0005,0.0009,unresolved,CIs overlap 0 (not significant)
+precision_at_k,0.6724,0.6748,0.0023,0.0013,3B,3B better (CI excludes 0)

@@ -1,0 +1,24 @@
+Field,Value
+run_type,multi-seed CI
+seeds,"[42, 123, 456, 789, 1000]"
+n_seeds,5
+ci_method,Student t two-sided 95%; paired (3B-ASL) for deltas
+split,FIXED cold-drug inductive (15% drugs held out); seeds vary training/init only
+n_train,119810
+n_valid,38139
+n_test,54040
+n_labels,12725
+n_drugs,1916
+n_name_tokens,1998
+eval_protocol,"unified for both models; per-label AP computed once; 'absent' band kept SEPARATE (NOT remapped to extreme); serious_rare = severity in {serious,severe,fatal} AND band in {rare,extreme}"
+eval_band_counts,"{""common"": 4684, ""extreme"": 3254, ""rare"": 2363, ""mid"": 1967, ""absent"": 457}"
+model_head_band_counts,"{""common"": 4684, ""mid"": 1967, ""rare"": 2363, ""extreme"": 3711}"
+batch_size,4096
+optimizer,AdamW lr=1e-3 weight_decay=1e-5
+loss,"AsymmetricLoss(gamma_neg=4.0, gamma_pos=1.0, clip=0.05) — both models"
+asl_schedule,"max_epochs=40, patience=5, val-loss early stop"
+stage3b_schedule,"phase1 15ep/pat4 (scratch heads) -> warm_start common->{mid,rare,extreme} -> phase2 30ep/pat5; summed-band val-loss early stop"
+models,"{""ASL_single_head"": ""MultiModalDrugModel (graph+id+name+cat, single head)"", ""3B_transfer"": ""StratifiedMultiModalModel (parallel band heads, transfer-init)""}"
+topk,15
+device,cuda
+note,Full multi-seed run; CI halfwidths are Student-t 95%.

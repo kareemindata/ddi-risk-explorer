@@ -157,7 +157,7 @@
 
 **Limitations.** Stage 1: frozen GINE features, simple heads, single seed, cold-drug split only. 457 reachable labels (97 serious) have zero train positives under cold-drug split -- a split limitation in Table 2, never used to penalize a model. Random-split sanity benchmark not yet run. Name-text branch is a learned bag-of-tokens, not a pretrained text encoder.
 
-**Next step.** Stage 3 is exhausted at the frozen-feature/head level. Best results: single-head ASL (clinical-tail priority) and 3B-transfer (aggregate). To genuinely lift the serious-rare tail the next levers are NOT more head/semantic tweaks but: (a) rich clinical label semantics (biomedical encoder over MedDRA definitions/relations), (b) unfreezing/fine-tuning the encoder, (c) multi-seed CIs to confirm the small tail differences.
+**Next step.** Multi-seed CIs answered the ASL-vs-3B stability question: clinical-tail superiority is statistically UNRESOLVED at the frozen-feature/head level; 3B's aggregate edge survives only on common + Precision@15. The next levers are NOT more head/loss/seed tweaks but: (a) rich clinical label semantics (biomedical encoder over MedDRA definitions/relations), (b) unfreezing/fine-tuning the GINE encoder, (c) calibration + thresholding for serious-rare alerts. Pending user review before any new modeling.
 
 **Stage 1 Scope Boundary.** Frozen drug features (pretrained GINE graph branch + learned id/name/category) and simple multi-label heads. Tests delete-vs-keep and full-data feasibility only; does NOT yet test the full proposed long-tail architecture. Conclusions limited to: (a) tail preservation is feasible on the FULL pair space, (b) graphs help where available without dropping pairs, (c) the graph-only restriction loses coverage, (d) ASL improves the full-label tail. Next stage: DB loss, focal loss, frequency-stratified heads, transfer init, label semantics.
 
@@ -186,7 +186,9 @@ Honest nuance: the B-vs-D ordering flips by split -- on cold-drug, graph-only (D
 
 **Stage 3B — Transfer-Initialized Stratified Heads (ASL).** Two-phase: (P1) train all heads jointly so the common head learns a good shared trunk; (transfer) warm-start mid/rare/extreme TRUNKS from the common head, final classifier left fresh+zero-bias (decoupling -- bias cannot leak, verified); (P2) retrain all heads with ASL. Parallel heads, no cascade, full-data no-drop. Stage 3B (TRANSFER-initialized stratified parallel heads + ASL) -- all 7 sanity checks pass, incl. the bias-leak guard: the common head's label-frequency bias did NOT enter the rare classifier (its final layer is left fresh + zero-biased; only the shared trunk transferred). RESULT: transfer-init CLEARLY recovers the signal that stratification-from-scratch lost -- 3B beats 3A on every metric (serious-rare 0.0017 vs 0.0004 = 4.4x; rare 0.0023 vs 0.0005 = 4.8x). So the Stage-3A starvation diagnosis was correct and transfer is the right fix. Versus single-head ASL it is a SPLIT result: 3B is now the best AGGREGATE model (macro 0.0336 vs 0.0304, micro 0.3411 vs 0.3372, common 0.0739 vs 0.0649, Recall@15 + Precision@15 both higher, NO common/micro collapse -- common improved 1.14x), and it brings MORE individual serious-rare labels to a usable AP (AP>0.05: 5 serious-rare labels vs Stage-3A's 0). BUT on the clinical-tail BAND macro-AP -- the locked priority -- single-head ASL keeps a slight edge (serious-rare 0.0020 vs 0.0017; rare 0.0039 vs 0.0023). Per the locked rule: transfer helps stratified heads recover signal, but single-head ASL remains the best deployable baseline on the serious-rare clinical priority so far. Head stratification is now competitive (and better in aggregate) once transfer-init fixes starvation, but the remaining tail gap is small and not closed by head splitting -- the next lever for the serious-rare tail is Stage 3C LABEL SEMANTICS (MedDRA/name-text embeddings for extreme-rare labels), not more head splitting. See rq5_stage3b_3way.csv, rq5_stage3b_delta.csv, rq5_stage3b_ap_thresholds.csv, rq5_stage3b_perlabel_ap.csv.
 
-**Stage 3C — Transfer-Init Stratified Heads + Label Semantics (ASL).** Stage-3B base + a label-embedding projection added to each band classifier (logit = base_linear(trunk) + sem_scale*(trunk@P)@E_band.T; P shared/learned, E_band = fixed MedDRA-name LSA embedding; learned sem_scale=0.1162). Parallel heads, no cascade, full-data no-drop. Stage 3C (transfer-init stratified heads + ASL + LEXICAL label semantics) -- all 9 sanity checks pass incl. the two-sided transfer guard (final_unchanged=True, trunk_changed=True) and semantic-leakage check (names only). RESULT: label semantics did NOT close the residual tail gap -- it WIDENED it. Versus Stage 3B the tail collapses back toward scratch level (serious-rare 0.0004 vs 3B 0.0017; rare 0.0004 vs 0.0023; extreme 0.0002 vs 0.0011) while aggregate is ~flat vs 3B (micro +0.0009, macro -0.001, common ~same). So it is NOT a clinical-tail win (serious-rare did not improve over 3B OR ASL) and not even a clean aggregate win over 3B. Mechanism (helped/not-helped, no cherry-pick): 275 serious-rare labels helped, 546 HURT. Semantics helped a MINORITY of rare labels with genuine lexical-clinical relatives (e.g. Malignant nervous system neoplasm +0.0158, Medulloblastoma +0.0046 -- the cancer/neoplasm token family), but HURT MORE labels by coupling them to lexical false-friends, destroying some that 3B had learned well (Pleural fistula 0.3334->0.0056; Cerebral haemorrhage foetal 0.0833->0.0003). The shared projection forces lexically-similar labels to share classifier structure; surface token overlap aligns with clinical relatedness only sometimes (cancer families) and otherwise injects noise via generic shared tokens ('haemorrhage', 'fistula', 'reaction'). LIMITATION (explicit): label semantics were derived from NAMES ONLY, not rich clinical definitions, so the semantic signal is shallow/lexical. This does NOT refute the label-semantics hypothesis -- it shows LEXICAL name semantics is insufficient (and net-harmful) for the rare tail; a biomedical text encoder over MedDRA definitions / concept relations would be needed to test it properly. DEPLOYABLE BASELINES UNCHANGED: single-head ASL (Stage 2) remains best on the serious-rare clinical priority; Stage 3B (transfer, no semantics) remains best aggregate. (Single seed, frozen-feature/head-level.) See rq5_stage3c_3way.csv, rq5_stage3c_delta.csv, rq5_stage3c_ap_thresholds.csv, rq5_stage3c_helped_nothelped.csv, rq5_label_semantic_card.json.
+**Stage 3C — Transfer-Init Stratified Heads + Label Semantics (ASL).** Stage-3B base + a label-embedding projection added to each band classifier (logit = base_linear(trunk) + sem_scale*(trunk@P)@E_band.T; P shared/learned, E_band = fixed MedDRA-name LSA embedding; learned sem_scale=0.1162). Parallel heads, no cascade, full-data no-drop. Stage 3C (transfer-init stratified heads + ASL + LEXICAL label semantics) -- all 9 sanity checks pass incl. the two-sided transfer guard (final_unchanged=True, trunk_changed=True) and semantic-leakage check (names only). RESULT: label semantics did NOT close the residual tail gap -- it WIDENED it. Versus Stage 3B the tail collapses back toward scratch level (serious-rare 0.0004 vs 3B 0.0017; rare 0.0004 vs 0.0023; extreme 0.0002 vs 0.0011) while aggregate is ~flat vs 3B (micro +0.0009, macro -0.001, common ~same). So it is NOT a clinical-tail win (serious-rare did not improve over 3B OR ASL) and not even a clean aggregate win over 3B. Mechanism (helped/not-helped, no cherry-pick): 275 serious-rare labels helped, 546 HURT. Semantics helped a MINORITY of rare labels with genuine lexical-clinical relatives (e.g. Malignant nervous system neoplasm +0.0158, Medulloblastoma +0.0046 -- the cancer/neoplasm token family), but HURT MORE labels by coupling them to lexical false-friends, destroying some that 3B had learned well (Pleural fistula 0.3334->0.0056; Cerebral haemorrhage foetal 0.0833->0.0003). The shared projection forces lexically-similar labels to share classifier structure; surface token overlap aligns with clinical relatedness only sometimes (cancer families) and otherwise injects noise via generic shared tokens ('haemorrhage', 'fistula', 'reaction'). LIMITATION (explicit): label semantics were derived from NAMES ONLY, not rich clinical definitions, so the semantic signal is shallow/lexical. This does NOT refute the label-semantics hypothesis -- it shows LEXICAL name semantics is insufficient (and net-harmful) for the rare tail; a biomedical text encoder over MedDRA definitions / concept relations would be needed to test it properly. DEPLOYABLE BASELINES UNCHANGED: single-head ASL (Stage 2) remains best on the serious-rare clinical priority; Stage 3B (transfer, no semantics) remains best aggregate. (Single seed, frozen-feature/head-level.) [SUPERSEDED by Stage 4 multi-seed CIs below: under 5 seeds this single-seed claim does NOT hold -- ASL-vs-3B serious-rare superiority is statistically UNRESOLVED (paired CI includes 0, winners flip), and 3B's micro/Recall@15 edge is not seed-stable; ASL is retained only as the CONSERVATIVE clinical-tail baseline on stability grounds.] See rq5_stage3c_3way.csv, rq5_stage3c_delta.csv, rq5_stage3c_ap_thresholds.csv, rq5_stage3c_helped_nothelped.csv, rq5_label_semantic_card.json.
+
+**Stage 4 — Multi-Seed Confidence Intervals (Stage 2 ASL vs Stage 3B, 5 seeds).** Both serious contenders retrained on seeds [42, 123, 456, 789, 1000] under ONE fixed protocol: fixed cold-drug split, fixed label bands, unified evaluation (per-label AP once; 'absent' kept as a separate untrainable band, not folded into extreme; serious-rare = severity in {serious,severe,fatal} AND band in {rare,extreme}); only training/init randomness varies. Run-level sanity: clean=True, flags=none, no split/label drift, no loss explosions, no NaN/inf, predictions non-degenerate, all per-label AP files present. RESULT — the single-seed tradeoff is NOT robust. Serious-rare paired Δ(3B−ASL)=0.0007 ± 0.0013 (95% CI includes 0); rare and extreme paired CIs also include 0; serious-rare seed winners FLIP (3B 4 / ASL 1). Per the locked decision rule (winners flip OR CIs overlap → unresolved), **ASL-vs-3B clinical-tail (serious-rare/rare/extreme) superiority is STATISTICALLY UNRESOLVED**; 3B's higher serious-rare mean is inflated by one high-variance seed (1000: 0.0031 vs its own 0.0007–0.0018) with per-seed margins at the noise floor. Aggregate, reported SEPARATELY: 3B is significantly better on common, macro_ap, precision_at_k (paired CI excludes 0) but NOT on micro_ap, recall_at_k (unresolved; micro point-estimate leans ASL, 0.3249 vs 0.3105). **SUPERSEDES the earlier single-seed claim 'DEPLOYABLE BASELINES UNCHANGED: single-head ASL remains best on the serious-rare clinical priority; Stage 3B remains best aggregate':** ASL is best on serious-rare is NOT seed-stable, and 3B-best-micro/Recall@15 is NOT seed-stable. Retained on the evidence: ASL = CONSERVATIVE clinical-tail baseline (kept on STABILITY grounds — serious-rare std 0.0002 vs 3B 0.0010, not on proven superiority); 3B = best AGGREGATE architecture only where the win survives seeds (common, Precision@15). No aggregate result implies clinical-tail superiority and vice-versa. See rq5_multiseed_summary.csv, rq5_multiseed_pairwise.csv, rq5_multiseed_stability.csv, rq5_multiseed_serious_rare.csv, rq5_multiseed_manifest.json, rq5_multiseed_sanity.json, and per-seed rq5_multiseed_perlabel_ap_{ASL,3B}_{seed}.csv.
 
 
 ---
@@ -241,17 +243,18 @@ Honest nuance: the B-vs-D ordering flips by split -- on cold-drug, graph-only (D
 | Weighted-BCE | inverse-freq weighting over-aggressive | tries to upweight tail | micro/precision/recall COLLAPSE (unstable) | REJECTED (unstable) |
 | Focal | stable, common-favouring | best common/macro among Stage-2 losses | tail below ASL | sensitivity arm |
 | Distribution-Balanced | stable but modest tail lift | stable | behind ASL on serious-rare/rare | not selected |
-| Single-head ASL | best on the serious-rare CLINICAL PRIORITY | best serious-rare + rare/extreme band AUPRC; stable | common slightly below hybrid; absolute AUPRC low | **DEPLOYABLE clinical-tail baseline** |
+| Single-head ASL | single-seed serious-rare lead is NOT seed-stable (multi-seed: unresolved) | most STABLE tail across 5 seeds (serious-rare std 0.0002); conservative safety choice | no statistically significant serious-rare/aggregate edge; absolute AUPRC low | **CONSERVATIVE clinical-tail baseline** (see Part H) |
 | Stratified scratch heads | stratification ALONE insufficient | stable, decoupled | rare/extreme heads STARVED of positive signal -> worse than ASL | REJECTED (under-signaled) |
-| Transfer-init stratified heads | transfer recovers the scratch signal (4-5x) | **best aggregate** (macro/micro/common/R@15/P@15); no collapse; bias-leak-proof | still slightly behind ASL on serious-rare/rare band AUPRC | **BEST AGGREGATE architecture** |
+| Transfer-init stratified heads | transfer recovers the scratch signal (4-5x) | significantly best on common + Precision@15 across 5 seeds (macro marginal); bias-leak-proof | micro + Recall@15 NOT a stable win (multi-seed unresolved; micro point-estimate leans ASL); serious-rare unresolved | **BEST AGGREGATE architecture** on common/P@15 (see Part H) |
 | + Lexical label semantics | lexical name semantics WIDENS the tail gap | helps a minority with lexical-clinical relatives | couples labels to lexical false-friends; tail HURT (275 helped / 546 hurt) | REJECTED (lexical insufficient) |
 
 ### C. Final recommended model statuses
 
-- **Clinical-tail baseline (deployable):** Stage 2 single-head ASL — best serious-rare + rare band AUPRC.
-- **Best aggregate architecture:** Stage 3B transfer-initialized stratified heads — best macro/micro/common/Recall@15/Precision@15, but slightly behind ASL on serious-rare/rare.
+- **Conservative clinical-tail baseline:** Stage 2 single-head ASL — kept on STABILITY grounds (multi-seed serious-rare std 0.0002 vs 3B 0.0010); the single-seed serious-rare lead is NOT seed-stable (Part H: paired CI includes 0, winners flip 3B 4 / ASL 1).
+- **Best aggregate architecture:** Stage 3B transfer-initialized stratified heads — statistically significant 5-seed win on common + Precision@15 (macro marginal). Micro and Recall@15 are NOT stable wins (multi-seed unresolved; micro point-estimate actually leans ASL).
+- **Serious-rare / rare / extreme superiority:** STATISTICALLY UNRESOLVED across 5 seeds (Part H). Do not claim either model is definitively better on the clinical tail.
 - **Rejected variants:** Stage 3A scratch heads (under-signaled), Stage 3C lexical semantics (tail-harmful), weighted-BCE (unstable), graph-only (ablation), threshold-delete (label-space narrowing).
-- **Future-work variants:** rich biomedical label semantics, encoder fine-tuning, multi-seed CIs.
+- **Future-work variants:** rich biomedical label semantics, encoder fine-tuning.
 
 ### D. Final RQ5 question
 
@@ -261,28 +264,95 @@ Honest nuance: the B-vs-D ordering flips by split -- on cold-drug, graph-only (D
 
 - **Yes — full-data, no-drop modeling is feasible.** All 211,989 pairs and 12,725 reachable labels are modeled; non-graph drugs (electrolytes, biologics, vaccines, combinations) are kept via id/name/category representations, not deleted.
 - **Imbalance-aware ASL substantially improves tail preservation over BCE** (serious-rare 0.0020 vs BCE 0.0006; rare 0.0039 vs 0.0009).
-- **Transfer-initialized stratified heads improve aggregate performance and recover the failed scratch-head signal** (4-5x over scratch), becoming the best aggregate architecture.
-- **But the best serious-rare clinical-tail metric remains single-head ASL** — head stratification, even with transfer, does not beat it on the clinical priority.
+- **Transfer-initialized stratified heads recover the failed scratch-head signal** (4-5x over scratch) and are the best aggregate architecture on the metrics that hold up across seeds (common + Precision@15, macro marginal; micro/Recall@15 unresolved).
+- **The ASL-vs-3B serious-rare tradeoff is NOT robust.** Multi-seed CIs (Part H) show the serious-rare / rare / extreme difference is statistically unresolved (paired CI includes 0; serious-rare winners flip across seeds, 3B 4 / ASL 1). The single-seed claim that ASL is best on serious-rare does not survive multi-seed testing — but neither does a 3B claim (its higher mean is driven by one high-variance seed). ASL is retained as the CONSERVATIVE clinical-tail baseline on stability grounds, not because it is proven superior.
 - **Lexical label-name semantics is insufficient and can WIDEN the tail gap** (net-harmful: 275 helped / 546 hurt among serious-rare labels).
 - **Richer biomedical label semantics and encoder fine-tuning are future work.**
 
 ### F. Limitations
 
-- Single seed (no confidence intervals yet).
+- Multi-seed CIs cover ONLY the two serious contenders (Stage 2 ASL, Stage 3B); single-seed only for the rejected variants (3A/3C) and the loss-comparison arms.
 - Frozen-feature / head-level experiments (encoder not fine-tuned).
 - Lexical-only label semantics (MedDRA names, no definitions).
 - No MedDRA definitions / ontology (UMLS) relations used.
-- No multi-seed confidence intervals — small tail differences are not yet significance-tested.
 - Low absolute AUPRC in the cold-drug setting (honest hard inductive split).
-- Serious-rare metrics are fragile: positives are extremely sparse (extreme band ~2 train positives/label).
+- Serious-rare metrics are fragile: positives are extremely sparse (extreme band ~2 train positives/label) — confirmed by the high serious-rare seed variance in Part H.
 
 ### G. Next-lever recommendations
 
-1. Multi-seed confidence intervals for Stage 2 ASL and Stage 3B (confirm the small tail/aggregate gaps).
-2. Rich clinical label semantics using MedDRA definitions / hierarchy / UMLS relations (replace lexical TF-IDF).
-3. Encoder fine-tuning (unfreeze the GINE encoder; current results are frozen-feature).
-4. Calibration + thresholding for serious-rare alerts (clinical decision support).
+1. Rich clinical label semantics using MedDRA definitions / hierarchy / UMLS relations (replace lexical TF-IDF).
+2. Encoder fine-tuning (unfreeze the GINE encoder; current results are frozen-feature).
+3. Calibration + thresholding for serious-rare alerts (clinical decision support).
+4. Larger seed budget / variance-reduction for the serious-rare tail (Part H shows the per-seed margins sit at the noise floor).
 5. Optional random-split confirmation for Stage 3B only if needed.
+
+## RQ5 — Part H: Multi-Seed Robustness of ASL vs 3B (5 seeds, fixed cold-drug split)
+
+Both serious contenders were retrained on **5 training seeds** ([42, 123, 456, 789, 1000]) with the **same fixed cold-drug split, same label bands, and one unified evaluation protocol** (per-label AP computed once; 'absent' labels kept as a separate untrainable band, NOT folded into extreme; serious-rare = severity in {serious,severe,fatal} AND band in {rare,extreme}). Only training/init randomness varies. CIs are Student-t two-sided 95%; pairwise deltas are paired (3B − ASL).
+
+**Run-level sanity:** clean=True; flags=none; no split/label drift (True); no loss explosions; no NaN/inf; predictions non-degenerate; all per-label AP files present.
+
+### H1. Multi-seed summary (mean ± 95% CI)
+
+| Model | Seeds | common | mid | rare | extreme | serious_rare_ap | macro_ap | micro_ap | recall_at_k | precision_at_k |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ASL_single_head | 5 | 0.0656±0.0053 | 0.0025±0.0005 | 0.0014±0.0004 | 0.0008±0.0002 | 0.0008±0.0002 | 0.0294±0.0023 | 0.3249±0.0181 | 0.1430±0.0009 | 0.6724±0.0015 |
+| 3B_transfer | 5 | 0.0709±0.0053 | 0.0033±0.0010 | 0.0020±0.0014 | 0.0011±0.0004 | 0.0015±0.0012 | 0.0320±0.0021 | 0.3105±0.0265 | 0.1435±0.0002 | 0.6748±0.0006 |
+
+### H2. Pairwise difference (3B − ASL), paired 95% CI
+
+| Metric | ASL_mean | 3B_mean | Delta_mean | Delta_CI_halfwidth | Winner | Interpretation |
+|---|---|---|---|---|---|---|
+| common | 0.0656 | 0.0709 | 0.0053 | 0.0046 | 3B | 3B better (CI excludes 0) |
+| mid | 0.0025 | 0.0033 | 0.0008 | 0.0011 | unresolved | CIs overlap 0 (not significant) |
+| rare | 0.0014 | 0.002 | 0.0006 | 0.0015 | unresolved | CIs overlap 0 (not significant) |
+| extreme | 0.0008 | 0.0011 | 0.0003 | 0.0004 | unresolved | CIs overlap 0 (not significant) |
+| serious_rare_ap | 0.0008 | 0.0015 | 0.0007 | 0.0013 | unresolved | CIs overlap 0 (not significant) |
+| macro_ap | 0.0294 | 0.032 | 0.0026 | 0.0022 | 3B | 3B better (CI excludes 0) |
+| micro_ap | 0.3249 | 0.3105 | -0.0144 | 0.0232 | unresolved | CIs overlap 0 (not significant) |
+| recall_at_k | 0.143 | 0.1435 | 0.0005 | 0.0009 | unresolved | CIs overlap 0 (not significant) |
+| precision_at_k | 0.6724 | 0.6748 | 0.0023 | 0.0013 | 3B | 3B better (CI excludes 0) |
+
+### H3. Seed stability (mean / std / min / max)
+
+| Model | Metric | Mean | Std | Min | Max | Notes |
+|---|---|---|---|---|---|---|
+| ASL_single_head | common | 0.0656 | 0.0043 | 0.0587 | 0.0687 |  |
+| ASL_single_head | mid | 0.0025 | 0.0004 | 0.002 | 0.0031 |  |
+| ASL_single_head | rare | 0.0014 | 0.0003 | 0.001 | 0.0018 | tail (sparse, fragile) |
+| ASL_single_head | extreme | 0.0008 | 0.0002 | 0.0005 | 0.001 | tail (sparse, fragile) |
+| ASL_single_head | serious_rare_ap | 0.0008 | 0.0002 | 0.0006 | 0.001 | tail (sparse, fragile) |
+| ASL_single_head | macro_ap | 0.0294 | 0.0019 | 0.0263 | 0.0308 |  |
+| ASL_single_head | micro_ap | 0.3249 | 0.0146 | 0.3075 | 0.3372 |  |
+| ASL_single_head | recall_at_k | 0.143 | 0.0007 | 0.1419 | 0.1437 |  |
+| ASL_single_head | precision_at_k | 0.6724 | 0.0012 | 0.6713 | 0.6738 |  |
+| 3B_transfer | common | 0.0709 | 0.0042 | 0.0652 | 0.076 |  |
+| 3B_transfer | mid | 0.0033 | 0.0008 | 0.0024 | 0.0043 |  |
+| 3B_transfer | rare | 0.002 | 0.0011 | 0.0011 | 0.0037 | tail (sparse, fragile) |
+| 3B_transfer | extreme | 0.0011 | 0.0004 | 0.0008 | 0.0017 | tail (sparse, fragile) |
+| 3B_transfer | serious_rare_ap | 0.0015 | 0.001 | 0.0007 | 0.0031 | tail (sparse, fragile) |
+| 3B_transfer | macro_ap | 0.032 | 0.0017 | 0.03 | 0.034 |  |
+| 3B_transfer | micro_ap | 0.3105 | 0.0213 | 0.2833 | 0.3411 |  |
+| 3B_transfer | recall_at_k | 0.1435 | 0.0002 | 0.1433 | 0.1437 |  |
+| 3B_transfer | precision_at_k | 0.6748 | 0.0005 | 0.6743 | 0.6756 |  |
+
+### H4. Serious-rare seed-by-seed winners
+
+| Seed | ASL_serious_rare | 3B_serious_rare | Winner | Delta_3B_minus_ASL |
+|---|---|---|---|---|
+| 42 | 0.001 | 0.0018 | 3B | 0.0007 |
+| 123 | 0.0008 | 0.001 | 3B | 0.0002 |
+| 456 | 0.0008 | 0.0011 | 3B | 0.0004 |
+| 789 | 0.0009 | 0.0007 | ASL | -0.0002 |
+| 1000 | 0.0006 | 0.0031 | 3B | 0.0025 |
+| WINS | ASL=1 | 3B=4 | FLIPS |  |
+
+### H5. Decision (decision rules applied verbatim)
+
+- **Clinical-tail superiority (serious-rare / rare / extreme): STATISTICALLY UNRESOLVED.** All three tail paired CIs include 0 (confirmed); serious-rare winners FLIP across seeds (3B 4 / ASL 1). 3B's higher serious-rare mean is inflated by a single high-variance seed (1000: 0.0031 vs its own 0.0007–0.0018 elsewhere); per-seed margins sit at the noise floor. Under the locked rule (winners flip OR CIs overlap → unresolved), neither model is declared superior on the clinical tail.
+- **Aggregate superiority (reported SEPARATELY): 3B is significantly better on common, macro_ap, precision_at_k** (paired CI excludes 0). **NOT a stable win on micro_ap, recall_at_k** — micro's point-estimate actually leans ASL (0.3249 vs 0.3105) with a wide CI from cross-seed micro bounce. Macro is a marginal win (CI lower bound barely above 0).
+- **Retained statuses:** ASL = CONSERVATIVE clinical-tail baseline (kept on STABILITY grounds — serious-rare std 0.0002 vs 3B 0.0010; a safety-critical baseline is not swapped on one high-variance seed when the difference is within noise). 3B = best AGGREGATE architecture on the metrics that survive multi-seed testing (common, Precision@15). **No aggregate result is used to imply clinical-tail superiority, and no serious-rare result is used to imply aggregate superiority.**
+- **Headline revision:** the single-seed synthesis statement that 'single-head ASL remains best on the serious-rare clinical priority' and that 3B is best on micro/Recall@15 are NOT supported by multi-seed evaluation; both are superseded by this section.
 
 
 ---

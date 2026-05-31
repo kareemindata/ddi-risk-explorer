@@ -1,0 +1,241 @@
+{
+  "fixed_reference": {
+    "n_train": 119810,
+    "n_valid": 38139,
+    "n_test": 54040,
+    "n_labels": 12725,
+    "split_sig": "{'train': 119810, 'test': 54040, 'valid': 38139}",
+    "eval_band_counts": {
+      "common": 4684,
+      "extreme": 3254,
+      "rare": 2363,
+      "mid": 1967,
+      "absent": 457
+    },
+    "model_head_band_counts": {
+      "common": 4684,
+      "mid": 1967,
+      "rare": 2363,
+      "extreme": 3711
+    },
+    "train_pos_total": 24768860
+  },
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1000
+  ],
+  "per_seed": {
+    "ASL_single_head/seed42": {
+      "epochs_run": 8,
+      "val_loss_best": 0.00859,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0142,
+        "max": 0.0142,
+        "exploded": false
+      },
+      "prob_min": 0.055304426699876785,
+      "prob_max": 0.7709003686904907,
+      "prob_mean": 0.21840134263038635,
+      "prob_std": 0.10685895383358002,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "ASL_single_head/seed123": {
+      "epochs_run": 9,
+      "val_loss_best": 0.00837,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01423,
+        "max": 0.01423,
+        "exploded": false
+      },
+      "prob_min": 0.04634266346693039,
+      "prob_max": 0.859705924987793,
+      "prob_mean": 0.20271970331668854,
+      "prob_std": 0.11024098098278046,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "ASL_single_head/seed456": {
+      "epochs_run": 9,
+      "val_loss_best": 0.00842,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0141,
+        "max": 0.0141,
+        "exploded": false
+      },
+      "prob_min": 0.05979783087968826,
+      "prob_max": 0.8285203576087952,
+      "prob_mean": 0.21347631514072418,
+      "prob_std": 0.10728096961975098,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "ASL_single_head/seed789": {
+      "epochs_run": 9,
+      "val_loss_best": 0.00842,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01416,
+        "max": 0.01416,
+        "exploded": false
+      },
+      "prob_min": 0.04791838675737381,
+      "prob_max": 0.8649876713752747,
+      "prob_mean": 0.20663437247276306,
+      "prob_std": 0.11077648401260376,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "ASL_single_head/seed1000": {
+      "epochs_run": 8,
+      "val_loss_best": 0.00855,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01404,
+        "max": 0.01404,
+        "exploded": false
+      },
+      "prob_min": 0.06780852377414703,
+      "prob_max": 0.774790346622467,
+      "prob_mean": 0.2224995642900467,
+      "prob_std": 0.1051897257566452,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "3B_transfer/seed42": {
+      "p1_epochs": 6,
+      "p2_epochs": 6,
+      "val_loss_best": 0.02406,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04457,
+        "max": 0.04457,
+        "exploded": false
+      },
+      "prob_min": 0.021757669746875763,
+      "prob_max": 0.8285447359085083,
+      "prob_mean": 0.16490520536899567,
+      "prob_std": 0.12638717889785767,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "3B_transfer/seed123": {
+      "p1_epochs": 7,
+      "p2_epochs": 6,
+      "val_loss_best": 0.02406,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04486,
+        "max": 0.04486,
+        "exploded": false
+      },
+      "prob_min": 0.021380102261900902,
+      "prob_max": 0.8857829570770264,
+      "prob_mean": 0.16244357824325562,
+      "prob_std": 0.12130266427993774,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "3B_transfer/seed456": {
+      "p1_epochs": 7,
+      "p2_epochs": 6,
+      "val_loss_best": 0.02426,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04436,
+        "max": 0.04436,
+        "exploded": false
+      },
+      "prob_min": 0.02046462520956993,
+      "prob_max": 0.8973348140716553,
+      "prob_mean": 0.16993670165538788,
+      "prob_std": 0.13034962117671967,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "3B_transfer/seed789": {
+      "p1_epochs": 7,
+      "p2_epochs": 6,
+      "val_loss_best": 0.02404,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04432,
+        "max": 0.04432,
+        "exploded": false
+      },
+      "prob_min": 0.018844379112124443,
+      "prob_max": 0.9313027262687683,
+      "prob_mean": 0.16310663521289825,
+      "prob_std": 0.12866589426994324,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    },
+    "3B_transfer/seed1000": {
+      "p1_epochs": 6,
+      "p2_epochs": 6,
+      "val_loss_best": 0.02356,
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04415,
+        "max": 0.04415,
+        "exploded": false
+      },
+      "prob_min": 0.021761130541563034,
+      "prob_max": 0.8433958888053894,
+      "prob_mean": 0.17703302204608917,
+      "prob_std": 0.1322638839483261,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "test_pos_rate": 0.015030433423817158,
+      "n_labels_scored": 10773,
+      "n_labels_total": 12725
+    }
+  },
+  "flags": [],
+  "drift": {
+    "test_pos_count_unique": [
+      10335813
+    ],
+    "n_labels_total_unique": [
+      12725
+    ],
+    "no_split_drift": true,
+    "no_label_drift": true
+  },
+  "per_label_ap_files_missing": [],
+  "all_seeds_completed": true,
+  "clean": true
+}
