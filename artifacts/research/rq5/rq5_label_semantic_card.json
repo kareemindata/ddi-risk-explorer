@@ -1,0 +1,105 @@
+{
+  "source": "MedDRA preferred-term names (no definitions available)",
+  "embedding_model": "TF-IDF(char_wb 2-5 + implicit) -> TruncatedSVD(LSA)",
+  "embedding_dim": 128,
+  "total_labels": 12725,
+  "labels_with_name": 12725,
+  "labels_with_definition": 0,
+  "missing_semantic_labels": 0,
+  "coverage": 1.0,
+  "captures": "lexical/morphological similarity (shared terms + sub-words)",
+  "does_not_capture": "non-lexical clinical synonymy (e.g. 'myocardial infarction' vs 'heart attack'); a biomedical text encoder would; flagged as a future upgrade",
+  "leakage_guard": "names only; no test prevalence / outcome; bands train-only",
+  "nearest_neighbour_examples": {
+    "Cardiac failure": [
+      [
+        "Cardiac failure high output",
+        0.986
+      ],
+      [
+        "Cardiac failure acute",
+        0.951
+      ],
+      [
+        "Cardiac failure congestive",
+        0.919
+      ],
+      [
+        "Cardiac failure chronic",
+        0.89
+      ]
+    ],
+    "Hepatic failure": [
+      [
+        "Subacute hepatic failure",
+        0.955
+      ],
+      [
+        "Acute hepatic failure",
+        0.949
+      ],
+      [
+        "Chronic hepatic failure",
+        0.891
+      ],
+      [
+        "Hepatorenal failure",
+        0.873
+      ]
+    ],
+    "Lung neoplasm malignant": [
+      [
+        "Neoplasm malignant",
+        0.956
+      ],
+      [
+        "Ear neoplasm malignant",
+        0.949
+      ],
+      [
+        "Malignant palate neoplasm",
+        0.939
+      ],
+      [
+        "Malignant neoplasm of orbit",
+        0.939
+      ]
+    ],
+    "Renal failure": [
+      [
+        "Prerenal failure",
+        0.974
+      ],
+      [
+        "Postrenal failure",
+        0.956
+      ],
+      [
+        "Renal failure acute",
+        0.943
+      ],
+      [
+        "Acute prerenal failure",
+        0.917
+      ]
+    ],
+    "Anaphylactic reaction": [
+      [
+        "Anaphylactoid reaction",
+        0.924
+      ],
+      [
+        "Panic reaction",
+        0.866
+      ],
+      [
+        "Grief reaction",
+        0.864
+      ],
+      [
+        "Adverse reaction",
+        0.848
+      ]
+    ]
+  }
+}

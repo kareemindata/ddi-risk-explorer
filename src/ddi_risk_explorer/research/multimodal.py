@@ -225,5 +225,104 @@ class StratifiedMultiModalModel(nn.Module):
             nn.init.zeros_(t[-1].bias)
 
 
+class SemanticStratifiedModel(nn.Module):
+    """Stage 3C: Stage-3B base + LABEL-SEMANTIC projection in the classifier.
+
+    Same shared multi-modal representation + PARALLEL band heads + transfer-init
+    hook as StratifiedMultiModalModel. Difference: each band's logit adds a
+    semantic term so labels with similar name embeddings share classifier
+    structure (a rare label borrows from lexically-similar labels):
+
+        logit_band = base_linear(trunk(pair_rep))                  # learned per label
+                   + (trunk(pair_rep) @ P) @ E_band.T              # semantic sharing
+
+    P (trunk_dim x emb_dim) is learned and SHARED across bands; E_band is the
+    FIXED label-name embedding for that band's labels. The final base classifier
+    is still per-label, so heads stay decoupled (parallel, no cascade).
+    """
+
+    def __init__(self, n_drugs, n_tokens, n_categories, band_cols: dict,
+                 total_labels: int, label_emb: dict,
+                 graph_dim=128, id_dim=64, name_dim=64, cat_dim=16, rep_dim=128,
+                 hidden=512, dropout=0.2, use_graph=True, use_id=True,
+                 use_name=True, use_cat=True):
+        super().__init__()
+        self.use_graph, self.use_id, self.use_name, self.use_cat = \
+            use_graph, use_id, use_name, use_cat
+        if use_graph:
+            self.graph_proj = nn.Linear(graph_dim, graph_dim)
+        if use_id:
+            self.id_emb = nn.Embedding(n_drugs, id_dim)
+        if use_name:
+            self.name_emb = nn.EmbeddingBag(n_tokens, name_dim, mode="mean")
+        if use_cat:
+            self.cat_emb = nn.Embedding(n_categories, cat_dim)
+        in_dim = ((graph_dim + 1) if use_graph else 0) + (id_dim if use_id else 0) \
+            + (name_dim if use_name else 0) + (cat_dim if use_cat else 0)
+        self.fuse = nn.Sequential(
+            nn.Linear(in_dim, rep_dim), nn.LayerNorm(rep_dim), nn.ELU(), nn.Dropout(dropout))
+
+        self.total_labels = total_labels
+        self.trunk_dim = hidden // 2
+        emb_dim = next(iter(label_emb.values())).shape[0]
+        self.sem_proj = nn.Linear(self.trunk_dim, emb_dim, bias=False)  # shared P
+        self.sem_scale = nn.Parameter(torch.tensor(0.1))               # learned mix weight
+
+        self.trunks = nn.ModuleDict()
+        self.finals = nn.ModuleDict()
+        for band, cols in band_cols.items():
+            if len(cols) == 0:
+                continue
+            self.trunks[band] = nn.Sequential(
+                nn.Linear(rep_dim * 4, hidden), nn.LayerNorm(hidden), nn.ELU(), nn.Dropout(dropout),
+                nn.Linear(hidden, self.trunk_dim), nn.LayerNorm(self.trunk_dim), nn.ELU(), nn.Dropout(dropout))
+            self.finals[band] = nn.Linear(self.trunk_dim, len(cols))
+            self.register_buffer(f"idx_{band}", torch.tensor(cols, dtype=torch.long), persistent=False)
+            E = np.stack([label_emb[c] for c in cols]).astype(np.float32)  # FIXED label emb
+            self.register_buffer(f"E_{band}", torch.tensor(E), persistent=False)
+
+    def drug_reps(self, feats):
+        parts = []
+        if self.use_graph:
+            g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]
+            parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
+        if self.use_id:
+            parts.append(self.id_emb(feats["id_idx"]))
+        if self.use_name:
+            parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
+        if self.use_cat:
+            parts.append(self.cat_emb(feats["cat_idx"]))
+        return self.fuse(torch.cat(parts, dim=-1))
+
+    def pair_rep(self, feats, d1, d2):
+        reps = self.drug_reps(feats); r1, r2 = reps[d1], reps[d2]
+        return torch.cat([r1, r2, (r1 - r2).abs(), r1 * r2], dim=-1)
+
+    def _band_logit(self, band, pr):
+        t = self.trunks[band](pr)
+        base = self.finals[band](t)
+        sem = (self.sem_proj(t)) @ getattr(self, f"E_{band}").t()  # (B, n_band)
+        return base + self.sem_scale * sem
+
+    def forward_bands(self, feats, d1, d2) -> dict:
+        pr = self.pair_rep(feats, d1, d2)
+        return {band: self._band_logit(band, pr) for band in self.trunks}
+
+    def forward(self, feats, d1, d2):
+        pr = self.pair_rep(feats, d1, d2); B = pr.shape[0]
+        full = torch.full((B, self.total_labels), -1e4, device=pr.device)
+        for band in self.trunks:
+            full[:, getattr(self, f"idx_{band}")] = self._band_logit(band, pr)
+        return full
+
+    def warm_start_band(self, source: str, target: str) -> None:
+        """Transfer the shared TRUNK (not the per-label final) common->target."""
+        if source not in self.trunks or target not in self.trunks:
+            return
+        self.trunks[target].load_state_dict(self.trunks[source].state_dict())
+        nn.init.zeros_(self.finals[target].bias)
+
+
 # late import to keep module import cheap
+import numpy as np  # noqa: E402
 from pathlib import Path  # noqa: E402

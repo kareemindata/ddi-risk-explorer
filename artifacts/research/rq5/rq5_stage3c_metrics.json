@@ -1,0 +1,45 @@
+{
+  "stage": "3C transfer-init stratified heads + ASL + label semantics",
+  "split": "cold",
+  "metrics": {
+    "common": 0.07378984645010829,
+    "mid": 0.002111032258399875,
+    "rare": 0.0004227839594101959,
+    "extreme": 0.00021235365683540755,
+    "serious_rare_ap": 0.00036120527546539916,
+    "macro_ap": 0.032593880861828926,
+    "micro_ap": 0.3419606520546423,
+    "recall_at_k": 0.14363385659800212,
+    "precision_at_k": 0.6747643720700716,
+    "gpu_mem_mb": 3600.0,
+    "runtime_sec": 69.7,
+    "epochs_p1": 6,
+    "epochs_p2": 6
+  },
+  "stability": "stable",
+  "bias_leak_check": "PASS: final rare classifier NOT copied from common trunk-transfer",
+  "learned_sem_scale": 0.1162,
+  "semantic_source": "MedDRA names -> char n-gram TF-IDF -> LSA (lexical only)",
+  "baseline_stage2_asl": {
+    "common": 0.06493308475210825,
+    "mid": 0.005314791222947561,
+    "rare": 0.003898498364972963,
+    "extreme": 0.0019683582699108067,
+    "serious_rare_ap": 0.0020263493105226603,
+    "macro_ap": 0.030357987393951274,
+    "micro_ap": 0.3371944127931639,
+    "recall_at_k": 0.14202345736062472,
+    "precision_at_k": 0.6695127066370591
+  },
+  "baseline_stage3b_transfer": {
+    "common": 0.07392470095001458,
+    "mid": 0.004257229898789753,
+    "rare": 0.002330864892237322,
+    "extreme": 0.0011275225647348279,
+    "serious_rare_ap": 0.0016615053808227438,
+    "macro_ap": 0.03360309624011476,
+    "micro_ap": 0.341071068197281,
+    "recall_at_k": 0.14325778315485538,
+    "precision_at_k": 0.6746113989637307
+  }
+}
