@@ -143,6 +143,16 @@ def main() -> int:
     head, _, rest = body.partition("\n")
     full = f"{head}\n\n{foundation}\n---\n{rest}"
 
+    # Embed the RQ5 Stage 1-3 synthesis (if built) before the conclusion.
+    synth = cfg.reports_dir / "rq5_synthesis.md"
+    if synth.exists():
+        syn_md = synth.read_text(encoding="utf-8")
+        if "## Thesis-level conclusion" in full:
+            full = full.replace("## Thesis-level conclusion",
+                                syn_md + "\n\n---\n\n## Thesis-level conclusion")
+        else:
+            full = full + "\n\n---\n\n" + syn_md
+
     md = cfg.reports_dir / "thesis_report.md"
     js = cfg.reports_dir / "thesis_report.json"
     md.write_text(full, encoding="utf-8")
