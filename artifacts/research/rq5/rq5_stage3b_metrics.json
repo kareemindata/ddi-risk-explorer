@@ -1,0 +1,43 @@
+{
+  "stage": "3B transfer-initialized stratified heads + ASL",
+  "split": "cold",
+  "metrics": {
+    "common": 0.07392470095001458,
+    "mid": 0.004257229898789753,
+    "rare": 0.002330864892237322,
+    "extreme": 0.0011275225647348279,
+    "serious_rare_ap": 0.0016615053808227438,
+    "macro_ap": 0.03360309624011476,
+    "micro_ap": 0.341071068197281,
+    "recall_at_k": 0.14325778315485538,
+    "precision_at_k": 0.6746113989637307,
+    "gpu_mem_mb": 3383.1,
+    "runtime_sec": 61.5,
+    "epochs_p1": 6,
+    "epochs_p2": 6
+  },
+  "stability": "stable",
+  "bias_leak_check": "PASS: final rare classifier NOT copied from common (left fresh+zero-bias)",
+  "baseline_stage2_asl": {
+    "common": 0.06493308475210825,
+    "mid": 0.005314791222947561,
+    "rare": 0.003898498364972963,
+    "extreme": 0.0019683582699108067,
+    "serious_rare_ap": 0.0020263493105226603,
+    "macro_ap": 0.030357987393951274,
+    "micro_ap": 0.3371944127931639,
+    "recall_at_k": 0.14202345736062472,
+    "precision_at_k": 0.6695127066370591
+  },
+  "baseline_stage3a_scratch": {
+    "common": 0.06060046212785006,
+    "mid": 0.001418586679413533,
+    "rare": 0.0004888401083137571,
+    "extreme": 0.00024747131794330995,
+    "serious_rare_ap": 0.0003773319635374865,
+    "macro_ap": 0.026752834791038304,
+    "micro_ap": 0.33328795066532835,
+    "recall_at_k": 0.13966255964743873,
+    "precision_at_k": 0.665605724154947
+  }
+}

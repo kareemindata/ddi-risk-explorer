@@ -1,0 +1,10 @@
+Metric,Stage2_ASL,Stage3A_scratch,Stage3B_transfer,d_vs_ASL,d_vs_scratch,Interpretation
+common,0.0649,0.0606,0.0739,0.009,0.0133,better than both
+mid,0.0053,0.0014,0.0043,-0.0011,0.0028,"recovers vs scratch, below ASL"
+rare,0.0039,0.0005,0.0023,-0.0016,0.0018,"recovers vs scratch, below ASL"
+extreme,0.002,0.0002,0.0011,-0.0008,0.0009,"recovers vs scratch, below ASL"
+serious_rare_ap,0.002,0.0004,0.0017,-0.0004,0.0013,"recovers vs scratch, below ASL"
+macro_ap,0.0304,0.0268,0.0336,0.0032,0.0069,better than both
+micro_ap,0.3372,0.3333,0.3411,0.0039,0.0078,better than both
+recall_at_k,0.142,0.1397,0.1433,0.0012,0.0036,better than both
+precision_at_k,0.6695,0.6656,0.6746,0.0051,0.009,better than both
