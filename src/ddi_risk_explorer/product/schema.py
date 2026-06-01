@@ -34,17 +34,30 @@ class KnownSignal(BaseModel):
     n_signal_pairs: int | None = None
 
 
+class Explanation(BaseModel):
+    """Plain-language explanation of a flagged side effect (NOT a calibrated probability)."""
+    why_flagged: str
+    evidence_summary: str
+    model_signal_summary: str
+    known_signal_summary: str
+    representation_limitations: str
+    uncertainty_reason: str
+    recommended_review_action: str
+
+
 class SideEffectRisk(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
     meddra_id: str
     name: str
     severity: str
     band: str
-    model_score: float | None = Field(default=None, description="graph-model probability (None if not predictable)")
+    model_score: float | None = Field(default=None, description="model output score, NOT a calibrated probability")
+    rank: int | None = None
     serious_rare: bool = False
     known_signal: KnownSignal = Field(default_factory=KnownSignal)
     known_vs_predicted: str = Field(default="predicted_only",
                                     description="predicted_only | predicted_with_known_signal | known_only")
+    explanation: Explanation | None = None
 
 
 class RepresentationStatus(BaseModel):
@@ -84,6 +97,8 @@ class RiskCard(BaseModel):
     evidence_sources: list[str] = Field(default_factory=list)
     representation_status: RepresentationStatus
     provenance_summary: Provenance
+    evidence_drawer: dict = Field(default_factory=dict)
+    review_priority_rationale: dict = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=lambda: list(DISCLAIMERS))
     recommended_review_priority: str = Field(default="low", description="high | medium | low")
 

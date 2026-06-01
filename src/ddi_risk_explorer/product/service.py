@@ -157,7 +157,8 @@ class RiskService:
                         except Exception:
                             continue
                         sides.append(self._side(str(row["meddra_id"]), str(row["name"]),
-                                                str(row["severity"]), str(row["band"]), float(pr["probability"])))
+                                                str(row["severity"]), str(row["band"]), float(pr["probability"]),
+                                                pr.get("rank")))
                 except Exception:
                     predictable = False
         else:
@@ -171,7 +172,8 @@ class RiskService:
                 for r in fd.predict_pair(d1.rxnorm_id, d2.rxnorm_id, top_k=top_k, serious_rare_only=serious_rare_only):
                     ks = KnownSignal(**r["known_signal"])
                     sides.append(SideEffectRisk(meddra_id=r["meddra_id"], name=r["name"], severity=r["severity"],
-                                                band=r["band"], model_score=r["score"], serious_rare=r["serious_rare"],
+                                                band=r["band"], model_score=r["score"], rank=r["rank"],
+                                                serious_rare=r["serious_rare"],
                                                 known_signal=ks, known_vs_predicted=r["known_vs_predicted"]))
 
         agg_score = max((x.model_score for x in sides if x.model_score is not None), default=None)
@@ -197,13 +199,22 @@ class RiskService:
             note = "Both drugs scored from validated molecular graphs (full-data no-drop model)."
             conf = Confidence(level="standard", basis="validated molecular-graph representation for both drugs")
 
-        priority = "low"
-        if sr_sides:
-            priority = "high"
-        elif any(x.severity in SERIOUS for x in sides) or (agg_score and agg_score >= 0.8):
-            priority = "medium"
+        # per-side-effect explanations (representation_limitations is pair-level)
+        rep_limit = ""
+        if non_graph_used:
+            rep_limit = ("at least one drug has no molecular graph; predicted via id/name/category "
+                         "modalities (graph slot zeroed) — representation-limited.")
+        elif recovered_used:
+            rep_limit = ("uses a Stage-4 recovered graph for a drug; recovery is a representation-quality "
+                         "improvement whose predictive gain is NOT established (Stage-4 null).")
+        for s in sides:
+            self._explain(s, rep_limit, legacy_mode)
+
+        priority, rationale = self._priority_rationale(sides, agg_score, conf.level)
+        drawer = self._evidence_drawer(d1, d2, sides, family, label_space, tail, legacy_mode)
 
         warnings = list(DISCLAIMERS)
+        warnings.append("Review priority and scores are triage heuristics, NOT calibrated probabilities.")
         if recovered_used:
             warnings.append("Recovered-representation pair: predictive gain not established (Stage-4 null).")
         if non_graph_used:
@@ -229,13 +240,104 @@ class RiskService:
             provenance_summary=Provenance(drug_1_source=d1.resolution_source, drug_2_source=d2.resolution_source,
                                           notes=["No silent drops; full label space; non-graph drugs predicted via id/name/category.",
                                                  "Source conflicts (if any) recorded in stage4_recovery_provenance.json."]),
+            evidence_drawer=drawer, review_priority_rationale=rationale,
             warnings=warnings, recommended_review_priority=priority)
 
-    def _side(self, mid, name, sev, band, prob) -> SideEffectRisk:
+    # ---------------------------------------------------------------- explainability
+    def _explain(self, s: SideEffectRisk, rep_limit: str, legacy_mode: bool):
+        from .schema import Explanation
+        triggers = []
+        if s.severity in SERIOUS:
+            triggers.append(f"{s.severity} severity")
+        if s.band in ("rare", "extreme"):
+            triggers.append(f"{s.band} frequency band")
+        if s.model_score is not None and s.rank and s.rank <= 3:
+            triggers.append(f"high model rank (#{s.rank})")
+        if s.known_signal.has_known_signal:
+            triggers.append("known pharmacovigilance signal")
+        why = ("flagged by " + ", ".join(triggers)) if triggers else "appears in the model's top predicted set"
+
+        ks = s.known_signal
+        known_sum = (f"Known PV disproportionality: PRR {ks.max_prr}, IC025 {ks.max_ic025} "
+                     f"across {ks.n_signal_pairs} reported pair(s) (RQ6)." if ks.has_known_signal
+                     else "No known disproportionality signal in the reference set (model-predicted only).")
+        ev = ("Both model-predicted AND supported by an observed PV signal." if ks.has_known_signal
+              else "Model-predicted only; not corroborated by a known disproportionality signal.")
+        model_sum = (f"Model score {s.model_score} (rank #{s.rank or '?'}). This is a research model "
+                     "output, NOT a calibrated probability." if not legacy_mode else
+                     f"Legacy thresholded-model score {s.model_score}; threshold-deleted label space, not the product default.")
+        unc = []
+        if s.band in ("rare", "extreme"):
+            unc.append("tail label: extremely sparse positives -> fragile estimate; treat as a triage hint")
+        unc.append("score is uncalibrated (no probability calibration applied yet)")
+        if rep_limit:
+            unc.append(rep_limit)
+        if s.serious_rare:
+            action = "Prioritize for expert pharmacovigilance review (serious + rare/extreme)."
+        elif s.severity in SERIOUS:
+            action = "Flag for expert review (serious-band severity)."
+        elif s.known_signal.has_known_signal:
+            action = "Cross-check against the known PV signal and product label."
+        else:
+            action = "Routine triage; confirm against product label / clinical context."
+        s.explanation = Explanation(
+            why_flagged=why, evidence_summary=ev, model_signal_summary=model_sum,
+            known_signal_summary=known_sum, representation_limitations=(rep_limit or "Standard molecular-graph representation for both drugs."),
+            uncertainty_reason="; ".join(unc) + ".", recommended_review_action=action)
+
+    def _priority_rationale(self, sides, agg_score, conf_level):
+        sr = [x for x in sides if x.serious_rare]
+        serious = [x for x in sides if x.severity in SERIOUS]
+        known = [x for x in sides if x.known_signal.has_known_signal]
+        factors = []
+        if sr:
+            priority = "high"; factors.append(f"{len(sr)} serious/severe/fatal side effect(s) in a rare/extreme band")
+        elif serious or (agg_score is not None and agg_score >= 0.8):
+            priority = "medium"
+            if serious:
+                factors.append(f"{len(serious)} serious-band side effect(s) (not rare-band)")
+            if agg_score is not None and agg_score >= 0.8:
+                factors.append(f"top model score {agg_score} >= 0.8")
+        else:
+            priority = "low"; factors.append("no serious-rare flag; top model scores below the medium threshold")
+        if known:
+            factors.append(f"{len(known)} side effect(s) carry a known PV signal")
+        factors.append(f"representation confidence: {conf_level}")
+        return priority, {"priority": priority, "factors": factors,
+                          "rule": "HIGH = any serious/severe/fatal AND rare/extreme; MEDIUM = serious-band OR top "
+                                  "score>=0.8; LOW otherwise. Heuristic triage ordering, NOT a calibrated risk score.",
+                          "disclaimer": "Review priority is a triage heuristic, not a calibrated probability."}
+
+    def _evidence_drawer(self, d1, d2, sides, family, label_space, tail, legacy_mode):
+        known = [x for x in sides if x.known_signal.has_known_signal]
+        sev_counts = {}
+        for x in sides:
+            sev_counts[x.severity] = sev_counts.get(x.severity, 0) + 1
+        return {
+            "known_signal_present": bool(known),
+            "known_signals": [{"name": x.name, "max_prr": x.known_signal.max_prr,
+                               "max_ic025": x.known_signal.max_ic025,
+                               "n_signal_pairs": x.known_signal.n_signal_pairs} for x in known[:10]],
+            "predicted_only_count": sum(1 for x in sides if not x.known_signal.has_known_signal),
+            "known_plus_predicted_count": len(known),
+            "severity_distribution": sev_counts,
+            "band_distribution": {b: sum(1 for x in sides if x.band == b) for b in
+                                  sorted({x.band for x in sides})},
+            "representation_status": {"drug_1": d1.representation_type, "drug_2": d2.representation_type},
+            "model_family": family, "label_space": label_space,
+            "no_drop_status": ("full-data no-drop (all reachable labels; non-graph drugs retained "
+                               "via id/name/category)" if not legacy_mode else
+                               "LEGACY threshold-deleted label space (not no-drop)"),
+            "tail_preservation": tail,
+            "evidence_sources": ["TWOSIDES observed associations", "RQ6 disproportionality (PRR/ROR/IC025)",
+                                 ("full-data Stage-2 ASL model" if not legacy_mode else "legacy thresholded model")],
+        }
+
+    def _side(self, mid, name, sev, band, prob, rank=None) -> SideEffectRisk:
         sr = (sev in SERIOUS) and (band in ("rare", "extreme"))
         ks = self._known(mid)
         return SideEffectRisk(meddra_id=mid, name=name, severity=sev, band=band,
-                              model_score=round(float(prob), 4), serious_rare=sr, known_signal=ks,
+                              model_score=round(float(prob), 4), rank=rank, serious_rare=sr, known_signal=ks,
                               known_vs_predicted=("predicted_with_known_signal" if ks.has_known_signal else "predicted_only"))
 
     def _known(self, meddra_id: str) -> KnownSignal:

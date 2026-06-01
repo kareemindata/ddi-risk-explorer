@@ -64,12 +64,40 @@ Run: `python scripts/run_product_demo.py` → http://127.0.0.1:8077
 - **Legacy frequency-thresholded Layer-2 model is now `legacy_mode=true` only** — NOT the
   product default; its responses are clearly labeled threshold-deleted / `tail_preservation=false`.
 
-## Current limitations (Phase 2)
+## Risk-card fields (Phase 3 — explainability)
+Top-level: `model_family`, `default_model`, `label_space`, `tail_preservation`, `legacy_mode`,
+`recommended_review_priority`, `review_priority_rationale` (priority + factors + rule +
+disclaimer), `serious_rare_flags`, `representation_status`, `provenance_summary`,
+`evidence_drawer`, `warnings`.
+
+Per predicted side effect: `name`, `meddra_id`, `severity`, `band`, `model_score` (an
+uncalibrated model output, **not** a probability), `rank`, `serious_rare`, `known_signal`
+(PRR/IC025/n_signal_pairs from RQ6), `known_vs_predicted`, and an **`explanation`** object:
+- `why_flagged` — the triggers (severity / band / model rank / known signal);
+- `evidence_summary` — predicted-only vs known+predicted;
+- `model_signal_summary` — the model score + "not a calibrated probability";
+- `known_signal_summary` — the PV disproportionality numbers (or "none");
+- `representation_limitations` — graph / recovered / non-graph caveat;
+- `uncertainty_reason` — tail-sparsity + uncalibrated + representation caveats;
+- `recommended_review_action` — the suggested triage action.
+
+**Review-priority logic (transparent, NOT a calibrated probability):** HIGH = any
+serious/severe/fatal side effect in a rare/extreme band; MEDIUM = serious-band severity OR
+top model score ≥ 0.8; LOW otherwise. Known PV signal and representation confidence are
+reported as contributing factors. It is a triage ordering heuristic only.
+
+## Current limitations (Phase 3)
 - Stage 3B transfer serving is NOT exposed yet (optional aggregate comparison, later).
-- No calibration yet; cold-drug research metrics are NOT deployment accuracy.
+- **No calibration yet** — `model_score` and review priority are uncalibrated triage signals,
+  not probabilities; cold-drug research metrics are NOT deployment accuracy.
 - Component-graph products are scored via id/name/category (the single-graph slot is not yet
   pooled end-to-end); flagged representation-limited.
 - In-memory report store; no auth/persistence.
+
+## Next step
+**Calibration + top-K serious-rare triage evaluation** — turn uncalibrated scores into
+trustworthy operating points and measure serious-rare Recall/Precision@K against a held-out
+set (the cross-cutting rule: re-test with multi-seed CIs before any adoption claim).
 
 ## Next steps (per the product audit, section J)
 1. Build the demo shell + API (this commit). 2. Expose the **full-data no-drop** model as the

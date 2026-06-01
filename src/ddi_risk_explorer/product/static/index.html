@@ -76,29 +76,55 @@ async function loadDemo(){
   d.curated_demo_pairs.forEach(p=>{
     const b=document.createElement('button'); b.className='demo-pill';
     b.innerHTML=`<b>${p.drug_1} + ${p.drug_2}</b> <span class="badge b-low">${p.case_type}</span><small>${p.illustrates}</small>`;
-    b.onclick=()=>{ document.getElementById('d1').value=p.drug_1; document.getElementById('d2').value=p.drug_2; runPair(); };
+    b.onclick=()=>{ document.getElementById('d1').value=p.drug_1; document.getElementById('d2').value=p.drug_2; window._demoNote=p.explain_note||''; runPair(); };
     box.appendChild(b);
   });
 }
 function prioBadge(p){ return `<span class="badge b-${p==='high'?'high':p==='medium'?'med':'low'}">${p} priority</span>`; }
 
-function cardHTML(c){
-  const rs=c.representation_status, conf=c.confidence_or_uncertainty;
-  const sr=document.getElementById('sronly').checked;
-  let ses=c.predicted_side_effects||[]; if(sr) ses=ses.filter(s=>s.serious_rare);
-  let rows = ses.map(s=>`<tr>
-      <td class="${s.serious_rare?'sr':''}">${s.name}${s.serious_rare?' ⚠':''}<div class="sev">${s.severity} · ${s.band}</div></td>
+function esc(x){ return (x==null?'':String(x)).replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m])); }
+function seRow(s){
+  const ex=s.explanation||{};
+  return `<tr>
+      <td class="${s.serious_rare?'sr':''}">${esc(s.name)}${s.serious_rare?' ⚠':''}<div class="sev">${esc(s.severity)} · ${esc(s.band)} · rank ${s.rank??'?'}</div></td>
       <td>${s.model_score==null?'<span class="na">n/a</span>':s.model_score.toFixed(3)}</td>
       <td class="${s.known_signal.has_known_signal?'known':'nok'}">${s.known_signal.has_known_signal?('PRR '+s.known_signal.max_prr+' · IC025 '+s.known_signal.max_ic025):'—'}</td>
-    </tr>`).join('');
-  if(!rows) rows = `<tr><td colspan="3" class="muted">${rs.pair_predictable?'No side effects above display set.':'Prediction unavailable for this representation — known evidence only.'}</td></tr>`;
+    </tr>
+    <tr><td colspan="3" style="padding:0 8px 8px"><details><summary class="muted" style="cursor:pointer;font-size:12px">why flagged / action</summary>
+      <div class="drawer" style="border:none;margin:0">
+        <b>Why flagged:</b> ${esc(ex.why_flagged)}<br/>
+        <b>Model signal:</b> ${esc(ex.model_signal_summary)}<br/>
+        <b>Known signal:</b> ${esc(ex.known_signal_summary)}<br/>
+        <b>Representation:</b> ${esc(ex.representation_limitations)}<br/>
+        <b>Uncertainty:</b> ${esc(ex.uncertainty_reason)}<br/>
+        <b>Recommended review:</b> ${esc(ex.recommended_review_action)}
+      </div></details></td></tr>`;
+}
+function cardHTML(c){
+  const rs=c.representation_status, conf=c.confidence_or_uncertainty, dr=c.evidence_drawer||{}, rp=c.review_priority_rationale||{};
+  const sr=document.getElementById('sronly').checked;
+  let ses=c.predicted_side_effects||[]; if(sr) ses=ses.filter(s=>s.serious_rare);
+  let rows = ses.map(seRow).join('');
+  if(!rows) rows = `<tr><td colspan="3" class="muted">${rs.pair_predictable?'No side effects in the current display set.':'Drug(s) unresolved — cannot score.'}</td></tr>`;
   return `<div class="card">
-    <h3>${(c.drug_1.name||c.drug_1.query)} + ${(c.drug_2.name||c.drug_2.query)} ${prioBadge(c.recommended_review_priority)}</h3>
-    <div class="rep">representation: <b>${rs.drug_1}</b> + <b>${rs.drug_2}</b> · predictable: <b>${rs.pair_predictable}</b> · confidence: <b>${conf.level}</b></div>
-    <div class="rep muted">${rs.note}</div>
-    <div class="rep">serious-rare flags: <b class="${c.serious_rare_flags.count?'sr':''}">${c.serious_rare_flags.count}</b> ${c.serious_rare_flags.names.length?('('+c.serious_rare_flags.names.join(', ')+')'):''}</div>
+    <h3>${esc(c.drug_1.name||c.drug_1.query)} + ${esc(c.drug_2.name||c.drug_2.query)} ${prioBadge(c.recommended_review_priority)}</h3>
+    <div class="rep" style="color:var(--accent)">model: <b>${esc(c.model_family)}</b> · default <b>${esc(c.default_model)}</b> · label space <b>${esc(c.label_space)}</b> · tail_preservation <b>${c.tail_preservation}</b>${c.legacy_mode?' · <b style="color:var(--med)">LEGACY MODE</b>':''}</div>
+    <div class="rep">representation: <b>${esc(rs.drug_1)}</b> + <b>${esc(rs.drug_2)}</b> · predictable: <b>${rs.pair_predictable}</b> · confidence: <b>${esc(conf.level)}</b></div>
+    <div class="rep muted">${esc(rs.note)}</div>
+    <div class="rep">serious-rare flags: <b class="${c.serious_rare_flags.count?'sr':''}">${c.serious_rare_flags.count}</b> ${c.serious_rare_flags.names.length?('('+esc(c.serious_rare_flags.names.join(', '))+')'):''}</div>
     <table><thead><tr><th>Side effect (predicted)</th><th>Model score</th><th>Known PV signal (RQ6)</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="drawer">evidence: ${c.evidence_sources.join(' · ')}<br/>provenance: ${c.provenance_summary.drug_1_source} | ${c.provenance_summary.drug_2_source}<br/>${c.warnings.join(' ')}</div>
+    <details><summary style="cursor:pointer;font-size:13px;margin-top:8px;color:var(--accent)">▸ review-priority rationale</summary>
+      <div class="drawer"><b>${esc(rp.priority)}</b> — ${(rp.factors||[]).map(esc).join('; ')}<br/><span class="muted">${esc(rp.rule)}</span><br/><span class="na">${esc(rp.disclaimer)}</span></div></details>
+    <details><summary style="cursor:pointer;font-size:13px;color:var(--accent)">▸ evidence / provenance drawer</summary>
+      <div class="drawer">
+        known signal present: <b>${dr.known_signal_present}</b> · known+predicted: <b>${dr.known_plus_predicted_count}</b> · predicted-only: <b>${dr.predicted_only_count}</b><br/>
+        severity: ${esc(JSON.stringify(dr.severity_distribution||{}))} · bands: ${esc(JSON.stringify(dr.band_distribution||{}))}<br/>
+        representation: ${esc(rs.drug_1)} + ${esc(rs.drug_2)} · model_family: ${esc(dr.model_family)} · label_space: ${esc(dr.label_space)}<br/>
+        no-drop: <b>${esc(dr.no_drop_status)}</b><br/>
+        provenance: ${esc(c.provenance_summary.drug_1_source)} | ${esc(c.provenance_summary.drug_2_source)}<br/>
+        evidence sources: ${(dr.evidence_sources||c.evidence_sources||[]).map(esc).join(' · ')}<br/>
+        <span class="na">${esc((c.warnings||[]).join(' '))}</span>
+      </div></details>
   </div>`;
 }
 function render(){
@@ -110,7 +136,9 @@ async function runPair(){
   document.getElementById('hint').textContent='scoring…';
   const c = await j('/risk/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({drug_1:d1,drug_2:d2,top_k:10})});
   LAST=[c]; render(); document.getElementById('hint').textContent='1 pair';
-  document.getElementById('prov').innerHTML = `<b>Provenance</b><br/>${c.drug_1.name||c.drug_1.query}: ${c.drug_1.resolution_source||'unresolved'} (${c.drug_1.representation_type})<br/>${c.drug_2.name||c.drug_2.query}: ${c.drug_2.resolution_source||'unresolved'} (${c.drug_2.representation_type})`;
+  const note = window._demoNote ? `<div style="background:#13233a;border-radius:6px;padding:6px;margin-bottom:6px;color:#cfe3ff">${window._demoNote}</div>` : '';
+  document.getElementById('prov').innerHTML = note + `<b>Provenance</b><br/>${c.drug_1.name||c.drug_1.query}: ${c.drug_1.resolution_source||'unresolved'} (${c.drug_1.representation_type})<br/>${c.drug_2.name||c.drug_2.query}: ${c.drug_2.resolution_source||'unresolved'} (${c.drug_2.representation_type})`;
+  window._demoNote='';
 }
 async function runList(){
   const raw=document.getElementById('mlist').value.split(',').map(s=>s.trim()).filter(Boolean);
@@ -127,11 +155,14 @@ function exportReport(){
     <p style="color:#a00"><b>Disclaimer:</b> Decision-support / pharmacovigilance triage only. Not for diagnosis. Model predictions require expert review.</p>
     ${LAST.map(c=>`<div style="border:1px solid #ccc;border-radius:8px;padding:10px;margin:10px 0">
       <h3>${(c.drug_1.name||c.drug_1.query)} + ${(c.drug_2.name||c.drug_2.query)} — ${c.recommended_review_priority} priority</h3>
+      <p style="font-size:12px;color:#036"><b>${c.model_family}</b> · default ${c.default_model} · label space: ${c.label_space} · tail_preservation: ${c.tail_preservation}${c.legacy_mode?' · LEGACY MODE':''}</p>
       <p>representation: ${c.representation_status.drug_1} + ${c.representation_status.drug_2} · predictable: ${c.representation_status.pair_predictable} · confidence: ${c.confidence_or_uncertainty.level}</p>
       <p>serious-rare flags: ${c.serious_rare_flags.count} ${c.serious_rare_flags.names.join(', ')}</p>
-      <table border=1 cellspacing=0 cellpadding=4><tr><th>Side effect</th><th>Severity</th><th>Model score</th><th>Known PV signal</th></tr>
-      ${(c.predicted_side_effects||[]).map(s=>`<tr><td>${s.name}</td><td>${s.severity}/${s.band}</td><td>${s.model_score==null?'n/a':s.model_score}</td><td>${s.known_signal.has_known_signal?('PRR '+s.known_signal.max_prr):'—'}</td></tr>`).join('')}</table>
-      <p style="font-size:12px;color:#666">provenance: ${c.provenance_summary.drug_1_source} | ${c.provenance_summary.drug_2_source}</p>
+      <p style="font-size:12px"><b>Review priority:</b> ${c.recommended_review_priority} — ${(c.review_priority_rationale.factors||[]).join('; ')}<br/><i>${c.review_priority_rationale.disclaimer||''}</i></p>
+      <table border=1 cellspacing=0 cellpadding=4><tr><th>Side effect</th><th>Severity/band</th><th>Model score</th><th>Known PV signal</th><th>Recommended review</th></tr>
+      ${(c.predicted_side_effects||[]).map(s=>`<tr><td>${s.name}${s.serious_rare?' ⚠':''}</td><td>${s.severity}/${s.band}</td><td>${s.model_score==null?'n/a':s.model_score}</td><td>${s.known_signal.has_known_signal?('PRR '+s.known_signal.max_prr+' / IC025 '+s.known_signal.max_ic025):'—'}</td><td style="font-size:11px">${(s.explanation||{}).recommended_review_action||''}</td></tr>`).join('')}</table>
+      <p style="font-size:12px;color:#666">no-drop: ${(c.evidence_drawer||{}).no_drop_status||''}<br/>provenance: ${c.provenance_summary.drug_1_source} | ${c.provenance_summary.drug_2_source}</p>
+      <p style="font-size:11px;color:#a00">${(c.warnings||[]).join(' ')}</p>
     </div>`).join('')}
   </body></html>`;
   const b=new Blob([html],{type:'text/html'}); const u=URL.createObjectURL(b);
