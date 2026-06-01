@@ -68,6 +68,11 @@ class Provenance(BaseModel):
 class RiskCard(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
     report_id: str | None = None
+    model_family: str = "RQ5 full-data no-drop"
+    default_model: str = "Stage 2 ASL"
+    label_space: str = "full reachable label set"
+    tail_preservation: bool = True
+    legacy_mode: bool = False
     drug_1: DrugRef
     drug_2: DrugRef
     predicted_side_effects: list[SideEffectRisk] = Field(default_factory=list)
@@ -86,12 +91,16 @@ class RiskCard(BaseModel):
 class PairRequest(BaseModel):
     drug_1: str
     drug_2: str
-    top_k: int = Field(default=10, ge=1, le=50)
+    top_k: int = Field(default=15, ge=1, le=50)
+    serious_rare_only: bool = False
+    legacy_mode: bool = Field(default=False, description="use the legacy frequency-thresholded "
+                                                         "Layer-2 model (NOT the product default)")
 
 
 class MedicationListRequest(BaseModel):
     drugs: list[str] = Field(min_length=2, max_length=12)
     top_k: int = Field(default=8, ge=1, le=50)
+    legacy_mode: bool = False
 
 
 class MedListResponse(BaseModel):

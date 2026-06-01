@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "checks": {
+    "checkpoint_loads": true,
+    "label_space_full_not_thresholded": true,
+    "predict_pair_returns_topk": true,
+    "labels_have_meddra_and_name": true,
+    "meddra_ids_8digit": true,
+    "serious_rare_flag_consistent": true,
+    "scores_in_unit_interval": true,
+    "serious_rare_filter_returns_only_sr": true,
+    "risk_card_schema_valid": true,
+    "card_model_family_fulldata": true,
+    "nongraph_predicted_without_fake_graph": true,
+    "recovered_case_flagged_reduced": true,
+    "legacy_mode_labeled_nondefault": true,
+    "no_clinical_deployment_claim": true
+  },
+  "failures": [],
+  "full_label_count": 12725,
+  "demo_cases": {
+    "common": {
+      "pair": "Aspirin+Omeprazole",
+      "predictable": true,
+      "rep": "molecular_graph/molecular_graph",
+      "confidence": "standard",
+      "serious_rare": 0,
+      "n_predicted": 8,
+      "priority": "low",
+      "tail_preservation": true
+    },
+    "serious_rare_signal": {
+      "pair": "Aspirin+Warfarin",
+      "predictable": true,
+      "rep": "molecular_graph/molecular_graph",
+      "confidence": "standard",
+      "serious_rare": 0,
+      "n_predicted": 8,
+      "priority": "low",
+      "tail_preservation": true
+    },
+    "non_graph_biologic": {
+      "pair": "adalimumab+Methotrexate",
+      "predictable": true,
+      "rep": "non_graph_biologic/molecular_graph",
+      "confidence": "reduced",
+      "serious_rare": 0,
+      "n_predicted": 8,
+      "priority": "medium",
+      "tail_preservation": true
+    },
+    "combination_product": {
+      "pair": "Aminophylline+Furosemide",
+      "predictable": true,
+      "rep": "component_graphs/molecular_graph",
+      "confidence": "reduced",
+      "serious_rare": 0,
+      "n_predicted": 8,
+      "priority": "medium",
+      "tail_preservation": true
+    },
+    "recovered_representation": {
+      "pair": "Vitamin D+Warfarin",
+      "predictable": true,
+      "rep": "recovered_single_graph/molecular_graph",
+      "confidence": "reduced",
+      "serious_rare": 0,
+      "n_predicted": 8,
+      "priority": "medium",
+      "tail_preservation": true
+    }
+  },
+  "example_predictions_aspirin_warfarin": [
+    {
+      "meddra_id": "10067585",
+      "name": "Type 2 diabetes mellitus",
+      "severity": "moderate",
+      "band": "common",
+      "score": 0.7719,
+      "rank": 1,
+      "serious_rare": false,
+      "known_signal": {
+        "has_known_signal": true,
+        "max_prr": 380.0,
+        "max_ic025": 3.216,
+        "n_signal_pairs": 19593
+      },
+      "known_vs_predicted": "predicted_with_known_signal"
+    },
+    {
+      "meddra_id": "10029331",
+      "name": "Neuropathy peripheral",
+      "severity": "moderate",
+      "band": "common",
+      "score": 0.7688,
+      "rank": 2,
+      "serious_rare": false,
+      "known_signal": {
+        "has_known_signal": true,
+        "max_prr": 260.0,
+        "max_ic025": 2.867,
+        "n_signal_pairs": 28498
+      },
+      "known_vs_predicted": "predicted_with_known_signal"
+    },
+    {
+      "meddra_id": "10033371",
+      "name": "Pain",
+      "severity": "mild",
+      "band": "common",
+      "score": 0.7677,
+      "rank": 3,
+      "serious_rare": false,
+      "known_signal": {
+        "has_known_signal": true,
+        "max_prr": 150.0,
+        "max_ic025": 2.93,
+        "n_signal_pairs": 50046
+      },
+      "known_vs_predicted": "predicted_with_known_signal"
+    },
+    {
+      "meddra_id": "10020642",
+      "name": "Hyperhidrosis",
+      "severity": "moderate",
+      "band": "common",
+      "score": 0.7671,
+      "rank": 4,
+      "serious_rare": false,
+      "known_signal": {
+        "has_known_signal": true,
+        "max_prr": 130.0,
+        "max_ic025": 2.324,
+        "n_signal_pairs": 18449
+      },
+      "known_vs_predicted": "predicted_with_known_signal"
+    },
+    {
+      "meddra_id": "10002383",
+      "name": "Angina pectoris",
+      "severity": "moderate",
+      "band": "common",
+      "score": 0.7667,
+      "rank": 5,
+      "serious_rare": false,
+      "known_signal": {
+        "has_known_signal": true,
+        "max_prr": 220.0,
+        "max_ic025": 2.935,
+        "n_signal_pairs": 14505
+      },
+      "known_vs_predicted": "predicted_with_known_signal"
+    }
+  ]
+}

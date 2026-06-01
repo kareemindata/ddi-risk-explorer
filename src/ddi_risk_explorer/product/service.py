@@ -52,22 +52,33 @@ class RiskService:
         if comp.exists():
             c = pd.read_csv(comp, dtype={"rxnorm_id": str})
             self.component_ids = set(c[c["recovered_type"] == "recovered_component_graphs"]["rxnorm_id"])
-        # lazy model
-        self._se = None
+        # lazy models
+        self._se = None       # legacy frequency-thresholded Layer-2 (legacy_mode only)
+        self._fd = None       # full-data no-drop Stage-2 ASL (product DEFAULT)
 
-    # ---------------------------------------------------------------- model
-    def _predictor(self):
+    # ---------------------------------------------------------------- models
+    def _legacy_se(self):
         if self._se is None:
             from ..inference.se_predictor import SideEffectPredictor
             self._se = SideEffectPredictor.from_checkpoint()
         return self._se
 
+    def _fulldata(self):
+        if self._fd is None:
+            from .fulldata_predictor import FullDataASLPredictor
+            self._fd = FullDataASLPredictor.from_checkpoint()
+        return self._fd
+
     @property
-    def model_loaded(self) -> bool:
+    def fulldata_loaded(self) -> bool:
         try:
-            self._predictor(); return True
+            self._fulldata(); return True
         except Exception:
             return False
+
+    @property
+    def model_loaded(self) -> bool:
+        return self.fulldata_loaded
 
     # ---------------------------------------------------------------- drugs
     def search(self, q: str, limit: int = 15) -> list[dict]:
@@ -122,53 +133,68 @@ class RiskService:
         return self.smiles_graph.get(ref.rxnorm_id) or self.smiles_recovered.get(ref.rxnorm_id)
 
     # ---------------------------------------------------------------- risk card
-    def risk_pair(self, drug_1: str, drug_2: str, top_k: int = 10, report_id: str | None = None) -> RiskCard:
+    def risk_pair(self, drug_1: str, drug_2: str, top_k: int = 15, serious_rare_only: bool = False,
+                  legacy_mode: bool = False, report_id: str | None = None) -> RiskCard:
         d1, d2 = self.resolve(drug_1), self.resolve(drug_2)
-        s1, s2 = self._smiles(d1), self._smiles(d2)
-        predictable = bool(s1 and s2)
         recovered_used = "recovered_single_graph" in (d1.representation_type, d2.representation_type)
-
+        non_graph_used = any(t.startswith("non_graph") or t == "component_graphs"
+                             for t in (d1.representation_type, d2.representation_type))
         sides: list[SideEffectRisk] = []
-        agg_score = None
-        if predictable:
-            try:
-                out = self._predictor().predict(s1, s2, d1.name or "Drug A", d2.name or "Drug B",
-                                                top_k=top_k, threshold_prob=0.0)
-                for pr in out.get("top_predictions", []):
-                    try:
-                        row = self.label_index.iloc[int(pr["side_effect_id"])]
-                    except Exception:
-                        continue
-                    mid = str(row["meddra_id"]); sev = str(row["severity"]); band = str(row["band"])
-                    sr = (sev in SERIOUS) and (band in ("rare", "extreme"))
-                    ks = self._known(mid)
-                    kvp = ("predicted_with_known_signal" if ks.has_known_signal else "predicted_only")
-                    sides.append(SideEffectRisk(meddra_id=mid, name=str(row["name"]), severity=sev,
-                                                band=band, model_score=round(float(pr["probability"]), 4),
-                                                serious_rare=sr, known_signal=ks, known_vs_predicted=kvp))
-                if sides:
-                    agg_score = max(x.model_score for x in sides)
-            except Exception:
-                predictable = False
+        predictable = False
 
+        if legacy_mode:
+            family, default_model, label_space, tail = ("legacy frequency-thresholded Layer-2",
+                                                        "legacy SE head", "threshold-deleted subset", False)
+            s1, s2 = self._smiles(d1), self._smiles(d2)
+            predictable = bool(s1 and s2)
+            if predictable:
+                try:
+                    out = self._legacy_se().predict(s1, s2, d1.name or "A", d2.name or "B",
+                                                    top_k=top_k, threshold_prob=0.0)
+                    for pr in out.get("top_predictions", []):
+                        try:
+                            row = self.label_index.iloc[int(pr["side_effect_id"])]
+                        except Exception:
+                            continue
+                        sides.append(self._side(str(row["meddra_id"]), str(row["name"]),
+                                                str(row["severity"]), str(row["band"]), float(pr["probability"])))
+                except Exception:
+                    predictable = False
+        else:
+            # PRODUCT DEFAULT: full-data no-drop Stage-2 ASL — predicts for EVERY resolved drug
+            # (incl. non-graph) via id/name/category modalities; graph slot zeroed, NO fake graph.
+            family, default_model, label_space, tail = ("RQ5 full-data no-drop", "Stage 2 ASL",
+                                                        "full reachable label set", True)
+            fd = self._fulldata()
+            predictable = fd.predictable(d1.rxnorm_id) and fd.predictable(d2.rxnorm_id)
+            if predictable:
+                for r in fd.predict_pair(d1.rxnorm_id, d2.rxnorm_id, top_k=top_k, serious_rare_only=serious_rare_only):
+                    ks = KnownSignal(**r["known_signal"])
+                    sides.append(SideEffectRisk(meddra_id=r["meddra_id"], name=r["name"], severity=r["severity"],
+                                                band=r["band"], model_score=r["score"], serious_rare=r["serious_rare"],
+                                                known_signal=ks, known_vs_predicted=r["known_vs_predicted"]))
+
+        agg_score = max((x.model_score for x in sides if x.model_score is not None), default=None)
         sr_sides = [x for x in sides if x.serious_rare]
         n_known = sum(1 for x in sides if x.known_signal.has_known_signal)
 
-        # representation note + confidence (honest about Stage-4 null)
+        # confidence reflects representation quality (full-data predicts regardless; honest tiering)
         if not predictable:
-            note = ("At least one drug has no usable molecular graph "
-                    f"({d1.representation_type} / {d2.representation_type}); the graph model "
-                    "cannot score this pair. Showing representation status + known evidence only.")
-            conf = Confidence(level="unavailable",
-                              basis="non-graph representation — prediction not available (no fake graph forced)")
+            note = (f"Drug(s) unresolved ({d1.representation_type} / {d2.representation_type}); cannot score."
+                    if not legacy_mode else
+                    f"Legacy graph model needs SMILES for both drugs; unavailable for "
+                    f"{d1.representation_type}/{d2.representation_type}.")
+            conf = Confidence(level="unavailable", basis="drug(s) not resolvable / no usable representation")
+        elif non_graph_used:
+            note = ("Scored by the full-data no-drop model via id/name/category modalities for the "
+                    "non-graph drug (graph slot zeroed — NO fake graph). Representation-limited confidence.")
+            conf = Confidence(level="reduced", basis="non-graph drug predicted via id/name/category (no molecular graph)")
         elif recovered_used:
-            note = ("Pair scored using a Stage-4 RECOVERED molecular graph for at least one drug. "
-                    "Recovery improves representation coverage/integrity; its predictive GAIN is NOT "
-                    "established (Stage-4 experiment was a statistical null).")
-            conf = Confidence(level="reduced",
-                              basis="recovered representation — representation-quality only, predictive gain not established")
+            note = ("Scored using a Stage-4 RECOVERED molecular graph for at least one drug. Recovery "
+                    "improves representation integrity; its predictive GAIN is NOT established (Stage-4 null).")
+            conf = Confidence(level="reduced", basis="recovered representation — representation-quality only, predictive gain not established")
         else:
-            note = "Both drugs scored from validated molecular graphs (graph-model coverage)."
+            note = "Both drugs scored from validated molecular graphs (full-data no-drop model)."
             conf = Confidence(level="standard", basis="validated molecular-graph representation for both drugs")
 
         priority = "low"
@@ -180,28 +206,37 @@ class RiskService:
         warnings = list(DISCLAIMERS)
         if recovered_used:
             warnings.append("Recovered-representation pair: predictive gain not established (Stage-4 null).")
-        if not predictable:
-            warnings.append("Prediction unavailable for non-graph drug(s); known evidence only.")
+        if non_graph_used:
+            warnings.append("Non-graph drug scored via id/name/category modalities (no molecular graph); representation-limited.")
+        if legacy_mode:
+            warnings.append("LEGACY frequency-thresholded model — NOT the product default; threshold-deleted label space.")
 
         return RiskCard(
-            report_id=report_id,
+            report_id=report_id, legacy_mode=legacy_mode,
+            model_family=family, default_model=default_model, label_space=label_space, tail_preservation=tail,
             drug_1=d1, drug_2=d2, predicted_side_effects=sides,
             serious_rare_flags={"count": len(sr_sides), "names": [x.name for x in sr_sides]},
-            model_score=agg_score,
-            confidence_or_uncertainty=conf,
+            model_score=agg_score, confidence_or_uncertainty=conf,
             known_vs_predicted={"n_predicted": len(sides), "n_with_known_signal": n_known,
                                 "interpretation": "model score is a research prediction; known_signal is "
                                                   "observed pharmacovigilance disproportionality (RQ6)"},
             evidence_sources=["TWOSIDES (observed associations)", "RQ6 disproportionality (PRR/ROR/IC025)",
-                              "graph side-effect model (committed checkpoint)",
+                              ("full-data no-drop Stage-2 ASL (rq5_asl_fulldata.pt)" if not legacy_mode
+                               else "legacy frequency-thresholded Layer-2 (twosides_head.pt)"),
                               "Stage-4 representation recovery + provenance"],
-            representation_status=RepresentationStatus(drug_1=d1.representation_type,
-                                                       drug_2=d2.representation_type,
+            representation_status=RepresentationStatus(drug_1=d1.representation_type, drug_2=d2.representation_type,
                                                        pair_predictable=predictable, note=note),
             provenance_summary=Provenance(drug_1_source=d1.resolution_source, drug_2_source=d2.resolution_source,
-                                          notes=["No silent drops; non-graph drugs retained as audited fallback.",
+                                          notes=["No silent drops; full label space; non-graph drugs predicted via id/name/category.",
                                                  "Source conflicts (if any) recorded in stage4_recovery_provenance.json."]),
             warnings=warnings, recommended_review_priority=priority)
+
+    def _side(self, mid, name, sev, band, prob) -> SideEffectRisk:
+        sr = (sev in SERIOUS) and (band in ("rare", "extreme"))
+        ks = self._known(mid)
+        return SideEffectRisk(meddra_id=mid, name=name, severity=sev, band=band,
+                              model_score=round(float(prob), 4), serious_rare=sr, known_signal=ks,
+                              known_vs_predicted=("predicted_with_known_signal" if ks.has_known_signal else "predicted_only"))
 
     def _known(self, meddra_id: str) -> KnownSignal:
         r = self.signal_of.get(meddra_id)
@@ -215,12 +250,12 @@ class RiskService:
                            max_ic025=round(ic, 3), n_signal_pairs=nsp)
 
     # ---------------------------------------------------------------- med list
-    def risk_med_list(self, drugs: list[str], top_k: int = 8) -> dict:
+    def risk_med_list(self, drugs: list[str], top_k: int = 8, legacy_mode: bool = False) -> dict:
         rid = uuid.uuid4().hex[:12]
         cards = []
         for i in range(len(drugs)):
             for j in range(i + 1, len(drugs)):
-                cards.append(self.risk_pair(drugs[i], drugs[j], top_k=top_k))
+                cards.append(self.risk_pair(drugs[i], drugs[j], top_k=top_k, legacy_mode=legacy_mode))
         prio = {"high": 0, "medium": 1, "low": 2}
         cards.sort(key=lambda c: (prio[c.recommended_review_priority],
                                   -(c.serious_rare_flags["count"]), -(c.model_score or 0)))

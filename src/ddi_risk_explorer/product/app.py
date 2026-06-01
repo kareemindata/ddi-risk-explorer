@@ -42,9 +42,11 @@ def service() -> RiskService:
 @app.get("/health", tags=["system"])
 def health():
     svc = service()
-    return {"status": "ok", "product": "DDI Risk Explorer (demo)", "version": "0.1.0-demo",
-            "model_loaded": svc.model_loaded, "n_drugs": int(len(svc.inv)),
-            "disclaimers": DISCLAIMERS}
+    return {"status": "ok", "product": "DDI Risk Explorer (demo)", "version": "0.2.0-demo",
+            "model_family": "RQ5 full-data no-drop", "default_model": "Stage 2 ASL",
+            "label_space": "full reachable label set", "tail_preservation": True,
+            "fulldata_model_loaded": svc.fulldata_loaded, "n_drugs": int(len(svc.inv)),
+            "legacy_model_available": True, "disclaimers": DISCLAIMERS}
 
 
 @app.get("/drugs/search", tags=["drugs"])
@@ -54,13 +56,13 @@ def drugs_search(q: str, limit: int = 15):
 
 @app.post("/risk/pair", response_model=RiskCard, tags=["risk"])
 def risk_pair(req: PairRequest):
-    card = service().risk_pair(req.drug_1, req.drug_2, top_k=req.top_k)
-    return card
+    return service().risk_pair(req.drug_1, req.drug_2, top_k=req.top_k,
+                               serious_rare_only=req.serious_rare_only, legacy_mode=req.legacy_mode)
 
 
 @app.post("/risk/medication-list", response_model=MedListResponse, tags=["risk"])
 def risk_med_list(req: MedicationListRequest):
-    res = service().risk_med_list(req.drugs, top_k=req.top_k)
+    res = service().risk_med_list(req.drugs, top_k=req.top_k, legacy_mode=req.legacy_mode)
     _reports[res["report_id"]] = res
     return MedListResponse(report_id=res["report_id"], n_pairs=res["n_pairs"],
                            ranked_pairs=res["ranked_pairs"], summary=res["summary"])

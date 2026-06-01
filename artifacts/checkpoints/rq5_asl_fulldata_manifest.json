@@ -1,0 +1,68 @@
+{
+  "statement": "SERVING CHECKPOINT MATERIALIZATION, NOT A NEW RESEARCH RESULT. Reproduces the already-accepted Stage-2 ASL full-data no-drop model under its exact committed configuration (seed 42) and persists the weights for product serving. No architecture/loss/optimizer/batch/split/band/feature/eval change.",
+  "git_commit": "e0d17e6cef51624acf37476648b2b2d833d1259f",
+  "script": "scripts/materialize_rq5_asl_fulldata.py",
+  "seed": 42,
+  "model_family": "RQ5 full-data no-drop",
+  "default_model": "Stage 2 ASL (single-head)",
+  "architecture": "MultiModalDrugModel (frozen GINE graph + id + name-bag + category + flags; single head)",
+  "loss": "AsymmetricLoss(gamma_neg=4.0, gamma_pos=1.0, clip=0.05)",
+  "optimizer": "AdamW lr=1e-3 weight_decay=1e-5",
+  "batch_size": 4096,
+  "schedule": "max 40 epochs, patience 5, val-loss early stop",
+  "epochs_run": 8,
+  "label_space": "full reachable label set (no threshold deletion, not graph-only)",
+  "tail_preservation": true,
+  "label_count": 12725,
+  "n_train": 119810,
+  "n_valid": 38139,
+  "n_test": 54040,
+  "split_column_sha256": "49dd317c0a050d468d2e0ff8291bb477482f14f1fa8eb01cf36e86daac4f47b3",
+  "split_sizes": {
+    "train": 119810,
+    "valid": 38139,
+    "test": 54040
+  },
+  "label_band_file_sha256": "f29ecf9d8fef7c3a0a1f87d5857e9af9185f74d79d132e0d79f40004abaf2140",
+  "pairs_file_sha256": "ceffba05482e9c8fa200c5196afd8232a3dbf9178b94b653fc5d36afc9056338",
+  "feature_files": {
+    "graph_emb_npz": "artifacts/research/rq5/rq5_drug_graph_emb.npz",
+    "id_vocab": "artifacts/research/rq5/rq5_drug_id_vocab.csv",
+    "name_tokens": "artifacts/research/rq5/rq5_drug_name_tokens.json",
+    "representation_map": "artifacts/research/rq5/rq5_drug_representation_map.csv",
+    "label_band_index": "artifacts/research/rq5/rq5_full_label_band_index.csv",
+    "label_index": "artifacts/research/tables/label_index.csv",
+    "categories": [
+      "small_molecule",
+      "small_molecule_unmapped",
+      "inorganic",
+      "biologic",
+      "vaccine",
+      "combination",
+      "other_nongraph"
+    ]
+  },
+  "feature_file_sha256": {
+    "graph_emb_npz": "88c511cc55edca9bfb76c2cb3c2615fea0bdea10c98685487d997dbc5833f053",
+    "id_vocab": "116599fbe4e2417d64d4032c67317fea4518ad35dc0b65030e7c9daadc6c0b0a",
+    "name_tokens": "9d04a3fa6027a039ae5840509c4677d0bb40cc7aaa4104b55389b69501d1cd80",
+    "representation_map": "347eab04ee30c8ab731e578ce53078dbf30b46c2addab60bf761eed81d13cb63",
+    "label_band_index": "f29ecf9d8fef7c3a0a1f87d5857e9af9185f74d79d132e0d79f40004abaf2140",
+    "label_index": "4c0098b0d6807f1c706c3b97e8c7b9c98ebec969627411b1075005c05ccf2957"
+  },
+  "checkpoint": "artifacts\\checkpoints\\rq5_asl_fulldata.pt",
+  "checkpoint_sha256": "aba6200be62f4480411ff45322ccc11c791a285eaa2385bf237c1565ffaf5187",
+  "this_run_sanity_metrics": {
+    "common": 0.064227,
+    "mid": 0.003093,
+    "rare": 0.001593,
+    "extreme": 0.001034,
+    "serious_rare_ap": 0.001048,
+    "macro_ap": 0.028993,
+    "micro_ap": 0.337164,
+    "recall_at_k": 0.143026,
+    "precision_at_k": 0.671313
+  },
+  "runtime_min": 12.65,
+  "comparison_note": "sanity metrics should match the committed multi-seed seed-42 ASL arm (A1/current) within nondeterminism; see rq5_multiseed_summary.csv / stage4_exp_summary.csv."
+}
