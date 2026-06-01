@@ -1,0 +1,181 @@
+{
+  "n": 8,
+  "records": [
+    {
+      "candidate": "CAND-0014",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 154
+    },
+    {
+      "candidate": "CAND-0014",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Teriparatide",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0014",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 166
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 158
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 2749
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 33
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 186
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Spironolactone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 132
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Amlodipine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 106
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 194
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Gluconate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    }
+  ]
+}

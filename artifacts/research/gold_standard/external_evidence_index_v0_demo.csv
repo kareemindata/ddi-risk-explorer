@@ -1,0 +1,9 @@
+candidate_id,drug_1_name,drug_2_name,side_effect_name,candidate_type,faers_coreport,faers_prr,faers_ror,label_mention,pubmed_count,n_conflicts,external_status
+CAND-0014,Teriparatide,Vitamin D,Endometrial cancer metastatic,candidate_positive_unverified,0,,,True,0,1,faers=no_data;label=interaction_or_event_mentioned;pubmed=none
+CAND-0019,Aspirin,Omeprazole,Myocardial strain,candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
+CAND-0057,Calcium,Methotrexate,Acute pulmonary histoplasmosis,candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
+CAND-0063,Vitamin D,Calcium,Pulmonary pain,candidate_positive_unverified,0,,,False,33,0,faers=no_data;label=label_found_no_mention;pubmed=hit
+CAND-0064,Spironolactone,Potassium Chloride,Upper respiratory fungal infection,candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
+CAND-0072,Amlodipine,Vitamin D,"Follicle centre lymphoma, follicular grade I, II, III",candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
+CAND-0073,Vitamin D,levothyroxine,Subclavian artery thrombosis,candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
+CAND-0075,Calcium Gluconate,levothyroxine,Chondrosarcoma,candidate_positive_unverified,0,,,False,0,0,faers=no_data;label=label_found_no_mention;pubmed=none
