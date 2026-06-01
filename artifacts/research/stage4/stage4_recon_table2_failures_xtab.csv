@@ -1,0 +1,4 @@
+encodability_class,in_failures_file,not_in_failures_file,total
+encodable_unmapped,178,0,178
+resolved,0,1499,1499
+unencodable,117,122,239

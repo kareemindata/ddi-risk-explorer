@@ -1,0 +1,6 @@
+baseline_state,n_drugs,n_pairs_touched,n_associations_touched,examples
+already_graph_usable,1499,207920,42396964,"Aspirin, Acetaminophen, Furosemide, Omeprazole"
+true_mapping_failure,178,21887,2854563,"Vitamin D, Enoxaparin, POLYETHYLENE GLYCOL 3350, Etanercept"
+resolved_but_graph_excluded,58,10207,2208059,"Potassium Chloride, Calcium, Potassium, Magnesium Oxide"
+component_or_product_level_concept,62,6458,752979,"Insulin Lispro, Insulin, Aspart, Human, Vitamin B Complex, Calcium Gluconate"
+biologic_or_peptide_or_vaccine,119,18428,2806605,"Insulin Glargine, adalimumab, heparin, rituximab"

@@ -1,0 +1,54 @@
+{
+  "inventory_total": 1916,
+  "graph": 1499,
+  "non_graph": 417,
+  "non_graph_breakdown": {
+    "true_mapping_failure": 178,
+    "resolved_but_graph_excluded": 58,
+    "component_or_product_level_concept": 62,
+    "biologic_or_peptide_or_vaccine": 119
+  },
+  "with_smiles": 1621,
+  "no_smiles": 295,
+  "rdkit_valid_among_with_smiles": 1621,
+  "failures_file_count": 295,
+  "key_finding": "417 non-graph != 295 failures. Only 178 (true_mapping_failure) are improvable mapping failures; the other 239 are deliberately graph-excluded by scientific class (58 inorganic, 62 combination, 119 biologic/vaccine) and must route to non-small-molecule-graph representations.",
+  "state_table": [
+    {
+      "baseline_state": "already_graph_usable",
+      "n_drugs": 1499,
+      "n_pairs_touched": 207920,
+      "n_associations_touched": 42396964,
+      "examples": "Aspirin, Acetaminophen, Furosemide, Omeprazole"
+    },
+    {
+      "baseline_state": "true_mapping_failure",
+      "n_drugs": 178,
+      "n_pairs_touched": 21887,
+      "n_associations_touched": 2854563,
+      "examples": "Vitamin D, Enoxaparin, POLYETHYLENE GLYCOL 3350, Etanercept"
+    },
+    {
+      "baseline_state": "resolved_but_graph_excluded",
+      "n_drugs": 58,
+      "n_pairs_touched": 10207,
+      "n_associations_touched": 2208059,
+      "examples": "Potassium Chloride, Calcium, Potassium, Magnesium Oxide"
+    },
+    {
+      "baseline_state": "component_or_product_level_concept",
+      "n_drugs": 62,
+      "n_pairs_touched": 6458,
+      "n_associations_touched": 752979,
+      "examples": "Insulin Lispro, Insulin, Aspart, Human, Vitamin B Complex, Calcium Gluconate"
+    },
+    {
+      "baseline_state": "biologic_or_peptide_or_vaccine",
+      "n_drugs": 119,
+      "n_pairs_touched": 18428,
+      "n_associations_touched": 2806605,
+      "examples": "Insulin Glargine, adalimumab, heparin, rituximab"
+    }
+  ],
+  "reconciles": true
+}
