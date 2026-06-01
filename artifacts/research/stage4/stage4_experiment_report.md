@@ -107,3 +107,27 @@ properly. No clinical-tail win is claimed.
 **Summary:** recovered representation = a clean, no-drop **data-quality improvement** with
 **no seed-stable predictive effect** at this scale. Keep current representation as default;
 keep the recovered npz as an audited, reproducible asset for a future higher-powered test.
+
+## 6. Final Stage 4 experiment conclusion
+
+> Recovered representations were tested in a controlled 4-arm × 5-seed experiment where
+> the only variable was the graph-embedding tensor. Although ASL showed small favorable
+> point-estimate and AP-threshold-count movement in rare and serious-rare labels, paired
+> multi-seed confidence intervals overlapped zero. Therefore, recovered representations
+> are not adopted as the default predictive representation. Stage 4 improves
+> representation integrity and auditability, but does not establish a seed-stable
+> predictive gain under the current frozen-feature/head-level setting.
+
+> Because only 32 drugs changed and serious-rare reachability increased by only +2, the
+> experiment was intentionally framed as a small-effect test. The null result is
+> consistent with the bounded exposure of the recovered representations.
+
+### Five distinctions (kept separate)
+
+| # | Distinction | Status |
+|---|---|---|
+| 1 | **Representation-quality win** | YES — 5 genuine single graphs + 27 component-graph products recovered with provenance, no fake graphs, no-drop; a real integrity/auditability improvement. |
+| 2 | **Predictive-performance** | NULL — tail paired CIs overlap zero for both ASL and 3B; no seed-stable gain established. |
+| 3 | **ASL directional signal** | Present but NOT significant — consistently positive tail point estimates + more tail labels above AP thresholds under recovered-ASL; hypothesis-generating only, CI-unresolved. |
+| 4 | **Clinical-tail win** | NONE claimed — serious-rare/rare/extreme not improved within CIs; no clinical-tail superiority asserted. |
+| 5 | **Default adoption** | NO — current representation remains the default; recovered npz retained as an audited asset for a future higher-powered test. |

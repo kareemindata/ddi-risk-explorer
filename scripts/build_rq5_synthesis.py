@@ -225,7 +225,29 @@ def _stage4_recovery_section() -> str:
         "non-graph biologic representations.\n"
         "- No-drop invariant asserted in code (no pair/label/serious-rare reachability decreased).\n"
         "- See `stage4_recovery_report.md` (full audit) and `stage4_modeling_design.md` "
-        "(the proposed, not-yet-run controlled experiment).\n")
+        "(controlled experiment design).\n")
+
+    # J3 — the controlled experiment outcome (committed; null predictive result)
+    expf = S4 / "stage4_exp_paired_deltas.csv"
+    if expf.exists():
+        md.append("### J3. Controlled modeling experiment (4 arms × 5 seeds) — predictive result\n")
+        md.append(
+            "A controlled 4-arm × 5-seed experiment tested the recovered representation with "
+            "the ONLY variable being the graph-embedding tensor (current vs recovered; "
+            "+32 graph drugs), holding architecture / ASL / 3B-schedule / split / bands / eval "
+            "fixed (`is_multicomponent` deliberately NOT wired into the model). **Result: "
+            "predictive NULL.** Tail (serious-rare / rare / extreme) paired multi-seed CIs "
+            "overlap zero for BOTH ASL (A2−A1) and 3B (A4−A3); common and micro are not "
+            "significantly degraded. ASL showed small *favorable* tail point-estimates and more "
+            "tail labels above AP thresholds (hypothesis-generating only); 3B did not. Per the "
+            "pre-registered rule, the recovered representation is **NOT adopted as the default "
+            "predictive representation**. Stage 4 improves representation integrity and "
+            "auditability but does not establish a seed-stable predictive gain at the current "
+            "frozen-feature/head-level setting; the null is consistent with the bounded exposure "
+            "(only 32 drugs changed, serious-rare reachability +2). Distinctions kept separate: "
+            "representation-quality WIN; predictive-performance NULL; ASL directional signal "
+            "(not significant); NO clinical-tail win; NO default adoption. "
+            "See `stage4_experiment_report.md`.\n")
     return "\n".join(md)
 
 
