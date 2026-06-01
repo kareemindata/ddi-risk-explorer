@@ -1,0 +1,4 @@
+priority,n_pairs,pct_of_pairs,frac_with_true_serious_rare,frac_with_known_top15,mean_true_positives,sr_enrichment_vs_base
+high,0,0.0,0.0,0.0,0.0,0.0
+medium,54040,100.0,0.0261,1.0,191.262,0.998
+low,0,0.0,0.0,0.0,0.0,0.0

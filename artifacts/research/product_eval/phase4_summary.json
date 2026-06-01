@@ -1,0 +1,128 @@
+{
+  "calibration": [
+    {
+      "group": "all",
+      "n_cells": 687659000,
+      "n_positives": 10335813,
+      "pos_rate": 0.01503,
+      "brier": 0.058994,
+      "ece": 0.203373,
+      "mean_pred_overall": 0.218401
+    },
+    {
+      "group": "common",
+      "n_cells": 253123360,
+      "n_positives": 10246517,
+      "pos_rate": 0.04048,
+      "brier": 0.115339,
+      "ece": 0.283479,
+      "mean_pred_overall": 0.323954
+    },
+    {
+      "group": "rare",
+      "n_cells": 127696520,
+      "n_positives": 17995,
+      "pos_rate": 0.000141,
+      "brier": 0.025235,
+      "ece": 0.15517,
+      "mean_pred_overall": 0.155311
+    },
+    {
+      "group": "extreme",
+      "n_cells": 175846160,
+      "n_positives": 3751,
+      "pos_rate": 2.1e-05,
+      "brier": 0.021042,
+      "ece": 0.141508,
+      "mean_pred_overall": 0.141529
+    },
+    {
+      "group": "serious_rare",
+      "n_cells": 59335920,
+      "n_positives": 4236,
+      "pos_rate": 7.1e-05,
+      "brier": 0.022688,
+      "ece": 0.14695,
+      "mean_pred_overall": 0.147021
+    }
+  ],
+  "topk": [
+    {
+      "K": 5,
+      "sr_recall_at_k": 0.0,
+      "sr_precision_at_k": 0.0,
+      "n_serious_rare_labels_surfaced": 0,
+      "n_known_signal_labels_surfaced": 23,
+      "common_slot_fraction": 1.0,
+      "n_pairs_with_true_sr": 1413
+    },
+    {
+      "K": 10,
+      "sr_recall_at_k": 0.0,
+      "sr_precision_at_k": 0.0,
+      "n_serious_rare_labels_surfaced": 0,
+      "n_known_signal_labels_surfaced": 30,
+      "common_slot_fraction": 1.0,
+      "n_pairs_with_true_sr": 1413
+    },
+    {
+      "K": 15,
+      "sr_recall_at_k": 0.0,
+      "sr_precision_at_k": 0.0,
+      "n_serious_rare_labels_surfaced": 0,
+      "n_known_signal_labels_surfaced": 44,
+      "common_slot_fraction": 1.0,
+      "n_pairs_with_true_sr": 1413
+    },
+    {
+      "K": 25,
+      "sr_recall_at_k": 0.0,
+      "sr_precision_at_k": 0.0,
+      "n_serious_rare_labels_surfaced": 0,
+      "n_known_signal_labels_surfaced": 73,
+      "common_slot_fraction": 1.0,
+      "n_pairs_with_true_sr": 1413
+    },
+    {
+      "K": 50,
+      "sr_recall_at_k": 0.0,
+      "sr_precision_at_k": 0.0,
+      "n_serious_rare_labels_surfaced": 0,
+      "n_known_signal_labels_surfaced": 128,
+      "common_slot_fraction": 1.0,
+      "n_pairs_with_true_sr": 1413
+    }
+  ],
+  "priority": [
+    {
+      "priority": "high",
+      "n_pairs": 0,
+      "pct_of_pairs": 0.0,
+      "frac_with_true_serious_rare": 0.0,
+      "frac_with_known_top15": 0.0,
+      "mean_true_positives": 0.0,
+      "sr_enrichment_vs_base": 0.0
+    },
+    {
+      "priority": "medium",
+      "n_pairs": 54040,
+      "pct_of_pairs": 100.0,
+      "frac_with_true_serious_rare": 0.0261,
+      "frac_with_known_top15": 1.0,
+      "mean_true_positives": 191.262,
+      "sr_enrichment_vs_base": 0.998
+    },
+    {
+      "priority": "low",
+      "n_pairs": 0,
+      "pct_of_pairs": 0.0,
+      "frac_with_true_serious_rare": 0.0,
+      "frac_with_known_top15": 0.0,
+      "mean_true_positives": 0.0,
+      "sr_enrichment_vs_base": 0.0
+    }
+  ],
+  "base_rate_pairs_with_true_serious_rare": 0.0261,
+  "runtime_min": 1.8,
+  "n_test_pairs": 54040
+}

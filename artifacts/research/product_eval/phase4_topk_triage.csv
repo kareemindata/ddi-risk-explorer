@@ -1,0 +1,6 @@
+K,sr_recall_at_k,sr_precision_at_k,n_serious_rare_labels_surfaced,n_known_signal_labels_surfaced,common_slot_fraction,n_pairs_with_true_sr
+5,0.0,0.0,0,23,1.0,1413
+10,0.0,0.0,0,30,1.0,1413
+15,0.0,0.0,0,44,1.0,1413
+25,0.0,0.0,0,73,1.0,1413
+50,0.0,0.0,0,128,1.0,1413

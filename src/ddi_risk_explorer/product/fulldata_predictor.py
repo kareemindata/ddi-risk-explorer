@@ -39,6 +39,7 @@ class FullDataASLPredictor:
         self.signal_of = signal_of
         self._sr_mask = ((label_cols["severity"].isin(SERIOUS)) &
                          (label_cols["band"].isin(["rare", "extreme"]))).to_numpy()
+        self._sr_cols = self._sr_mask.nonzero()[0]
 
     # ------------------------------------------------------------------ load
     @classmethod
@@ -79,18 +80,7 @@ class FullDataASLPredictor:
     def predictable(self, rxnorm_id: str | None) -> bool:
         return bool(rxnorm_id) and rxnorm_id in self.row_of
 
-    def predict_pair(self, rxnorm_id_1: str, rxnorm_id_2: str, top_k: int = 15,
-                     serious_rare_only: bool = False) -> list[dict]:
-        import torch
-        if not (self.predictable(rxnorm_id_1) and self.predictable(rxnorm_id_2)):
-            return []
-        i1 = torch.tensor([self.row_of[rxnorm_id_1]], device=self.device)
-        i2 = torch.tensor([self.row_of[rxnorm_id_2]], device=self.device)
-        with torch.no_grad():
-            prob = torch.sigmoid(self.model(self.feats, i1, i2)).cpu().numpy().ravel()
-        order = np.argsort(-prob)
-        if serious_rare_only:
-            order = order[self._sr_mask[order]]
+    def _rows_for(self, prob, order, top_k):
         out = []
         for rank, col in enumerate(order[:top_k], 1):
             row = self.label_cols.iloc[int(col)]
@@ -102,6 +92,30 @@ class FullDataASLPredictor:
                         "known_signal": ks,
                         "known_vs_predicted": ("predicted_with_known_signal" if ks["has_known_signal"] else "predicted_only")})
         return out
+
+    def predict_pair_ex(self, rxnorm_id_1: str, rxnorm_id_2: str, top_k: int = 15,
+                        serious_rare_only: bool = False) -> dict:
+        """One forward pass -> global (or serious-rare-restricted) top-k predictions PLUS the
+        serious-rare-restricted signal used for Phase-4-validated triage priority."""
+        import torch
+        if not (self.predictable(rxnorm_id_1) and self.predictable(rxnorm_id_2)):
+            return {"predictions": [], "max_serious_rare_score": None, "serious_rare_top": []}
+        i1 = torch.tensor([self.row_of[rxnorm_id_1]], device=self.device)
+        i2 = torch.tensor([self.row_of[rxnorm_id_2]], device=self.device)
+        with torch.no_grad():
+            prob = torch.sigmoid(self.model(self.feats, i1, i2)).cpu().numpy().ravel()
+        order = np.argsort(-prob)
+        disp_order = order[self._sr_mask[order]] if serious_rare_only else order
+        # serious-rare-restricted ranking (the meaningful triage view; global top-K is common-dominated)
+        sr_sorted = self._sr_cols[np.argsort(-prob[self._sr_cols])]
+        max_sr = float(prob[self._sr_cols].max()) if self._sr_cols.size else None
+        return {"predictions": self._rows_for(prob, disp_order, top_k),
+                "max_serious_rare_score": max_sr,
+                "serious_rare_top": self._rows_for(prob, sr_sorted, top_k)}
+
+    def predict_pair(self, rxnorm_id_1: str, rxnorm_id_2: str, top_k: int = 15,
+                     serious_rare_only: bool = False) -> list[dict]:
+        return self.predict_pair_ex(rxnorm_id_1, rxnorm_id_2, top_k, serious_rare_only)["predictions"]
 
     def _known(self, meddra_id: str) -> dict:
         r = self.signal_of.get(meddra_id)

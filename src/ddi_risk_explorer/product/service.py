@@ -52,6 +52,14 @@ class RiskService:
         if comp.exists():
             c = pd.read_csv(comp, dtype={"rxnorm_id": str})
             self.component_ids = set(c[c["recovered_type"] == "recovered_component_graphs"]["rxnorm_id"])
+        # Phase-4-validated serious-rare triage thresholds (priority layer only; no model change)
+        self.sr_thresholds = {"max_sr_score_p90": None, "max_sr_score_p50": None}
+        pt = ROOT / "artifacts" / "research" / "product_eval" / "phase4_priority_thresholds.json"
+        if pt.exists():
+            try:
+                self.sr_thresholds = json.loads(pt.read_text())
+            except Exception:
+                pass
         # lazy models
         self._se = None       # legacy frequency-thresholded Layer-2 (legacy_mode only)
         self._fd = None       # full-data no-drop Stage-2 ASL (product DEFAULT)
@@ -141,6 +149,7 @@ class RiskService:
                              for t in (d1.representation_type, d2.representation_type))
         sides: list[SideEffectRisk] = []
         predictable = False
+        max_sr_score = None
 
         if legacy_mode:
             family, default_model, label_space, tail = ("legacy frequency-thresholded Layer-2",
@@ -169,7 +178,9 @@ class RiskService:
             fd = self._fulldata()
             predictable = fd.predictable(d1.rxnorm_id) and fd.predictable(d2.rxnorm_id)
             if predictable:
-                for r in fd.predict_pair(d1.rxnorm_id, d2.rxnorm_id, top_k=top_k, serious_rare_only=serious_rare_only):
+                ex = fd.predict_pair_ex(d1.rxnorm_id, d2.rxnorm_id, top_k=top_k, serious_rare_only=serious_rare_only)
+                max_sr_score = ex["max_serious_rare_score"]
+                for r in ex["predictions"]:
                     ks = KnownSignal(**r["known_signal"])
                     sides.append(SideEffectRisk(meddra_id=r["meddra_id"], name=r["name"], severity=r["severity"],
                                                 band=r["band"], model_score=r["score"], rank=r["rank"],
@@ -210,7 +221,7 @@ class RiskService:
         for s in sides:
             self._explain(s, rep_limit, legacy_mode)
 
-        priority, rationale = self._priority_rationale(sides, agg_score, conf.level)
+        priority, rationale = self._priority_rationale(sides, agg_score, conf.level, max_sr_score, legacy_mode)
         drawer = self._evidence_drawer(d1, d2, sides, family, label_space, tail, legacy_mode)
 
         warnings = list(DISCLAIMERS)
@@ -285,28 +296,38 @@ class RiskService:
             known_signal_summary=known_sum, representation_limitations=(rep_limit or "Standard molecular-graph representation for both drugs."),
             uncertainty_reason="; ".join(unc) + ".", recommended_review_action=action)
 
-    def _priority_rationale(self, sides, agg_score, conf_level):
-        sr = [x for x in sides if x.serious_rare]
-        serious = [x for x in sides if x.severity in SERIOUS]
-        known = [x for x in sides if x.known_signal.has_known_signal]
+    def _priority_rationale(self, sides, agg_score, conf_level, max_sr_score, legacy_mode):
+        # Phase-4-VALIDATED rule: the model's GLOBAL top-K is 100% common-band, so priority is
+        # driven by the SERIOUS-RARE-RESTRICTED max model score vs validated percentile thresholds
+        # (HIGH top-decile = ~2.18x enriched for a true serious-rare event; LOW = 0.77x). Known PV
+        # signal + severity are CONTEXT only — non-discriminative at the pair level (~99% coverage).
+        p90 = self.sr_thresholds.get("max_sr_score_p90"); p50 = self.sr_thresholds.get("max_sr_score_p50")
         factors = []
-        if sr:
-            priority = "high"; factors.append(f"{len(sr)} serious/severe/fatal side effect(s) in a rare/extreme band")
-        elif serious or (agg_score is not None and agg_score >= 0.8):
-            priority = "medium"
-            if serious:
-                factors.append(f"{len(serious)} serious-band side effect(s) (not rare-band)")
-            if agg_score is not None and agg_score >= 0.8:
-                factors.append(f"top model score {agg_score} >= 0.8")
+        if legacy_mode or max_sr_score is None or p90 is None:
+            # fallback (legacy / unresolved / thresholds missing): severity-only ordering, clearly labeled
+            sr = [x for x in sides if x.serious_rare]
+            priority = "high" if sr else ("medium" if any(x.severity in SERIOUS for x in sides) else "low")
+            factors.append("fallback severity-only ordering (Phase-4 serious-rare thresholds not applied)")
         else:
-            priority = "low"; factors.append("no serious-rare flag; top model scores below the medium threshold")
+            if max_sr_score >= p90:
+                priority = "high"; factors.append(f"serious-rare-restricted model score {round(max_sr_score,4)} >= p90 "
+                                                   f"({round(p90,4)}) — top decile, ~2.18x enriched for a true serious-rare event")
+            elif max_sr_score >= p50:
+                priority = "medium"; factors.append(f"serious-rare-restricted score {round(max_sr_score,4)} in [p50,p90) "
+                                                     f"— around base rate")
+            else:
+                priority = "low"; factors.append(f"serious-rare-restricted score {round(max_sr_score,4)} < p50 "
+                                                  f"({round(p50,4)}) — below base rate (0.77x)")
+        known = [x for x in sides if x.known_signal.has_known_signal]
         if known:
-            factors.append(f"{len(known)} side effect(s) carry a known PV signal")
+            factors.append(f"context: {len(known)} displayed label(s) carry a known PV signal (non-discriminative)")
         factors.append(f"representation confidence: {conf_level}")
         return priority, {"priority": priority, "factors": factors,
-                          "rule": "HIGH = any serious/severe/fatal AND rare/extreme; MEDIUM = serious-band OR top "
-                                  "score>=0.8; LOW otherwise. Heuristic triage ordering, NOT a calibrated risk score.",
-                          "disclaimer": "Review priority is a triage heuristic, not a calibrated probability."}
+                          "rule": "HIGH = serious-rare-restricted model score >= p90 (~2.18x enriched); MEDIUM = >= p50; "
+                                  "LOW otherwise. Ranking over serious-rare labels (global top-K is common-dominated). "
+                                  "UNCALIBRATED ranking signal at the noise floor — NOT a calibrated probability.",
+                          "disclaimer": "Triage ranking heuristic, validated on the cold-drug test set (Phase 4); "
+                                        "not a calibrated probability and not a clinical decision."}
 
     def _evidence_drawer(self, d1, d2, sides, family, label_space, tail, legacy_mode):
         known = [x for x in sides if x.known_signal.has_known_signal]

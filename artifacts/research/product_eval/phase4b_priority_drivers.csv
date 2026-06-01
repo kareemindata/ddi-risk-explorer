@@ -1,0 +1,4 @@
+driver,n_pairs,frac_with_true_sr,enrichment_vs_base
+base rate (all pairs),54040,0.0261,1.0
+model-driven (max_sr_score >= p90),5404,0.057,2.18
+evidence-driven (known RQ6 signal in sr-top-15),54040,0.0261,1.0

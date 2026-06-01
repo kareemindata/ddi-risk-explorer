@@ -81,10 +81,26 @@ uncalibrated model output, **not** a probability), `rank`, `serious_rare`, `know
 - `uncertainty_reason` — tail-sparsity + uncalibrated + representation caveats;
 - `recommended_review_action` — the suggested triage action.
 
-**Review-priority logic (transparent, NOT a calibrated probability):** HIGH = any
-serious/severe/fatal side effect in a rare/extreme band; MEDIUM = serious-band severity OR
-top model score ≥ 0.8; LOW otherwise. Known PV signal and representation confidence are
-reported as contributing factors. It is a triage ordering heuristic only.
+**Review-priority logic (Phase-4 validated, transparent, NOT a calibrated probability):**
+the model's GLOBAL top-K is 100% common-band, so priority is driven by the **serious-rare-
+restricted** max model score vs percentile thresholds validated on the cold-drug test set:
+HIGH = score ≥ p90 (**~2.18× enriched** for a true serious-rare event vs base), MEDIUM = ≥ p50
+(~base), LOW otherwise (0.77×). Known PV signal and severity are shown as **context** — they
+are non-discriminative at the pair level (~99% of pairs carry a known serious-rare label).
+Thresholds: `artifacts/research/product_eval/phase4_priority_thresholds.json`.
+
+## Score interpretation & calibration status (Phase 4)
+- **`model_score` is an UNCALIBRATED ranking signal, NOT a probability.** Calibration audit
+  (cold-drug test set): mean predicted ≈0.22 vs true positive rate ≈0.015; ECE 0.14–0.28. This
+  is expected — ASL deliberately distorts the probability scale for extreme imbalance.
+  Future remedy (not applied/claimed): isotonic/Platt recalibration, re-measured with CIs.
+- **Use the serious-rare view, not global Top-K.** Global Top-K is 100% common-band (serious-
+  rare Recall@K = 0). The **serious-rare-restricted** ranking (`serious_rare_only=true`) is the
+  usable triage view; absolute retrieval is low (Recall@15 ~0.02, @50 ~0.07 — noise floor),
+  so treat it as a RANKING aid, not a detector.
+- **High / Medium / Low** = a triage *ordering* over serious-rare model scores (High is ~2.18×
+  enriched). It does **not** mean a calibrated risk level, a diagnosis, or a treatment decision.
+See `artifacts/research/product_eval/phase4_report.md` for the full audit.
 
 ## Current limitations (Phase 3)
 - Stage 3B transfer serving is NOT exposed yet (optional aggregate comparison, later).
@@ -95,9 +111,12 @@ reported as contributing factors. It is a triage ordering heuristic only.
 - In-memory report store; no auth/persistence.
 
 ## Next step
-**Calibration + top-K serious-rare triage evaluation** — turn uncalibrated scores into
-trustworthy operating points and measure serious-rare Recall/Precision@K against a held-out
-set (the cross-cutting rule: re-test with multi-seed CIs before any adoption claim).
+Phase 4 (calibration + top-K triage) is **done** — see `phase4_report.md`. The honest finding:
+scores are uncalibrated ranking signals and serious-rare discrimination is at the noise floor;
+the product is positioned as a **no-drop coverage + serious-rare-restricted ranking + known-PV-
+evidence triage** tool, not a probability/decision system. Future work (each gated on multi-seed
+CIs): **probability calibration** (isotonic/Platt), **higher-signal serious-rare modeling** (rich
+clinical label semantics / encoder fine-tuning), and **external validation**.
 
 ## Next steps (per the product audit, section J)
 1. Build the demo shell + API (this commit). 2. Expose the **full-data no-drop** model as the

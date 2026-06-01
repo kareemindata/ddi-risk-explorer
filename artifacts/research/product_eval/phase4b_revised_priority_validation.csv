@@ -1,0 +1,4 @@
+priority,n_pairs,pct,frac_with_true_sr,enrichment_vs_base
+high,5404,10.0,0.057,2.18
+medium,21616,40.0,0.0258,0.987
+low,27020,50.0,0.0202,0.774

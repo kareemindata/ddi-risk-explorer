@@ -1,0 +1,9 @@
+{
+  "max_sr_score_p90": 0.25388,
+  "max_sr_score_p50": 0.19475,
+  "base_serious_rare_pair_rate": 0.0261,
+  "n_serious_rare_labels": 1098,
+  "n_serious_rare_known_signal": 309,
+  "revised_rule": "Serious-rare triage ranks pairs by their serious-rare-RESTRICTED max model score (NOT global top-K, which is 100% common-band). HIGH = max serious-rare score >= p90 (~2.2x enriched for a true serious-rare event vs base); MEDIUM = >= p50; LOW otherwise. This is an UNCALIBRATED ranking signal at the noise floor (multi-seed serious-rare AUPRC ~0.001); known RQ6 signal + clinical severity are shown as context but are NON-discriminative at the pair level (~99% of pairs carry a known sr label). NOT a calibrated probability.",
+  "runtime_min": 0.2
+}

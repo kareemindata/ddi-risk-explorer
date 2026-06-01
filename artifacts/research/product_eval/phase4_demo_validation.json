@@ -1,0 +1,237 @@
+[
+  {
+    "case_type": "common",
+    "pair": "Aspirin + Omeprazole",
+    "priority": "high",
+    "priority_factor": "serious-rare-restricted model score 0.7352 >= p90 (0.2539) \u2014 top decile, ~2.18x enriched for a true serious-rare event",
+    "top_risks": [
+      {
+        "name": "Dystonia",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7878
+      },
+      {
+        "name": "Multiple fractures",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7868
+      },
+      {
+        "name": "Type 2 diabetes mellitus",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7855
+      }
+    ],
+    "serious_rare_risks": [
+      {
+        "name": "Anaemia folate deficiency",
+        "score": 0.7352,
+        "known": true
+      },
+      {
+        "name": "Metastases to pituitary gland",
+        "score": 0.7033,
+        "known": false
+      },
+      {
+        "name": "Colon cancer stage 0",
+        "score": 0.6921,
+        "known": false
+      }
+    ],
+    "known_signal_in_view": true,
+    "representation": "molecular_graph/molecular_graph",
+    "confidence": "standard",
+    "interpretation": "Baseline case: both drugs are validated molecular graphs, so the full-data model scores at STANDARD confidence. Expect common-band predictions; serious-rare triage is quiet here \u2014 that is the correct, non-alarming behaviour for a routine pair."
+  },
+  {
+    "case_type": "serious_rare_signal",
+    "pair": "Aspirin + Warfarin",
+    "priority": "high",
+    "priority_factor": "serious-rare-restricted model score 0.6743 >= p90 (0.2539) \u2014 top decile, ~2.18x enriched for a true serious-rare event",
+    "top_risks": [
+      {
+        "name": "Type 2 diabetes mellitus",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7719
+      },
+      {
+        "name": "Neuropathy peripheral",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7688
+      },
+      {
+        "name": "Pain",
+        "severity": "mild",
+        "band": "common",
+        "score": 0.7677
+      }
+    ],
+    "serious_rare_risks": [
+      {
+        "name": "Anaemia folate deficiency",
+        "score": 0.6743,
+        "known": true
+      },
+      {
+        "name": "Metastases to pituitary gland",
+        "score": 0.6432,
+        "known": false
+      },
+      {
+        "name": "Colon cancer stage 0",
+        "score": 0.6304,
+        "known": false
+      }
+    ],
+    "known_signal_in_view": true,
+    "representation": "molecular_graph/molecular_graph",
+    "confidence": "standard",
+    "interpretation": "Watch the known-PV-signal column (PRR/IC025) and the serious-rare filter: this is where the product elevates serious signals a frequency-filtered checker would bury. Predictions are uncalibrated triage hints, not probabilities."
+  },
+  {
+    "case_type": "non_graph_biologic",
+    "pair": "adalimumab + Methotrexate",
+    "priority": "medium",
+    "priority_factor": "serious-rare-restricted score 0.2141 in [p50,p90) \u2014 around base rate",
+    "top_risks": [
+      {
+        "name": "Nausea",
+        "severity": "mild",
+        "band": "common",
+        "score": 0.7516
+      },
+      {
+        "name": "Dyspnoea",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7286
+      },
+      {
+        "name": "Diarrhoea",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7237
+      }
+    ],
+    "serious_rare_risks": [
+      {
+        "name": "Metastases to diaphragm",
+        "score": 0.2141,
+        "known": false
+      },
+      {
+        "name": "Coronary bypass thrombosis",
+        "score": 0.2136,
+        "known": false
+      },
+      {
+        "name": "Maternal exposure during delivery",
+        "score": 0.2092,
+        "known": true
+      }
+    ],
+    "known_signal_in_view": true,
+    "representation": "non_graph_biologic/molecular_graph",
+    "confidence": "reduced",
+    "interpretation": "The no-drop win: the legacy graph-only model could not score a biologic at all; the full-data model predicts it via non-graph modalities and labels the card representation-limited. No fake molecular graph is fabricated."
+  },
+  {
+    "case_type": "combination_product",
+    "pair": "Aminophylline + Furosemide",
+    "priority": "high",
+    "priority_factor": "serious-rare-restricted model score 0.3236 >= p90 (0.2539) \u2014 top decile, ~2.18x enriched for a true serious-rare event",
+    "top_risks": [
+      {
+        "name": "Nausea",
+        "severity": "mild",
+        "band": "common",
+        "score": 0.7621
+      },
+      {
+        "name": "Pain",
+        "severity": "mild",
+        "band": "common",
+        "score": 0.7438
+      },
+      {
+        "name": "Oedema peripheral",
+        "severity": "serious",
+        "band": "common",
+        "score": 0.7325
+      }
+    ],
+    "serious_rare_risks": [
+      {
+        "name": "Anaemia folate deficiency",
+        "score": 0.3236,
+        "known": true
+      },
+      {
+        "name": "Neuroectodermal neoplasm",
+        "score": 0.3172,
+        "known": true
+      },
+      {
+        "name": "Maternal exposure during delivery",
+        "score": 0.3154,
+        "known": true
+      }
+    ],
+    "known_signal_in_view": true,
+    "representation": "component_graphs/molecular_graph",
+    "confidence": "reduced",
+    "interpretation": "Combination/product concept: representation status flags the component decomposition. End-to-end component-graph pooling is future work; for now it is scored via non-graph modalities and flagged representation-limited."
+  },
+  {
+    "case_type": "recovered_representation",
+    "pair": "Vitamin D + Warfarin",
+    "priority": "high",
+    "priority_factor": "serious-rare-restricted model score 0.5832 >= p90 (0.2539) \u2014 top decile, ~2.18x enriched for a true serious-rare event",
+    "top_risks": [
+      {
+        "name": "Pain",
+        "severity": "mild",
+        "band": "common",
+        "score": 0.7665
+      },
+      {
+        "name": "Insomnia",
+        "severity": "moderate",
+        "band": "common",
+        "score": 0.7603
+      },
+      {
+        "name": "Oedema peripheral",
+        "severity": "serious",
+        "band": "common",
+        "score": 0.7585
+      }
+    ],
+    "serious_rare_risks": [
+      {
+        "name": "Anaemia folate deficiency",
+        "score": 0.5832,
+        "known": true
+      },
+      {
+        "name": "Metastases to pituitary gland",
+        "score": 0.555,
+        "known": false
+      },
+      {
+        "name": "Maternal exposure during delivery",
+        "score": 0.5395,
+        "known": true
+      }
+    ],
+    "known_signal_in_view": true,
+    "representation": "recovered_single_graph/molecular_graph",
+    "confidence": "reduced",
+    "interpretation": "Recovered-representation case: the card explicitly states recovery is a representation-quality improvement whose PREDICTIVE gain is NOT established (Stage-4 experiment was a statistical null). Confidence is reduced accordingly."
+  }
+]
