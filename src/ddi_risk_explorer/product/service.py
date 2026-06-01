@@ -1,0 +1,236 @@
+"""RiskService — builds DDI risk cards from committed research artifacts + current model.
+
+Honest by construction:
+  * predictions come ONLY from the committed graph-based side-effect model (Layer 2);
+  * drugs without a usable molecular graph are NOT forced through a fake graph — the card
+    reports `pair_predictable=False` and falls back to known pharmacovigilance evidence;
+  * Stage-4 recovered single-graph drugs ARE predictable, but the card flags that the
+    recovered representation is a representation-quality improvement whose predictive gain
+    is NOT established (Stage-4 experiment was a statistical null);
+  * known disproportionality signals (RQ6 PRR/IC025) are shown alongside model scores.
+"""
+from __future__ import annotations
+import json
+import uuid
+from pathlib import Path
+
+import pandas as pd
+
+from .schema import (Confidence, DrugRef, KnownSignal, Provenance, RepresentationStatus,
+                     RiskCard, SideEffectRisk, DISCLAIMERS)
+
+ROOT = Path(__file__).resolve().parents[3]
+RQ5 = ROOT / "artifacts" / "research" / "rq5"
+S4 = ROOT / "artifacts" / "research" / "stage4"
+TABLES = ROOT / "artifacts" / "research" / "tables"
+DATA = ROOT / "data"
+SERIOUS = ("serious", "severe", "fatal")
+
+
+class RiskService:
+    def __init__(self):
+        self.label_index = pd.read_csv(TABLES / "label_index.csv", dtype={"meddra_id": str})
+        sig = pd.read_csv(TABLES / "rq6_label_signals.csv", dtype={"meddra_id": str})
+        self.signal_of = {r["meddra_id"]: r for _, r in sig.iterrows()}
+        inv = pd.read_csv(DATA / "drug_inventory.csv", dtype={"rxnorm_id": str})
+        self.inv = inv.sort_values("n_pair_rows", ascending=False).reset_index(drop=True)
+        self._name_lc = {r["name"].lower(): r for _, r in self.inv.iterrows()}
+        # SMILES: validated graph drugs + Stage-4 recovered single graphs
+        vmap = pd.read_csv(DATA / "drug_smiles_map_validated.csv", dtype={"rxnorm_id": str})
+        self.smiles_graph = dict(zip(vmap["rxnorm_id"], vmap["canonical_smiles"].fillna(vmap["smiles"])))
+        self.smiles_recovered = {}
+        tmr = S4 / "stage4_true_mapping_recovery.csv"
+        if tmr.exists():
+            t = pd.read_csv(tmr, dtype={"rxnorm_id": str})
+            t = t[t["recovered_type"] == "recovered_single_graph"]
+            self.smiles_recovered = dict(zip(t["rxnorm_id"], t["canonical_smiles"]))
+        rep = pd.read_csv(RQ5 / "rq5_drug_representation_map.csv", dtype={"rxnorm_id": str})
+        self.fine_of = dict(zip(rep["rxnorm_id"], rep["fine_category"]))
+        # component-graph product set (recovered_component_graphs)
+        self.component_ids = set()
+        comp = S4 / "stage4_component_decomposition.csv"
+        if comp.exists():
+            c = pd.read_csv(comp, dtype={"rxnorm_id": str})
+            self.component_ids = set(c[c["recovered_type"] == "recovered_component_graphs"]["rxnorm_id"])
+        # lazy model
+        self._se = None
+
+    # ---------------------------------------------------------------- model
+    def _predictor(self):
+        if self._se is None:
+            from ..inference.se_predictor import SideEffectPredictor
+            self._se = SideEffectPredictor.from_checkpoint()
+        return self._se
+
+    @property
+    def model_loaded(self) -> bool:
+        try:
+            self._predictor(); return True
+        except Exception:
+            return False
+
+    # ---------------------------------------------------------------- drugs
+    def search(self, q: str, limit: int = 15) -> list[dict]:
+        ql = (q or "").strip().lower()
+        if not ql:
+            return []
+        hits = [r for n, r in self._name_lc.items() if ql in n]
+        hits.sort(key=lambda r: (not r["name"].lower().startswith(ql), -int(r["n_pair_rows"])))
+        out = []
+        for r in hits[:limit]:
+            rid = r["rxnorm_id"]
+            out.append({"rxnorm_id": rid, "name": r["name"],
+                        "representation_type": self._rep_type(rid),
+                        "n_pair_rows": int(r["n_pair_rows"])})
+        return out
+
+    def _rep_type(self, rid: str) -> str:
+        if rid in self.smiles_graph:
+            return "molecular_graph"
+        if rid in self.smiles_recovered:
+            return "recovered_single_graph"
+        if rid in self.component_ids:
+            return "component_graphs"
+        fine = self.fine_of.get(rid, "")
+        if fine in ("biologic", "vaccine"):
+            return "non_graph_biologic"
+        if fine == "inorganic":
+            return "non_graph_electrolyte"
+        return "non_graph_fallback"
+
+    def resolve(self, query: str) -> DrugRef:
+        q = (query or "").strip()
+        row = None
+        if q.lower() in self._name_lc:
+            row = self._name_lc[q.lower()]
+        elif q in set(self.inv["rxnorm_id"]):
+            row = self.inv[self.inv["rxnorm_id"] == q].iloc[0]
+        if row is None:
+            return DrugRef(query=query, representation_type="unresolved")
+        rid = row["rxnorm_id"]; rep = self._rep_type(rid)
+        src = ("validated_smiles_map" if rep == "molecular_graph"
+               else "stage4_recovery (RxNav+PubChem/ChEMBL)" if rep == "recovered_single_graph"
+               else "stage4_recovery (component decomposition)" if rep == "component_graphs"
+               else "representation_map (non-graph class)")
+        return DrugRef(query=query, rxnorm_id=rid, name=row["name"], representation_type=rep,
+                       has_graph=rep in ("molecular_graph", "recovered_single_graph"),
+                       resolution_source=src)
+
+    def _smiles(self, ref: DrugRef) -> str | None:
+        if not ref.rxnorm_id:
+            return None
+        return self.smiles_graph.get(ref.rxnorm_id) or self.smiles_recovered.get(ref.rxnorm_id)
+
+    # ---------------------------------------------------------------- risk card
+    def risk_pair(self, drug_1: str, drug_2: str, top_k: int = 10, report_id: str | None = None) -> RiskCard:
+        d1, d2 = self.resolve(drug_1), self.resolve(drug_2)
+        s1, s2 = self._smiles(d1), self._smiles(d2)
+        predictable = bool(s1 and s2)
+        recovered_used = "recovered_single_graph" in (d1.representation_type, d2.representation_type)
+
+        sides: list[SideEffectRisk] = []
+        agg_score = None
+        if predictable:
+            try:
+                out = self._predictor().predict(s1, s2, d1.name or "Drug A", d2.name or "Drug B",
+                                                top_k=top_k, threshold_prob=0.0)
+                for pr in out.get("top_predictions", []):
+                    try:
+                        row = self.label_index.iloc[int(pr["side_effect_id"])]
+                    except Exception:
+                        continue
+                    mid = str(row["meddra_id"]); sev = str(row["severity"]); band = str(row["band"])
+                    sr = (sev in SERIOUS) and (band in ("rare", "extreme"))
+                    ks = self._known(mid)
+                    kvp = ("predicted_with_known_signal" if ks.has_known_signal else "predicted_only")
+                    sides.append(SideEffectRisk(meddra_id=mid, name=str(row["name"]), severity=sev,
+                                                band=band, model_score=round(float(pr["probability"]), 4),
+                                                serious_rare=sr, known_signal=ks, known_vs_predicted=kvp))
+                if sides:
+                    agg_score = max(x.model_score for x in sides)
+            except Exception:
+                predictable = False
+
+        sr_sides = [x for x in sides if x.serious_rare]
+        n_known = sum(1 for x in sides if x.known_signal.has_known_signal)
+
+        # representation note + confidence (honest about Stage-4 null)
+        if not predictable:
+            note = ("At least one drug has no usable molecular graph "
+                    f"({d1.representation_type} / {d2.representation_type}); the graph model "
+                    "cannot score this pair. Showing representation status + known evidence only.")
+            conf = Confidence(level="unavailable",
+                              basis="non-graph representation — prediction not available (no fake graph forced)")
+        elif recovered_used:
+            note = ("Pair scored using a Stage-4 RECOVERED molecular graph for at least one drug. "
+                    "Recovery improves representation coverage/integrity; its predictive GAIN is NOT "
+                    "established (Stage-4 experiment was a statistical null).")
+            conf = Confidence(level="reduced",
+                              basis="recovered representation — representation-quality only, predictive gain not established")
+        else:
+            note = "Both drugs scored from validated molecular graphs (graph-model coverage)."
+            conf = Confidence(level="standard", basis="validated molecular-graph representation for both drugs")
+
+        priority = "low"
+        if sr_sides:
+            priority = "high"
+        elif any(x.severity in SERIOUS for x in sides) or (agg_score and agg_score >= 0.8):
+            priority = "medium"
+
+        warnings = list(DISCLAIMERS)
+        if recovered_used:
+            warnings.append("Recovered-representation pair: predictive gain not established (Stage-4 null).")
+        if not predictable:
+            warnings.append("Prediction unavailable for non-graph drug(s); known evidence only.")
+
+        return RiskCard(
+            report_id=report_id,
+            drug_1=d1, drug_2=d2, predicted_side_effects=sides,
+            serious_rare_flags={"count": len(sr_sides), "names": [x.name for x in sr_sides]},
+            model_score=agg_score,
+            confidence_or_uncertainty=conf,
+            known_vs_predicted={"n_predicted": len(sides), "n_with_known_signal": n_known,
+                                "interpretation": "model score is a research prediction; known_signal is "
+                                                  "observed pharmacovigilance disproportionality (RQ6)"},
+            evidence_sources=["TWOSIDES (observed associations)", "RQ6 disproportionality (PRR/ROR/IC025)",
+                              "graph side-effect model (committed checkpoint)",
+                              "Stage-4 representation recovery + provenance"],
+            representation_status=RepresentationStatus(drug_1=d1.representation_type,
+                                                       drug_2=d2.representation_type,
+                                                       pair_predictable=predictable, note=note),
+            provenance_summary=Provenance(drug_1_source=d1.resolution_source, drug_2_source=d2.resolution_source,
+                                          notes=["No silent drops; non-graph drugs retained as audited fallback.",
+                                                 "Source conflicts (if any) recorded in stage4_recovery_provenance.json."]),
+            warnings=warnings, recommended_review_priority=priority)
+
+    def _known(self, meddra_id: str) -> KnownSignal:
+        r = self.signal_of.get(meddra_id)
+        if r is None:
+            return KnownSignal()
+        try:
+            nsp = int(float(r["n_signal_pairs"])); prr = float(r["max_prr"]); ic = float(r["max_ic025"])
+        except Exception:
+            return KnownSignal()
+        return KnownSignal(has_known_signal=(nsp > 0 and prr >= 2.0), max_prr=round(prr, 2),
+                           max_ic025=round(ic, 3), n_signal_pairs=nsp)
+
+    # ---------------------------------------------------------------- med list
+    def risk_med_list(self, drugs: list[str], top_k: int = 8) -> dict:
+        rid = uuid.uuid4().hex[:12]
+        cards = []
+        for i in range(len(drugs)):
+            for j in range(i + 1, len(drugs)):
+                cards.append(self.risk_pair(drugs[i], drugs[j], top_k=top_k))
+        prio = {"high": 0, "medium": 1, "low": 2}
+        cards.sort(key=lambda c: (prio[c.recommended_review_priority],
+                                  -(c.serious_rare_flags["count"]), -(c.model_score or 0)))
+        for k, c in enumerate(cards, 1):
+            c.risk_rank = k
+            c.report_id = rid
+        summary = {
+            "n_drugs": len(drugs), "n_pairs": len(cards),
+            "high_priority_pairs": sum(1 for c in cards if c.recommended_review_priority == "high"),
+            "pairs_with_serious_rare": sum(1 for c in cards if c.serious_rare_flags["count"] > 0),
+            "non_predictable_pairs": sum(1 for c in cards if not c.representation_status.pair_predictable),
+        }
+        return {"report_id": rid, "n_pairs": len(cards), "ranked_pairs": cards, "summary": summary}
