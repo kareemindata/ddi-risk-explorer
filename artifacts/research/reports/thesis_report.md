@@ -384,6 +384,26 @@ Both serious contenders were retrained on **5 training seeds** ([42, 123, 456, 7
 3. **Serious-rare calibration and alert-threshold analysis.**
 4. **Multi-seed confirmation after each major change** (every claim re-tested with CIs).
 
+## RQ5 — Part J: Stage 4 Intermediate-Source Representation Recovery
+
+Starting from the reconciled baseline states (not the raw 417 non-graph count), intermediate sources (RxNav, PubChem, ChEMBL, UniChem, DailyMed) were used to recover the best scientifically valid representation per drug class. No training; no silent drops; no fake graphs for biologics/vaccines; no fused graph for combinations; electrolytes kept as a comparison lane.
+
+### J1. Correction note (fuzzy-ChEMBL over-count)
+
+> An initial recovery run over-counted single-graph recoveries because fuzzy ChEMBL search mapped biologics/proteins/heparins/organisms to unrelated small molecules. The pipeline was corrected to require exact ChEMBL name matching and molecule_type == Small molecule, with additional polymer/enzyme/mineral guards. Corrected committed recovery is 5/178 genuine single-graph recoveries and 27/62 component-graph recoveries. The earlier 67/178 result is superseded.
+
+### J2. Corrected committed results
+
+- **5/178** true mapping failures recovered as genuine single graphs.
+- **27/62** component/product concepts recovered as component graphs.
+- both_graph pairs: 157,889 → 161,346 (+3,457).
+- label reachability: 12,503 → 12,520 (+17).
+- serious-rare reachability: 1,069 → 1,071 (+2).
+- unresolved: 58 improvable mapping gaps + 142 scientifically unavoidable.
+- 58 inorganic/electrolytes → 3-way representation options; 119 biologics/vaccines → non-graph biologic representations.
+- No-drop invariant asserted in code (no pair/label/serious-rare reachability decreased).
+- See `stage4_recovery_report.md` (full audit) and `stage4_modeling_design.md` (the proposed, not-yet-run controlled experiment).
+
 
 ---
 

@@ -172,6 +172,63 @@ def _final_conclusion_section() -> str:
     return "\n".join(md)
 
 
+def _stage4_recovery_section() -> str:
+    """Part J: Stage 4 intermediate-source representation recovery — the corrected,
+    committed summary + the required fuzzy-ChEMBL correction note. Reads only the
+    committed stage4 artifacts; uses the corrected numbers (5/178, 27/62)."""
+    S4 = ROOT / "artifacts" / "research" / "stage4"
+    sumf = S4 / "stage4_recovery_summary.csv"
+    if not sumf.exists():
+        return ""
+    t1 = pd.read_csv(sumf)
+    t2 = pd.read_csv(S4 / "stage4_pair_representation_coverage_before_after.csv")
+    t4 = pd.read_csv(S4 / "stage4_label_reachability_before_after.csv")
+    t5 = pd.read_csv(S4 / "stage4_unresolved_after_recovery.csv")
+
+    def cell(state, col):
+        r = t1[t1["baseline_state"] == state]
+        return int(r[col].iloc[0]) if len(r) else 0
+    sg = cell("true_mapping_failure", "recovered_single_graph")
+    cg = cell("component_or_product_level_concept", "recovered_component_graphs")
+    bg = t2[t2.pair_representation_type == "both_graph"]
+    bb, ba = int(bg.before_pairs.iloc[0]), int(bg.after_pairs.iloc[0])
+    r4 = t4.iloc[0]
+    n_un = int(t5[t5["scientifically_unavoidable_or_improvable"] == "scientifically_unavoidable"]["n_drugs"].sum())
+    n_im = int(t5[t5["scientifically_unavoidable_or_improvable"] == "improvable"]["n_drugs"].sum())
+
+    md = ["## RQ5 — Part J: Stage 4 Intermediate-Source Representation Recovery\n"]
+    md.append(
+        "Starting from the reconciled baseline states (not the raw 417 non-graph count), "
+        "intermediate sources (RxNav, PubChem, ChEMBL, UniChem, DailyMed) were used to "
+        "recover the best scientifically valid representation per drug class. No training; "
+        "no silent drops; no fake graphs for biologics/vaccines; no fused graph for "
+        "combinations; electrolytes kept as a comparison lane.\n")
+    md.append("### J1. Correction note (fuzzy-ChEMBL over-count)\n")
+    md.append(
+        "> An initial recovery run over-counted single-graph recoveries because fuzzy ChEMBL "
+        "search mapped biologics/proteins/heparins/organisms to unrelated small molecules. "
+        "The pipeline was corrected to require exact ChEMBL name matching and molecule_type == "
+        "Small molecule, with additional polymer/enzyme/mineral guards. Corrected committed "
+        "recovery is 5/178 genuine single-graph recoveries and 27/62 component-graph "
+        "recoveries. The earlier 67/178 result is superseded.\n")
+    md.append("### J2. Corrected committed results\n")
+    md.append(
+        f"- **{sg}/178** true mapping failures recovered as genuine single graphs.\n"
+        f"- **{cg}/62** component/product concepts recovered as component graphs.\n"
+        f"- both_graph pairs: {bb:,} → {ba:,} (+{ba-bb:,}).\n"
+        f"- label reachability: {int(r4['labels_before']):,} → {int(r4['labels_after']):,} "
+        f"(+{int(r4['delta_labels'])}).\n"
+        f"- serious-rare reachability: {int(r4['serious_rare_before']):,} → "
+        f"{int(r4['serious_rare_after']):,} (+{int(r4['delta_serious_rare'])}).\n"
+        f"- unresolved: {n_im} improvable mapping gaps + {n_un} scientifically unavoidable.\n"
+        "- 58 inorganic/electrolytes → 3-way representation options; 119 biologics/vaccines → "
+        "non-graph biologic representations.\n"
+        "- No-drop invariant asserted in code (no pair/label/serious-rare reachability decreased).\n"
+        "- See `stage4_recovery_report.md` (full audit) and `stage4_modeling_design.md` "
+        "(the proposed, not-yet-run controlled experiment).\n")
+    return "\n".join(md)
+
+
 def main() -> int:
     cfg = ResearchConfig()
     full = json.loads((RQ5 / "rq5_full_metrics.json").read_text())["results"]
@@ -313,6 +370,11 @@ def main() -> int:
     fcs = _final_conclusion_section()
     if fcs:
         md.append(fcs)
+
+    # J. Stage 4 representation recovery (correction note + corrected summary)
+    s4 = _stage4_recovery_section()
+    if s4:
+        md.append(s4)
 
     (cfg.reports_dir / "rq5_synthesis.md").write_text("\n".join(md), encoding="utf-8")
     print(f"RQ5 synthesis -> {cfg.reports_dir / 'rq5_synthesis.md'}")
