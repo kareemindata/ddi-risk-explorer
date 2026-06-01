@@ -1,0 +1,21 @@
+{
+  "adjudication_status": [
+    "confirmed",
+    "probable",
+    "possible",
+    "unsupported",
+    "insufficient_evidence"
+  ],
+  "evidence_grade_final": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "U"
+  ],
+  "confidence": [
+    "low",
+    "medium",
+    "high"
+  ]
+}

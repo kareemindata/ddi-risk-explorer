@@ -1,0 +1,74 @@
+{
+  "candidate_id": "CAND-0035",
+  "pair_id": "73056_10582",
+  "drug_1": {
+    "rxnorm_id": "73056",
+    "name": "Risedronate",
+    "representation_status": "molecular_graph"
+  },
+  "drug_2": {
+    "rxnorm_id": "10582",
+    "name": "levothyroxine",
+    "representation_status": "molecular_graph"
+  },
+  "side_effect": {
+    "name": "Cold type haemolytic anaemia",
+    "meddra_id": "10009868"
+  },
+  "severity": "serious",
+  "frequency_band": "rare",
+  "candidate_type": "candidate_positive_unverified",
+  "provisional_evidence_grade": "provisional_B_candidate",
+  "adjudication_status_initial": "not_adjudicated",
+  "internal_evidence": {
+    "twosides_observed": true,
+    "rq6_signal": true,
+    "prr": 40.0,
+    "ic025": 1.3981,
+    "ror": null,
+    "model_score": "0.1808",
+    "model_score_role": "prioritization_context_not_evidence",
+    "serious_rare_rank": "1028.0",
+    "phase4_priority_bucket": "high",
+    "phase4_priority_rationale": "max serious-rare score 0.4078 vs p90=0.25388/p50=0.19475",
+    "known_vs_predicted": "known_twosides_and_predicted",
+    "evidence_sources_internal": [
+      "twosides_label",
+      "rq6_prr_ic025",
+      "model_serious_rare_ranking(prioritization_context)"
+    ]
+  },
+  "internal_evidence_summary": "TWOSIDES-observed for this pair: True. RQ6 disproportionality: PRR=40.0, IC025=1.3981, ROR=None (null; not computed), known_signal=True. Model serious-rare rank: 1028.0 (score 0.1808, UNCALIBRATED prioritization context \u2014 NOT evidence). Phase-4 priority: high (max serious-rare score 0.4078 vs p90=0.25388/p50=0.19475). Representation: molecular_graph + molecular_graph.",
+  "uncertainty_limitation_summary": "Internal evidence only; no external corroboration; no expert adjudication. Model score is an uncalibrated ranking signal (Phase-4 noise floor), NOT evidence of truth. Provisional grade is pre-adjudication and may be confirmed or overridden.",
+  "reviewer_questions": [
+    "Is there DDI-SPECIFIC evidence (not monotherapy / confounding) linking 'Cold type haemolytic anaemia' to the COMBINATION Risedronate + levothyroxine?",
+    "Does the product label / SmPC of Risedronate or levothyroxine mention 'Cold type haemolytic anaemia' or this interaction?",
+    "Are there case reports / literature (e.g. PubMed) for Risedronate + levothyroxine -> 'Cold type haemolytic anaemia'?",
+    "Is the severity classification ('serious') clinically appropriate for 'Cold type haemolytic anaemia'?",
+    "Could the observed association be confounded by indication, disease, or co-medication?",
+    "Does the RQ6 disproportionality (PRR 40.0, IC025 1.3981) reflect a pair-specific signal or a label-level artifact?"
+  ],
+  "external_evidence_RESERVED": {
+    "faers_disproportionality": null,
+    "drug_label_statement": null,
+    "interaction_database_entry": null,
+    "literature_case_reports": null,
+    "meddra_umls_mapping": null,
+    "expert_clinical_plausibility": null
+  },
+  "adjudicator_notes_RESERVED": {
+    "reviewer_id": null,
+    "adjudication_status": null,
+    "evidence_grade_final": null,
+    "confidence": null,
+    "rationale": null,
+    "suspected_confounding": null,
+    "ddi_specificity": null,
+    "external_sources_checked": null,
+    "notes": null,
+    "review_date": null
+  },
+  "version": "v0",
+  "is_demo_ready": false,
+  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives."
+}

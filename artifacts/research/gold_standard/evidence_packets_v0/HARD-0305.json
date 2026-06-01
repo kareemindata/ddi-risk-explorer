@@ -1,0 +1,70 @@
+{
+  "candidate_id": "HARD-0305",
+  "pair_id": "612865_31555",
+  "drug_1": {
+    "rxnorm_id": "612865",
+    "name": "tocilizumab",
+    "representation_status": "non_graph_biologic"
+  },
+  "drug_2": {
+    "rxnorm_id": "31555",
+    "name": "nebivolol",
+    "representation_status": "molecular_graph"
+  },
+  "side_effect": {
+    "name": "Basilar artery thrombosis",
+    "meddra_id": "10063093"
+  },
+  "severity": "serious",
+  "frequency_band": "rare",
+  "candidate_type": "hard_negative_candidate",
+  "provisional_evidence_grade": "provisional_D_unsupported",
+  "adjudication_status_initial": "not_adjudicated",
+  "internal_evidence": {
+    "twosides_observed": false,
+    "rq6_signal": true,
+    "prr": 30.0,
+    "ic025": 1.1218,
+    "ror": null,
+    "model_score": "0.1576",
+    "model_score_role": "prioritization_context_not_evidence",
+    "serious_rare_rank": "272.0",
+    "phase4_priority_bucket": "medium",
+    "phase4_priority_rationale": "max serious-rare score 0.2022 vs p90=0.25388/p50=0.19475",
+    "known_vs_predicted": "predicted_only",
+    "evidence_sources_internal": [
+      "rq6_prr_ic025",
+      "model_serious_rare_ranking(prioritization_context)"
+    ]
+  },
+  "internal_evidence_summary": "TWOSIDES-observed for this pair: False. RQ6 disproportionality: PRR=30.0, IC025=1.1218, ROR=None (null; not computed), known_signal=True. Model serious-rare rank: 272.0 (score 0.1576, UNCALIBRATED prioritization context \u2014 NOT evidence). Phase-4 priority: medium (max serious-rare score 0.2022 vs p90=0.25388/p50=0.19475). Representation: non_graph_biologic + molecular_graph. CONTROL: no internal support; this is an UNSUPPORTED control, not a verified true negative.",
+  "uncertainty_limitation_summary": "Internal evidence only; no external corroboration; no expert adjudication. Model score is an uncalibrated ranking signal (Phase-4 noise floor), NOT evidence of truth. Provisional grade is pre-adjudication and may be confirmed or overridden. Unsupported controls are NOT true negatives (absence of report != true absence).",
+  "reviewer_questions": [
+    "Is the ABSENCE of evidence for 'Basilar artery thrombosis' with tocilizumab + nebivolol credible, or merely unreported? (Do NOT assume true negative \u2014 absence of report is not absence of effect.)",
+    "Is there any external label/literature statement of NON-association that would justify a verified negative?",
+    "Could 'Basilar artery thrombosis' plausibly arise from tocilizumab or nebivolol as monotherapy (i.e. not DDI-specific)?"
+  ],
+  "external_evidence_RESERVED": {
+    "faers_disproportionality": null,
+    "drug_label_statement": null,
+    "interaction_database_entry": null,
+    "literature_case_reports": null,
+    "meddra_umls_mapping": null,
+    "expert_clinical_plausibility": null
+  },
+  "adjudicator_notes_RESERVED": {
+    "reviewer_id": null,
+    "adjudication_status": null,
+    "evidence_grade_final": null,
+    "confidence": null,
+    "rationale": null,
+    "suspected_confounding": null,
+    "ddi_specificity": null,
+    "external_sources_checked": null,
+    "notes": null,
+    "review_date": null
+  },
+  "version": "v0",
+  "is_demo_ready": false,
+  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives."
+}
