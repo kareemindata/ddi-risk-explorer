@@ -1,0 +1,69 @@
+{
+  "version": "v0",
+  "NOT_a_gold_standard": true,
+  "internal_evidence_only": true,
+  "n_candidates": 335,
+  "by_control_label": {
+    "unsupported_control": 200,
+    "candidate_positive_unverified": 80,
+    "common_control": 30,
+    "hard_negative_candidate": 25
+  },
+  "by_severity": {
+    "severe": 174,
+    "serious": 135,
+    "moderate": 22,
+    "fatal": 3,
+    "mild": 1
+  },
+  "by_band": {
+    "rare": 157,
+    "extreme": 148,
+    "common": 30
+  },
+  "by_source": {
+    "no_internal_support": 200,
+    "twosides_positive+rq6_signal": 78,
+    "common_label_same_pair": 30,
+    "similar_pair_same_label_no_support": 25,
+    "twosides_positive": 2
+  },
+  "by_evidence_grade": {
+    "provisional_D_unsupported": 225,
+    "provisional_B_candidate": 78,
+    "not_applicable_common_control": 30,
+    "provisional_C_candidate": 2
+  },
+  "by_adjudication_status": {
+    "not_adjudicated": 335
+  },
+  "by_priority_bucket": {
+    "high": 161,
+    "low": 109,
+    "medium": 65
+  },
+  "n_demo_ready": 8,
+  "representation_pairs": {
+    "('component_graphs', 'molecular_graph')": 3,
+    "('molecular_graph', 'component_graphs')": 1,
+    "('molecular_graph', 'molecular_graph')": 231,
+    "('molecular_graph', 'non_graph_biologic')": 35,
+    "('molecular_graph', 'non_graph_electrolyte')": 17,
+    "('molecular_graph', 'non_graph_fallback')": 1,
+    "('molecular_graph', 'recovered_single_graph')": 4,
+    "('non_graph_biologic', 'molecular_graph')": 2,
+    "('non_graph_biologic', 'recovered_single_graph')": 1,
+    "('non_graph_electrolyte', 'molecular_graph')": 15,
+    "('non_graph_electrolyte', 'non_graph_biologic')": 1,
+    "('non_graph_electrolyte', 'non_graph_electrolyte')": 15,
+    "('non_graph_fallback', 'molecular_graph')": 5,
+    "('recovered_single_graph', 'molecular_graph')": 3,
+    "('recovered_single_graph', 'non_graph_electrolyte')": 1
+  },
+  "coverage": {
+    "unique_pairs": 102,
+    "unique_drugs": 113,
+    "unique_meddra_labels": 285,
+    "unique_serious_rare_labels": 71
+  }
+}
