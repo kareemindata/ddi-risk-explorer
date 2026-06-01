@@ -1,0 +1,37 @@
+{
+  "encoder_checkpoint": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\checkpoints\\model.pt",
+  "encoder_checkpoint_sha256": "9765599c7097a7f506c95045c6b539436af41509dc78aa2752f28de5f81a3675",
+  "encoder": "TwoSidesModel.from_drugbank_checkpoint(freeze_encoder=True).encoder.eval()",
+  "featurization": "src.ddi_risk_explorer.features.graphs.smiles_to_graph + enc.pool (identical to prep_rq5_fulldata.precompute_graph_embeddings)",
+  "graph_dim": 128,
+  "pooling_for_components": "mean of component GINE embeddings",
+  "current_npz": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\rq5\\rq5_drug_graph_emb.npz",
+  "current_npz_sha256": "88c511cc55edca9bfb76c2cb3c2615fea0bdea10c98685487d997dbc5833f053",
+  "current_graph_drugs": 1499,
+  "recovered_npz": "C:\\Users\\LENOVO\\projects\\ddi-risk-explorer\\artifacts\\research\\rq5\\rq5_drug_graph_emb_recovered.npz",
+  "recovered_npz_sha256": "3b8188d60d0f7d290993898bae3b6d2dd3734e5994644b483d18a6ae3bae154a",
+  "recovered_graph_drugs": 1531,
+  "changed_drugs": 32,
+  "recovered_single_graphs": 5,
+  "recovered_component_products": 27,
+  "primary_test_holds": {
+    "electrolytes_fallback": true,
+    "biologics_non_graph": true,
+    "no_ion_graph_ablation": true,
+    "no_biologic_seq_target": true
+  },
+  "split_and_bands_unchanged": {
+    "rq5_full_pairs_dataset.csv": {
+      "sha256": "ceffba05482e9c8fa200c5196afd8232a3dbf9178b94b653fc5d36afc9056338",
+      "rows": 211989
+    },
+    "rq5_full_label_band_index.csv": {
+      "sha256": "f29ecf9d8fef7c3a0a1f87d5857e9af9185f74d79d132e0d79f40004abaf2140",
+      "rows": 12725
+    }
+  },
+  "labels_shape": [
+    211989,
+    12725
+  ]
+}

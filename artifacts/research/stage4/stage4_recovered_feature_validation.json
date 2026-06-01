@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": {
+    "exactly_32_changed": true,
+    "five_single_graphs": true,
+    "twentyseven_component_products": true,
+    "all_other_embeddings_byte_identical": true,
+    "all_new_embeddings_finite": true,
+    "recovered_disjoint_from_current_graph_set": true,
+    "is_multicomponent_only_27_products": true,
+    "electrolytes_remain_non_graph": true,
+    "biologics_remain_non_graph": true,
+    "recovered_npz_count_eq_1499_plus_32": true,
+    "no_build_failures": true
+  },
+  "failures": [],
+  "changed_count": 32,
+  "single": 5,
+  "component": 27,
+  "byte_identical_unchanged": true,
+  "all_new_finite": true,
+  "split_band_sha256": {
+    "rq5_full_pairs_dataset.csv": "ceffba05482e9c8f",
+    "rq5_full_label_band_index.csv": "f29ecf9d8fef7c3a"
+  }
+}
