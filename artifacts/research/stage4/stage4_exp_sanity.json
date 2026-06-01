@@ -1,0 +1,295 @@
+{
+  "n_runs": 20,
+  "flags": [],
+  "per_run": {
+    "A1/seed42": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0142,
+        "max": 0.0142,
+        "exploded": false
+      },
+      "prob_min": 0.055304426699876785,
+      "prob_max": 0.7709003686904907,
+      "prob_std": 0.10685895383358002,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A1/seed123": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01423,
+        "max": 0.01423,
+        "exploded": false
+      },
+      "prob_min": 0.04634266346693039,
+      "prob_max": 0.859705924987793,
+      "prob_std": 0.11024098098278046,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A1/seed456": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0141,
+        "max": 0.0141,
+        "exploded": false
+      },
+      "prob_min": 0.05979783087968826,
+      "prob_max": 0.8285203576087952,
+      "prob_std": 0.10728096961975098,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A1/seed789": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01416,
+        "max": 0.01416,
+        "exploded": false
+      },
+      "prob_min": 0.04791838675737381,
+      "prob_max": 0.8649876713752747,
+      "prob_std": 0.11077648401260376,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A1/seed1000": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01404,
+        "max": 0.01404,
+        "exploded": false
+      },
+      "prob_min": 0.06780852377414703,
+      "prob_max": 0.774790346622467,
+      "prob_std": 0.1051897257566452,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A2/seed42": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0142,
+        "max": 0.0142,
+        "exploded": false
+      },
+      "prob_min": 0.05463502183556557,
+      "prob_max": 0.7757178544998169,
+      "prob_std": 0.10714276880025864,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A2/seed123": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01423,
+        "max": 0.01423,
+        "exploded": false
+      },
+      "prob_min": 0.04668721184134483,
+      "prob_max": 0.861031174659729,
+      "prob_std": 0.11078815907239914,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A2/seed456": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.0141,
+        "max": 0.0141,
+        "exploded": false
+      },
+      "prob_min": 0.059707775712013245,
+      "prob_max": 0.8268402814865112,
+      "prob_std": 0.10705588757991791,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A2/seed789": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01415,
+        "max": 0.01415,
+        "exploded": false
+      },
+      "prob_min": 0.04801391065120697,
+      "prob_max": 0.8669722676277161,
+      "prob_std": 0.11033345013856888,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A2/seed1000": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.01404,
+        "max": 0.01404,
+        "exploded": false
+      },
+      "prob_min": 0.06715772300958633,
+      "prob_max": 0.7772464752197266,
+      "prob_std": 0.10537257045507431,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A3/seed42": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04457,
+        "max": 0.04457,
+        "exploded": false
+      },
+      "prob_min": 0.021757669746875763,
+      "prob_max": 0.8285447359085083,
+      "prob_std": 0.12638717889785767,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A3/seed123": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04486,
+        "max": 0.04486,
+        "exploded": false
+      },
+      "prob_min": 0.021380102261900902,
+      "prob_max": 0.8857829570770264,
+      "prob_std": 0.12130266427993774,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A3/seed456": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04436,
+        "max": 0.04436,
+        "exploded": false
+      },
+      "prob_min": 0.02046462520956993,
+      "prob_max": 0.8973348140716553,
+      "prob_std": 0.13034962117671967,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A3/seed789": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04432,
+        "max": 0.04432,
+        "exploded": false
+      },
+      "prob_min": 0.018844379112124443,
+      "prob_max": 0.9313027262687683,
+      "prob_std": 0.12866589426994324,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A3/seed1000": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04415,
+        "max": 0.04415,
+        "exploded": false
+      },
+      "prob_min": 0.021761130541563034,
+      "prob_max": 0.8433958888053894,
+      "prob_std": 0.1322638839483261,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A4/seed42": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04457,
+        "max": 0.04457,
+        "exploded": false
+      },
+      "prob_min": 0.02164735458791256,
+      "prob_max": 0.8279147744178772,
+      "prob_std": 0.12661616504192352,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A4/seed123": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04485,
+        "max": 0.04485,
+        "exploded": false
+      },
+      "prob_min": 0.0213126502931118,
+      "prob_max": 0.8887726068496704,
+      "prob_std": 0.12266930937767029,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A4/seed456": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04436,
+        "max": 0.04436,
+        "exploded": false
+      },
+      "prob_min": 0.0201199259608984,
+      "prob_max": 0.8947420716285706,
+      "prob_std": 0.12607276439666748,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A4/seed789": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04431,
+        "max": 0.04431,
+        "exploded": false
+      },
+      "prob_min": 0.01994597725570202,
+      "prob_max": 0.8446821570396423,
+      "prob_std": 0.1333993375301361,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    },
+    "A4/seed1000": {
+      "loss": {
+        "n_nonfinite": 0,
+        "first": 0.04414,
+        "max": 0.04414,
+        "exploded": false
+      },
+      "prob_min": 0.021475544199347496,
+      "prob_max": 0.8381938338279724,
+      "prob_std": 0.13218049705028534,
+      "prob_nonfinite": 0,
+      "test_pos_count": 10335813,
+      "n_labels_total": 12725
+    }
+  },
+  "all_runs_completed": true,
+  "no_split_drift": true,
+  "no_label_band_drift": true,
+  "graph_drugs": {
+    "current": 1499,
+    "recovered": 1531,
+    "delta": 32
+  },
+  "clean": true
+}

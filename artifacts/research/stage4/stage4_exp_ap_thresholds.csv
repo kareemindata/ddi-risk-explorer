@@ -1,0 +1,13 @@
+Model,Representation,Architecture,group,n_labels,AP>0.001,AP>0.005,AP>0.01,AP>0.05
+A1,current,ASL,rare,2363,594,88,30,2
+A1,current,ASL,extreme,3254,187,40,22,0
+A1,current,ASL,serious_rare,1098,138,15,7,0
+A2,recovered,ASL,rare,2363,641,126,45,4
+A2,recovered,ASL,extreme,3254,225,50,30,1
+A2,recovered,ASL,serious_rare,1098,154,26,13,1
+A3,current,3B,rare,2363,616,154,83,11
+A3,current,3B,extreme,3254,145,34,22,7
+A3,current,3B,serious_rare,1098,132,29,16,4
+A4,recovered,3B,rare,2363,645,148,73,9
+A4,recovered,3B,extreme,3254,153,34,22,5
+A4,recovered,3B,serious_rare,1098,142,29,16,2
