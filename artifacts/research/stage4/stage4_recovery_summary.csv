@@ -1,0 +1,6 @@
+baseline_state,n_drugs,recovered_single_graph,recovered_component_graphs,recovered_non_graph_representation,still_unresolved,examples
+already_graph_usable,1499,0,0,0,0,"Aspirin, Acetaminophen, Furosemide"
+biologic_or_peptide_or_vaccine,119,0,0,119,0,"Insulin Glargine, adalimumab, heparin"
+component_or_product_level_concept,62,0,27,0,35,"Insulin Lispro, Insulin, Aspart, Human, Vitamin B Complex"
+resolved_but_graph_excluded,58,0,0,58,0,"Potassium Chloride, Calcium, Potassium"
+true_mapping_failure,178,5,0,8,165,"Vitamin D, Enoxaparin, POLYETHYLENE GLYCOL 3350"

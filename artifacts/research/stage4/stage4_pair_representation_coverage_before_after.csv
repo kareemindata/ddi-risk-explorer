@@ -1,0 +1,4 @@
+pair_representation_type,before_pairs,after_pairs,delta,percent_of_all_pairs
+both_graph,157889,161346,3457,76.111
+one_graph,50031,47107,-2924,22.221
+no_graph,4069,3536,-533,1.668

@@ -1,0 +1,5 @@
+reason,verdict,n_drugs,examples,scientifically_unavoidable_or_improvable
+component_or_product_level_concept: no usable structure after recovery,improvable_mapping_gap,18,"Linseed Oil, Oil of garlic, Polysaccharide iron complex",improvable
+component_or_product_level_concept: no usable structure after recovery,scientifically_unavoidable_non_small_molecule,17,"Insulin Lispro, Insulin, Aspart, Human, Vitamin B Complex",scientifically_unavoidable
+true_mapping_failure: no usable structure after recovery,improvable_mapping_gap,40,"Omega-3 Acid Ethyl Esters (USP), thyroid (USP), placebo",improvable
+true_mapping_failure: no usable structure after recovery,scientifically_unavoidable_non_small_molecule,125,"Enoxaparin, POLYETHYLENE GLYCOL 3350, Etanercept",scientifically_unavoidable

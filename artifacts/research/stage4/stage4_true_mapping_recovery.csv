@@ -1,0 +1,179 @@
+rxnorm_id,name,baseline_state,recovered_type,matched_name,source,inchikey,cross_sources,canonical_smiles,qc_reason,n_rxnorm_ingredients,multi_ingredient_hint
+11253,Vitamin D,true_mapping_failure,recovered_single_graph,vitamin D,chembl,MECHNRXZTMCUDQ-RKHKHRCZSA-N,1;14;15;18;2;22;3;31;32;33;34;37;46;49;5;50;51;7;84,C=C1CC[C@H](O)C/C1=C/C=C1\CCC[C@]2(C)[C@@H]([C@H](C)/C=C/[C@H](C)C(C)C)CC[C@@H]12,,1,False
+67108,Enoxaparin,true_mapping_failure,still_unresolved,,,,,,,1,False
+221147,POLYETHYLENE GLYCOL 3350,true_mapping_failure,still_unresolved,,,,,,,1,False
+214555,Etanercept,true_mapping_failure,still_unresolved,,,,,,,1,False
+283838,darbepoetin alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+68442,Filgrastim,true_mapping_failure,still_unresolved,,,,,,,1,False
+10156,Sucralfate,true_mapping_failure,still_unresolved,,,,,,,1,False
+36387,"sennosides, USP",true_mapping_failure,still_unresolved,,,,,,,1,False
+214824,sevelamer,true_mapping_failure,still_unresolved,,,,,,,1,False
+484348,Omega-3 Acid Ethyl Esters (USP),true_mapping_failure,still_unresolved,,,,,,,1,False
+338036,pegfilgrastim,true_mapping_failure,still_unresolved,,,,,,,1,False
+4301,Omega-3 Fatty Acids,true_mapping_failure,still_unresolved,,,,,,,1,False
+2473,Chondroitin Sulfates,true_mapping_failure,reclassified_non_small_molecule,"chondroitin sulfate, bovine",pubchem,SHQAYVXGAAXVHV-AJGAYTDVSA-M,22,,polymer_enzyme_mineral:chondroitin,1,False
+67109,Dalteparin,true_mapping_failure,still_unresolved,,,,,,,1,False
+6205,Lactobacillus acidophilus,true_mapping_failure,still_unresolved,,,,,,,1,False
+10572,thyroid (USP),true_mapping_failure,still_unresolved,,,,,,,1,False
+6406,Lipase,true_mapping_failure,still_unresolved,,,,,,,1,False
+8375,placebo,true_mapping_failure,still_unresolved,,,,,,,1,False
+1606853,polyethylene glycol 9000,true_mapping_failure,still_unresolved,,,,,,,1,False
+141626,colesevelam,true_mapping_failure,still_unresolved,,,,,,,1,False
+2447,Cholestyramine Resin,true_mapping_failure,still_unresolved,,,,,,,1,False
+828529,"Albumin Human, USP",true_mapping_failure,still_unresolved,,,,,,,1,False
+614391,abatacept,true_mapping_failure,still_unresolved,,,,,,,1,False
+56512,Sodium polystyrene sulfonate,true_mapping_failure,still_unresolved,,,,,,,1,False
+214582,Glatiramer,true_mapping_failure,still_unresolved,,,,,,,1,False
+214525,doxorubicin liposome,true_mapping_failure,recovered_single_graph,doxorubicin,pubchem,AOJJSUZBOXZQNB-TZSSRYMLSA-N,1;14;15;18;2;22;28;3;31;32;33;34;37;46;49;5;7;84,COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(=O)CO)C[C@@H]3O[C@H]1C[C@H](N)[C@H](O)[C@H](C)O1,,1,False
+61148,Somatropin,true_mapping_failure,still_unresolved,,,,,,,1,False
+214549,"Estrogens, Esterified (USP)",true_mapping_failure,still_unresolved,,,,,,,1,False
+1712,Botulinum Toxin Type A,true_mapping_failure,still_unresolved,,,,,,,1,False
+20063,calcium polycarbophil,true_mapping_failure,still_unresolved,,,,,,,1,False
+70167,lenograstim,true_mapping_failure,still_unresolved,,,,,,,1,False
+24909,iron sucrose,true_mapping_failure,still_unresolved,,,,,,,1,False
+69646,tinzaparin,true_mapping_failure,still_unresolved,,,,,,,1,False
+1310594,polyethylene glycol 4000,true_mapping_failure,still_unresolved,,,,,,,1,False
+105695,epoetin beta,true_mapping_failure,still_unresolved,,,,,,,1,False
+1156,ASPARAGINASE,true_mapping_failure,still_unresolved,,,,,,,1,False
+8410,alteplase,true_mapping_failure,still_unresolved,,,,,,,1,False
+8611,Povidone-Iodine,true_mapping_failure,still_unresolved,,,,,,,1,False
+805452,romiplostim,true_mapping_failure,still_unresolved,,,,,,,1,False
+8825,Protamine Sulfate (USP),true_mapping_failure,still_unresolved,,,,,,,1,False
+8091,Petrolatum,true_mapping_failure,still_unresolved,,,,,,,1,False
+1150094,Bifidobacterium lactis,true_mapping_failure,still_unresolved,,,,,,,0,False
+285148,Bifidobacterium bifidum,true_mapping_failure,still_unresolved,,,,,,,1,False
+100278,Lactobacillus casei rhamnosus,true_mapping_failure,still_unresolved,,,,,,,1,False
+27334,hypromellose,true_mapping_failure,still_unresolved,,,,,,,1,False
+6873,Methylcellulose,true_mapping_failure,reclassified_non_small_molecule,methylcellulose (4000 CPS),pubchem,YLGXILFCIXHCMC-JHGZEJCSSA-N,18;22;49;51,,polymer_enzyme_mineral:cellulose,1,False
+155046,Pentosan Polysulfate,true_mapping_failure,still_unresolved,,,,,,,1,False
+2685,Colestipol,true_mapping_failure,reclassified_non_small_molecule,colestipol hydrochloride,pubchem,GACQNVJDWUAPFY-UHFFFAOYSA-N,15;22;28;32,,polymer_enzyme_mineral:colestipol,1,False
+235379,Pancrelipase,true_mapping_failure,still_unresolved,,,,,,,0,False
+34132,pegaspargase,true_mapping_failure,still_unresolved,,,,,,,1,False
+70727,Fiber,true_mapping_failure,still_unresolved,,,,,,,1,False
+125933,Cranberry preparation,true_mapping_failure,still_unresolved,,,,,,,1,False
+338817,agalsidase beta,true_mapping_failure,still_unresolved,,,,,,,1,False
+997261,sipuleucel-T,true_mapping_failure,still_unresolved,,,,,,,1,False
+69634,sargramostim,true_mapping_failure,still_unresolved,,,,,,,1,False
+324072,dimethicone,true_mapping_failure,still_unresolved,,,,,,,1,False
+729596,Methoxy polyethylene glycol-epoetin beta,true_mapping_failure,still_unresolved,,,,,,,1,False
+8536,Polymyxin B,true_mapping_failure,still_unresolved,,,,,,,1,False
+17305,alginic acid,true_mapping_failure,still_unresolved,,,,,,,1,False
+67031,Nadroparin,true_mapping_failure,still_unresolved,,,,,,,1,False
+637366,WHEAT DEXTRIN,true_mapping_failure,still_unresolved,,,,,,,1,False
+62372,hyaluronate,true_mapping_failure,still_unresolved,,,,,,,1,False
+7476,Nitroprusside,true_mapping_failure,reclassified_inorganic,sodium nitroprusside,pubchem,XEYBHCRIKKKOSS-UHFFFAOYSA-N,14;22;49,,trivial_fragment,1,False
+8514,Polyethylene Glycol 400,true_mapping_failure,still_unresolved,,,,,,,1,False
+283821,Rasburicase,true_mapping_failure,still_unresolved,,,,,,,1,False
+337623,Dornase Alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+2062,Carboxymethylcellulose,true_mapping_failure,reclassified_non_small_molecule,carboxymethylcellulose sodium,pubchem,DPXJVFZANSGRMM-UHFFFAOYSA-N,22;7,,polymer_enzyme_mineral:cellulose,1,False
+100213,Bifidobacterium Infantis,true_mapping_failure,still_unresolved,,,,,,,1,False
+535,alpha 1-Antitrypsin,true_mapping_failure,still_unresolved,,,,,,,1,False
+104129,Ispaghula husk,true_mapping_failure,still_unresolved,,,,,,,1,False
+72435,anakinra,true_mapping_failure,still_unresolved,,,,,,,1,False
+1232150,aflibercept,true_mapping_failure,still_unresolved,,,,,,,1,False
+235535,Carbomer,true_mapping_failure,still_unresolved,,,,,,,1,False
+6204,Lactobacillus,true_mapping_failure,still_unresolved,,,,,,,0,False
+78484,danaparoid,true_mapping_failure,still_unresolved,,,,,,,1,False
+70223,Aldesleukin,true_mapping_failure,still_unresolved,,,,,,,1,False
+232540,red yeast rice,true_mapping_failure,still_unresolved,,,,,,,1,False
+1599832,C1 esterase inhibitor,true_mapping_failure,still_unresolved,,,,,,,1,False
+52885,monofluorophosphate,true_mapping_failure,recovered_single_graph,monofluorophosphate ion,pubchem,DWYMPOCYEZONEA-UHFFFAOYSA-L,14;2;22;3;32;37;49;5;50;7;84,O=P([O-])([O-])F,,1,False
+352374,drotrecogin alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+41397,Lactase,true_mapping_failure,still_unresolved,,,,,,,1,False
+7676,Opium,true_mapping_failure,still_unresolved,,,,,,,1,False
+629565,alglucosidase alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+76895,Reteplase,true_mapping_failure,still_unresolved,,,,,,,1,False
+7906,Paraffin,true_mapping_failure,still_unresolved,,,,,,,1,False
+299635,alefacept,true_mapping_failure,still_unresolved,,,,,,,1,False
+8570,Polyvinyl Alcohol,true_mapping_failure,still_unresolved,,,,,,,1,False
+411,Air,true_mapping_failure,still_unresolved,,,,,,,1,False
+203223,digoxin antibodies Fab fragments,true_mapping_failure,still_unresolved,,,,,,,1,False
+84959,imiglucerase,true_mapping_failure,still_unresolved,,,,,,,1,False
+602811,Lactobacillus rhamnosus GG,true_mapping_failure,still_unresolved,,,,,,,1,False
+10528,Thrombin,true_mapping_failure,still_unresolved,,,,,,,1,False
+196319,Palifermin,true_mapping_failure,still_unresolved,,,,,,,1,False
+278739,pegvisomant,true_mapping_failure,still_unresolved,,,,,,,1,False
+3274,Dextran 70,true_mapping_failure,still_unresolved,,,,,,,1,False
+1112973,belatacept,true_mapping_failure,still_unresolved,,,,,,,1,False
+1009,Antithrombin III,true_mapping_failure,still_unresolved,,,,,,,1,False
+1248798,peginesatide,true_mapping_failure,still_unresolved,,,,,,,1,False
+1311089,defibrotide,true_mapping_failure,still_unresolved,,,,,,,1,False
+9511,Saccharomyces cerevisiae,true_mapping_failure,still_unresolved,,,,,,,1,False
+1370983,chondroitin sulfate (chicken),true_mapping_failure,still_unresolved,,,,,,,1,False
+259280,Tenecteplase,true_mapping_failure,still_unresolved,,,,,,,1,False
+5531,Hetastarch,true_mapping_failure,still_unresolved,,,,,,,1,False
+1011650,Pegloticase,true_mapping_failure,still_unresolved,,,,,,,1,False
+6069,Ivermectin,true_mapping_failure,still_unresolved,,,,,,,1,False
+76469,"BCG, Live, Connaught Strain",true_mapping_failure,still_unresolved,,,,,,,1,False
+42405,Muromonab-CD3,true_mapping_failure,still_unresolved,,,,,,,1,False
+18516,attapulgite,true_mapping_failure,still_unresolved,,,,,,,1,False
+2635,Coal Tar,true_mapping_failure,still_unresolved,,,,,,,1,False
+140480,icodextrin,true_mapping_failure,still_unresolved,,,,,,,1,False
+118886,Verteporfin,true_mapping_failure,still_unresolved,,,,,,,1,False
+392509,Laronidase,true_mapping_failure,still_unresolved,,,,,,,1,False
+236782,Saccharomyces boulardii,true_mapping_failure,still_unresolved,,,,,,,1,False
+386938,Follitropin Alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+6111,Karaya Gum,true_mapping_failure,still_unresolved,,,,,,,1,False
+11149,Vasopressin (USP),true_mapping_failure,still_unresolved,,,,,,,1,False
+1363352,hydroxyethyl starch 130-0.4,true_mapping_failure,still_unresolved,,,,,,,1,False
+644101,idursulfase,true_mapping_failure,still_unresolved,,,,,,,1,False
+11055,Urokinase,true_mapping_failure,still_unresolved,,,,,,,1,False
+578033,galsulfase,true_mapping_failure,still_unresolved,,,,,,,1,False
+214470,denileukin diftitox,true_mapping_failure,still_unresolved,,,,,,,1,False
+10106,Streptokinase,true_mapping_failure,still_unresolved,,,,,,,1,False
+152610,certoparin,true_mapping_failure,still_unresolved,,,,,,,1,False
+498509,pegaptanib,true_mapping_failure,still_unresolved,,,,,,,1,False
+308814,Brown mixture,true_mapping_failure,still_unresolved,,,,,,,1,False
+1433693,ferric carboxymaltose,true_mapping_failure,still_unresolved,,,,,,,1,False
+139994,Oprelvekin,true_mapping_failure,still_unresolved,,,,,,,1,False
+25357,follitropin beta,true_mapping_failure,still_unresolved,,,,,,,1,False
+743,Amylases,true_mapping_failure,reclassified_non_small_molecule,amylase,pubchem,YMXBQIIPWIMAQE-UHFFFAOYSA-N,22;28,,polymer_enzyme_mineral:amylase,1,False
+4024,"ergoloid mesylates, USP",true_mapping_failure,still_unresolved,,,,,,,1,False
+284637,HYLAN G-F 20,true_mapping_failure,still_unresolved,,,,,,,1,False
+618365,"synthetic conjugated estrogens, B",true_mapping_failure,still_unresolved,,,,,,,1,False
+4385,Fibrinogen,true_mapping_failure,still_unresolved,,,,,,,1,False
+1150096,Bifidobacterium longum,true_mapping_failure,still_unresolved,,,,,,,1,False
+4952,thyrotropin alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+1312375,Influenza A virus,true_mapping_failure,still_unresolved,,,,,,,1,False
+56790,succinylated gelatin,true_mapping_failure,still_unresolved,,,,,,,1,False
+1359,Belladonna Alkaloids,true_mapping_failure,still_unresolved,,,,,,,1,False
+1592255,Lactobacillus casei,true_mapping_failure,still_unresolved,,,,,,,1,False
+46967,beractant,true_mapping_failure,still_unresolved,,,,,,,1,False
+125921,ginger root,true_mapping_failure,still_unresolved,,,,,,,1,False
+2714,Collagen,true_mapping_failure,still_unresolved,,,,,,,1,False
+233562,helicidine,true_mapping_failure,still_unresolved,,,,,,,1,False
+5464,Hyaluronidase,true_mapping_failure,still_unresolved,,,,,,,1,False
+1431738,asparaginase Erwinia chrysanthemi,true_mapping_failure,still_unresolved,,,,,,,1,False
+6383,Luteinizing Hormone,true_mapping_failure,still_unresolved,,,,,,,1,False
+235996,Erwinia asparaginase,true_mapping_failure,still_unresolved,,,,,,,0,False
+221050,"BCG, Live, Tice Strain",true_mapping_failure,still_unresolved,,,,,,,1,False
+4716,Gelatin,true_mapping_failure,still_unresolved,,,,,,,1,False
+7892,Papain,true_mapping_failure,still_unresolved,,,,,,,1,False
+237115,GRAPE SEED,true_mapping_failure,still_unresolved,,,,,,,1,False
+8516,Polyethylene Glycols,true_mapping_failure,still_unresolved,,,,,,,1,False
+898492,collagenase Clostridium histolyticum,true_mapping_failure,still_unresolved,,,,,,,1,False
+477468,Morphine Liposomal,true_mapping_failure,recovered_single_graph,morphine,pubchem,BQJCRHHNABKAKU-KBQPJGBKSA-N,1;14;15;18;2;22;3;31;32;34;37;46;49;5;50;51;7;84,CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5,,1,False
+253157,Bee pollen,true_mapping_failure,still_unresolved,,,,,,,1,False
+89821,Witch Hazel,true_mapping_failure,still_unresolved,,,,,,,1,False
+1424174,RADIUM CHLORIDE RA-223,true_mapping_failure,reclassified_inorganic,radium,pubchem,HCWPIIXVSYCSAN-UHFFFAOYSA-N,1;14;15;22;49;7,,trivial_fragment,1,False
+236381,Poractant alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+42769,Licorice,true_mapping_failure,still_unresolved,,,,,,,1,False
+69440,policosanol,true_mapping_failure,still_unresolved,,,,,,,1,False
+6102,Kaolin,true_mapping_failure,reclassified_non_small_molecule,kaolin,chembl,NLYAJNPCOHFWQQ-UHFFFAOYSA-N,1;15;22;28;49;7,,polymer_enzyme_mineral:kaolin,1,False
+26344,guar gum,true_mapping_failure,still_unresolved,,,,,,,1,False
+487252,Spirulina,true_mapping_failure,still_unresolved,,,,,,,1,False
+32926,paregoric,true_mapping_failure,still_unresolved,,,,,,,1,False
+274403,mecasermin,true_mapping_failure,still_unresolved,,,,,,,1,False
+1489914,ELOSULFASE ALFA,true_mapping_failure,still_unresolved,,,,,,,1,False
+486456,methylfolic acid,true_mapping_failure,still_unresolved,,,,,,,1,False
+285156,Lactobacillus reuteri,true_mapping_failure,still_unresolved,,,,,,,1,False
+1431224,GRAPEFRUIT JUICE,true_mapping_failure,still_unresolved,,,,,,,1,False
+901805,velaglucerase alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+8610,Povidone,true_mapping_failure,still_unresolved,,,,,,,1,False
+42635,Dextran,true_mapping_failure,still_unresolved,,,,,,,1,False
+1358977,CRANBERRY JUICE,true_mapping_failure,still_unresolved,,,,,,,1,False
+1437983,HYPROMELLOSE 2910 (10000 MPA.S),true_mapping_failure,still_unresolved,,,,,,,1,False
+388084,Lutropin alfa,true_mapping_failure,still_unresolved,,,,,,,1,False
+1440046,lipegfilgrastim,true_mapping_failure,still_unresolved,,,,,,,1,False
+1307840,cetostearyl alcohol,true_mapping_failure,recovered_single_graph,cetostearyl alcohol,chembl,GLDOVTGHNKAZLK-UHFFFAOYSA-N,1;14;15;18;2;22;28;32;33;37;49;50;51;7;84,CCCCCCCCCCCCCCCCCCO,,1,False
+29998,ocriplasmin,true_mapping_failure,still_unresolved,,,,,,,1,False

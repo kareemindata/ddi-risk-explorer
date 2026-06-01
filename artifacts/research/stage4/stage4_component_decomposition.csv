@@ -1,0 +1,63 @@
+rxnorm_id,name,baseline_state,n_candidates_tried,n_component_graphs,n_ion_fragments,components,ingredients,recovered_type
+86009,Insulin Lispro,component_or_product_level_concept,2,0,4,,insulin lispro | insulin lispro-aabc,still_unresolved
+51428,"Insulin, Aspart, Human",component_or_product_level_concept,4,0,4,,"insulin aspart-szjj | Insulin, Aspart, Human",still_unresolved
+11251,Vitamin B Complex,component_or_product_level_concept,1,0,0,,,still_unresolved
+1908,Calcium Gluconate,component_or_product_level_concept,2,1,3,O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,calcium gluconate | calcium gluconate monohydrate,recovered_component_graphs
+47613,Calcium Citrate,component_or_product_level_concept,2,1,6,O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-],calcium citrate | calcium citrate anhydrous,recovered_component_graphs
+6404,Linseed Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+24942,ferrous gluconate,component_or_product_level_concept,1,1,1,O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,ferrous gluconate,recovered_component_graphs
+22892,dichloralphenazone,component_or_product_level_concept,1,2,0,Cc1cc(=O)n(-c2ccccc2)n1C | OC(O)C(Cl)(Cl)Cl,dichloralphenazone,recovered_component_graphs
+3444,Dimenhydrinate,component_or_product_level_concept,1,2,0,Cn1c(=O)c2[nH]c(Cl)nc2n(C)c1=O | CN(C)CCOC(c1ccccc1)c1ccccc1,dimenhydrinate,recovered_component_graphs
+25486,Gadopentetate Dimeglumine,component_or_product_level_concept,1,2,1,CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO | O=C([O-])CN(CCN(CC(=O)[O-])CC(=O)O)CCN(CC(=O)[O-])CC(=O)O,gadopentetate dimeglumine,recovered_component_graphs
+1309210,Oil of garlic,component_or_product_level_concept,1,0,0,,,still_unresolved
+52356,magnesium citrate,component_or_product_level_concept,1,1,3,O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-],magnesium citrate,recovered_component_graphs
+105669,Polysaccharide iron complex,component_or_product_level_concept,1,0,0,,,still_unresolved
+6972,Mineral Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+5880,Interferon Alfa-2b,component_or_product_level_concept,1,2,1,CCCN(CCOc1c(Cl)cc(Cl)cc1Cl)C(=O)n1ccnc1 | O=S(=O)([O-])C(I)I,interferon alfa-2b,recovered_component_graphs
+689,Aminophylline,component_or_product_level_concept,3,2,3,Cn1c(=O)c2[nH]cnc2n(C)c1=O | NCCN,aminophylline | aminophylline dihydrate | aminophylline hydrate,recovered_component_graphs
+261435,Sodium ferric gluconate complex,component_or_product_level_concept,1,0,0,,,still_unresolved
+1309227,"cinnamon oil, leaf",component_or_product_level_concept,1,0,0,,,still_unresolved
+2669,Cod Liver Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+236344,Saw palmetto extract,component_or_product_level_concept,1,0,0,,,still_unresolved
+142131,Magnesium Aspartate,component_or_product_level_concept,3,3,8,N[C@@H](CC(=O)O)C(=O)[O-] | N[C@@H](CC(=O)[O-])C(=O)[O-] | N[C@@H](CC(=O)[O-])C(=O)O,magnesium aspartate | aspartate magnesium hydrochloride | magnesium aspartate anhydrous,recovered_component_graphs
+236809,Ginkgo biloba extract,component_or_product_level_concept,1,0,0,,,still_unresolved
+66958,Pristinamycin,component_or_product_level_concept,1,2,0,CCC1NC(=O)C(NC(=O)c2ncccc2O)C(C)OC(=O)C(c2ccccc2)NC(=O)C2CC(=O)CCN2C(=O)C(Cc2ccccc2)N(C)C(=O)C2CCCN2C1=O | CC1=C/C(O)CC(=O)Cc2nc(co2)C(=O)N2CCC=C2C(=O)OC(C(C)C)C(C)/C=C\C(=O)NC/C=C\1,pristinamycin,recovered_component_graphs
+52358,MAGNESIUM GLUCONATE,component_or_product_level_concept,1,1,3,O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,magnesium gluconate,recovered_component_graphs
+8589,Potassium Aspartate,component_or_product_level_concept,1,1,5,N[C@@H](CC(=O)[O-])C(=O)[O-],potassium aspartate,recovered_component_graphs
+203219,Evening primrose oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+59308,CHROMIUM PICOLINATE,component_or_product_level_concept,1,1,1,O=C([O-])c1ccccn1,chromium picolinate,recovered_component_graphs
+880350,krill oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+2129,Castor Oil,component_or_product_level_concept,2,0,0,,,still_unresolved
+1373037,turmeric oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+9949,Soybean Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+41967,salmon oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+237116,Grape Seed Extract,component_or_product_level_concept,1,0,0,,,still_unresolved
+1356135,Ginko biloba leaf oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+89781,"belladonna extract, USP",component_or_product_level_concept,1,0,0,,,still_unresolved
+52364,Magnesium Salicylate,component_or_product_level_concept,1,1,1,O=C(O)c1ccccc1[O-],magnesium salicylate,recovered_component_graphs
+5992,Iron-Dextran Complex,component_or_product_level_concept,1,0,0,,,still_unresolved
+1227,Auranofin,component_or_product_level_concept,1,2,1,CCP(CC)CC | CC(=O)OC[C@H]1O[C@@H]([S-])[C@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O,auranofin,recovered_component_graphs
+1482913,Technetium Tc 99m Sestamibi,component_or_product_level_concept,2,1,2,[C-]#[N+]CC(C)(C)OC,technetium | technetium Tc 99m sestamibi,recovered_component_graphs
+33094,Peppermint oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+38866,trolamine salicylate,component_or_product_level_concept,1,2,0,O=C(O)c1ccccc1O | OCCN(CCO)CCO,trolamine salicylate,recovered_component_graphs
+1309388,Oil of ginger,component_or_product_level_concept,1,0,0,,,still_unresolved
+58300,Zinc Gluconate,component_or_product_level_concept,2,1,5,O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,zinc gluconate | zinc gluconate trihydrate,recovered_component_graphs
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,component_or_product_level_concept,1,0,0,,,still_unresolved
+78903,Capreomycin,component_or_product_level_concept,2,4,2,C[C@@H]1NC(=O)[C@@H](N)CNC(=O)[C@H]([C@H]2CCN=C(N)N2)NC(=O)/C(=C\NC(N)=O)NC(=O)[C@H](CNC(=O)C[C@@H](N)CCCN)NC1=O | NCCC[C@H](N)CC(=O)NC[C@@H]1NC(=O)[C@H](CO)NC(=O)[C@@H](N)CNC(=O)[C@H]([C@H]2CCN=C(N)N2)NC(=O)/C(=C\NC(N)=O)NC1=O | C[C@@H]1NC(=O)[C@@H](N)CNC(=O)[C@H](C2CCN=C(N)N2)NC(=O)/C(=C/NC(N)=O)NC(=O)[C@H](CNC(=O)CC(N)CCCN)NC1=O | NCCCC(N)CC(=O)NC[C@@H]1NC(=O)[C@H](CO)NC(=O)[C@@H](N)CNC(=O)[C@H](C2CCN=C(N)N2)NC(=O)/C(=C/NC(N)=O)NC1=O,capreomycin | capreomycin sulfate,recovered_component_graphs
+4125,Ethiodized Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+25806,calcium glubionate,component_or_product_level_concept,1,2,2,O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O)[C@H](O)CO | O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,calcium glubionate,recovered_component_graphs
+1309250,olive oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+1309230,orange oil,component_or_product_level_concept,2,0,0,,,still_unresolved
+4419,Fish Oils,component_or_product_level_concept,1,0,0,,,still_unresolved
+68905,borage oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+142407,Calcium ascorbate,component_or_product_level_concept,2,1,2,O=C1O[C@H]([C@@H](O)CO)C(O)=C1[O-],calcium ascorbate | calcium ascorbate anhydrous,recovered_component_graphs
+214468,Daunorubicin Liposomal,component_or_product_level_concept,2,2,0,COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(C)=O)C[C@@H]3O[C@H]1C[C@H](N)[C@H](O)[C@H](C)O1 | O=C(O)CC(O)(CC(=O)O)C(=O)O,daunorubicin | daunorubicin liposomal,recovered_component_graphs
+1607976,ferric pyrophosphate,component_or_product_level_concept,2,1,23,O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-],ferric pyrophosphate | ferric pyrophosphate citrate,recovered_component_graphs
+1309477,Tea Leaf Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+1309239,Coconut Oil,component_or_product_level_concept,1,0,0,,,still_unresolved
+323994,ALFALFA OIL,component_or_product_level_concept,1,0,0,,,still_unresolved
+1421151,gadoterate meglumine,component_or_product_level_concept,1,2,1,CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO | O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)O)CCN(CC(=O)[O-])CC1,gadoterate meglumine,recovered_component_graphs
+46795,barbexaclone,component_or_product_level_concept,1,2,0,CCC1(c2ccccc2)C(=O)NC(=O)NC1=O | CN[C@@H](C)CC1CCCCC1,barbexaclone,recovered_component_graphs
+314517,belladonna leaf extract,component_or_product_level_concept,1,0,0,,,still_unresolved
+1433887,Choline Fenofibrate,component_or_product_level_concept,1,2,0,CC(C)(Oc1ccc(C(=O)c2ccc(Cl)cc2)cc1)C(=O)[O-] | C[N+](C)(C)CCO,choline fenofibrate,recovered_component_graphs
+59087,Eucalyptus oil,component_or_product_level_concept,1,0,0,,,still_unresolved
