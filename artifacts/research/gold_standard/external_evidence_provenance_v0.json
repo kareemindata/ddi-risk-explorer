@@ -1,0 +1,7372 @@
+{
+  "n": 335,
+  "api_key_used": false,
+  "records": [
+    {
+      "candidate": "CAND-0001",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 951,
+      "event": 616
+    },
+    {
+      "candidate": "CAND-0001",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Phenytoin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0001",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0002",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 4849,
+      "event": 112
+    },
+    {
+      "candidate": "CAND-0002",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0002",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0003",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 7429,
+      "event": 143
+    },
+    {
+      "candidate": "CAND-0003",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Amlodipine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0003",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0004",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 44282,
+      "event": 51
+    },
+    {
+      "candidate": "CAND-0004",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Lisinopril",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0004",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0005",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 5459,
+      "event": 229
+    },
+    {
+      "candidate": "CAND-0005",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Esomeprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0005",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0006",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 13764,
+      "event": 96
+    },
+    {
+      "candidate": "CAND-0006",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0006",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0007",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 20233,
+      "event": 391
+    },
+    {
+      "candidate": "CAND-0007",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0007",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0008",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 138
+    },
+    {
+      "candidate": "CAND-0008",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0008",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0009",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 77,
+      "event": 177
+    },
+    {
+      "candidate": "CAND-0009",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Hydrocodone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0009",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0010",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 294,
+      "event": 80
+    },
+    {
+      "candidate": "CAND-0010",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Daunorubicin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0010",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0011",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 1323,
+      "event": 31
+    },
+    {
+      "candidate": "CAND-0011",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Epirubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0011",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0012",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 5768,
+      "event": 222
+    },
+    {
+      "candidate": "CAND-0012",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "tenofovir disoproxil",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0012",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0013",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 108
+    },
+    {
+      "candidate": "CAND-0013",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0013",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 29
+    },
+    {
+      "candidate": "CAND-0014",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 1,
+      "event": 154
+    },
+    {
+      "candidate": "CAND-0014",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Teriparatide",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0014",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0015",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2599,
+      "event": 83
+    },
+    {
+      "candidate": "CAND-0015",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "prednisolone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0015",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0016",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 36980,
+      "event": 37
+    },
+    {
+      "candidate": "CAND-0016",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0016",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0017",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 9738,
+      "event": 98
+    },
+    {
+      "candidate": "CAND-0017",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "pantoprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0017",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0018",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 40191,
+      "event": 43
+    },
+    {
+      "candidate": "CAND-0018",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Tacrolimus",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0018",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 24
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 68586,
+      "event": 166
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0019",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0020",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 43
+    },
+    {
+      "candidate": "CAND-0020",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0020",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0021",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 14,
+      "event": 1478
+    },
+    {
+      "candidate": "CAND-0021",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0021",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0022",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 58291,
+      "event": 75
+    },
+    {
+      "candidate": "CAND-0022",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Cyclophosphamide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0022",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 7
+    },
+    {
+      "candidate": "CAND-0023",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 584,
+      "event": 61
+    },
+    {
+      "candidate": "CAND-0023",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Captopril",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0023",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0024",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 98
+    },
+    {
+      "candidate": "CAND-0024",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0024",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "CAND-0025",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 6277,
+      "event": 179
+    },
+    {
+      "candidate": "CAND-0025",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "tocilizumab",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0025",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0026",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 6277,
+      "event": 93
+    },
+    {
+      "candidate": "CAND-0026",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Warfarin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0026",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0027",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 31655,
+      "event": 146
+    },
+    {
+      "candidate": "CAND-0027",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Furosemide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0027",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 10
+    },
+    {
+      "candidate": "CAND-0028",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 3080,
+      "event": 149
+    },
+    {
+      "candidate": "CAND-0028",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "pegfilgrastim",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0028",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0029",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 22740,
+      "event": 280
+    },
+    {
+      "candidate": "CAND-0029",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "prednisolone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0029",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 4
+    },
+    {
+      "candidate": "CAND-0030",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 21053,
+      "event": 177
+    },
+    {
+      "candidate": "CAND-0030",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Omeprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0030",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0031",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 15126,
+      "event": 89
+    },
+    {
+      "candidate": "CAND-0031",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0031",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "CAND-0032",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 7227,
+      "event": 616
+    },
+    {
+      "candidate": "CAND-0032",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "atorvastatin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0032",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0033",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 13750,
+      "event": 56
+    },
+    {
+      "candidate": "CAND-0033",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Dexamethasone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0033",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0034",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 23475,
+      "event": 88
+    },
+    {
+      "candidate": "CAND-0034",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Furosemide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0034",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0035",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 3936,
+      "event": 225
+    },
+    {
+      "candidate": "CAND-0035",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0035",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0036",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 116990,
+      "event": 200
+    },
+    {
+      "candidate": "CAND-0036",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Etanercept",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0036",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0037",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 31655,
+      "event": 260
+    },
+    {
+      "candidate": "CAND-0037",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Furosemide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0037",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0038",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 57437,
+      "event": 217
+    },
+    {
+      "candidate": "CAND-0038",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0038",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 37
+    },
+    {
+      "candidate": "CAND-0039",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 2566,
+      "event": 752
+    },
+    {
+      "candidate": "CAND-0039",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0039",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0040",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 9709,
+      "event": 498
+    },
+    {
+      "candidate": "CAND-0040",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "lenalidomide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0040",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0041",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 13867,
+      "event": 214
+    },
+    {
+      "candidate": "CAND-0041",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Famotidine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0041",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0042",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 6762,
+      "event": 112
+    },
+    {
+      "candidate": "CAND-0042",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Amlodipine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0042",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0043",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 59069,
+      "event": 51
+    },
+    {
+      "candidate": "CAND-0043",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0043",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0044",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 75
+    },
+    {
+      "candidate": "CAND-0044",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0044",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0045",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 36980,
+      "event": 229
+    },
+    {
+      "candidate": "CAND-0045",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0045",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0046",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 9309,
+      "event": 75
+    },
+    {
+      "candidate": "CAND-0046",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0046",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 2
+    },
+    {
+      "candidate": "CAND-0047",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10077,
+      "event": 208
+    },
+    {
+      "candidate": "CAND-0047",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0047",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0048",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 40878,
+      "event": 309
+    },
+    {
+      "candidate": "CAND-0048",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "pantoprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0048",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0049",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 8704,
+      "event": 34
+    },
+    {
+      "candidate": "CAND-0049",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metformin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0049",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0050",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 24928,
+      "event": 125
+    },
+    {
+      "candidate": "CAND-0050",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0050",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0051",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 67889,
+      "event": 179
+    },
+    {
+      "candidate": "CAND-0051",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0051",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 10
+    },
+    {
+      "candidate": "CAND-0052",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 13257,
+      "event": 385
+    },
+    {
+      "candidate": "CAND-0052",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0052",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0053",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 6050,
+      "event": 143
+    },
+    {
+      "candidate": "CAND-0053",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Levonorgestrel",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0053",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0054",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 4,
+      "pair": 94817,
+      "event": 294
+    },
+    {
+      "candidate": "CAND-0054",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0054",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0055",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 483
+    },
+    {
+      "candidate": "CAND-0055",
+      "source": "openfda_label",
+      "status": "not_found",
+      "drug": "Didanosine"
+    },
+    {
+      "candidate": "CAND-0055",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0056",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 11177,
+      "event": 58
+    },
+    {
+      "candidate": "CAND-0056",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Furosemide",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0056",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 32563,
+      "event": 158
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0057",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0058",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 139
+    },
+    {
+      "candidate": "CAND-0058",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0058",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0059",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 177
+    },
+    {
+      "candidate": "CAND-0059",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0059",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 127
+    },
+    {
+      "candidate": "CAND-0060",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 56
+    },
+    {
+      "candidate": "CAND-0060",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tramadol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0060",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0061",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10125,
+      "event": 85
+    },
+    {
+      "candidate": "CAND-0061",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0061",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0062",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10873,
+      "event": 271
+    },
+    {
+      "candidate": "CAND-0062",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Dexamethasone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0062",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 278,
+      "event": 2749
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0063",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 33
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 12329,
+      "event": 186
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Spironolactone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0064",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0065",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2328,
+      "event": 136
+    },
+    {
+      "candidate": "CAND-0065",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Diazepam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0065",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0066",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 50035,
+      "event": 280
+    },
+    {
+      "candidate": "CAND-0066",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "abatacept",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0066",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0067",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 120028,
+      "event": 173
+    },
+    {
+      "candidate": "CAND-0067",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Methotrexate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0067",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0068",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 62651,
+      "event": 136
+    },
+    {
+      "candidate": "CAND-0068",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0068",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0069",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 28302,
+      "event": 83
+    },
+    {
+      "candidate": "CAND-0069",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0069",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0070",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1010,
+      "pair": 34687,
+      "event": 2025
+    },
+    {
+      "candidate": "CAND-0070",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Doxorubicin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0070",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 401
+    },
+    {
+      "candidate": "CAND-0071",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 29,
+      "event": 207
+    },
+    {
+      "candidate": "CAND-0071",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Simvastatin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0071",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48,
+      "event": 132
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Amlodipine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0072",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 62,
+      "event": 106
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0073",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0074",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 63,
+      "event": 294
+    },
+    {
+      "candidate": "CAND-0074",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0074",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 1243,
+      "event": 194
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Gluconate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0075",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0076",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 1786,
+      "event": 500
+    },
+    {
+      "candidate": "CAND-0076",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Lorazepam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0076",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0077",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 233
+    },
+    {
+      "candidate": "CAND-0077",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Magnesium Aspartate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0077",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0078",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 26
+    },
+    {
+      "candidate": "CAND-0078",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "MAGNESIUM GLUCONATE",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0078",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0079",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 33689,
+      "event": 78
+    },
+    {
+      "candidate": "CAND-0079",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0079",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "CAND-0080",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 5464,
+      "event": 193
+    },
+    {
+      "candidate": "CAND-0080",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Diazepam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "CAND-0080",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0081",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 92
+    },
+    {
+      "candidate": "UNSU-0081",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0081",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0082",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 42
+    },
+    {
+      "candidate": "UNSU-0082",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0082",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0083",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 117
+    },
+    {
+      "candidate": "UNSU-0083",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0083",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0084",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 245
+    },
+    {
+      "candidate": "UNSU-0084",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0084",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0085",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 98
+    },
+    {
+      "candidate": "UNSU-0085",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0085",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0086",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 145
+    },
+    {
+      "candidate": "UNSU-0086",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0086",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0087",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 147
+    },
+    {
+      "candidate": "UNSU-0087",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0087",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0088",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 1
+    },
+    {
+      "candidate": "UNSU-0088",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0088",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0089",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 15
+    },
+    {
+      "candidate": "UNSU-0089",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0089",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0090",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 24
+    },
+    {
+      "candidate": "UNSU-0090",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0090",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0091",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 45
+    },
+    {
+      "candidate": "UNSU-0091",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0091",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0092",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10125,
+      "event": 39
+    },
+    {
+      "candidate": "UNSU-0092",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0092",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0093",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 151
+    },
+    {
+      "candidate": "UNSU-0093",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0093",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0094",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 82
+    },
+    {
+      "candidate": "UNSU-0094",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0094",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0095",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 15
+    },
+    {
+      "candidate": "UNSU-0095",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0095",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0096",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 25
+    },
+    {
+      "candidate": "UNSU-0096",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0096",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0097",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 91
+    },
+    {
+      "candidate": "UNSU-0097",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0097",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0098",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 44
+    },
+    {
+      "candidate": "UNSU-0098",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0098",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0099",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 749
+    },
+    {
+      "candidate": "UNSU-0099",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0099",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0100",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 51
+    },
+    {
+      "candidate": "UNSU-0100",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0100",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0101",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 41
+    },
+    {
+      "candidate": "UNSU-0101",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0101",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0102",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 90
+    },
+    {
+      "candidate": "UNSU-0102",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0102",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0103",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 28302,
+      "event": 1124
+    },
+    {
+      "candidate": "UNSU-0103",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0103",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0104",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 93
+    },
+    {
+      "candidate": "UNSU-0104",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0104",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0105",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 134
+    },
+    {
+      "candidate": "UNSU-0105",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0105",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0106",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 28
+    },
+    {
+      "candidate": "UNSU-0106",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0106",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0107",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 206
+    },
+    {
+      "candidate": "UNSU-0107",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0107",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0108",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 59
+    },
+    {
+      "candidate": "UNSU-0108",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0108",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0109",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 168
+    },
+    {
+      "candidate": "UNSU-0109",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0109",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0110",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 66
+    },
+    {
+      "candidate": "UNSU-0110",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0110",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0111",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 1
+    },
+    {
+      "candidate": "UNSU-0111",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0111",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0112",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 29
+    },
+    {
+      "candidate": "UNSU-0112",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0112",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0113",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 700
+    },
+    {
+      "candidate": "UNSU-0113",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0113",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0114",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 44
+    },
+    {
+      "candidate": "UNSU-0114",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0114",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0115",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 148
+    },
+    {
+      "candidate": "UNSU-0115",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0115",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0116",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 8
+    },
+    {
+      "candidate": "UNSU-0116",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0116",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0117",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 79
+    },
+    {
+      "candidate": "UNSU-0117",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0117",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0118",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 38
+    },
+    {
+      "candidate": "UNSU-0118",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0118",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0119",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 39
+    },
+    {
+      "candidate": "UNSU-0119",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0119",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0120",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 98
+    },
+    {
+      "candidate": "UNSU-0120",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0120",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0121",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 27
+    },
+    {
+      "candidate": "UNSU-0121",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0121",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0122",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 28
+    },
+    {
+      "candidate": "UNSU-0122",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0122",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0123",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 3
+    },
+    {
+      "candidate": "UNSU-0123",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0123",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0124",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 11
+    },
+    {
+      "candidate": "UNSU-0124",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0124",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0125",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 797
+    },
+    {
+      "candidate": "UNSU-0125",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0125",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0126",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 89
+    },
+    {
+      "candidate": "UNSU-0126",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0126",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0127",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 156
+    },
+    {
+      "candidate": "UNSU-0127",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0127",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0128",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 51
+    },
+    {
+      "candidate": "UNSU-0128",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0128",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0129",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 153
+    },
+    {
+      "candidate": "UNSU-0129",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0129",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0130",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 7
+    },
+    {
+      "candidate": "UNSU-0130",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0130",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 9
+    },
+    {
+      "candidate": "UNSU-0131",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 31
+    },
+    {
+      "candidate": "UNSU-0131",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0131",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0132",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 39
+    },
+    {
+      "candidate": "UNSU-0132",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0132",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 383
+    },
+    {
+      "candidate": "UNSU-0133",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 83
+    },
+    {
+      "candidate": "UNSU-0133",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0133",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 8
+    },
+    {
+      "candidate": "UNSU-0134",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 113
+    },
+    {
+      "candidate": "UNSU-0134",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0134",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0135",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 103
+    },
+    {
+      "candidate": "UNSU-0135",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0135",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0136",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 129
+    },
+    {
+      "candidate": "UNSU-0136",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0136",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0137",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 55
+    },
+    {
+      "candidate": "UNSU-0137",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0137",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 3
+    },
+    {
+      "candidate": "UNSU-0138",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 34
+    },
+    {
+      "candidate": "UNSU-0138",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0138",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 4
+    },
+    {
+      "candidate": "UNSU-0139",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 30857,
+      "event": 19
+    },
+    {
+      "candidate": "UNSU-0139",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0139",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0140",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 24
+    },
+    {
+      "candidate": "UNSU-0140",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0140",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0141",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 32563,
+      "event": 170
+    },
+    {
+      "candidate": "UNSU-0141",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0141",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0142",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 15
+    },
+    {
+      "candidate": "UNSU-0142",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0142",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0143",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 28
+    },
+    {
+      "candidate": "UNSU-0143",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0143",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0144",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 11
+    },
+    {
+      "candidate": "UNSU-0144",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0144",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0145",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 34
+    },
+    {
+      "candidate": "UNSU-0145",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0145",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0146",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 51
+    },
+    {
+      "candidate": "UNSU-0146",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0146",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0147",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 59
+    },
+    {
+      "candidate": "UNSU-0147",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0147",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0148",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 8
+    },
+    {
+      "candidate": "UNSU-0148",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0148",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0149",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 156
+    },
+    {
+      "candidate": "UNSU-0149",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0149",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0150",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 32563,
+      "event": 51
+    },
+    {
+      "candidate": "UNSU-0150",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0150",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0151",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 32563,
+      "event": 121
+    },
+    {
+      "candidate": "UNSU-0151",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0151",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0152",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 48409,
+      "event": 76
+    },
+    {
+      "candidate": "UNSU-0152",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0152",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0153",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 6
+    },
+    {
+      "candidate": "UNSU-0153",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0153",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0154",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 48409,
+      "event": 99
+    },
+    {
+      "candidate": "UNSU-0154",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0154",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 30
+    },
+    {
+      "candidate": "UNSU-0155",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 82
+    },
+    {
+      "candidate": "UNSU-0155",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0155",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0156",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 151
+    },
+    {
+      "candidate": "UNSU-0156",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0156",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0157",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 147
+    },
+    {
+      "candidate": "UNSU-0157",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0157",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 15
+    },
+    {
+      "candidate": "UNSU-0158",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 60
+    },
+    {
+      "candidate": "UNSU-0158",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0158",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0159",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 12
+    },
+    {
+      "candidate": "UNSU-0159",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0159",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0160",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 48409,
+      "event": 382
+    },
+    {
+      "candidate": "UNSU-0160",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0160",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0161",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 22
+    },
+    {
+      "candidate": "UNSU-0161",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0161",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0162",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 72
+    },
+    {
+      "candidate": "UNSU-0162",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0162",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0163",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 48409,
+      "event": 232
+    },
+    {
+      "candidate": "UNSU-0163",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0163",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0164",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 21
+    },
+    {
+      "candidate": "UNSU-0164",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0164",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0165",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 180
+    },
+    {
+      "candidate": "UNSU-0165",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0165",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0166",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 57
+    },
+    {
+      "candidate": "UNSU-0166",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0166",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0167",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 150
+    },
+    {
+      "candidate": "UNSU-0167",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0167",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0168",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 14
+    },
+    {
+      "candidate": "UNSU-0168",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0168",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0169",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 15
+    },
+    {
+      "candidate": "UNSU-0169",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0169",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0170",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 55
+    },
+    {
+      "candidate": "UNSU-0170",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0170",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0171",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 149
+    },
+    {
+      "candidate": "UNSU-0171",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0171",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0172",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 346
+    },
+    {
+      "candidate": "UNSU-0172",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0172",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0173",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 169
+    },
+    {
+      "candidate": "UNSU-0173",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0173",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0174",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 32
+    },
+    {
+      "candidate": "UNSU-0174",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0174",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0175",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 3936,
+      "event": 31
+    },
+    {
+      "candidate": "UNSU-0175",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0175",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0176",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 14
+    },
+    {
+      "candidate": "UNSU-0176",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0176",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0177",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 19
+    },
+    {
+      "candidate": "UNSU-0177",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0177",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0178",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 24928,
+      "event": 444
+    },
+    {
+      "candidate": "UNSU-0178",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0178",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0179",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 21
+    },
+    {
+      "candidate": "UNSU-0179",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0179",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0180",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 83
+    },
+    {
+      "candidate": "UNSU-0180",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0180",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0181",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 117
+    },
+    {
+      "candidate": "UNSU-0181",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0181",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0182",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 24928,
+      "event": 128
+    },
+    {
+      "candidate": "UNSU-0182",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0182",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0183",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 382
+    },
+    {
+      "candidate": "UNSU-0183",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0183",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0184",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 22
+    },
+    {
+      "candidate": "UNSU-0184",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0184",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0185",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 69
+    },
+    {
+      "candidate": "UNSU-0185",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0185",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0186",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 8
+    },
+    {
+      "candidate": "UNSU-0186",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0186",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0187",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 24928,
+      "event": 39
+    },
+    {
+      "candidate": "UNSU-0187",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0187",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0188",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 18
+    },
+    {
+      "candidate": "UNSU-0188",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0188",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0189",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 168
+    },
+    {
+      "candidate": "UNSU-0189",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0189",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0190",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10077,
+      "event": 76
+    },
+    {
+      "candidate": "UNSU-0190",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0190",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0191",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 75
+    },
+    {
+      "candidate": "UNSU-0191",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0191",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0192",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10077,
+      "event": 71
+    },
+    {
+      "candidate": "UNSU-0192",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0192",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0193",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10077,
+      "event": 949
+    },
+    {
+      "candidate": "UNSU-0193",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0193",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0194",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 552
+    },
+    {
+      "candidate": "UNSU-0194",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0194",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0195",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 16
+    },
+    {
+      "candidate": "UNSU-0195",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0195",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0196",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 47
+    },
+    {
+      "candidate": "UNSU-0196",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0196",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0197",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 71
+    },
+    {
+      "candidate": "UNSU-0197",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0197",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0198",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 10077,
+      "event": 25
+    },
+    {
+      "candidate": "UNSU-0198",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0198",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0199",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 10077,
+      "event": 18
+    },
+    {
+      "candidate": "UNSU-0199",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0199",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0200",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 11
+    },
+    {
+      "candidate": "UNSU-0200",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0200",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0201",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 123
+    },
+    {
+      "candidate": "UNSU-0201",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0201",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0202",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 17
+    },
+    {
+      "candidate": "UNSU-0202",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0202",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0203",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 27
+    },
+    {
+      "candidate": "UNSU-0203",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0203",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0204",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 81
+    },
+    {
+      "candidate": "UNSU-0204",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0204",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0205",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 17
+    },
+    {
+      "candidate": "UNSU-0205",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0205",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0206",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 44
+    },
+    {
+      "candidate": "UNSU-0206",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0206",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0207",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 41
+    },
+    {
+      "candidate": "UNSU-0207",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0207",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0208",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 9
+    },
+    {
+      "candidate": "UNSU-0208",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0208",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0209",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 23
+    },
+    {
+      "candidate": "UNSU-0209",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0209",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0210",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 2813
+    },
+    {
+      "candidate": "UNSU-0210",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0210",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0211",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 15126,
+      "event": 96
+    },
+    {
+      "candidate": "UNSU-0211",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0211",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0212",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 19
+    },
+    {
+      "candidate": "UNSU-0212",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0212",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0213",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 134
+    },
+    {
+      "candidate": "UNSU-0213",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0213",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 3
+    },
+    {
+      "candidate": "UNSU-0214",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 68254,
+      "event": 31
+    },
+    {
+      "candidate": "UNSU-0214",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0214",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 86
+    },
+    {
+      "candidate": "UNSU-0215",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 68254,
+      "event": 35
+    },
+    {
+      "candidate": "UNSU-0215",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0215",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0216",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 77
+    },
+    {
+      "candidate": "UNSU-0216",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0216",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0217",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 14,
+      "pair": 68254,
+      "event": 2003
+    },
+    {
+      "candidate": "UNSU-0217",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0217",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 2
+    },
+    {
+      "candidate": "UNSU-0218",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 37
+    },
+    {
+      "candidate": "UNSU-0218",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0218",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0219",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 217
+    },
+    {
+      "candidate": "UNSU-0219",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0219",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0220",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 34
+    },
+    {
+      "candidate": "UNSU-0220",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0220",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0221",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 68254,
+      "event": 12
+    },
+    {
+      "candidate": "UNSU-0221",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0221",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0222",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 68254,
+      "event": 7
+    },
+    {
+      "candidate": "UNSU-0222",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0222",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0223",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 90
+    },
+    {
+      "candidate": "UNSU-0223",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0223",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0224",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 49
+    },
+    {
+      "candidate": "UNSU-0224",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0224",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0225",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 13
+    },
+    {
+      "candidate": "UNSU-0225",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0225",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0226",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 30
+    },
+    {
+      "candidate": "UNSU-0226",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0226",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0227",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 30
+    },
+    {
+      "candidate": "UNSU-0227",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0227",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0228",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 7
+    },
+    {
+      "candidate": "UNSU-0228",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0228",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0229",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 54
+    },
+    {
+      "candidate": "UNSU-0229",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0229",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0230",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 17
+    },
+    {
+      "candidate": "UNSU-0230",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0230",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0231",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 24
+    },
+    {
+      "candidate": "UNSU-0231",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0231",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0232",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 59069,
+      "event": 34
+    },
+    {
+      "candidate": "UNSU-0232",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0232",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 2
+    },
+    {
+      "candidate": "UNSU-0233",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 12
+    },
+    {
+      "candidate": "UNSU-0233",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0233",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0234",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 6
+    },
+    {
+      "candidate": "UNSU-0234",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0234",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0235",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 79
+    },
+    {
+      "candidate": "UNSU-0235",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0235",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0236",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 37
+    },
+    {
+      "candidate": "UNSU-0236",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0236",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0237",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 247
+    },
+    {
+      "candidate": "UNSU-0237",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0237",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0238",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 10
+    },
+    {
+      "candidate": "UNSU-0238",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0238",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0239",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 80
+    },
+    {
+      "candidate": "UNSU-0239",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0239",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0240",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 12
+    },
+    {
+      "candidate": "UNSU-0240",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0240",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0241",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 95
+    },
+    {
+      "candidate": "UNSU-0241",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0241",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0242",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 60
+    },
+    {
+      "candidate": "UNSU-0242",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0242",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0243",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 100
+    },
+    {
+      "candidate": "UNSU-0243",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0243",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0244",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 12419,
+      "event": 57
+    },
+    {
+      "candidate": "UNSU-0244",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0244",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0245",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 66
+    },
+    {
+      "candidate": "UNSU-0245",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0245",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0246",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 43
+    },
+    {
+      "candidate": "UNSU-0246",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0246",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0247",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 15
+    },
+    {
+      "candidate": "UNSU-0247",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0247",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0248",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 57437,
+      "event": 47
+    },
+    {
+      "candidate": "UNSU-0248",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0248",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0249",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 156
+    },
+    {
+      "candidate": "UNSU-0249",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0249",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "UNSU-0250",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 57437,
+      "event": 991
+    },
+    {
+      "candidate": "UNSU-0250",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0250",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 4
+    },
+    {
+      "candidate": "UNSU-0251",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 69
+    },
+    {
+      "candidate": "UNSU-0251",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0251",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0252",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 36
+    },
+    {
+      "candidate": "UNSU-0252",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0252",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 30
+    },
+    {
+      "candidate": "UNSU-0253",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 57437,
+      "event": 41
+    },
+    {
+      "candidate": "UNSU-0253",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0253",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 7
+    },
+    {
+      "candidate": "UNSU-0254",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 57437,
+      "event": 41
+    },
+    {
+      "candidate": "UNSU-0254",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0254",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 7
+    },
+    {
+      "candidate": "UNSU-0255",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 57437,
+      "event": 53
+    },
+    {
+      "candidate": "UNSU-0255",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0255",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0256",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 229
+    },
+    {
+      "candidate": "UNSU-0256",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0256",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0257",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 87
+    },
+    {
+      "candidate": "UNSU-0257",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0257",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0258",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 49
+    },
+    {
+      "candidate": "UNSU-0258",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0258",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0259",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 217
+    },
+    {
+      "candidate": "UNSU-0259",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0259",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0260",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 88
+    },
+    {
+      "candidate": "UNSU-0260",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0260",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0261",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 43
+    },
+    {
+      "candidate": "UNSU-0261",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0261",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0262",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 111
+    },
+    {
+      "candidate": "UNSU-0262",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0262",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0263",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 5
+    },
+    {
+      "candidate": "UNSU-0263",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0263",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0264",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 6
+    },
+    {
+      "candidate": "UNSU-0264",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0264",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0265",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 8
+    },
+    {
+      "candidate": "UNSU-0265",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0265",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0266",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 67
+    },
+    {
+      "candidate": "UNSU-0266",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0266",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0267",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2566,
+      "event": 65
+    },
+    {
+      "candidate": "UNSU-0267",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Risperidone",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0267",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0268",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 31
+    },
+    {
+      "candidate": "UNSU-0268",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0268",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0269",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 140
+    },
+    {
+      "candidate": "UNSU-0269",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0269",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0270",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 35
+    },
+    {
+      "candidate": "UNSU-0270",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0270",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0271",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 46
+    },
+    {
+      "candidate": "UNSU-0271",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0271",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0272",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 128
+    },
+    {
+      "candidate": "UNSU-0272",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0272",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 17
+    },
+    {
+      "candidate": "UNSU-0273",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 11990,
+      "event": 154
+    },
+    {
+      "candidate": "UNSU-0273",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0273",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 11
+    },
+    {
+      "candidate": "UNSU-0274",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 77
+    },
+    {
+      "candidate": "UNSU-0274",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0274",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0275",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 8
+    },
+    {
+      "candidate": "UNSU-0275",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0275",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 3
+    },
+    {
+      "candidate": "UNSU-0276",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 38
+    },
+    {
+      "candidate": "UNSU-0276",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0276",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 2
+    },
+    {
+      "candidate": "UNSU-0277",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 81
+    },
+    {
+      "candidate": "UNSU-0277",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0277",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0278",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 67
+    },
+    {
+      "candidate": "UNSU-0278",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0278",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 6
+    },
+    {
+      "candidate": "UNSU-0279",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11990,
+      "event": 43
+    },
+    {
+      "candidate": "UNSU-0279",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Doxorubicin",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0279",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "UNSU-0280",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 120028,
+      "event": 40
+    },
+    {
+      "candidate": "UNSU-0280",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Methotrexate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "UNSU-0280",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0281",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 47,
+      "event": 616
+    },
+    {
+      "candidate": "HARD-0281",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0281",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0282",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 11,
+      "event": 112
+    },
+    {
+      "candidate": "HARD-0282",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Butorphanol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0282",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0283",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 283,
+      "event": 143
+    },
+    {
+      "candidate": "HARD-0283",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Amlodipine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0283",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0284",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 51
+    },
+    {
+      "candidate": "HARD-0284",
+      "source": "openfda_label",
+      "status": "not_found",
+      "drug": "Norfloxacin"
+    },
+    {
+      "candidate": "HARD-0284",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0285",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 101,
+      "event": 229
+    },
+    {
+      "candidate": "HARD-0285",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Esomeprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0285",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0286",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 176,
+      "event": 96
+    },
+    {
+      "candidate": "HARD-0286",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0286",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0287",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 410,
+      "event": 391
+    },
+    {
+      "candidate": "HARD-0287",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0287",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0288",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 244,
+      "event": 138
+    },
+    {
+      "candidate": "HARD-0288",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0288",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "HARD-0289",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 17,
+      "event": 177
+    },
+    {
+      "candidate": "HARD-0289",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Hydrocodone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0289",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0290",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 19,
+      "event": 80
+    },
+    {
+      "candidate": "HARD-0290",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Daunorubicin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0290",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0291",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 31
+    },
+    {
+      "candidate": "HARD-0291",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Epirubicin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0291",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0292",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 91,
+      "event": 222
+    },
+    {
+      "candidate": "HARD-0292",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "tenofovir disoproxil",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0292",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0293",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 33,
+      "event": 108
+    },
+    {
+      "candidate": "HARD-0293",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "tizanidine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0293",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0294",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4772,
+      "event": 154
+    },
+    {
+      "candidate": "HARD-0294",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Magnesium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0294",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0295",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 177,
+      "event": 83
+    },
+    {
+      "candidate": "HARD-0295",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "darunavir",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0295",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0296",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 1452,
+      "event": 37
+    },
+    {
+      "candidate": "HARD-0296",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Acetaminophen",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0296",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0297",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 595,
+      "event": 98
+    },
+    {
+      "candidate": "HARD-0297",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "pantoprazole",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0297",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0298",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 91,
+      "event": 43
+    },
+    {
+      "candidate": "HARD-0298",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Tacrolimus",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0298",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0299",
+      "source": "openfda_faers",
+      "status": "no_data",
+      "coreport": 0,
+      "pair": 0,
+      "event": 166
+    },
+    {
+      "candidate": "HARD-0299",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0299",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0300",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2,
+      "event": 43
+    },
+    {
+      "candidate": "HARD-0300",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "tiagabine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0300",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0301",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 29,
+      "event": 1478
+    },
+    {
+      "candidate": "HARD-0301",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Vitamin D",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0301",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0302",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 7,
+      "event": 75
+    },
+    {
+      "candidate": "HARD-0302",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Lipase",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0302",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0303",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4,
+      "event": 61
+    },
+    {
+      "candidate": "HARD-0303",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Terbutaline",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0303",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0304",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 266,
+      "event": 98
+    },
+    {
+      "candidate": "HARD-0304",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Colestipol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0304",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "HARD-0305",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 104,
+      "event": 179
+    },
+    {
+      "candidate": "HARD-0305",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "tocilizumab",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "HARD-0305",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0306",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 4,
+      "pair": 10125,
+      "event": 4489
+    },
+    {
+      "candidate": "COMM-0306",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0306",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0307",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 336,
+      "pair": 10125,
+      "event": 147379
+    },
+    {
+      "candidate": "COMM-0307",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Folic Acid",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0307",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 1
+    },
+    {
+      "candidate": "COMM-0308",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 48,
+      "pair": 28302,
+      "event": 21774
+    },
+    {
+      "candidate": "COMM-0308",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0308",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0309",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 28302,
+      "event": 604
+    },
+    {
+      "candidate": "COMM-0309",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Ribavirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0309",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0310",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 6,
+      "pair": 2150,
+      "event": 37636
+    },
+    {
+      "candidate": "COMM-0310",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0310",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0311",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 2150,
+      "event": 276
+    },
+    {
+      "candidate": "COMM-0311",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Albuterol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0311",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0312",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 4849,
+      "event": 2148
+    },
+    {
+      "candidate": "COMM-0312",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0312",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0313",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 9,
+      "pair": 4849,
+      "event": 6969
+    },
+    {
+      "candidate": "COMM-0313",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Ondansetron",
+      "other_mentioned": true,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0313",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0314",
+      "source": "openfda_faers",
+      "status": "pair_seen_no_coreport",
+      "coreport": 0,
+      "pair": 30857,
+      "event": 419
+    },
+    {
+      "candidate": "COMM-0314",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0314",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 18
+    },
+    {
+      "candidate": "COMM-0315",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 56,
+      "pair": 30857,
+      "event": 3590
+    },
+    {
+      "candidate": "COMM-0315",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0315",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 174
+    },
+    {
+      "candidate": "COMM-0316",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 3,
+      "pair": 32563,
+      "event": 4887
+    },
+    {
+      "candidate": "COMM-0316",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0316",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0317",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 333,
+      "pair": 32563,
+      "event": 19739
+    },
+    {
+      "candidate": "COMM-0317",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0317",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0318",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 500,
+      "pair": 48409,
+      "event": 214916
+    },
+    {
+      "candidate": "COMM-0318",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0318",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 398
+    },
+    {
+      "candidate": "COMM-0319",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 15,
+      "pair": 48409,
+      "event": 3440
+    },
+    {
+      "candidate": "COMM-0319",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Calcium Chloride",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0319",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 5
+    },
+    {
+      "candidate": "COMM-0320",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 3936,
+      "event": 3067
+    },
+    {
+      "candidate": "COMM-0320",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0320",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0321",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 3936,
+      "event": 7129
+    },
+    {
+      "candidate": "COMM-0321",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Risedronate",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0321",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0322",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 22,
+      "pair": 24928,
+      "event": 3051
+    },
+    {
+      "candidate": "COMM-0322",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0322",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0323",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 85,
+      "pair": 24928,
+      "event": 32268
+    },
+    {
+      "candidate": "COMM-0323",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "levothyroxine",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0323",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0324",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 2,
+      "pair": 10077,
+      "event": 1146
+    },
+    {
+      "candidate": "COMM-0324",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0324",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0325",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 5,
+      "pair": 10077,
+      "event": 9825
+    },
+    {
+      "candidate": "COMM-0325",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0325",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0326",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 6,
+      "pair": 15126,
+      "event": 2988
+    },
+    {
+      "candidate": "COMM-0326",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0326",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0327",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 25,
+      "pair": 15126,
+      "event": 107237
+    },
+    {
+      "candidate": "COMM-0327",
+      "source": "openfda_label",
+      "status": "interaction_or_event_mentioned",
+      "drug": "Levetiracetam",
+      "other_mentioned": false,
+      "event_mentioned": true
+    },
+    {
+      "candidate": "COMM-0327",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0328",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 68,
+      "pair": 68254,
+      "event": 8747
+    },
+    {
+      "candidate": "COMM-0328",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0328",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 23
+    },
+    {
+      "candidate": "COMM-0329",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 1,
+      "pair": 68254,
+      "event": 368
+    },
+    {
+      "candidate": "COMM-0329",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Prednisone",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0329",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 12
+    },
+    {
+      "candidate": "COMM-0330",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 8,
+      "pair": 59069,
+      "event": 687
+    },
+    {
+      "candidate": "COMM-0330",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0330",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0331",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 19,
+      "pair": 59069,
+      "event": 1910
+    },
+    {
+      "candidate": "COMM-0331",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Aspirin",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0331",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0332",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 22,
+      "pair": 12419,
+      "event": 25400
+    },
+    {
+      "candidate": "COMM-0332",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0332",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0333",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 27,
+      "pair": 12419,
+      "event": 20875
+    },
+    {
+      "candidate": "COMM-0333",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Metoprolol",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0333",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0334",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 8,
+      "pair": 57437,
+      "event": 318
+    },
+    {
+      "candidate": "COMM-0334",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0334",
+      "source": "pubmed",
+      "status": "none",
+      "count": 0
+    },
+    {
+      "candidate": "COMM-0335",
+      "source": "openfda_faers",
+      "status": "hit",
+      "coreport": 8,
+      "pair": 57437,
+      "event": 35870
+    },
+    {
+      "candidate": "COMM-0335",
+      "source": "openfda_label",
+      "status": "label_found_no_mention",
+      "drug": "Tacrolimus",
+      "other_mentioned": false,
+      "event_mentioned": false
+    },
+    {
+      "candidate": "COMM-0335",
+      "source": "pubmed",
+      "status": "hit",
+      "count": 6
+    }
+  ]
+}

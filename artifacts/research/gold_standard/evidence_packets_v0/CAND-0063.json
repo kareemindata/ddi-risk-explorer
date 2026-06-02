@@ -66,14 +66,14 @@
   "external_evidence": {
     "faers_disproportionality": {
       "coreport_count": 0,
-      "pair_report_count": 0,
+      "pair_report_count": 278,
       "event_report_count": 2749,
       "total_reports": 20328575,
-      "computed_prr": null,
-      "computed_ror": null,
+      "computed_prr": 0.0,
+      "computed_ror": 0.0,
       "query": "patient.drug.openfda.generic_name:\"Vitamin D\"+AND+patient.drug.openfda.generic_name:\"Calcium\"+AND+patient.reaction.reactionmeddrapt:\"Pulmonary pain\"",
-      "fetched_at": "2026-06-01",
-      "status": "no_data",
+      "fetched_at": "2026-06-03",
+      "status": "pair_seen_no_coreport",
       "caveat": "spontaneous-report disproportionality; reporting bias; not pair-causal; imperfect name match"
     },
     "drug_label_statement": {
@@ -95,7 +95,7 @@
         "40486414"
       ],
       "query": "Vitamin D AND Calcium AND Pulmonary pain",
-      "fetched_at": "2026-06-01",
+      "fetched_at": "2026-06-03",
       "status": "hit"
     },
     "meddra_umls_mapping": {
@@ -107,9 +107,19 @@
     "expert_clinical_plausibility": {
       "status": "requires_human_review"
     },
+    "external_corroboration_status": "external_corroboration_found",
+    "corroboration_strength": [
+      "pubmed_keyword_weak_unless_reviewed"
+    ],
+    "possible_indication_confounding": false,
     "external_evidence_conflicts": [],
-    "external_evidence_note": "Recorded for human adjudication only. Does NOT change the provisional grade or adjudication_status. External signal is not proof of DDI causation.",
-    "fetched_at": "2026-06-01"
+    "external_evidence_note": "Recorded for human adjudication ONLY. Does NOT change the provisional grade, adjudication_status, candidate type, or control label. Absence is 'no_external_corroboration_found', NOT disproven/true-negative. FAERS PRR/ROR is a statistical signal, not proof of causation; label/PubMed keyword hits are WEAK unless reviewed.",
+    "fetched_at": "2026-06-03",
+    "sources_checked": [
+      "openfda_faers",
+      "openfda_label",
+      "pubmed"
+    ]
   },
   "external_evidence_status": "fetched_free_sources_only"
 }

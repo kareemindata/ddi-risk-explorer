@@ -48,14 +48,6 @@
     "Could the observed association be confounded by indication, disease, or co-medication?",
     "Does the RQ6 disproportionality (PRR 60.0, IC025 1.7508) reflect a pair-specific signal or a label-level artifact?"
   ],
-  "external_evidence_RESERVED": {
-    "faers_disproportionality": null,
-    "drug_label_statement": null,
-    "interaction_database_entry": null,
-    "literature_case_reports": null,
-    "meddra_umls_mapping": null,
-    "expert_clinical_plausibility": null
-  },
   "adjudicator_notes_RESERVED": {
     "reviewer_id": null,
     "adjudication_status": null,
@@ -70,5 +62,66 @@
   },
   "version": "v0",
   "is_demo_ready": false,
-  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives."
+  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives.",
+  "external_evidence": {
+    "faers_disproportionality": {
+      "coreport_count": 2,
+      "pair_report_count": 40191,
+      "event_report_count": 43,
+      "total_reports": 20328575,
+      "computed_prr": 24.624,
+      "computed_ror": 24.626,
+      "query": "patient.drug.openfda.generic_name:\"Tacrolimus\"+AND+patient.drug.openfda.generic_name:\"Prednisone\"+AND+patient.reaction.reactionmeddrapt:\"Liver graft loss\"",
+      "fetched_at": "2026-06-03",
+      "status": "hit",
+      "caveat": "spontaneous-report disproportionality; reporting bias; not pair-causal; imperfect name match"
+    },
+    "drug_label_statement": {
+      "status": "interaction_or_event_mentioned",
+      "drug_checked": "Tacrolimus",
+      "other_drug_mentioned": true,
+      "event_term_mentioned": false,
+      "section": "drug_interactions",
+      "snippet": "al pharmacology ( 12.3 )] . mild or moderate cyp3a inducers methylprednisolone, prednisone may decrease tacrolimus whole blood trough concentrations. monitor tacrolimus whole blood trough concentratio",
+      "setid": "08cf2861-2483-405d-a872-a88a5c235f9a"
+    },
+    "literature_case_reports": {
+      "count": 24,
+      "top_pmids": [
+        "33709178",
+        "32113580",
+        "30577267",
+        "25769071",
+        "24675207"
+      ],
+      "query": "Tacrolimus AND Prednisone AND Liver graft loss",
+      "fetched_at": "2026-06-03",
+      "status": "hit"
+    },
+    "meddra_umls_mapping": {
+      "status": "requires_licensed_access"
+    },
+    "interaction_database_entry": {
+      "status": "requires_licensed_access"
+    },
+    "expert_clinical_plausibility": {
+      "status": "requires_human_review"
+    },
+    "external_corroboration_status": "external_corroboration_found",
+    "corroboration_strength": [
+      "faers_statistical_signal(PRR>=2)",
+      "label_keyword_weak_unless_reviewed",
+      "pubmed_keyword_weak_unless_reviewed"
+    ],
+    "possible_indication_confounding": false,
+    "external_evidence_conflicts": [],
+    "external_evidence_note": "Recorded for human adjudication ONLY. Does NOT change the provisional grade, adjudication_status, candidate type, or control label. Absence is 'no_external_corroboration_found', NOT disproven/true-negative. FAERS PRR/ROR is a statistical signal, not proof of causation; label/PubMed keyword hits are WEAK unless reviewed.",
+    "fetched_at": "2026-06-03",
+    "sources_checked": [
+      "openfda_faers",
+      "openfda_label",
+      "pubmed"
+    ]
+  },
+  "external_evidence_status": "fetched_free_sources_only"
 }

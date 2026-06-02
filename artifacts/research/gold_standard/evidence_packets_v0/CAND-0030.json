@@ -48,14 +48,6 @@
     "Could the observed association be confounded by indication, disease, or co-medication?",
     "Does the RQ6 disproportionality (PRR 40.0, IC025 1.3973) reflect a pair-specific signal or a label-level artifact?"
   ],
-  "external_evidence_RESERVED": {
-    "faers_disproportionality": null,
-    "drug_label_statement": null,
-    "interaction_database_entry": null,
-    "literature_case_reports": null,
-    "meddra_umls_mapping": null,
-    "expert_clinical_plausibility": null
-  },
   "adjudicator_notes_RESERVED": {
     "reviewer_id": null,
     "adjudication_status": null,
@@ -70,5 +62,60 @@
   },
   "version": "v0",
   "is_demo_ready": false,
-  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives."
+  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives.",
+  "external_evidence": {
+    "faers_disproportionality": {
+      "coreport_count": 2,
+      "pair_report_count": 21053,
+      "event_report_count": 177,
+      "total_reports": 20328575,
+      "computed_prr": 11.024,
+      "computed_ror": 11.025,
+      "query": "patient.drug.openfda.generic_name:\"Omeprazole\"+AND+patient.drug.openfda.generic_name:\"Alprazolam\"+AND+patient.reaction.reactionmeddrapt:\"Malignant neoplasm of spinal cord\"",
+      "fetched_at": "2026-06-03",
+      "status": "hit",
+      "caveat": "spontaneous-report disproportionality; reporting bias; not pair-causal; imperfect name match"
+    },
+    "drug_label_statement": {
+      "status": "label_found_no_mention",
+      "drug_checked": "Omeprazole",
+      "other_drug_mentioned": false,
+      "event_term_mentioned": false,
+      "section": null,
+      "snippet": "",
+      "setid": "0057cb91-fc5e-8e9d-a926-299405c5c3a8"
+    },
+    "literature_case_reports": {
+      "count": 0,
+      "top_pmids": [],
+      "query": "Omeprazole AND Alprazolam AND Malignant neoplasm of spinal cord",
+      "fetched_at": "2026-06-03",
+      "status": "none"
+    },
+    "meddra_umls_mapping": {
+      "status": "requires_licensed_access"
+    },
+    "interaction_database_entry": {
+      "status": "requires_licensed_access"
+    },
+    "expert_clinical_plausibility": {
+      "status": "requires_human_review"
+    },
+    "external_corroboration_status": "external_corroboration_found",
+    "corroboration_strength": [
+      "faers_statistical_signal(PRR>=2)"
+    ],
+    "possible_indication_confounding": true,
+    "external_evidence_conflicts": [
+      "FAERS co-reports exist but the drug label does not mention the interaction/event"
+    ],
+    "external_evidence_note": "Recorded for human adjudication ONLY. Does NOT change the provisional grade, adjudication_status, candidate type, or control label. Absence is 'no_external_corroboration_found', NOT disproven/true-negative. FAERS PRR/ROR is a statistical signal, not proof of causation; label/PubMed keyword hits are WEAK unless reviewed.",
+    "fetched_at": "2026-06-03",
+    "sources_checked": [
+      "openfda_faers",
+      "openfda_label",
+      "pubmed"
+    ]
+  },
+  "external_evidence_status": "fetched_free_sources_only"
 }

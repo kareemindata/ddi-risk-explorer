@@ -48,14 +48,6 @@
     "Could the observed association be confounded by indication, disease, or co-medication?",
     "Does the RQ6 disproportionality (PRR 40.0, IC025 1.3986) reflect a pair-specific signal or a label-level artifact?"
   ],
-  "external_evidence_RESERVED": {
-    "faers_disproportionality": null,
-    "drug_label_statement": null,
-    "interaction_database_entry": null,
-    "literature_case_reports": null,
-    "meddra_umls_mapping": null,
-    "expert_clinical_plausibility": null
-  },
   "adjudicator_notes_RESERVED": {
     "reviewer_id": null,
     "adjudication_status": null,
@@ -70,5 +62,60 @@
   },
   "version": "v0",
   "is_demo_ready": false,
-  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives."
+  "DISCLAIMER": "Internal candidate packet \u2014 NOT a gold standard, NOT adjudicated. Model score is not evidence. Controls are not verified true negatives.",
+  "external_evidence": {
+    "faers_disproportionality": {
+      "coreport_count": 0,
+      "pair_report_count": 30857,
+      "event_report_count": 98,
+      "total_reports": 20328575,
+      "computed_prr": 0.0,
+      "computed_ror": 0.0,
+      "query": "patient.drug.openfda.generic_name:\"Prednisone\"+AND+patient.drug.openfda.generic_name:\"Doxorubicin\"+AND+patient.reaction.reactionmeddrapt:\"Jaundice hepatocellular\"",
+      "fetched_at": "2026-06-03",
+      "status": "pair_seen_no_coreport",
+      "caveat": "spontaneous-report disproportionality; reporting bias; not pair-causal; imperfect name match"
+    },
+    "drug_label_statement": {
+      "status": "label_found_no_mention",
+      "drug_checked": "Prednisone",
+      "other_drug_mentioned": false,
+      "event_term_mentioned": false,
+      "section": null,
+      "snippet": "",
+      "setid": "0060b86b-0b79-4c54-a7be-97683a933a05"
+    },
+    "literature_case_reports": {
+      "count": 1,
+      "top_pmids": [
+        "7682150"
+      ],
+      "query": "Prednisone AND Doxorubicin AND Jaundice hepatocellular",
+      "fetched_at": "2026-06-03",
+      "status": "hit"
+    },
+    "meddra_umls_mapping": {
+      "status": "requires_licensed_access"
+    },
+    "interaction_database_entry": {
+      "status": "requires_licensed_access"
+    },
+    "expert_clinical_plausibility": {
+      "status": "requires_human_review"
+    },
+    "external_corroboration_status": "external_corroboration_found",
+    "corroboration_strength": [
+      "pubmed_keyword_weak_unless_reviewed"
+    ],
+    "possible_indication_confounding": false,
+    "external_evidence_conflicts": [],
+    "external_evidence_note": "Recorded for human adjudication ONLY. Does NOT change the provisional grade, adjudication_status, candidate type, or control label. Absence is 'no_external_corroboration_found', NOT disproven/true-negative. FAERS PRR/ROR is a statistical signal, not proof of causation; label/PubMed keyword hits are WEAK unless reviewed.",
+    "fetched_at": "2026-06-03",
+    "sources_checked": [
+      "openfda_faers",
+      "openfda_label",
+      "pubmed"
+    ]
+  },
+  "external_evidence_status": "fetched_free_sources_only"
 }
