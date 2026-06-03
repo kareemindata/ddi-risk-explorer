@@ -24,9 +24,9 @@ from .demo_data import DEMO_PAIRS
 
 HERE = Path(__file__).resolve().parent
 app = FastAPI(title="DDI Risk Explorer (demo)",
-              description="Tail-preserving clinical safety intelligence for DDI adverse-event "
-                          "risk triage. Decision-support only — not diagnostic, not deployment-ready.",
-              version="0.1.0-demo")
+              description="AI-assisted pharmacovigilance evidence review and DDI risk triage. "
+                          "NOT a validated clinical decision system; not diagnostic; not deployment-ready.",
+              version="0.2.0-demo")
 
 _service: RiskService | None = None
 _reports: dict[str, dict] = {}
@@ -81,8 +81,18 @@ def risk_report(report_id: str):
 @app.get("/demo/pairs", tags=["demo"])
 def demo_pairs():
     return {"curated_demo_pairs": DEMO_PAIRS,
-            "note": "Artifact-backed curated set spanning common, serious-rare, non-graph, "
-                    "combination, and recovered-representation cases."}
+            "product_claim": "AI-assisted pharmacovigilance evidence review and DDI risk triage",
+            "note": "10-case industry demo set: corroborated serious-rare, flagged indication "
+                    "confounding, thin-evidence, no-drop non-graph, recovered representation, "
+                    "control-purity surprise, and common-label workload cases."}
+
+
+@app.get("/demo/industry", tags=["demo"])
+def industry_demo():
+    p = HERE / "industry_demo_set_v0.json"
+    if p.exists():
+        return JSONResponse(content=__import__("json").loads(p.read_text()))
+    return {"cases": [], "note": "industry_demo_set_v0.json not built"}
 
 
 @app.get("/", response_class=HTMLResponse, tags=["ui"])

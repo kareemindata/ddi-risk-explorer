@@ -1,0 +1,437 @@
+{
+  "product_claim": "AI-assisted pharmacovigilance evidence review and DDI risk triage",
+  "not_claimed": "validated clinical decision system / diagnosis / treatment advice / calibrated probability",
+  "n_cases": 10,
+  "cases": [
+    {
+      "case_id": "CAND-0023",
+      "kind": "corroborated_serious_rare",
+      "drug_pair": "Captopril + atorvastatin",
+      "drug_1": "Captopril",
+      "drug_2": "atorvastatin",
+      "suspected_adverse_event": "Reperfusion arrhythmia",
+      "meddra_id": "10058156",
+      "severity": "serious",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "Model ranks a serious, rare event for the pair AND it is independently corroborated by FAERS disproportionality + an internal RQ6 signal \u2014 the system surfaces a tail risk a frequency-filtered checker would bury, with converging evidence a reviewer can act on.",
+      "model_output": {
+        "serious_rare_score": 0.1829,
+        "serious_rare_rank": 433,
+        "priority_bucket": "medium",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 1,
+        "pair_report_count": 584,
+        "computed_prr": 580.137,
+        "computed_ror": 581.13,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 50.0,
+        "ic025": 1.5985
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Strong candidate for expert PV review: multiple independent signals agree. Verify the label/case literature before any clinical interpretation.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0046",
+      "kind": "corroborated_serious_rare",
+      "drug_pair": "Folic Acid + Allopurinol",
+      "drug_1": "Folic Acid",
+      "drug_2": "Allopurinol",
+      "suspected_adverse_event": "Ischaemic nephropathy",
+      "meddra_id": "10069384",
+      "severity": "serious",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "Model ranks a serious, rare event for the pair AND it is independently corroborated by FAERS disproportionality + an internal RQ6 signal \u2014 the system surfaces a tail risk a frequency-filtered checker would bury, with converging evidence a reviewer can act on.",
+      "model_output": {
+        "serious_rare_score": 0.1423,
+        "serious_rare_rank": 369,
+        "priority_bucket": "low",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 2,
+        "pair_report_count": 9309,
+        "computed_prr": 59.802,
+        "computed_ror": 59.814,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 2,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 40.0,
+        "ic025": 1.3987
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Strong candidate for expert PV review: multiple independent signals agree. Verify the label/case literature before any clinical interpretation.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0080",
+      "kind": "corroborated_serious_rare",
+      "drug_pair": "Diazepam + Citalopram",
+      "drug_1": "Diazepam",
+      "drug_2": "Citalopram",
+      "suspected_adverse_event": "Congenital pulmonary hypertension",
+      "meddra_id": "10050701",
+      "severity": "serious",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "Model ranks a serious, rare event for the pair AND it is independently corroborated by FAERS disproportionality + an internal RQ6 signal \u2014 the system surfaces a tail risk a frequency-filtered checker would bury, with converging evidence a reviewer can act on.",
+      "model_output": {
+        "serious_rare_score": 0.1956,
+        "serious_rare_rank": 585,
+        "priority_bucket": "high",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 3,
+        "pair_report_count": 5464,
+        "computed_prr": 58.728,
+        "computed_ror": 58.76,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 20.0,
+        "ic025": 1.0941
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Strong candidate for expert PV review: multiple independent signals agree. Verify the label/case literature before any clinical interpretation.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0070",
+      "kind": "flagged_indication_confounding",
+      "drug_pair": "Doxorubicin + rituximab",
+      "drug_1": "Doxorubicin",
+      "drug_2": "rituximab",
+      "suspected_adverse_event": "Diffuse large B-cell lymphoma recurrent",
+      "meddra_id": "10012821",
+      "severity": "severe",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "A very high FAERS PRR that the system FLAGS as likely indication confounding (a malignancy event with oncology/supportive-care drugs) \u2014 showing the product does not blindly trust a big number.",
+      "model_output": {
+        "serious_rare_score": 0.1675,
+        "serious_rare_rank": 688,
+        "priority_bucket": "medium",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 1010,
+        "pair_report_count": 34687,
+        "computed_prr": 582.175,
+        "computed_ror": 599.605,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 401,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 580.0,
+        "ic025": 2.9142
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": true,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "non_graph_biologic"
+      },
+      "reviewer_takeaway": "Do NOT escalate on PRR alone: the signal probably reflects shared indication (disease progression), not a drug-drug interaction. The system makes this risk explicit for the reviewer.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0028",
+      "kind": "flagged_indication_confounding",
+      "drug_pair": "pegfilgrastim + Prednisone",
+      "drug_1": "pegfilgrastim",
+      "drug_2": "Prednisone",
+      "suspected_adverse_event": "T-cell lymphoma recurrent",
+      "meddra_id": "10042979",
+      "severity": "severe",
+      "frequency_band": "extreme",
+      "why_this_case_is_useful": "A very high FAERS PRR that the system FLAGS as likely indication confounding (a malignancy event with oncology/supportive-care drugs) \u2014 showing the product does not blindly trust a big number.",
+      "model_output": {
+        "serious_rare_score": 0.0955,
+        "serious_rare_rank": 1072,
+        "priority_bucket": "low",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 3,
+        "pair_report_count": 3080,
+        "computed_prr": 135.6,
+        "computed_ror": 135.731,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 170.0,
+        "ic025": 2.4383
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": true,
+      "representation_status": {
+        "drug_1": "non_graph_fallback",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Do NOT escalate on PRR alone: the signal probably reflects shared indication (disease progression), not a drug-drug interaction. The system makes this risk explicit for the reviewer.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0003",
+      "kind": "internal_signal_only",
+      "drug_pair": "Amlodipine + Mirtazapine",
+      "drug_1": "Amlodipine",
+      "drug_2": "Mirtazapine",
+      "suspected_adverse_event": "Gastrointestinal mucosal necrosis",
+      "meddra_id": "10017980",
+      "severity": "severe",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "Internal TWOSIDES/RQ6 flag but NO external corroboration (no FAERS signal, no label/PubMed) \u2014 the system shows when evidence is thin instead of overstating it.",
+      "model_output": {
+        "serious_rare_score": 0.172,
+        "serious_rare_rank": 843,
+        "priority_bucket": "high",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 0,
+        "pair_report_count": 7429,
+        "computed_prr": 0.0,
+        "computed_ror": 0.0,
+        "signal_prr_ge_2": false
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 30.0,
+        "ic025": 1.122
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Lower-confidence: needs external evidence or expert input before action; honest 'insufficient external corroboration' is itself a useful reviewer output.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0014",
+      "kind": "no_drop_non_graph_coverage",
+      "drug_pair": "Teriparatide + Vitamin D",
+      "drug_1": "Teriparatide",
+      "drug_2": "Vitamin D",
+      "suspected_adverse_event": "Endometrial cancer metastatic",
+      "meddra_id": "10014734",
+      "severity": "severe",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "One drug is a non-graph biologic/electrolyte: the no-drop model still scores it via id/name/category (NO fake molecular graph) and labels the result representation-limited.",
+      "model_output": {
+        "serious_rare_score": 0.2319,
+        "serious_rare_rank": 159,
+        "priority_bucket": "high",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 0,
+        "pair_report_count": 1,
+        "computed_prr": 0.0,
+        "computed_ror": 0.0,
+        "signal_prr_ge_2": false
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": true,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 50.0,
+        "ic025": 2.0345
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": true,
+      "representation_status": {
+        "drug_1": "non_graph_biologic",
+        "drug_2": "recovered_single_graph"
+      },
+      "reviewer_takeaway": "Coverage win \u2014 the pair is not silently dropped \u2014 but treat the score as representation-limited; lean on the evidence column, not the model, here.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "CAND-0021",
+      "kind": "recovered_representation",
+      "drug_pair": "Vitamin D + Atenolol",
+      "drug_1": "Vitamin D",
+      "drug_2": "Atenolol",
+      "suspected_adverse_event": "Stoma site haemorrhage",
+      "meddra_id": "10074508",
+      "severity": "severe",
+      "frequency_band": "rare",
+      "why_this_case_is_useful": "Uses a Stage-4 RECOVERED molecular graph for a drug \u2014 a representation-integrity improvement whose predictive gain is NOT established (flagged honestly).",
+      "model_output": {
+        "serious_rare_score": 0.1909,
+        "serious_rare_rank": 1007,
+        "priority_bucket": "high",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 0,
+        "pair_report_count": 14,
+        "computed_prr": 0.0,
+        "computed_ror": 0.0,
+        "signal_prr_ge_2": false
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 60.0,
+        "ic025": 1.751
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "recovered_single_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "Representation recovered with provenance; score confidence reduced \u2014 the system distinguishes a data-quality improvement from a predictive claim.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "UNSU-0198",
+      "kind": "control_purity_surprise",
+      "drug_pair": "Aspirin + Alendronate",
+      "drug_1": "Aspirin",
+      "drug_2": "Alendronate",
+      "suspected_adverse_event": "Tendon necrosis",
+      "meddra_id": "10069650",
+      "severity": "severe",
+      "frequency_band": "extreme",
+      "why_this_case_is_useful": "A candidate we internally treated as an UNSUPPORTED control turns out to carry an external FAERS signal \u2014 the system catches the surprise instead of hiding it.",
+      "model_output": {
+        "serious_rare_score": 0.2023,
+        "serious_rare_rank": 764,
+        "priority_bucket": "high",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 1,
+        "pair_report_count": 10077,
+        "computed_prr": 84.014,
+        "computed_ror": 84.022,
+        "signal_prr_ge_2": true
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 0,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": false,
+        "prr": 10.0,
+        "ic025": -0.0473
+      },
+      "known_vs_predicted": "predicted_only",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "molecular_graph",
+        "drug_2": "molecular_graph"
+      },
+      "reviewer_takeaway": "The evidence layer is a safety net: it flags items the internal pipeline mislabeled, preventing a false 'no signal' conclusion.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    },
+    {
+      "case_id": "COMM-0318",
+      "kind": "common_label_workload",
+      "drug_pair": "Calcium Chloride + Sodium Chloride",
+      "drug_1": "Calcium Chloride",
+      "drug_2": "Sodium Chloride",
+      "suspected_adverse_event": "Weight increased",
+      "meddra_id": "10047899",
+      "severity": "moderate",
+      "frequency_band": "common",
+      "why_this_case_is_useful": "A common, lower-severity event the model ranks highly for almost every pair \u2014 shown to contrast with the serious-rare triage that elevates the tail.",
+      "model_output": {
+        "serious_rare_score": 0.5737,
+        "serious_rare_rank": null,
+        "priority_bucket": "low",
+        "note": "uncalibrated ranking, not a probability"
+      },
+      "faers_evidence": {
+        "coreport_count": 500,
+        "pair_report_count": 48409,
+        "computed_prr": 0.977,
+        "computed_ror": 0.977,
+        "signal_prr_ge_2": false
+      },
+      "label_pubmed_evidence": {
+        "drug_label_mention": false,
+        "pubmed_hits": 398,
+        "note": "label/PubMed keyword hits are WEAK unless read"
+      },
+      "rq6_known_signal": {
+        "present": true,
+        "prr": 150.0,
+        "ic025": 2.5202
+      },
+      "known_vs_predicted": "known_and_predicted",
+      "possible_indication_confounding": false,
+      "representation_status": {
+        "drug_1": "non_graph_electrolyte",
+        "drug_2": "non_graph_electrolyte"
+      },
+      "reviewer_takeaway": "Routine/expected; the serious-rare filter exists precisely so reviewers are not buried under common events like this one.",
+      "what_the_system_does_not_claim": "Not a diagnosis or treatment recommendation. Not a validated clinical decision system. Model score is an uncalibrated ranking signal, not a probability. FAERS disproportionality is a statistical signal, not proof of causation. Evidence supports a human reviewer; it does not establish truth."
+    }
+  ]
+}

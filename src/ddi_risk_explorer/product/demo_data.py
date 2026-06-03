@@ -1,36 +1,41 @@
-"""Curated demo pairs for DDI Risk Explorer (Phase 1).
+"""Curated demo cases for DDI Risk Explorer (INDUSTRY demo — PV evidence review).
 
-Artifact-backed only — drug names resolve against the committed TWOSIDES inventory and
-representation map. Each pair illustrates a distinct product story; no clinical claim is
-invented (the interaction narratives below are illustrative case framings, not assertions).
+Product claim: AI-assisted pharmacovigilance evidence review and DDI risk triage. NOT a validated
+clinical decision system. The 10 cases load from the committed industry_demo_set_v0.json (built by
+scripts/build_industry_demo_v0.py from committed artifacts). Falls back to a small static set.
 """
+from __future__ import annotations
+import json
+from pathlib import Path
 
-DEMO_PAIRS = [
-    {"drug_1": "Aspirin", "drug_2": "Omeprazole", "case_type": "common",
-     "illustrates": "Two validated molecular graphs; common-band side effects; standard model confidence.",
-     "explain_note": "Baseline case: both drugs are validated molecular graphs, so the full-data model "
-                     "scores at STANDARD confidence. Expect common-band predictions; serious-rare triage is "
-                     "quiet here — that is the correct, non-alarming behaviour for a routine pair."},
-    {"drug_1": "Aspirin", "drug_2": "Warfarin", "case_type": "serious_rare_signal",
-     "illustrates": "Graph pair surfacing serious-band side effects; serious-rare triage + known PV signal column.",
-     "explain_note": "Watch the known-PV-signal column (PRR/IC025) and the serious-rare filter: this is where "
-                     "the product elevates serious signals a frequency-filtered checker would bury. Predictions "
-                     "are uncalibrated triage hints, not probabilities."},
-    {"drug_1": "adalimumab", "drug_2": "Methotrexate", "case_type": "non_graph_biologic",
-     "illustrates": "adalimumab is a biologic with no molecular graph; the full-data model still scores it via "
-                    "id/name/category modalities (graph slot zeroed — NO fake graph), at REDUCED confidence.",
-     "explain_note": "The no-drop win: the legacy graph-only model could not score a biologic at all; the "
-                     "full-data model predicts it via non-graph modalities and labels the card "
-                     "representation-limited. No fake molecular graph is fabricated."},
-    {"drug_1": "Aminophylline", "drug_2": "Furosemide", "case_type": "combination_product",
-     "illustrates": "Aminophylline is a product-level concept (theophylline + ethylenediamine) recovered as "
-                    "COMPONENT graphs; scored via id/name/category at REDUCED confidence.",
-     "explain_note": "Combination/product concept: representation status flags the component decomposition. "
-                     "End-to-end component-graph pooling is future work; for now it is scored via non-graph "
-                     "modalities and flagged representation-limited."},
-    {"drug_1": "Vitamin D", "drug_2": "Warfarin", "case_type": "recovered_representation",
-     "illustrates": "Vitamin D is a Stage-4 RECOVERED single graph; predictable but flagged REDUCED confidence.",
-     "explain_note": "Recovered-representation case: the card explicitly states recovery is a "
-                     "representation-quality improvement whose PREDICTIVE gain is NOT established (Stage-4 "
-                     "experiment was a statistical null). Confidence is reduced accordingly."},
+PRODUCT_CLAIM = "AI-assisted pharmacovigilance evidence review and DDI risk triage"
+NOT_CLAIMED = "validated clinical decision system / diagnosis / treatment advice / calibrated probability"
+
+_FALLBACK = [
+    {"drug_1": "Aspirin", "drug_2": "Omeprazole", "case_type": "corroborated_serious_rare",
+     "illustrates": "ranked serious-rare risk with converging evidence",
+     "explain_note": "Strong candidate for PV review; verify label/literature before clinical interpretation."},
+    {"drug_1": "Doxorubicin", "drug_2": "rituximab", "case_type": "flagged_indication_confounding",
+     "illustrates": "high FAERS PRR flagged as likely indication confounding",
+     "explain_note": "Do not escalate on PRR alone — likely shared indication, not a DDI."},
 ]
+
+
+def _load():
+    p = Path(__file__).resolve().parent / "industry_demo_set_v0.json"
+    if p.exists():
+        try:
+            cases = json.loads(p.read_text()).get("cases", [])
+            out = []
+            for c in cases:
+                out.append({"drug_1": c["drug_1"], "drug_2": c["drug_2"], "case_type": c["kind"],
+                            "illustrates": c["why_this_case_is_useful"][:160],
+                            "explain_note": c["reviewer_takeaway"]})
+            if out:
+                return out
+        except Exception:
+            pass
+    return _FALLBACK
+
+
+DEMO_PAIRS = _load()

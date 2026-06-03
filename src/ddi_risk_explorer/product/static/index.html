@@ -41,9 +41,10 @@
 <body>
 <header>
   <h1>DDI Risk Explorer</h1>
-  <span class="tag">tail-preserving clinical safety intelligence · <b>demo</b> · v0.1</span>
+  <span class="tag">AI-assisted <b>pharmacovigilance evidence review</b> & DDI risk triage · demo · v0.2</span>
 </header>
-<div class="disc">⚠ Decision-support / pharmacovigilance triage only — <b>not for diagnosis</b>, not a clinical decision by itself, model predictions require expert review.</div>
+<div class="disc">⚠ PV evidence-review &amp; triage assistant — <b>NOT a validated clinical decision system</b>, not for diagnosis, not treatment advice. Model scores are uncalibrated ranking signals; FAERS is a statistical signal, not proof. Expert review required.</div>
+<div style="background:#0d1b2e;color:#9cc4ff;font-size:12px;padding:6px 24px;border-bottom:1px solid var(--line)">Reviewer workflow: <b>1.</b> search a drug pair → <b>2.</b> ranked serious-rare risks → <b>3.</b> open evidence drawer (FAERS / label / PubMed / RQ6 + provenance) → <b>4.</b> see uncertainty / confounding / representation limits → <b>5.</b> export safety-review report.</div>
 <div class="wrap">
   <div class="side">
     <label>Drug pair</label>
@@ -70,19 +71,52 @@
 let LAST = [];   // last set of risk cards
 async function j(url, opts){ const r = await fetch(url, opts); return r.json(); }
 
+let INDUSTRY=[];
 async function loadDemo(){
-  const d = await j('/demo/pairs');
+  const d = await j('/demo/industry'); INDUSTRY = d.cases||[];
   const box = document.getElementById('demo'); box.innerHTML='';
-  d.curated_demo_pairs.forEach(p=>{
+  INDUSTRY.forEach((c,i)=>{
     const b=document.createElement('button'); b.className='demo-pill';
-    b.innerHTML=`<b>${p.drug_1} + ${p.drug_2}</b> <span class="badge b-low">${p.case_type}</span><small>${p.illustrates}</small>`;
-    b.onclick=()=>{ document.getElementById('d1').value=p.drug_1; document.getElementById('d2').value=p.drug_2; window._demoNote=p.explain_note||''; runPair(); };
+    b.innerHTML=`<b>${c.drug_pair}</b> <span class="badge b-low">${c.kind}</span><small>${c.suspected_adverse_event} — ${c.why_this_case_is_useful.slice(0,90)}…</small>`;
+    b.onclick=()=>{ document.getElementById('d1').value=c.drug_1; document.getElementById('d2').value=c.drug_2; showIndustry(i); };
     box.appendChild(b);
   });
+}
+function industryCardHTML(c){
+  const fa=c.faers_evidence, mo=c.model_output, lp=c.label_pubmed_evidence, rq=c.rq6_known_signal;
+  const conf = c.possible_indication_confounding ? '<span class="badge b-med">⚠ likely indication confounding</span>':'';
+  const sig = fa.signal_prr_ge_2 ? '<span class="badge b-high">FAERS signal</span>':'<span class="badge b-low">no FAERS signal</span>';
+  return `<div class="card">
+    <h3>${esc(c.drug_pair)} → ${esc(c.suspected_adverse_event)} ${sig} ${conf}</h3>
+    <div class="rep">case: <b>${esc(c.kind)}</b> · severity <b>${esc(c.severity)}</b> · band <b>${esc(c.frequency_band)}</b> · known_vs_predicted <b>${esc(c.known_vs_predicted)}</b></div>
+    <div class="rep muted">${esc(c.why_this_case_is_useful)}</div>
+    <table><tbody>
+      <tr><th>Model (triage)</th><td>score ${mo.serious_rare_score} · serious-rare rank ${mo.serious_rare_rank} · priority ${mo.priority_bucket} <span class="na">(uncalibrated; ranks this event LOW — see evidence)</span></td></tr>
+      <tr><th>FAERS</th><td class="${fa.signal_prr_ge_2?'sr':''}">co-reports ${fa.coreport_count} · <b>PRR ${fa.computed_prr}</b> · ROR ${fa.computed_ror} <span class="muted">(statistical signal, not proof)</span></td></tr>
+      <tr><th>Label / PubMed</th><td>label mention ${lp.drug_label_mention} · PubMed ${lp.pubmed_hits} <span class="muted">(keyword; weak unless read)</span></td></tr>
+      <tr><th>RQ6 known signal</th><td>${rq.present?('PRR '+rq.prr+' · IC025 '+rq.ic025):'none'}</td></tr>
+      <tr><th>Representation</th><td>${esc(c.representation_status.drug_1)} + ${esc(c.representation_status.drug_2)}</td></tr>
+    </tbody></table>
+    <div class="drawer"><b style="color:var(--accent)">Reviewer takeaway:</b> ${esc(c.reviewer_takeaway)}<br/><span class="na"><b>Does NOT claim:</b> ${esc(c.what_the_system_does_not_claim)}</span></div>
+  </div>`;
+}
+function showIndustry(i){
+  const c=INDUSTRY[i]; window._industryCard=c;
+  document.getElementById('cards').innerHTML = industryCardHTML(c);
+  document.getElementById('hint').textContent = `industry case: ${c.drug_pair}`;
+  document.getElementById('prov').innerHTML = `<b>Provenance</b><br/>FAERS/label/PubMed: openFDA + NCBI (cached)<br/>internal: TWOSIDES + RQ6 + full-data no-drop model<br/>representation: ${c.representation_status.drug_1} + ${c.representation_status.drug_2}`;
+  LAST=[]; // industry view uses its own card; generic export below still works for pair search
 }
 function prioBadge(p){ return `<span class="badge b-${p==='high'?'high':p==='medium'?'med':'low'}">${p} priority</span>`; }
 
 function esc(x){ return (x==null?'':String(x)).replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m])); }
+function extEvidenceHTML(e){
+  if(!e) return '<b style="color:var(--mut)">External evidence:</b> <span class="muted">none for this pair+event</span><br/>';
+  const conf = e.possible_indication_confounding ? ' · <span style="color:var(--med)">⚠ likely indication confounding</span>':'';
+  return `<b style="color:var(--low)">External evidence (FAERS/label/PubMed — context, not proof):</b> `
+    +`FAERS co-reports ${e.faers_coreports}, PRR ${e.faers_prr==null?'—':e.faers_prr}, ROR ${e.faers_ror==null?'—':e.faers_ror}, signal <b>${e.faers_signal}</b> · `
+    +`label ${e.label_mention} · PubMed ${e.pubmed_hits} · <b>${esc(e.corroboration)}</b>${conf}<br/>`;
+}
 function seRow(s){
   const ex=s.explanation||{};
   return `<tr>
@@ -90,11 +124,12 @@ function seRow(s){
       <td>${s.model_score==null?'<span class="na">n/a</span>':s.model_score.toFixed(3)}</td>
       <td class="${s.known_signal.has_known_signal?'known':'nok'}">${s.known_signal.has_known_signal?('PRR '+s.known_signal.max_prr+' · IC025 '+s.known_signal.max_ic025):'—'}</td>
     </tr>
-    <tr><td colspan="3" style="padding:0 8px 8px"><details><summary class="muted" style="cursor:pointer;font-size:12px">why flagged / action</summary>
+    <tr><td colspan="3" style="padding:0 8px 8px"><details><summary class="muted" style="cursor:pointer;font-size:12px">evidence drawer / why flagged / action</summary>
       <div class="drawer" style="border:none;margin:0">
+        ${extEvidenceHTML(s.external_evidence)}
         <b>Why flagged:</b> ${esc(ex.why_flagged)}<br/>
         <b>Model signal:</b> ${esc(ex.model_signal_summary)}<br/>
-        <b>Known signal:</b> ${esc(ex.known_signal_summary)}<br/>
+        <b>Known signal (RQ6):</b> ${esc(ex.known_signal_summary)}<br/>
         <b>Representation:</b> ${esc(ex.representation_limitations)}<br/>
         <b>Uncertainty:</b> ${esc(ex.uncertainty_reason)}<br/>
         <b>Recommended review:</b> ${esc(ex.recommended_review_action)}
@@ -149,7 +184,26 @@ async function runList(){
   const s=res.summary; document.getElementById('hint').textContent=`${s.n_pairs} pairs · ${s.high_priority_pairs} high · ${s.pairs_with_serious_rare} serious-rare · ${s.non_predictable_pairs} non-predictable`;
 }
 function exportReport(){
-  if(!LAST.length){ alert('Run an assessment first'); return; }
+  if(!LAST.length && window._industryCard){
+    const c=window._industryCard, fa=c.faers_evidence, mo=c.model_output, lp=c.label_pubmed_evidence;
+    const html=`<html><head><meta charset=utf-8><title>DDI Risk Explorer — safety-review report</title></head><body style="font-family:sans-serif">
+      <h2>DDI Risk Explorer — pharmacovigilance evidence-review report</h2>
+      <p style="color:#a00"><b>Disclaimer:</b> AI-assisted PV evidence review &amp; DDI risk triage. NOT a validated clinical decision system, diagnosis, or treatment advice. Model score is an uncalibrated ranking signal; FAERS is a statistical signal, not proof. Expert review required.</p>
+      <h3>${c.drug_pair} → ${c.suspected_adverse_event} (${c.severity}/${c.frequency_band})</h3>
+      <p><b>Case:</b> ${c.kind} · <b>known_vs_predicted:</b> ${c.known_vs_predicted} · <b>confounding risk:</b> ${c.possible_indication_confounding}</p>
+      <p>${c.why_this_case_is_useful}</p>
+      <table border=1 cellspacing=0 cellpadding=4>
+        <tr><th>Model (triage)</th><td>score ${mo.serious_rare_score}, serious-rare rank ${mo.serious_rare_rank}, priority ${mo.priority_bucket} (uncalibrated)</td></tr>
+        <tr><th>FAERS</th><td>co-reports ${fa.coreport_count}, PRR ${fa.computed_prr}, ROR ${fa.computed_ror}, signal ${fa.signal_prr_ge_2}</td></tr>
+        <tr><th>Label / PubMed</th><td>label mention ${lp.drug_label_mention}, PubMed ${lp.pubmed_hits}</td></tr>
+        <tr><th>Representation</th><td>${c.representation_status.drug_1} + ${c.representation_status.drug_2}</td></tr></table>
+      <p><b>Reviewer takeaway:</b> ${c.reviewer_takeaway}</p>
+      <p style="font-size:11px;color:#666"><b>Does not claim:</b> ${c.what_the_system_does_not_claim}</p>
+    </body></html>`;
+    const b=new Blob([html],{type:'text/html'}); const u=URL.createObjectURL(b);
+    const a=document.createElement('a'); a.href=u; a.download='ddi_pv_review_report.html'; a.click(); return;
+  }
+  if(!LAST.length){ alert('Run an assessment or pick a demo case first'); return; }
   const html=`<html><head><meta charset=utf-8><title>DDI Risk Explorer report</title></head><body style="font-family:sans-serif">
     <h2>DDI Risk Explorer — safety-review triage report</h2>
     <p style="color:#a00"><b>Disclaimer:</b> Decision-support / pharmacovigilance triage only. Not for diagnosis. Model predictions require expert review.</p>

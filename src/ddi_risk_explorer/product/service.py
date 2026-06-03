@@ -52,6 +52,27 @@ class RiskService:
         if comp.exists():
             c = pd.read_csv(comp, dtype={"rxnorm_id": str})
             self.component_ids = set(c[c["recovered_type"] == "recovered_component_graphs"]["rxnorm_id"])
+        # external evidence (FAERS/label/PubMed) keyed by (pair, side-effect) for the evidence drawer
+        self.ext_evidence = {}
+        ext = ROOT / "artifacts" / "research" / "gold_standard" / "external_evidence_summary_v0.csv"
+        if ext.exists():
+            try:
+                ed = pd.read_csv(ext)
+                for _, r in ed.iterrows():
+                    k = (frozenset({str(r["drug_1_name"]).lower(), str(r["drug_2_name"]).lower()}),
+                         str(r["side_effect_name"]).lower())
+                    self.ext_evidence[k] = {
+                        "faers_coreports": int(r["faers_coreport"]) if pd.notna(r["faers_coreport"]) else 0,
+                        "faers_prr": (None if pd.isna(r["faers_prr"]) else float(r["faers_prr"])),
+                        "faers_ror": (None if pd.isna(r["faers_ror"]) else float(r["faers_ror"])),
+                        "faers_signal": str(r["faers_signal"]).lower() == "true",
+                        "label_mention": str(r["label_mention"]).lower() == "true",
+                        "pubmed_hits": int(r["pubmed_count"]) if pd.notna(r["pubmed_count"]) else 0,
+                        "corroboration": str(r["external_corroboration_status"]),
+                        "possible_indication_confounding": str(r.get("possible_indication_confounding", "")).lower() == "true",
+                        "source": "openFDA FAERS + drug labels + PubMed (review context, NOT proof)"}
+            except Exception:
+                pass
         # Phase-4-validated serious-rare triage thresholds (priority layer only; no model change)
         self.sr_thresholds = {"max_sr_score_p90": None, "max_sr_score_p50": None}
         pt = ROOT / "artifacts" / "research" / "product_eval" / "phase4_priority_thresholds.json"
@@ -218,11 +239,22 @@ class RiskService:
         elif recovered_used:
             rep_limit = ("uses a Stage-4 recovered graph for a drug; recovery is a representation-quality "
                          "improvement whose predictive gain is NOT established (Stage-4 null).")
+        # attach external evidence (FAERS/label/PubMed) per side effect where available
+        pair_key = frozenset({str(d1.name or "").lower(), str(d2.name or "").lower()})
         for s in sides:
             self._explain(s, rep_limit, legacy_mode)
+            s.external_evidence = self.ext_evidence.get((pair_key, s.name.lower()))
 
         priority, rationale = self._priority_rationale(sides, agg_score, conf.level, max_sr_score, legacy_mode)
         drawer = self._evidence_drawer(d1, d2, sides, family, label_space, tail, legacy_mode)
+        ext_hits = [s for s in sides if s.external_evidence]
+        drawer["external_evidence"] = {
+            "sources": "openFDA FAERS + drug labels + PubMed (review context, NOT proof)",
+            "side_effects_with_external_data": len(ext_hits),
+            "faers_signal_count": sum(1 for s in ext_hits if s.external_evidence.get("faers_signal")),
+            "label_or_pubmed_count": sum(1 for s in ext_hits if s.external_evidence.get("label_mention") or s.external_evidence.get("pubmed_hits", 0) > 0),
+            "indication_confounding_flagged": sum(1 for s in ext_hits if s.external_evidence.get("possible_indication_confounding")),
+        }
 
         warnings = list(DISCLAIMERS)
         warnings.append("Review priority and scores are triage heuristics, NOT calibrated probabilities.")

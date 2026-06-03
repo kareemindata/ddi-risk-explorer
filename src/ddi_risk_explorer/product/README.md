@@ -1,10 +1,22 @@
-# DDI Risk Explorer — Product Demo (Phase 1 skeleton)
+# DDI Risk Explorer — Product Demo
 
-**Tail-preserving clinical safety intelligence for drug–drug adverse-event risk triage.**
+**AI-assisted pharmacovigilance evidence review and DDI risk triage.**
+*(Not a validated clinical decision system. Not diagnosis or treatment advice. Not deployment-ready.)*
 
-A local, industry-facing prototype that demonstrates the product workflow over the
-**committed research artifacts** and the current side-effect model. Decision-support /
-pharmacovigilance triage only.
+A local, industry-facing prototype that shows how a **safety reviewer** investigates drug-pair
+adverse-event risks using **model ranking + FAERS / PubMed / drug-label evidence + provenance +
+representation status**, over the committed research artifacts.
+
+## Sales story (the demo workflow)
+1. **search a drug pair** → 2. **ranked serious-rare risks** → 3. **open the evidence drawer**
+(FAERS PRR/ROR + counts, drug-label/PubMed pointers, internal RQ6 signal, provenance) →
+4. **understand uncertainty / indication confounding / representation limits** → 5. **export a
+safety-review report**. The dashboard ships a **10-case industry demo set**
+(`industry_demo_set_v0.json`): corroborated serious-rare, flagged indication confounding,
+thin-evidence, no-drop non-graph, recovered representation, control-purity surprise, and
+common-label workload cases. Honest framing: the model **ranks serious-rare events weakly**
+(noise floor) — the product's value is the **evidence integration + flagging + provenance** layer
+that lets a reviewer triage them, not the raw model score.
 
 ## Problem
 Conventional DDI checkers and ML pipelines are frequency-biased: they over-alert on common

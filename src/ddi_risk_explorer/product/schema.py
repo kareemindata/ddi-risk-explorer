@@ -57,6 +57,8 @@ class SideEffectRisk(BaseModel):
     known_signal: KnownSignal = Field(default_factory=KnownSignal)
     known_vs_predicted: str = Field(default="predicted_only",
                                     description="predicted_only | predicted_with_known_signal | known_only")
+    external_evidence: dict | None = Field(default=None,
+                                           description="FAERS/label/PubMed corroboration for this pair+event (review context, not proof)")
     explanation: Explanation | None = None
 
 
