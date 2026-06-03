@@ -1,0 +1,6 @@
+{
+  "merged": false,
+  "wrote_gold_standard": false,
+  "reason": "merge refused: QC has not passed; 2 candidate(s) require consensus/third-review decisions not yet provided",
+  "note": "This placeholder NEVER infers labels from evidence/model; it only merges human decisions once the above are satisfied. Final gold-standard is produced by a future, explicitly-enabled run after real reviews + consensus exist."
+}

@@ -1,0 +1,6 @@
+reviewer_id,review_round,confidence,ddi_specificity,confounding_risk,evidence_sources_used,review_date,reviewer_notes,candidate_id,adjudication_status,evidence_grade_final,rationale
+rev_B,1,medium,possible,low,faers;label,2026-06-03,,UNSU-0148,confirmed,A,agree
+rev_B,1,medium,possible,low,faers;label,2026-06-03,,UNSU-0137,unsupported,D,disagree
+rev_B,1,medium,possible,low,faers;label,2026-06-03,,CAND-0047,insufficient_evidence,U,
+rev_B,1,medium,possible,low,faers;label,2026-06-03,,CAND-0064,maybe,A,x
+rev_B,1,medium,possible,low,faers;label,2026-06-03,,FAKE-9999,confirmed,A,

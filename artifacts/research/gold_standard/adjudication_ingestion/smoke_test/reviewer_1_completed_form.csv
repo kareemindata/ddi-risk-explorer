@@ -1,0 +1,5 @@
+reviewer_id,review_round,confidence,ddi_specificity,confounding_risk,evidence_sources_used,review_date,reviewer_notes,candidate_id,adjudication_status,evidence_grade_final,rationale
+rev_A,1,medium,possible,low,faers;label,2026-06-03,,UNSU-0148,confirmed,A,label + case report
+rev_A,1,medium,possible,low,faers;label,2026-06-03,,UNSU-0137,probable,B,faers signal + plausible
+rev_A,1,medium,possible,low,faers;label,2026-06-03,,CAND-0047,possible,C,weak
+rev_A,1,medium,possible,low,faers;label,2026-06-03,,CAND-0064,confirmed,A,ok

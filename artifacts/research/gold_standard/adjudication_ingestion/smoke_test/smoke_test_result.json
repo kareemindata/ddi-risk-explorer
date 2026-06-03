@@ -1,0 +1,11 @@
+{
+  "valid_rows_pass (r1=4)": true,
+  "invalid_value_caught (c4 'maybe')": true,
+  "not_in_queue_caught (c5)": true,
+  "empty_rationale_caught (c5)": true,
+  "exact_agreement_detected (c1)": true,
+  "disagreement_in_consensus_queue (c2)": true,
+  "insufficient_in_consensus_queue (c3)": true,
+  "no_final_labels_written": true,
+  "no_gold_standard_file": true
+}

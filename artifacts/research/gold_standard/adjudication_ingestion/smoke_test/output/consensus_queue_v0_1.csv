@@ -1,0 +1,3 @@
+candidate_id,reviewer_1_status,reviewer_2_status,reviewer_1_grade,reviewer_2_grade,status_agreement,grade_agreement,confidence_agreement,ddi_specificity_agreement,confounding_risk_agreement,requires_consensus,requires_third_review,disagreement_reason,exact_agreement_mergeable
+UNSU-0137,probable,unsupported,B,D,False,False,True,True,True,True,True,status probable vs unsupported; grade B vs D,False
+CAND-0047,possible,insufficient_evidence,C,U,False,False,True,True,True,True,True,status possible vs insufficient_evidence; grade C vs U; one reviewer: insufficient_evidence,False

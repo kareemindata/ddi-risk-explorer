@@ -1,0 +1,4 @@
+reviewer,candidate_id,field,problem
+reviewer_2,CAND-0064,adjudication_status,"invalid value 'maybe' (allowed: ['confirmed', 'probable', 'possible', 'unsupported', 'insufficient_evidence'])"
+reviewer_2,FAKE-9999,candidate_id,not in review_queue_v0_1
+reviewer_2,FAKE-9999,rationale,rationale required for confirmed/probable/unsupported

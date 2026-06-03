@@ -1,0 +1,5 @@
+{
+  "merged": false,
+  "wrote_gold_standard": false,
+  "reason": "AWAITING: no reviewer forms ingested; QC not run; merge_consensus_labels() is disabled until real forms + QC + consensus decisions exist."
+}
