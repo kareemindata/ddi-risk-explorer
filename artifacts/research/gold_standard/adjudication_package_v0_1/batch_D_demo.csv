@@ -1,0 +1,9 @@
+candidate_id,review_order,recommended_review_bucket,revised_candidate_type,drug_1_name,drug_2_name,side_effect_name,severity,frequency_band,evidence_grade_initial,rq6_signal_available,faers_signal,label_mention,pubmed_count,confounding_flag,control_purity_flag,packet_path
+CAND-0019,4,D_demo,positive_clean,Aspirin,Omeprazole,Myocardial strain,serious,rare,provisional_B_candidate,True,True,False,0,False,False,adjudication_package_v0_1/packets/CAND-0019.md
+CAND-0057,20,D_demo,positive_clean,Calcium,Methotrexate,Acute pulmonary histoplasmosis,serious,rare,provisional_B_candidate,True,True,False,0,False,False,adjudication_package_v0_1/packets/CAND-0057.md
+CAND-0064,21,D_demo,positive_clean,Spironolactone,Potassium Chloride,Upper respiratory fungal infection,serious,rare,provisional_B_candidate,True,True,False,0,False,False,adjudication_package_v0_1/packets/CAND-0064.md
+CAND-0063,31,D_demo,positive_clean,Vitamin D,Calcium,Pulmonary pain,serious,rare,provisional_B_candidate,True,False,False,33,False,False,adjudication_package_v0_1/packets/CAND-0063.md
+CAND-0075,48,D_demo,positive_confounding_flagged,Calcium Gluconate,levothyroxine,Chondrosarcoma,severe,rare,provisional_B_candidate,True,True,False,0,True,False,adjudication_package_v0_1/packets/CAND-0075.md
+CAND-0014,57,D_demo,positive_confounding_flagged,Teriparatide,Vitamin D,Endometrial cancer metastatic,severe,rare,provisional_B_candidate,True,False,True,0,True,False,adjudication_package_v0_1/packets/CAND-0014.md
+CAND-0072,75,D_demo,uncertain_positive,Amlodipine,Vitamin D,"Follicle centre lymphoma, follicular grade I, II, III",severe,rare,provisional_B_candidate,True,False,False,0,True,False,adjudication_package_v0_1/packets/CAND-0072.md
+CAND-0073,76,D_demo,uncertain_positive,Vitamin D,levothyroxine,Subclavian artery thrombosis,serious,rare,provisional_B_candidate,True,False,False,0,False,False,adjudication_package_v0_1/packets/CAND-0073.md

@@ -1,0 +1,33 @@
+{
+  "adjudication_status": [
+    "confirmed",
+    "probable",
+    "possible",
+    "unsupported",
+    "insufficient_evidence"
+  ],
+  "evidence_grade_final": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "U"
+  ],
+  "confidence": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "ddi_specificity": [
+    "definite",
+    "probable",
+    "possible",
+    "unlikely",
+    "unclear"
+  ],
+  "confounding_risk": [
+    "low",
+    "medium",
+    "high"
+  ]
+}
