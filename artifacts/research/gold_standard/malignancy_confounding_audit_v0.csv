@@ -1,0 +1,81 @@
+candidate_id,drug_1_name,drug_2_name,side_effect_name,severity,frequency_band,evidence_grade_initial,malignancy_event_flag,oncology_context_flag,supplement_or_supportive_care_drug_flag,plausible_indication_confounding,external_corroboration_present,faers_signal_present,label_or_pubmed_support_present,faers_prr,recommendation
+CAND-0001,Phenytoin,Valproate,Radiation necrosis,severe,rare,provisional_B_candidate,False,False,False,False,True,False,True,0.0,keep_for_adjudication
+CAND-0002,Ondansetron,Methotrexate,Medulloblastoma recurrent,severe,rare,provisional_B_candidate,True,True,True,True,True,True,True,76.206,keep_but_flag_confounding
+CAND-0003,Amlodipine,Mirtazapine,Gastrointestinal mucosal necrosis,severe,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0004,Lisinopril,Omeprazole,Biliary cancer metastatic,severe,rare,provisional_B_candidate,True,True,False,True,True,True,False,9.161,keep_but_flag_confounding
+CAND-0005,Esomeprazole,Metoclopramide,Kidney duplex,serious,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0006,Albuterol,rosuvastatin,Bladder transitional cell carcinoma recurrent,severe,rare,provisional_B_candidate,True,True,False,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0007,Acetaminophen,Clonazepam,Vulval oedema,serious,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0008,Metoprolol,Digoxin,Leukaemia cutis,severe,rare,provisional_B_candidate,True,True,False,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0009,Hydrocodone,Epoetin Alfa,Malignant neoplasm of spinal cord,severe,rare,provisional_B_candidate,True,True,True,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0010,Daunorubicin,Prednisone,Hepatic siderosis,serious,rare,provisional_B_candidate,False,True,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0011,Epirubicin,Fluorouracil,Non-Hodgkin's lymphoma stage IV,severe,rare,provisional_B_candidate,True,True,False,True,True,False,True,0.0,keep_but_flag_confounding
+CAND-0012,tenofovir disoproxil,Atazanavir,Placental infarction,severe,rare,provisional_B_candidate,False,False,False,False,True,True,True,32.031,keep_for_adjudication
+CAND-0013,Doxorubicin,Vincristine,Myocardial haemorrhage,severe,rare,provisional_B_candidate,False,True,False,False,True,False,True,0.0,keep_for_adjudication
+CAND-0014,Teriparatide,Vitamin D,Endometrial cancer metastatic,severe,rare,provisional_B_candidate,True,True,True,True,True,False,True,0.0,keep_but_flag_confounding
+CAND-0015,prednisolone,valganciclovir,Hepatic artery occlusion,serious,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0016,Acetaminophen,levothyroxine,Thromboembolic stroke,severe,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0017,pantoprazole,Ciprofloxacin,Jaundice hepatocellular,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,21.511,keep_for_adjudication
+CAND-0018,Tacrolimus,Prednisone,Liver graft loss,serious,extreme,provisional_B_candidate,False,False,True,False,True,True,True,24.624,keep_for_adjudication
+CAND-0019,Aspirin,Omeprazole,Myocardial strain,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,5.437,keep_for_adjudication
+CAND-0020,Albuterol,standardized senna concentrate,Removal of renal transplant,serious,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0021,Vitamin D,Atenolol,Stoma site haemorrhage,severe,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0022,Cyclophosphamide,Doxorubicin,Erythroleukaemia,severe,rare,provisional_B_candidate,True,True,False,True,True,True,True,4.699,keep_but_flag_confounding
+CAND-0023,Captopril,atorvastatin,Reperfusion arrhythmia,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,580.137,keep_for_adjudication
+CAND-0024,Prednisone,Doxorubicin,Jaundice hepatocellular,serious,rare,provisional_B_candidate,False,True,True,False,True,False,True,0.0,keep_for_adjudication
+CAND-0025,tocilizumab,prednisolone,Basilar artery thrombosis,serious,rare,provisional_B_candidate,False,True,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0026,Warfarin,levothyroxine,Optic nerve neoplasm,severe,rare,provisional_B_candidate,True,True,True,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0027,Furosemide,clopidogrel,Cardiac monitoring,serious,rare,provisional_B_candidate,False,False,False,False,True,True,True,8.905,keep_for_adjudication
+CAND-0028,pegfilgrastim,Prednisone,T-cell lymphoma recurrent,severe,extreme,provisional_B_candidate,True,True,True,True,True,True,False,135.6,keep_but_flag_confounding
+CAND-0029,prednisolone,Cyclophosphamide,Lymphomatoid papulosis,severe,rare,provisional_B_candidate,True,True,False,True,True,True,True,3.201,keep_but_flag_confounding
+CAND-0030,Omeprazole,Alprazolam,Malignant neoplasm of spinal cord,severe,rare,provisional_B_candidate,True,True,False,True,True,True,False,11.024,keep_but_flag_confounding
+CAND-0031,Levetiracetam,lamotrigine,Normal delivery,serious,rare,provisional_B_candidate,False,False,False,False,True,True,True,15.261,keep_for_adjudication
+CAND-0032,atorvastatin,zolpidem,Radiation necrosis,severe,rare,provisional_B_candidate,False,False,False,False,True,True,False,4.572,keep_for_adjudication
+CAND-0033,Dexamethasone,Lorazepam,Autonomic failure syndrome,severe,rare,provisional_B_candidate,False,False,True,False,True,True,False,26.863,keep_for_adjudication
+CAND-0034,Furosemide,Folic Acid,Calcification metastatic,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,20.116,keep_but_flag_confounding
+CAND-0035,Risedronate,levothyroxine,Cold type haemolytic anaemia,serious,rare,provisional_B_candidate,False,False,True,False,True,True,False,23.053,keep_for_adjudication
+CAND-0036,Etanercept,Methotrexate,T-cell type acute leukaemia,severe,rare,provisional_B_candidate,True,True,False,True,True,False,True,0.868,keep_but_flag_confounding
+CAND-0037,Furosemide,clopidogrel,Pulmonary hypertensive crisis,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,7.485,keep_for_adjudication
+CAND-0038,Tacrolimus,mycophenolate mofetil,Renal hypoplasia,serious,rare,provisional_B_candidate,False,False,False,False,True,False,True,1.634,keep_for_adjudication
+CAND-0039,Risperidone,Carbamazepine,Seizure cluster,severe,rare,provisional_B_candidate,False,False,False,False,True,True,True,10.548,keep_for_adjudication
+CAND-0040,lenalidomide,levothyroxine,Invasive lobular breast carcinoma,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,4.211,keep_but_flag_confounding
+CAND-0041,Famotidine,gabapentin,Metastases to eye,severe,rare,provisional_B_candidate,True,True,False,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0042,Amlodipine,Sulfamethoxazole,Medulloblastoma recurrent,severe,rare,provisional_B_candidate,True,True,False,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0043,Aspirin,Simvastatin,Reactive psychosis,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,6.863,keep_for_adjudication
+CAND-0044,Calcium Chloride,Sodium Chloride,Retroperitoneal cancer,severe,rare,provisional_B_candidate,True,True,True,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0045,Acetaminophen,levothyroxine,Germ cell cancer,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,2.407,keep_but_flag_confounding
+CAND-0046,Folic Acid,Allopurinol,Ischaemic nephropathy,serious,rare,provisional_B_candidate,False,False,True,False,True,True,True,59.802,keep_for_adjudication
+CAND-0047,Aspirin,Alendronate,Gingivitis ulcerative,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,9.741,keep_for_adjudication
+CAND-0048,pantoprazole,Metoprolol,Respiratory muscle weakness,serious,rare,provisional_B_candidate,False,False,False,False,True,False,False,1.611,deprioritize_for_v0_positive_set
+CAND-0049,Metformin,Escitalopram,Lung adenocarcinoma stage II,severe,rare,provisional_B_candidate,True,True,False,True,True,True,False,70.744,keep_but_flag_confounding
+CAND-0050,levothyroxine,gabapentin,Carcinoma in situ of skin,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,6.568,keep_but_flag_confounding
+CAND-0051,Aspirin,clopidogrel,Basilar artery thrombosis,serious,rare,provisional_B_candidate,False,False,False,False,True,True,True,5.087,keep_for_adjudication
+CAND-0052,Aspirin,Clonazepam,Chronic hepatitis C,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,8.002,keep_for_adjudication
+CAND-0053,Levonorgestrel,Ethinyl Estradiol,Gastrointestinal mucosal necrosis,severe,rare,provisional_B_candidate,False,False,False,False,True,True,True,23.656,keep_for_adjudication
+CAND-0054,Prednisone,Methotrexate,Anal squamous cell carcinoma,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,2.943,keep_but_flag_confounding
+CAND-0055,Didanosine,Ritonavir,Tachycardia foetal,serious,rare,provisional_B_candidate,False,False,False,False,False,False,False,,move_to_uncertain_review_bucket
+CAND-0056,Furosemide,formoterol,Renal interstitial fibrosis,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,31.891,keep_for_adjudication
+CAND-0057,Calcium,Methotrexate,Acute pulmonary histoplasmosis,serious,rare,provisional_B_candidate,False,True,True,False,True,True,False,3.97,keep_for_adjudication
+CAND-0058,Prednisone,rituximab,Peliosis hepatis,serious,rare,provisional_B_candidate,False,True,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0059,Ribavirin,peginterferon alfa-2a,Acute hepatitis C,serious,rare,provisional_B_candidate,False,False,False,False,True,False,True,0.0,keep_for_adjudication
+CAND-0060,Tramadol,Vitamin D,Autonomic failure syndrome,severe,rare,provisional_B_candidate,False,False,True,False,False,False,False,,move_to_uncertain_review_bucket
+CAND-0061,Folic Acid,Potassium Chloride,Primary effusion lymphoma,severe,extreme,provisional_B_candidate,True,True,True,True,True,True,False,23.89,keep_but_flag_confounding
+CAND-0062,Dexamethasone,Potassium Chloride,Wound sepsis,severe,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0063,Vitamin D,Calcium,Pulmonary pain,serious,rare,provisional_B_candidate,False,False,True,False,True,False,True,0.0,keep_for_adjudication
+CAND-0064,Spironolactone,Potassium Chloride,Upper respiratory fungal infection,serious,rare,provisional_B_candidate,False,False,True,False,True,True,False,8.907,keep_for_adjudication
+CAND-0065,Diazepam,adalimumab,Spindle cell sarcoma,severe,rare,provisional_B_candidate,True,True,False,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0066,abatacept,Methotrexate,Lymphomatoid papulosis,severe,rare,provisional_B_candidate,True,True,False,True,True,True,True,4.389,keep_but_flag_confounding
+CAND-0067,Methotrexate,adalimumab,Pneumonia parainfluenzae viral,serious,rare,provisional_B_candidate,False,True,False,False,True,True,False,2.971,keep_for_adjudication
+CAND-0068,Prednisone,adalimumab,Adenoid cystic carcinoma,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,4.828,keep_but_flag_confounding
+CAND-0069,Ribavirin,peginterferon alfa-2a,Hepatic artery occlusion,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,17.71,keep_for_adjudication
+CAND-0070,Doxorubicin,rituximab,Diffuse large B-cell lymphoma recurrent,severe,rare,provisional_B_candidate,True,True,False,True,True,True,True,582.175,keep_but_flag_confounding
+CAND-0071,Simvastatin,Vitamin D,Periorbital haemorrhage,severe,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0072,Amlodipine,Vitamin D,"Follicle centre lymphoma, follicular grade I, II, III",severe,rare,provisional_B_candidate,True,True,True,True,False,False,False,0.0,deprioritize_for_v0_positive_set
+CAND-0073,Vitamin D,levothyroxine,Subclavian artery thrombosis,serious,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0074,Acetaminophen,Vitamin D,Hepatectomy,serious,rare,provisional_B_candidate,False,False,True,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0075,Calcium Gluconate,levothyroxine,Chondrosarcoma,severe,rare,provisional_B_candidate,True,True,True,True,True,True,False,84.733,keep_but_flag_confounding
+CAND-0076,Lorazepam,Dimenhydrinate,Neonatal respiratory failure,severe,rare,provisional_B_candidate,False,False,False,False,False,False,False,0.0,move_to_uncertain_review_bucket
+CAND-0077,Magnesium Aspartate,clopidogrel,Pancreatic neuroendocrine tumour metastatic,severe,rare,provisional_C_candidate,True,True,True,True,False,False,False,,deprioritize_for_v0_positive_set
+CAND-0078,MAGNESIUM GLUCONATE,Ranitidine,Renal vein occlusion,serious,extreme,provisional_C_candidate,False,False,True,False,False,False,False,,move_to_uncertain_review_bucket
+CAND-0079,Acetaminophen,Dexamethasone,Neuropathic ulcer,serious,rare,provisional_B_candidate,False,False,True,False,True,True,False,7.824,keep_for_adjudication
+CAND-0080,Diazepam,Citalopram,Congenital pulmonary hypertension,serious,rare,provisional_B_candidate,False,False,False,False,True,True,False,58.728,keep_for_adjudication

@@ -1,0 +1,20 @@
+candidate_id,original_label,drug_1_name,drug_2_name,side_effect_name,external_faers_signal_present,prr,ror,faers_coreport_count,faers_pair_count,label_or_pubmed_support,plausible_indication_confounding,recommended_new_bucket
+UNSU-0139,unsupported_control,Prednisone,Doxorubicin,Ovarian epithelial cancer metastatic,True,36.544,36.546,1,30857,False,True,move_to_uncertain_control
+UNSU-0141,unsupported_control,Calcium,Methotrexate,Small intestine adenocarcinoma,True,3.688,3.688,1,32563,False,True,move_to_uncertain_control
+UNSU-0150,unsupported_control,Calcium,Methotrexate,Thrombosed varicose vein,True,12.466,12.466,1,32563,False,False,move_to_uncertain_control
+UNSU-0152,unsupported_control,Calcium Chloride,Sodium Chloride,Hepatitis A virus test positive,True,5.586,5.586,1,48409,False,False,move_to_uncertain_control
+UNSU-0154,unsupported_control,Calcium Chloride,Sodium Chloride,Endocrine neoplasm,True,4.275,4.275,1,48409,True,True,move_to_uncertain_control
+UNSU-0160,unsupported_control,Calcium Chloride,Sodium Chloride,Hepatitis B virus test,True,2.205,2.205,2,48409,False,False,move_to_uncertain_control
+UNSU-0182,unsupported_control,levothyroxine,gabapentin,Testicular oedema,True,6.413,6.414,1,24928,False,False,move_to_uncertain_control
+UNSU-0190,unsupported_control,Aspirin,Alendronate,Chemical burn of respiratory tract,True,26.884,26.887,1,10077,False,False,move_to_uncertain_control
+UNSU-0192,unsupported_control,Aspirin,Alendronate,Cardiac valve sclerosis,True,28.805,28.807,1,10077,False,False,move_to_uncertain_control
+UNSU-0193,unsupported_control,Aspirin,Alendronate,Lung carcinoma cell type unspecified stage I,True,2.127,2.127,1,10077,False,True,move_to_uncertain_control
+UNSU-0198,unsupported_control,Aspirin,Alendronate,Tendon necrosis,True,84.014,84.022,1,10077,False,False,move_to_uncertain_control
+UNSU-0214,unsupported_control,Prednisone,rituximab,Endocrine neoplasm malignant,True,9.895,9.895,1,68254,True,True,move_to_uncertain_control
+UNSU-0215,unsupported_control,Prednisone,rituximab,Pineal neoplasm,True,8.731,8.731,1,68254,False,True,move_to_uncertain_control
+UNSU-0217,unsupported_control,Prednisone,rituximab,Pulmonary arterial pressure,True,2.089,2.09,14,68254,True,False,move_to_candidate_for_adjudication
+UNSU-0221,unsupported_control,Prednisone,rituximab,Septic phlebitis,True,26.985,26.986,1,68254,False,False,move_to_uncertain_control
+UNSU-0248,unsupported_control,Tacrolimus,mycophenolate mofetil,Bladder adenocarcinoma stage unspecified,True,15.686,15.686,2,57437,False,True,move_to_uncertain_control
+UNSU-0253,unsupported_control,Tacrolimus,mycophenolate mofetil,Germ cell cancer metastatic,True,18.099,18.099,2,57437,True,True,move_to_uncertain_control
+UNSU-0255,unsupported_control,Tacrolimus,mycophenolate mofetil,Acral lentiginous melanoma,True,13.84,13.841,2,57437,False,True,move_to_uncertain_control
+UNSU-0273,unsupported_control,Doxorubicin,Vincristine,Cervix carcinoma recurrent,True,11.075,11.076,1,11990,True,True,move_to_uncertain_control

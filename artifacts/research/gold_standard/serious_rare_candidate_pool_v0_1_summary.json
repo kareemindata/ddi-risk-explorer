@@ -1,0 +1,41 @@
+{
+  "revision_version": "v0.1",
+  "NOT_a_gold_standard": true,
+  "NOT_adjudication": true,
+  "n_candidates": 335,
+  "preserves_v0": true,
+  "by_original_candidate_type": {
+    "unsupported_control": 200,
+    "candidate_positive_unverified": 80,
+    "common_control": 30,
+    "hard_negative_candidate": 25
+  },
+  "by_revised_candidate_type": {
+    "unsupported_control": 181,
+    "positive_clean": 31,
+    "common_control": 30,
+    "uncertain_positive": 29,
+    "hard_negative_candidate": 25,
+    "positive_confounding_flagged": 20,
+    "uncertain_control": 18,
+    "candidate_from_control": 1
+  },
+  "by_review_bucket": {
+    "C_control_purity": 225,
+    "B_uncertainty_confounding": 45,
+    "other": 30,
+    "A_strong_positive": 27,
+    "D_demo": 8
+  },
+  "by_evidence_grade": {
+    "provisional_D_unsupported": 225,
+    "provisional_B_candidate": 78,
+    "not_applicable_common_control": 30,
+    "provisional_C_candidate": 2
+  },
+  "positives_flagged_confounding": 30,
+  "positives_kept_clean": 31,
+  "positives_to_uncertain_or_deprioritized": 49,
+  "unsupported_controls_reclassified": 19,
+  "controls_to_candidate_for_adjudication": 1
+}
