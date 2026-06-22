@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REP = ROOT / "artifacts" / "research" / "reports"
 FIG = REP / "figures"
 OUT = ROOT / "artifacts" / "research" / "site"
+GREEN_T, RED_T, GOLD_T, BLUE_T, GREY_T = "#3a8a3a", "#b04a4a", "#bf922a", "#3b6fb0", "#6b7280"
 
 # ---------------------------------------------------------------- inline
 def _inline(text: str) -> str:
@@ -135,31 +136,128 @@ def img_tag(path: Path, alt: str) -> str:
     b64 = base64.b64encode(path.read_bytes()).decode()
     return f'<img alt="{html.escape(alt)}" src="data:image/png;base64,{b64}">'
 
-def figures_section() -> str:
-    cap = {
-        "fig1_architecture.png": ("Fig. 1 — Full-data no-drop multi-modal architecture",
-            "Every drug (any type) is fused from frozen GINE graph + RxNorm-id + name-token + "
-            "category + modality flags; non-graph drugs keep the graph slot honestly zeroed. "
-            "The pair feature feeds either the Stage-2 ASL single head or the Stage-3B stratified "
-            "heads, over the full 12,725-label space — no pair or label dropped."),
-        "fig2_stage_timeline.png": ("Fig. 2 — Per-band AUPRC across Stage 2 → 3C (single-seed, log y)",
-            "The tail V-shape: Stage-3A scratch heads collapse to the noise floor, Stage-3B transfer "
-            "recovers them ≈4–5× (vs 3A), Stage-3C lexical semantics re-collapses the tail. "
-            "Single-seed development values."),
-        "fig3_multiseed_forest.png": ("Fig. 3 — Multi-seed ASL vs 3B (mean ± 95% CI) + paired Δ",
-            "Authoritative result. Left: per-metric mean ± CI over 5 seeds. Right: paired Δ(3B−ASL); "
-            "green = significant (common, macro, Precision@15), grey = unresolved including "
-            "serious-rare, rare, extreme, micro, Recall@15."),
-    }
-    parts = ['<h1 id="figures">Figures &amp; Tables</h1>',
-             '<p class="lede">Rendered from the committed CSVs by '
-             '<code>scripts/render_paper_figures.py</code>. Figures are embedded (offline-portable).</p>']
-    for fn, (title, desc) in cap.items():
+# ordered visual narrative: (file, title, caption, subsection-or-None)
+TOUR = [
+    ("h", "1 · The problem — why the tail must not be dropped", None),
+    ("fig4_longtail.png", "Fig. 4 — The long tail is mostly rare, and the tail is full of serious events",
+     "TWOSIDES has 12,725 MedDRA labels; only 4,684 are ‘common’. The rare/extreme tail holds "
+     "1,098 serious/severe/fatal labels. A ≥200 frequency cut deletes 63% of all labels — including "
+     "every serious-rare one."),
+    ("fig7_drug_coverage.png", "Fig. 7 — No-drop drug coverage vs what graph-only silently drops",
+     "We keep all 1,916 drugs. A graph-only design drops the 417 non-graph drugs (biologics, "
+     "vaccines, electrolytes, combinations) — 21.8% of drugs, ≈25.5% of all pairs."),
+    ("h", "2 · The deletion illusion — a higher number that is actually worse", None),
+    ("fig5_deletion_illusion.png", "Fig. 5 — Deletion is a safety decision, and its ‘win’ is a denominator artifact",
+     "Threshold-delete posts a higher macro-AUPRC (0.0714) than full-data ASL (0.0304) — but only "
+     "because it is averaged over 4,684 easy labels with 0 serious-rare evaluated, missing 96.7% of "
+     "serious events. The two numbers are not comparable."),
+    ("h", "3 · The system, what works, and the central unresolved result", None),
+    ("fig1_architecture.png", "Fig. 1 — Full-data no-drop multi-modal architecture",
+     "Every drug is fused from a frozen GINE graph + RxNorm-id + name-token + category + modality "
+     "flags; non-graph drugs keep the graph slot honestly zeroed (no fake graphs). The pair feature "
+     "feeds the Stage-2 ASL single head or the Stage-3B stratified heads, over all 12,725 labels."),
+    ("fig6_loss_tail.png", "Fig. 6 — Only asymmetric loss meaningfully lifts the serious-rare tail",
+     "Across five losses, ASL raises serious-rare AUPRC 3.4× over BCE and recovers rare labels "
+     "(those with AP>0.05) from 1 to 44. Weighted-BCE is rejected (micro collapse)."),
+    ("fig2_stage_timeline.png", "Fig. 2 — Per-band AUPRC across Stage 2 → 3C (single-seed, log y)",
+     "Stage-3A scratch heads collapse to the noise floor; Stage-3B transfer recovers them ≈4–5× "
+     "(relative to 3A); Stage-3C lexical semantics re-collapses the tail. Single-seed development."),
+    ("fig3_multiseed_forest.png", "Fig. 3 — Multi-seed ASL vs 3B (mean ± 95% CI) + paired Δ  [AUTHORITATIVE]",
+     "Over 5 seeds: 3B wins only on common, macro (marginal), Precision@15 (green). Serious-rare, "
+     "rare, extreme, micro, Recall@15 are unresolved (grey, CI crosses 0). The clinical-tail winner "
+     "is statistically unresolved."),
+    ("h", "4 · Honest limits and the evidence layer", None),
+    ("fig9_ranking_reality.png", "Fig. 9 — Scores are uncalibrated ranking signals, not probabilities",
+     "The model’s global Top-K is 100% common-band (serious-rare labels rank ≈7,000–12,000 of "
+     "12,725); mean predicted 0.22 vs actual 0.015 (ECE 0.14–0.28). Use the serious-rare-restricted "
+     "view as a ranking aid, not a detector."),
+    ("fig8_faers_signal.png", "Fig. 8 — The external evidence layer discriminates (FAERS, not the model)",
+     "Provisional positives carry a FAERS PRR≥2 co-report signal at 0.525 vs 0.095 for unsupported "
+     "controls and 0.0 for hard negatives — yet 30/80 positives are malignancy (indication "
+     "confounding) and 19/200 controls carry surprise signal. Evidence is reviewer context, not proof."),
+    ("fig10_stage4.png", "Fig. 10 — Stage-4 recovery improves coverage but is a predictive null",
+     "Recovery raises both-graph pairs 157,889→161,346 with the no-drop invariant intact, but the "
+     "controlled 2×2 × 5-seed experiment shows no seed-stable predictive gain — integrity/coverage, "
+     "not accuracy."),
+]
+
+def visual_tour(toc: list) -> str:
+    parts = ['<h1 id="visual-tour">Visual Tour</h1>',
+             '<p class="lede">The whole argument in pictures, rendered only from committed numbers by '
+             '<code>render_paper_figures.py</code> + <code>render_site_figures.py</code> (figures are '
+             'embedded — fully offline-portable).</p>']
+    toc.append(("Visual Tour", 1, "Visual Tour", "visual-tour"))
+    for item in TOUR:
+        if item[0] == "h":
+            hid = _slug(item[1])
+            toc.append(("Visual Tour", 2, item[1], hid))
+            parts.append(f'<h2 id="{hid}">{html.escape(item[1])}</h2>')
+            continue
+        fn, title, desc = item
         parts.append('<figure>' + img_tag(FIG / fn, title) +
                      f'<figcaption><strong>{html.escape(title)}</strong><br>{html.escape(desc)}</figcaption></figure>')
-    # tables.md
+    hid = "tables"
+    toc.append(("Visual Tour", 2, "Tables 1–3 (multi-seed)", hid))
     tb = (FIG / "tables.md").read_text(encoding="utf-8")
-    parts.append('<div id="tables">' + md_to_html(tb, [], "Figures") + "</div>")
+    parts.append(f'<h2 id="{hid}">Tables 1–3 — multi-seed summary / paired / stability</h2>')
+    parts.append('<div>' + md_to_html(tb, [], "Visual Tour") + "</div>")
+    return "\n".join(parts)
+
+
+# 10-case industry demo (industry_demo_set_v0.json / advisor_investor_demo_script_v0.md)
+USECASES = [
+    ("Captopril + Atorvastatin", "Reperfusion arrhythmia", "corroborated serious-rare", GREEN_T,
+     "Model ranks it LOW, but FAERS PRR ≈ 580 and the internal RQ6 signal agree.",
+     "Evidence converges on a tail risk worth review.", "Not causation; not a probability."),
+    ("Folic Acid + Allopurinol", "Ischaemic nephropathy", "corroborated serious-rare", GREEN_T,
+     "Strong FAERS PRR, clean (non-malignancy).",
+     "Independent corroboration of a serious-rare risk.", "Not a verified DDI; needs expert review."),
+    ("Diazepam + Citalopram", "Congenital pulmonary hypertension", "corroborated serious-rare", GREEN_T,
+     "Serious event with a FAERS signal.",
+     "Surfaced and corroborated for triage.", "Not diagnosis or treatment."),
+    ("Doxorubicin + Rituximab", "DLBCL recurrent", "confounding flagged", RED_T,
+     "FAERS PRR ≈ 582 — but two cancer drugs co-reported with disease progression.",
+     "We flag likely indication confounding.", "Not a DDI claim despite the big number."),
+    ("Pegfilgrastim + Prednisone", "T-cell lymphoma recurrent", "confounding flagged", RED_T,
+     "Oncology / supportive-care pairing with a cancer event.",
+     "Transparent about disease/treatment confounding.", "Not causation."),
+    ("Amlodipine + Mirtazapine", "GI mucosal necrosis", "thin evidence", GOLD_T,
+     "Internal flag only — no FAERS / label / PubMed corroboration.",
+     "We show when external evidence is absent.", "Does not overstate a weak signal."),
+    ("Teriparatide + Vitamin D", "Endometrial cancer metastatic", "no-drop non-graph", BLUE_T,
+     "A biologic scored without a fake graph; representation-limited.",
+     "No-drop coverage of non-structural drugs.", "Score is representation-limited here."),
+    ("Vitamin D + Atenolol", "Stoma-site haemorrhage", "recovered representation", BLUE_T,
+     "Stage-4 recovered graph; reduced confidence.",
+     "Representation integrity with provenance.", "Recovery is data-quality, NOT a predictive gain."),
+    ("Aspirin + Alendronate", "Tendon necrosis", "control-purity surprise", GOLD_T,
+     "An item we had called ‘no signal’ shows FAERS PRR ≈ 84.",
+     "The evidence layer catches our own blind spots.", "Not adjudicated; flags for review."),
+    ("Calcium Chloride + Sodium Chloride", "Weight increased", "common-label workload", GREY_T,
+     "Common, low-severity; ranks high everywhere.",
+     "Shows why the serious-rare filter exists.", "Routine; not a priority alert."),
+]
+
+def use_cases(toc: list) -> str:
+    toc.append(("Use Cases", 1, "Use Cases & Examples", "use-cases"))
+    parts = ['<h1 id="use-cases">Use Cases &amp; Worked Examples</h1>',
+             '<p class="lede">Ten concrete drug-pair investigations from the industry demo set. The '
+             'pattern is the point: the <strong>model is a prefilter</strong>; the value is the '
+             '<strong>evidence layer</strong> — corroboration, confounding flags, representation '
+             'status, and provenance. Numbers are committed FAERS/RQ6 signals, not causal claims.</p>',
+             '<div class="cards">']
+    for pair, event, tag, color, notice, claims, notclaims in USECASES:
+        parts.append(
+            f'<div class="card"><span class="tag" style="background:{color}">{html.escape(tag)}</span>'
+            f'<h3>{html.escape(pair)}</h3>'
+            f'<div class="evt">→ {html.escape(event)}</div>'
+            f'<p class="notice">{_inline(notice)}</p>'
+            f'<p class="cl"><span class="ok">Claims:</span> {html.escape(claims)}</p>'
+            f'<p class="cl"><span class="no">Does NOT claim:</span> {html.escape(notclaims)}</p></div>')
+    parts.append("</div>")
+    parts.append('<blockquote>Try it live: <code>python scripts/run_product_demo.py</code> → '
+                 '<code>http://127.0.0.1:8077</code> — pick any case, open the evidence drawer, export '
+                 'a PV-review report. Honest framing on every card: not a clinical decision system.</blockquote>')
     return "\n".join(parts)
 
 # ---------------------------------------------------------------- page
@@ -184,6 +282,19 @@ main{flex:1;min-width:0;padding:34px 46px 120px;background:#fff;max-width:980px}
 .banner{border-left:4px solid var(--red);background:#fbeceb;color:#5a2b2b;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px}
 .pillbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .pill{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--mut);background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:18px 0 4px}
+.kpi{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px;background:#fff}
+.kpi.g{border-left-color:var(--green)}.kpi.r{border-left-color:var(--red)}
+.kpi b{display:block;font-size:19px;color:var(--ink);line-height:1.1}
+.kpi span{font-size:12px;color:var(--mut);display:block;margin-top:4px;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;position:relative}
+.card .tag{display:inline-block;color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.card h3{margin:.2em 0 .1em;font-size:15.5px}
+.card .evt{color:var(--red);font-weight:600;font-size:13.5px;margin-bottom:6px}
+.card .notice{font-size:13px;margin:6px 0;color:#2c3a52}
+.card .cl{font-size:12.5px;margin:4px 0;color:var(--mut)}
+.card .ok{color:var(--green);font-weight:700}.card .no{color:var(--red);font-weight:700}
 h1{font-size:24px;margin:42px 0 10px;padding-top:8px;border-top:2px solid var(--line)}
 h1:first-of-type{border-top:none}
 h2{font-size:19px;margin:30px 0 8px;color:#23324a}
@@ -225,8 +336,9 @@ MERMAID = ('<script type="module">import m from "https://cdn.jsdelivr.net/npm/me
 def build() -> str:
     toc: list = []
     docs = [
-        ("Overview", None),  # custom hero inserted separately
-        ("Figures", figures_section),
+        ("Overview", None),       # custom hero inserted separately
+        ("Visual Tour", visual_tour),
+        ("Use Cases", use_cases),
         ("IEEE Paper", REP / "paper_ieee_dont_drop_the_tail.md"),
         ("Thesis Companion", REP / "thesis_companion_full.md"),
         ("Code Mind-Map", REP / "code_architecture_mindmap.md"),
@@ -255,6 +367,14 @@ CI-gated, audit-controlled methodology — not a tail-accuracy headline.</div>
 <span class="pill">ASL vs 3B transfer</span><span class="pill">RTX 3070 Laptop</span>
 <span class="pill">25 verified references</span>
 </div>
+<div class="kpis">
+<div class="kpi"><b>63%</b><span>of labels a ≥200 cut deletes — incl. all 1,098 serious-rare</span></div>
+<div class="kpi"><b>3.4×</b><span>serious-rare AUPRC lift from ASL over BCE (single-seed)</span></div>
+<div class="kpi g"><b>UNRESOLVED</b><span>serious-rare ASL-vs-3B winner (multi-seed paired CI ∋ 0)</span></div>
+<div class="kpi r"><b>0.14–0.28</b><span>ECE — scores are uncalibrated ranking signals</span></div>
+<div class="kpi"><b>0.525 vs 0.095</b><span>FAERS signal: positives vs unsupported controls</span></div>
+<div class="kpi"><b>NULL</b><span>Stage-4 recovery predictive effect (coverage gain only)</span></div>
+</div>
 <p class="lede">This site bundles the full IEEE paper, the complete metrics &amp; artifact registers,
 the stories behind the research questions and the results, what still needs confirming, the
 pharmacist-validation gap, what differentiates the research, the rendered figures/tables, and the
@@ -264,9 +384,8 @@ code mind-map. Every number traces to a committed artifact.</p>
     for group, src in docs:
         if src is None:          # overview hero already inserted
             continue
-        if callable(src):        # figures_section builds its own h1 id="figures"
-            toc.append((group, 1, "Figures & Tables", "figures"))
-            body.append("<section>" + src() + "</section>")
+        if callable(src):        # custom builders register their own toc + ids
+            body.append("<section>" + src(toc) + "</section>")
             continue
         md = src.read_text(encoding="utf-8")
         body.append(f'<section>{md_to_html(md, toc, group)}</section>')
