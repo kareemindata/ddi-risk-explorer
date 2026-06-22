@@ -5,7 +5,7 @@ repository and is reproducible from the named file. Where a single-seed developm
 multi-seed confidence interval disagree, **the multi-seed CI is authoritative** and the
 disagreement is footnoted as a known RNG-state effect, not a transcription error.*
 
-**Author:** Kareem Khaled (kareemindata) · PhD flagship submission target: IEEE (cf. doc 11428029)
+**Author:** Kareem Khaled. Prepared as a full research manuscript for IEEE submission.
 
 ---
 

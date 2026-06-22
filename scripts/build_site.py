@@ -260,6 +260,157 @@ def use_cases(toc: list) -> str:
                  'a PV-review report. Honest framing on every card: not a clinical decision system.</blockquote>')
     return "\n".join(parts)
 
+# ---------------------------------------------------------------- glossary
+# (term-anchor, display, plain-language, how computed, why it matters here)
+GLOSS = [
+ ("g-auprc", "AUPRC (area under the precision–recall curve)",
+  "How well a model ranks the true side effects above the false ones, for one label.",
+  "For a label, sort all test pairs by predicted score and integrate precision over recall "
+  "(scikit-learn <code>average_precision_score</code>). Ranges 0–1; the base rate (positives ÷ pairs) "
+  "is the no-skill floor.",
+  "For events that are positive in a handful of pairs, AUPRC is the honest score — AUROC looks "
+  "deceptively high under extreme imbalance."),
+ ("g-macro", "macro-AUPRC",
+  "The average score across labels where every label counts the same — so a rare event matters as "
+  "much as a common one.",
+  "Unweighted mean of per-label AUPRC over all evaluated labels (labels with ≥1 positive in the "
+  "test set).",
+  "This is the tail-sensitive headline metric: a model can’t hide a weak tail behind strong common "
+  "labels."),
+ ("g-micro", "micro-AUPRC",
+  "The average score when every prediction counts equally — so frequent labels dominate.",
+  "AUPRC computed over the pooled (flattened) prediction/label matrix.",
+  "Reported for completeness; it mostly reflects common-band performance, which is why we never "
+  "rely on it alone."),
+ ("g-sraup", "serious-rare AUPRC",
+  "The same score, but restricted to the events that matter most clinically: serious and rare.",
+  "macro-AUPRC over labels that are severity ∈ {serious, severe, fatal} AND frequency-band ∈ {rare, "
+  "extreme}. 771 such labels are evaluable.",
+  "This is the single number the whole thesis turns on — and the one that comes out statistically "
+  "unresolved."),
+ ("g-band", "frequency bands (common / mid / rare / extreme / absent)",
+  "Buckets that group side-effect labels by how often they occur, from very common to never-seen.",
+  "Assigned from <em>training</em> prevalence: common ≥200, mid 50–200, rare 10–50, extreme 1–10, "
+  "absent 0 (kept as a separate untrainable band, never folded into extreme).",
+  "Per-band reporting is how we keep the rare tail visible instead of averaging it away."),
+ ("g-pk15", "Precision@15",
+  "Of the 15 side effects the model flags first for a drug pair, how many are real.",
+  "Per pair, rank labels by score, take the top 15; precision = correct ÷ 15; averaged over test "
+  "pairs.",
+  "A reviewer-facing metric: it reflects what a short alert list would actually contain."),
+ ("g-rk15", "Recall@15",
+  "Of all the real side effects of a drug pair, how many appear in the model’s top 15.",
+  "Per pair, correct-in-top-15 ÷ total true labels; averaged over pairs.",
+  "Pairs precision@15 to show the coverage/precision trade-off of a short list."),
+ ("g-ci", "paired 95% confidence interval",
+  "A range that says how sure we are a difference between two models is real, not luck.",
+  "Train both models on 5 seeds; per metric take the per-seed difference Δ = 3B − ASL; report "
+  "mean Δ ± t₀.₉₇₅,₄ · s/√5 (Student-t). If the interval includes 0, the difference is unresolved.",
+  "This is the discipline of the project: no tail ‘win’ is claimed unless its CI excludes zero."),
+ ("g-cold", "cold-drug inductive split",
+  "Testing on drugs the model has never seen during training — the realistic, hard setting.",
+  "Hold out 15% of drugs; any pair containing a held-out drug goes to test (train 119,810 / valid "
+  "38,139 / test 54,040 pairs).",
+  "It measures generalization to new drugs, not memorization of familiar ones — so absolute scores "
+  "are honestly low."),
+ ("g-asl", "asymmetric loss (ASL)",
+  "A training objective that stops the flood of ‘no-effect’ examples from drowning out the rare "
+  "real ones.",
+  "Multi-label loss with separate focusing for positives/negatives (γ⁻=4, γ⁺=1) and a probability "
+  "margin (clip 0.05); Ridnik et al., ICCV 2021.",
+  "It is the one loss that meaningfully lifts the serious-rare tail (3.4× over BCE)."),
+ ("g-ece", "ECE (expected calibration error)",
+  "How far the model’s confidence is from reality — e.g. it says 22% but the truth is 1.5%.",
+  "Bin predictions by confidence; ECE = Σ (nᵦ/N) · |accuracyᵦ − confidenceᵦ|.",
+  "Here ECE is 0.14–0.28: the scores are <em>ranking</em> signals, not calibrated probabilities."),
+ ("g-brier", "Brier score",
+  "The average squared gap between predicted probability and what actually happened.",
+  "mean((p − y)²) over predictions; lower is better.",
+  "A second calibration check alongside ECE."),
+ ("g-prr", "PRR (proportional reporting ratio)",
+  "How much more often a drug pair and an event are reported together than you’d expect by chance.",
+  "From the FAERS 2×2 table, PRR = [a/(a+b)] ÷ [c/(c+d)]; a signal is usually PRR ≥ 2 with ≥3 "
+  "co-reports (Evans et al., 2001).",
+  "A pharmacovigilance signal we use as an inclusion rule (RQ6) and as external corroboration — it "
+  "is a statistical signal, <strong>not</strong> proof of causation."),
+ ("g-ror", "ROR (reporting odds ratio)",
+  "Like PRR but expressed as an odds ratio — another disproportionality signal.",
+  "ROR = (a/b) ÷ (c/d) from the same 2×2 FAERS table (Rothman et al., 2004).",
+  "Reported alongside PRR/IC025 so a signal isn’t an artifact of one estimator."),
+ ("g-ic025", "IC025 (information component, lower bound)",
+  "A cautious Bayesian signal that stays reliable even when counts are tiny.",
+  "IC = log₂(observed ÷ expected) co-reporting; IC025 is its lower 95% credible bound — IC025 > 0 "
+  "flags a signal (Bate 1998; Norén 2006).",
+  "Chosen because it behaves well for the rare events that frequentist ratios over-react to."),
+ ("g-nodrop", "no-drop principle",
+  "Keep every drug and every side-effect label — never delete the inconvenient tail.",
+  "All 211,989 pairs × 12,725 labels and all 1,916 drugs are modeled; non-graph drugs are "
+  "represented by id/name/category features with the molecular-graph slot honestly zeroed (no fake "
+  "graphs).",
+  "It is the thesis: deletion is treated as the object of study, not a default."),
+]
+
+def glossary_section(toc: list) -> str:
+    toc.append(("Metrics, explained", 1, "Metrics, explained", "metrics-explained"))
+    parts = ['<h1 id="metrics-explained">Metrics, explained — for specialists and non-specialists</h1>',
+             '<p class="lede">Two readings of every metric: a plain-language sentence for a clinical '
+             'reviewer, and the exact computation for a CS/AI reader. Anything dotted-underlined on '
+             'this site links back here.</p>']
+    for anchor, term, plain, comp, why in GLOSS:
+        parts.append(
+            f'<div class="gentry" id="{anchor}"><h3>{html.escape(term)}</h3>'
+            f'<p class="plain"><b>In plain terms.</b> {plain}</p>'
+            f'<p class="comp"><b>How it’s computed.</b> {comp}</p>'
+            f'<p class="whym"><b>Why it matters here.</b> {why}</p></div>')
+    return "\n".join(parts)
+
+# auto-link metric terms -> glossary (longest first; one wrap per match, skip code/links/headings)
+_TIP = {a: f"{t.split(' (')[0]}: {p}" for a, t, p, c, w in GLOSS}
+LINKS = sorted([
+    ("serious-rare AUPRC", "g-sraup"), ("macro-AUPRC", "g-macro"), ("micro-AUPRC", "g-micro"),
+    ("AUPRC", "g-auprc"), ("Precision@15", "g-pk15"), ("Recall@15", "g-rk15"),
+    ("paired 95% CI", "g-ci"), ("95% CI", "g-ci"), ("confidence interval", "g-ci"),
+    ("cold-drug", "g-cold"), ("asymmetric loss", "g-asl"), ("ASL", "g-asl"),
+    ("ECE", "g-ece"), ("Brier", "g-brier"), ("IC025", "g-ic025"), ("PRR", "g-prr"),
+    ("ROR", "g-ror"), ("disproportionality", "g-prr"), ("no-drop", "g-nodrop"),
+], key=lambda kv: -len(kv[0]))
+_LINK_RE = [(re.compile(r"\b" + re.escape(t) + r"\b", 0 if t.isupper() or "@" in t or t[0].isupper()
+            and len(t) <= 4 else re.I), t, a) for t, a in LINKS]
+
+def autolink(section_html: str) -> str:
+    pieces = re.split(r"(<[^>]+>)", section_html)
+    depth = {"a": 0, "code": 0, "pre": 0, "h": 0}
+    out = []
+    for p in pieces:
+        if p.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z0-9]+)", p)
+            name = tag.group(1).lower() if tag else ""
+            closing = p.startswith("</")
+            if name in ("a", "code", "pre"):
+                depth[name] += -1 if closing else 1
+            elif re.match(r"h[1-6]", name):
+                depth["h"] += -1 if closing else 1
+            out.append(p); continue
+        if any(depth[k] > 0 for k in depth) or not p.strip():
+            out.append(p); continue
+        # link earliest matches left-to-right; never nest
+        res, pos = [], 0
+        while pos < len(p):
+            best = None
+            for rx, term, anchor in _LINK_RE:
+                m = rx.search(p, pos)
+                if m and (best is None or m.start() < best[0].start()):
+                    best = (m, anchor)
+            if not best:
+                res.append(p[pos:]); break
+            m, anchor = best
+            res.append(p[pos:m.start()])
+            tip = html.escape(_TIP.get(anchor, ""), quote=True)
+            res.append(f'<a class="gloss" href="#{anchor}" title="{tip}">{m.group(0)}</a>')
+            pos = m.end()
+        out.append("".join(res))
+    return "".join(out)
+
 # ---------------------------------------------------------------- page
 CSS = """
 :root{--blue:#3b6fb0;--red:#b04a4a;--green:#3a8a3a;--ink:#1c2430;--mut:#5b6675;--line:#e3e8ef;--bg:#f6f8fb}
@@ -316,6 +467,25 @@ figure{margin:18px 0;text-align:center}
 figure img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
 figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:left;line-height:1.5}
 .mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow:auto}
+.hero .kicker{color:#9fb6d6;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
+.hero .sub{color:#e7eef8;font-size:16px;margin:.5em 0 0}
+.qbox{display:grid;gap:12px;margin:14px 0}
+.q{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px 16px;background:#fbfcfe;font-size:15.5px}
+.q .qn{flex:0 0 auto;font-weight:800;color:#fff;background:var(--blue);border-radius:8px;padding:3px 10px;font-size:14px}
+.qsub{margin:.4em 0 .2em}.qsub li{margin:5px 0}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+.audcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.audcard b{font-size:15px;color:var(--ink)}
+.audcard span{display:block;color:var(--mut);font-size:13.5px;margin:7px 0 10px;line-height:1.5}
+.audlinks a{display:inline-block;margin-right:14px;font-size:13.5px;font-weight:600}
+.note{font-size:13px;color:var(--mut);background:#f4f7fb;border-radius:8px;padding:9px 13px;margin:14px 0}
+.gloss{color:inherit;text-decoration:none;border-bottom:1px dotted #9aa9bf;cursor:help}
+.gloss:hover{border-bottom-style:solid;color:var(--blue);text-decoration:none}
+.gloss-demo{border-bottom:1px dotted #9aa9bf;color:var(--blue)}
+.gentry{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;background:#fff}
+.gentry h3{margin:.1em 0 .4em;color:#23324a}
+.gentry p{margin:5px 0;font-size:14px}
+.gentry .plain b{color:var(--green)}.gentry .comp b{color:var(--blue)}.gentry .whym b{color:var(--red)}
 .toggle{display:none}
 @media(max-width:880px){nav.toc{display:none}main{padding:20px}}
 @media print{nav.toc{display:none}main{max-width:none}.hero{background:#1c2430!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -339,6 +509,7 @@ def build() -> str:
         ("Overview", None),       # custom hero inserted separately
         ("Visual Tour", visual_tour),
         ("Use Cases", use_cases),
+        ("Metrics, explained", glossary_section),
         ("IEEE Paper", REP / "paper_ieee_dont_drop_the_tail.md"),
         ("Thesis Companion", REP / "thesis_companion_full.md"),
         ("Code Mind-Map", REP / "code_architecture_mindmap.md"),
@@ -346,49 +517,99 @@ def build() -> str:
     body = []
     # hero
     toc.append(("Overview", 1, "Overview", "overview"))
-    body.append("""
+    toc.append(("Overview", 2, "Why this work exists", "why"))
+    toc.append(("Overview", 2, "The two central questions", "questions"))
+    toc.append(("Overview", 2, "Who this is for", "audience"))
+    hero_html = """
 <section id="overview">
 <div class="hero">
-<p>PhD flagship · pharmacovigilance × long-tailed learning</p>
-<h1>Don't Drop the Tail</h1>
-<p>Disproportionality-aware, severity-weighted, full-data learning of long-tailed
-drug–drug-interaction side effects on TWOSIDES — with every claim gated on multi-seed
+<p class="kicker">Drug–drug-interaction safety · TWOSIDES · machine learning for pharmacovigilance</p>
+<h1>When we delete the rare, serious side effects to make a benchmark “clean,”
+are we cleaning data — or hiding clinical risk? And if we keep the entire tail,
+can we actually predict it, and prove it?</h1>
+<p class="sub"><strong>“Don’t Drop the Tail.”</strong> A full-data, severity-aware study of
+long-tailed drug–drug-interaction side effects, with every claim gated on multi-seed
 confidence intervals.</p>
 </div>
-<div class="banner"><strong>Honest headline.</strong> No-drop beats deletion (which predicts none of
-the tail), but serious-rare clinical-tail superiority is <strong>statistically unresolved</strong>
-(multi-seed paired CIs include zero); Stage-4 representation recovery is a <strong>predictive
-null</strong>; lexical label semantics is <strong>net-harmful</strong>; scores are
-<strong>uncalibrated</strong> ranking signals (ECE 0.14–0.28). The contribution is a reproducible,
-CI-gated, audit-controlled methodology — not a tail-accuracy headline.</div>
-<div class="pillbar">
-<span class="pill">211,989 pairs × 12,725 labels</span><span class="pill">1,916 drugs (417 non-graph kept)</span>
-<span class="pill">cold-drug split 119,810/38,139/54,040</span><span class="pill">5-seed CIs</span>
-<span class="pill">ASL vs 3B transfer</span><span class="pill">RTX 3070 Laptop</span>
-<span class="pill">25 verified references</span>
+
+<h2 id="why">Why this work exists</h2>
+<p>Drug–drug interactions are a leading cause of preventable harm. The standard way to build a
+clean benchmark is to <em>delete</em> the side effects that appear rarely. On TWOSIDES that deletes
+<strong>63% of all labels (8,041 of 12,725) — including every one of the 1,098 serious, severe, or
+fatal events in the rare tail</strong>. Those are exactly the interactions a safety reviewer most
+needs to see. This project asks whether we can keep the whole tail instead of discarding it, whether
+that is not just possible but <em>defensible</em>, and — crucially — whether any modeling gain on
+the tail is real or just noise.</p>
+
+<h2 id="questions">The two central questions</h2>
+<div class="qbox">
+<div class="q"><span class="qn">Q1</span><div>Is the routine deletion of low-frequency
+adverse-event labels a benign preprocessing step — or an unacknowledged <strong>clinical-safety
+decision</strong> that quietly discards the serious, rare tail?</div></div>
+<div class="q"><span class="qn">Q2</span><div>Can a <strong>full-data, no-drop, severity-aware</strong>
+model predict serious-rare interaction side effects under a realistic cold-drug split — and does any
+architectural gain <strong>survive multi-seed confidence intervals</strong>, or vanish into the
+noise?</div></div>
 </div>
+<p class="lede" style="margin-top:14px">The supporting questions beneath them:</p>
+<ul class="qsub">
+<li>Can the dataset be trusted before any modeling — an audit gate that rejects unfit data?</li>
+<li>Is a graph-only, frequent-label benchmark clinically sufficient when ≈25% of drug pairs involve
+non-graph drugs (biologics, vaccines, electrolytes, combinations)?</li>
+<li>Is pharmacovigilance disproportionality (PRR / ROR / IC025) a stronger inclusion rule than
+raw frequency?</li>
+<li>How should we evaluate so the serious tail can <em>never</em> hide behind a macro average?</li>
+<li>What does it take to move from honest triage toward a <em>validated</em> detector — the
+pharmacist-gated validation pathway?</li>
+</ul>
+
+<h2 id="audience">Who this is for</h2>
+<div class="aud">
+<div class="audcard"><b>The academic collaborator / co-author</b>
+<span>Helping publish and reframe the paper. Start with the full manuscript, its
+claims-vs-anti-claims discipline, and the verified references.</span>
+<div class="audlinks"><a href="#sec-ieee-paper">Full IEEE paper →</a>
+<a href="#sec-thesis-companion">What differentiates the work →</a></div></div>
+<div class="audcard"><b>The clinical reviewer — pharmacist or biologist</b>
+<span>Judging whether the surfaced signals are clinically real. Start with the worked examples and
+exactly what needs validating; metrics are explained in plain language.</span>
+<div class="audlinks"><a href="#use-cases">Worked examples →</a>
+<a href="#metrics-explained">Metrics, explained →</a></div></div>
+</div>
+
+<div class="banner"><strong>The honest headline, up front.</strong> Keeping the tail beats deleting it
+(deletion predicts <em>none</em> of the tail), but serious-rare superiority between our two best
+models is <strong>statistically unresolved</strong> (multi-seed paired CIs include zero);
+intermediate-source representation recovery is a <strong>predictive null</strong>; lexical label
+semantics is <strong>net-harmful</strong>; and the scores are <strong>uncalibrated</strong> ranking
+signals (ECE 0.14–0.28). The contribution is a reproducible, CI-gated, audit-controlled
+<em>methodology</em> — not a tail-accuracy headline.</div>
+
 <div class="kpis">
-<div class="kpi"><b>63%</b><span>of labels a ≥200 cut deletes — incl. all 1,098 serious-rare</span></div>
-<div class="kpi"><b>3.4×</b><span>serious-rare AUPRC lift from ASL over BCE (single-seed)</span></div>
+<div class="kpi"><b>63%</b><span>of labels a ≥200 cut deletes — including all 1,098 serious-rare</span></div>
+<div class="kpi"><b>3.4×</b><span>serious-rare AUPRC lift from asymmetric loss over BCE (single-seed)</span></div>
 <div class="kpi g"><b>UNRESOLVED</b><span>serious-rare ASL-vs-3B winner (multi-seed paired CI ∋ 0)</span></div>
 <div class="kpi r"><b>0.14–0.28</b><span>ECE — scores are uncalibrated ranking signals</span></div>
 <div class="kpi"><b>0.525 vs 0.095</b><span>FAERS signal: positives vs unsupported controls</span></div>
-<div class="kpi"><b>NULL</b><span>Stage-4 recovery predictive effect (coverage gain only)</span></div>
+<div class="kpi"><b>NULL</b><span>recovery predictive effect (coverage gain only)</span></div>
 </div>
-<p class="lede">This site bundles the full IEEE paper, the complete metrics &amp; artifact registers,
-the stories behind the research questions and the results, what still needs confirming, the
-pharmacist-validation gap, what differentiates the research, the rendered figures/tables, and the
-code mind-map. Every number traces to a committed artifact.</p>
-</section>""")
+<p class="note">Throughout this page, every metric is a <span class="gloss-demo">dotted link</span> —
+hover for a one-line definition, click for the formula and why it matters. See
+<a href="#metrics-explained">Metrics, explained</a>.</p>
+</section>"""
+    body.append(autolink(hero_html))
 
     for group, src in docs:
         if src is None:          # overview hero already inserted
             continue
+        sid = "sec-" + _slug(group)
         if callable(src):        # custom builders register their own toc + ids
-            body.append("<section>" + src(toc) + "</section>")
+            inner = src(toc)
+            inner = inner if src is glossary_section else autolink(inner)
+            body.append(f'<section id="{sid}">{inner}</section>')
             continue
         md = src.read_text(encoding="utf-8")
-        body.append(f'<section>{md_to_html(md, toc, group)}</section>')
+        body.append(f'<section id="{sid}">{autolink(md_to_html(md, toc, group))}</section>')
 
     # sidebar
     nav = ['<nav class="toc"><div class="brand">Don\'t Drop the Tail'
