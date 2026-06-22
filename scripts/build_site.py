@@ -430,12 +430,12 @@ main{flex:1;min-width:0;padding:34px 46px 120px;background:#fff;max-width:980px}
 .hero{background:linear-gradient(135deg,#1c2430,#34507a);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:8px}
 .hero h1{margin:.1em 0 .25em;font-size:27px;line-height:1.22}
 .hero p{margin:.3em 0;color:#d7e0ee;font-size:15px}
-.bigq{display:flex;gap:14px;align-items:flex-start;margin:16px 0}
+.bigq{display:flex;gap:14px;align-items:flex-start;margin:18px 0}
 .bigq .qtag{flex:0 0 auto;font-weight:800;font-size:15px;color:#1c2430;background:#ffd666;border-radius:9px;padding:5px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.bigq p{margin:0;color:#fff;font-size:21px;line-height:1.4;font-weight:600;letter-spacing:-.1px}
-.bigq em{font-style:italic;color:#ffd666}
+.qbody .qz{margin:0;color:#fff;font-size:24px;line-height:1.28;font-weight:700;letter-spacing:-.3px}
+.qbody .stake{margin:7px 0 0;color:#c4d2e6;font-size:14.5px;line-height:1.45}
 .hero mark{background:#ffd666;color:#1c2430;padding:1px 6px;border-radius:4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-@media(max-width:880px){.bigq p{font-size:18px}}
+@media(max-width:880px){.qbody .qz{font-size:20px}}
 .banner{border-left:4px solid var(--red);background:#fbeceb;color:#5a2b2b;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px}
 .pillbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .pill{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--mut);background:#fff}
@@ -529,13 +529,15 @@ def build() -> str:
     hero_html = """
 <section id="overview">
 <div class="hero">
-<p class="kicker">Drug–drug-interaction safety · TWOSIDES</p>
-<div class="bigq"><span class="qtag">Q1</span><p>To make a benchmark look “clean,” the field
-<mark>deletes 63% of all side effects — including every serious, rare, and fatal one.</mark>
-Is that <em>data cleaning</em> — or a clinical-safety decision nobody admitted to making?</p></div>
-<div class="bigq"><span class="qtag">Q2</span><p>So we keep the <em>entire</em> tail. The scores
-crawl at the noise floor, and re-run it five times — <mark>the “best” model keeps flipping.</mark>
-Did we truly learn the rare, deadly interactions, <mark>or just get lucky once?</mark></p></div>
+<p class="kicker">Drug–drug-interaction safety · TWOSIDES · the research questions</p>
+<div class="bigq"><span class="qtag">Q1</span><div class="qbody">
+<p class="qz">Is frequency thresholding legitimate for sensitive healthcare data?</p>
+<p class="stake">The routine ≥200 cut deletes <mark>63% of all side-effect labels — including every
+serious, rare, and fatal one.</mark></p></div></div>
+<div class="bigq"><span class="qtag">Q2</span><div class="qbody">
+<p class="qz">Can long-tail learning preserve the rare side effects instead of removing them?</p>
+<p class="stake">We keep all 12,725 labels — but only <mark>multi-seed confidence intervals</mark> can
+tell whether the tail gains are real or luck.</p></div></div>
 <p class="sub"><strong>“Don’t Drop the Tail”</strong> — a full-data, severity-aware study of
 long-tailed drug–drug-interaction side effects, every claim gated on multi-seed confidence
 intervals.</p>
@@ -551,18 +553,20 @@ that is not just possible but <em>defensible</em>, and — crucially — whether
 the tail is real or just noise.</p>
 
 <h2 id="questions">The supporting questions</h2>
-<p class="lede">Beneath the two headline questions sit five more, each answered with computed
-evidence rather than assertion:</p>
+<p class="lede">Q1 and Q2 are the headline; the project answers seven research questions in all,
+each with computed evidence rather than assertion:</p>
 <ul class="qsub">
-<li>Can the dataset be trusted before any modeling — an audit gate that rejects unfit data?</li>
-<li>Is a graph-only, frequent-label benchmark clinically sufficient when ≈25% of drug pairs involve
-non-graph drugs (biologics, vaccines, electrolytes, combinations)?</li>
-<li>Is pharmacovigilance disproportionality (PRR / ROR / IC025) a stronger inclusion rule than
-raw frequency?</li>
-<li>How should we evaluate so the serious tail can <em>never</em> hide behind a macro average?</li>
-<li>What does it take to move from honest triage toward a <em>validated</em> detector — the
-pharmacist-gated validation pathway?</li>
+<li><b>RQ1.</b> Is the dataset complete, version-pinned, auditable, and clinically interpretable?</li>
+<li><b>RQ3.</b> Should rare side effects be called “outliers” at all?</li>
+<li><b>RQ4.</b> Is a graph-only, frequent-label benchmark clinically sufficient, when ≈25% of pairs
+involve non-graph drugs (biologics, vaccines, electrolytes, combinations)?</li>
+<li><b>RQ6.</b> Should disproportionality (PRR / IC025) replace raw frequency as the filtering
+criterion?</li>
+<li><b>RQ7.</b> Should evaluation be severity-weighted — so a missed serious-rare interaction costs
+more than a missed common one?</li>
 </ul>
+<p class="note">(Q1 above is <b>RQ2</b> — thresholding legitimacy; Q2 is <b>RQ5</b> — long-tail
+preservation. The seven together form the spine of the thesis.)</p>
 
 <h2 id="audience">Who this is for</h2>
 <div class="aud">
