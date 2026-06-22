@@ -1,0 +1,42 @@
+{
+  "total_labels": 12725,
+  "total_train_positives": 24769202,
+  "layers": {
+    "common": {
+      "n_labels": 4684,
+      "n_train_positives": 24489959,
+      "pct_of_total_positives": 98.8726,
+      "n_serious": 920,
+      "n_evaluable_trainable": 4684,
+      "freq_min": 200,
+      "freq_max": 93230
+    },
+    "mid": {
+      "n_labels": 1967,
+      "n_train_positives": 210052,
+      "pct_of_total_positives": 0.848,
+      "n_serious": 376,
+      "n_evaluable_trainable": 1967,
+      "freq_min": 50,
+      "freq_max": 199
+    },
+    "rare": {
+      "n_labels": 4879,
+      "n_train_positives": 56075,
+      "pct_of_total_positives": 0.2264,
+      "n_serious": 0,
+      "n_evaluable_trainable": 4519,
+      "freq_min": 0,
+      "freq_max": 49
+    },
+    "serious_rare": {
+      "n_labels": 1195,
+      "n_train_positives": 13116,
+      "pct_of_total_positives": 0.053,
+      "n_serious": 1195,
+      "n_evaluable_trainable": 1098,
+      "freq_min": 0,
+      "freq_max": 49
+    }
+  }
+}

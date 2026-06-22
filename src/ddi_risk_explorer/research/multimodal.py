@@ -323,6 +323,43 @@ class SemanticStratifiedModel(nn.Module):
         nn.init.zeros_(self.finals[target].bias)
 
 
+class LayeredMultiModalModel(StratifiedMultiModalModel):
+    """The 4-LAYER clinical/statistical framework (common / mid / rare / serious_rare).
+
+    Mechanically identical to StratifiedMultiModalModel — one SHARED no-drop
+    multi-modal pair representation feeding PARALLEL, independently-trained,
+    independently-evaluated heads (decoupling, Kang 2020; NOT a cascade). The
+    only difference is the head taxonomy: instead of pure frequency bands, the
+    rare end is split into `rare` (rare ∧ not-serious) and `serious_rare`
+    (rare ∧ clinically serious), so the clinically critical layer is modelled and
+    scored on its own. `layer_cols` is layer-name -> global column indices, e.g.
+    {"common":[...], "mid":[...], "rare":[...], "serious_rare":[...]}.
+
+    Heads are reachable as model.heads["common"|"mid"|"rare"|"serious_rare"].
+    Optional shared-prior transfer: `warm_start_from_common()` copies the trained
+    common-head TRUNK into the rarer heads (final classifier left fresh+zero-bias,
+    so common-label frequency bias cannot leak into rare predictions).
+    """
+
+    LAYER_ORDER = ("common", "mid", "rare", "serious_rare")
+
+    def __init__(self, n_drugs, n_tokens, n_categories, layer_cols: dict, total_labels: int, **kw):
+        super().__init__(n_drugs, n_tokens, n_categories, layer_cols, total_labels, **kw)
+        self.layer_cols = {k: list(v) for k, v in layer_cols.items() if len(v) > 0}
+
+    def warm_start_from_common(self, targets=("mid", "rare", "serious_rare")) -> dict:
+        """Transfer the common-head trunk into rarer heads. Returns a leak-check:
+        per target, whether its FINAL classifier stayed fresh (must be True)."""
+        check = {}
+        for t in targets:
+            if t in self.heads and "common" in self.heads:
+                pre = self.heads[t][-1].weight.detach().clone()
+                self.warm_start_band("common", t)
+                post = self.heads[t][-1].weight.detach().clone()
+                check[t] = bool(torch.equal(pre, post))  # final NOT copied -> True
+        return check
+
+
 # late import to keep module import cheap
 import numpy as np  # noqa: E402
 from pathlib import Path  # noqa: E402

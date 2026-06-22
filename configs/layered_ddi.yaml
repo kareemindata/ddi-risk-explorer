@@ -1,0 +1,49 @@
+# Layered DDI / adverse-event framework — experiment configuration.
+# Read by scripts/run_layered_experiment.py. Every value is honest-by-design:
+# the target gate uses AP, never AUROC; failed/weak runs are reported.
+
+stratification:
+  mode: frequency          # frequency | quantile
+  common_min: 200          # >=200 -> common (Layer 1)
+  mid_min: 50              # [50,200) -> mid (Layer 2)
+  rare_min: 10             # [10,50) -> rare, [1,10) extreme, 0 absent
+  serious_severities: [serious, severe, fatal]
+  serious_labels: []       # extra meddra_ids / names forced into serious_rare
+  serious_overrides_rare_only: true   # serious only re-routes the rare end
+
+# Per-LAYER loss: type + relative weight. Common must NOT dominate the total loss,
+# so rarer layers are up-weighted. Types: bce | weighted_bce | focal | asl | db
+loss:
+  common:       { type: asl,   weight: 1.0 }
+  mid:          { type: asl,   weight: 1.5 }
+  rare:         { type: focal, weight: 2.0 }
+  serious_rare: { type: focal, weight: 3.0 }
+
+training:
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  phase1_epochs: 15        # joint warm-up (common head learns the shared trunk)
+  phase1_patience: 4
+  phase2_epochs: 30        # after transfer / continued training
+  phase2_patience: 5
+  topk: 15
+
+target:
+  cold: 0.80               # >= per layer on the cold / unseen-drug split
+  warm: 0.96               # >= per layer on the warm / random split
+  gate_metric: micro_ap    # AP-based; AUROC is NEVER allowed to pass the gate
+  recall_at_precision: 0.5
+
+# Ablation arms (A current baseline ... F best honest). Each: layered? transfer?
+# tuned per-layer loss? graph-adaptation (unfrozen-GINE proxy)?
+arms:
+  A: { layered: false, transfer: false, tuned_loss: false, adapt_graph: false }  # single-head baseline
+  B: { layered: true,  transfer: false, tuned_loss: false, adapt_graph: false }  # layered, no transfer
+  C: { layered: true,  transfer: true,  tuned_loss: false, adapt_graph: false }  # + transfer
+  D: { layered: true,  transfer: true,  tuned_loss: true,  adapt_graph: false }  # + per-layer loss tuning
+  E: { layered: true,  transfer: true,  tuned_loss: true,  adapt_graph: true  }  # + unfrozen-GINE proxy
+  F: { layered: true,  transfer: true,  tuned_loss: true,  adapt_graph: true  }  # best honest config
+
+seeds: [42, 123, 456]
+splits: [cold, warm]

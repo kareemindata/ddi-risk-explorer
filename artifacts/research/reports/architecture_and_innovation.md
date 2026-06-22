@@ -75,6 +75,18 @@ reading the **same shared pair representation** (`StratifiedMultiModalModel`).
   label-name embedding `E` fixed). Tested and found **net-harmful** on the tail — reported as an
   honest negative.
 
+### The 4-layer refinement (`LayeredMultiModalModel`)
+
+The stratified split is refined into the **clinical layer taxonomy** — **common / mid / rare /
+serious_rare** — where the rare end is divided into `rare` (rare ∧ *not* serious) and `serious_rare`
+(rare ∧ clinically serious), so the clinically critical layer gets its **own head, its own
+(up-weighted) loss, and its own evaluation**. Same shared no-drop representation, same parallel
+(non-cascade) decoupling, same common→rare transfer. Per-layer loss types/weights are config-driven
+and evaluation is AP-gated (AUROC barred from the gate). Full design:
+[layered_framework_design.md](layered_framework_design.md); method:
+[label_stratification_method.md](label_stratification_method.md); plan:
+[experiment_plan_layered_ddi.md](experiment_plan_layered_ddi.md).
+
 ---
 
 ## 4. What each layer actually contributes (honestly)

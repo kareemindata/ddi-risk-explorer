@@ -62,3 +62,13 @@ into a near-saturated metric.
 Run the deferred levers as real experiments (encoder fine-tuning first), multi-seed, CI-gated;
 report **average precision** as the headline metric with AUROC alongside as context; and frame the
 warm-strong / cold-tail-collapse contrast as the finding. That is the version a tier-1 venue accepts.
+
+## 7. Per-layer target gate (layered framework)
+
+The 80%/96% targets are now checked **per layer** by `research/layered_eval.py:target_gate`, using an
+**AP-based** metric (`micro_ap` or the transparent `layer_success_score` = harmonic mean of micro-AP
+and Recall@K, which never hides raw AP). The gate **raises if asked to use AUROC**, so AUROC can
+never pass. `scripts/run_layered_experiment.py` writes `target_gate.md` with PASS/FAIL, raw AP, and
+the gap-to-target for every (arm × split × layer). Honest expectation: common (and warm) layers come
+closest; the **cold rare / serious_rare layers are very unlikely to reach 0.80** — reported with
+their exact gap, not tuned away.
