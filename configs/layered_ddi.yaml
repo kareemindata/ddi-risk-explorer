@@ -13,11 +13,16 @@ stratification:
 
 # Per-LAYER loss: type + relative weight. Common must NOT dominate the total loss,
 # so rarer layers are up-weighted. Types: bce | weighted_bce | focal | asl | db
+# NOTE: the preflight overfit test (scripts/overfit_layered.py) showed that
+# `focal` with alpha=0.25 DOWN-weights positives and cannot even memorise the rare
+# labels (densest-label AP ~0.4), while ASL memorises them perfectly (AP 1.0). So
+# the tuned per-layer loss uses ASL on every layer; the up-weighting on the rare
+# layers (not focal) is what stops the common labels from dominating the gradient.
 loss:
-  common:       { type: asl,   weight: 1.0 }
-  mid:          { type: asl,   weight: 1.5 }
-  rare:         { type: focal, weight: 2.0 }
-  serious_rare: { type: focal, weight: 3.0 }
+  common:       { type: asl, weight: 1.0 }
+  mid:          { type: asl, weight: 1.5 }
+  rare:         { type: asl, weight: 2.0 }
+  serious_rare: { type: asl, weight: 3.0 }
 
 training:
   batch_size: 4096
