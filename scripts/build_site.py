@@ -484,6 +484,11 @@ figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:left;line-h
 .audcard b{font-size:15px;color:var(--ink)}
 .audcard span{display:block;color:var(--mut);font-size:13.5px;margin:7px 0 10px;line-height:1.5}
 .audlinks a{display:inline-block;margin-right:14px;font-size:13.5px;font-weight:600}
+.diffgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:14px 0}
+.diff{border:1px solid var(--line);border-top:3px solid var(--green);border-radius:10px;padding:12px 15px;background:#fff}
+.diff b{font-size:14.5px;color:var(--ink)}
+.diff span{display:block;color:var(--mut);font-size:13px;margin-top:6px;line-height:1.5}
+.tmut{color:var(--mut);font-weight:400;font-size:12px}
 .note{font-size:13px;color:var(--mut);background:#f4f7fb;border-radius:8px;padding:9px 13px;margin:14px 0}
 .gloss{color:inherit;text-decoration:none;border-bottom:1px dotted #9aa9bf;cursor:help}
 .gloss:hover{border-bottom-style:solid;color:var(--blue);text-decoration:none}
@@ -524,6 +529,7 @@ def build() -> str:
     # hero
     toc.append(("Overview", 1, "Overview", "overview"))
     toc.append(("Overview", 2, "Why this work exists", "why"))
+    toc.append(("Overview", 2, "Contribution & how it differs", "contribution"))
     toc.append(("Overview", 2, "The supporting questions", "questions"))
     toc.append(("Overview", 2, "Who this is for", "audience"))
     hero_html = """
@@ -531,26 +537,68 @@ def build() -> str:
 <div class="hero">
 <p class="kicker">Drug–drug-interaction safety · TWOSIDES · the research questions</p>
 <div class="bigq"><span class="qtag">Q1</span><div class="qbody">
-<p class="qz">Is frequency thresholding legitimate for sensitive healthcare data?</p>
-<p class="stake">The routine ≥200 cut deletes <mark>63% of all side-effect labels — including every
-serious, rare, and fatal one.</mark></p></div></div>
+<p class="qz">Is it ethical to delete serious — even fatal — drug-interaction side effects from a model
+just because they happen rarely?</p>
+<p class="stake">The routine ≥200-frequency cut erases <mark>63% of all side-effect labels — and every
+one of the 1,098 serious, rare, and fatal events with them.</mark></p></div></div>
 <div class="bigq"><span class="qtag">Q2</span><div class="qbody">
-<p class="qz">Can long-tail learning preserve the rare side effects instead of removing them?</p>
-<p class="stake">We keep all 12,725 labels — but only <mark>multi-seed confidence intervals</mark> can
-tell whether the tail gains are real or luck.</p></div></div>
+<p class="qz">If we refuse — keeping every drug and every label through a layered, no-drop
+representation — can we predict the serious-rare tail, and prove it?</p>
+<p class="stake">Nothing is dropped: molecular-graph, identity, name and category layers fuse so even
+biologics and electrolytes are kept — and <mark>every claim is gated on multi-seed confidence
+intervals.</mark></p></div></div>
 <p class="sub"><strong>“Don’t Drop the Tail”</strong> — a full-data, severity-aware study of
 long-tailed drug–drug-interaction side effects, every claim gated on multi-seed confidence
 intervals.</p>
 </div>
 
 <h2 id="why">Why this work exists</h2>
-<p>Drug–drug interactions are a leading cause of preventable harm. The standard way to build a
-clean benchmark is to <em>delete</em> the side effects that appear rarely. On TWOSIDES that deletes
-<strong>63% of all labels (8,041 of 12,725) — including every one of the 1,098 serious, severe, or
-fatal events in the rare tail</strong>. Those are exactly the interactions a safety reviewer most
-needs to see. This project asks whether we can keep the whole tail instead of discarding it, whether
-that is not just possible but <em>defensible</em>, and — crucially — whether any modeling gain on
-the tail is real or just noise.</p>
+<p>Drug–drug interactions are a leading cause of preventable harm, and the events that matter most —
+organ failure, fatal arrhythmias, drug-induced cancers — are precisely the ones that occur
+<em>rarely</em>. Yet the standard recipe for a clean DDI benchmark is to <strong>delete the
+low-frequency labels</strong>. On TWOSIDES a ≥200 cut removes <strong>63% of all labels (8,041 of
+12,725) — including every one of the 1,098 serious, severe, or fatal events in the rare tail</strong>.
+That is not a neutral preprocessing step: it is a clinical-safety decision, taken silently, that
+discards exactly the interactions a safety reviewer most needs to see. This work refuses that
+shortcut — and then holds itself to the rigour of proving whether keeping the tail actually helps.</p>
+
+<h2 id="contribution">What this work contributes — and how it differs from prior work</h2>
+<p class="lede">The contribution is a <strong>method and a stance</strong>: treat tail-deletion as a
+scientific <em>and ethical</em> decision, keep the entire drug and label space, and refuse to claim
+anything the confidence intervals do not support. To our knowledge it is the first DDI side-effect
+study to do all three together.</p>
+<div class="diffgrid">
+<div class="diff"><b>1 · No-drop, on principle</b><span>All 211,989 pairs × 12,725 labels and all
+1,916 drugs are kept. Deletion becomes the object of study (RQ2/RQ3), not a silent default.</span></div>
+<div class="diff"><b>2 · A layered representation — not a deletion</b><span>Instead of dropping
+non-graph drugs, fuse <em>layers</em>: a frozen molecular-graph layer + RxNorm-id + name-token +
+drug-category + modality flags. Biologics, vaccines, electrolytes and combinations are all
+represented; the graph slot is honestly zeroed, never faked.</span></div>
+<div class="diff"><b>3 · Reliability over frequency</b><span>Disproportionality (PRR / IC025) becomes
+the inclusion criterion — a third of the labels a frequency cut deletes are strong signals
+(RQ6).</span></div>
+<div class="diff"><b>4 · Severity-weighted, denominator-honest evaluation</b><span>Per-band and
+serious-rare metrics with the evaluation denominator always attached, so the tail can never hide
+behind a macro average (RQ7).</span></div>
+<div class="diff"><b>5 · Every claim CI-gated</b><span>Superiority is tested across 5 seeds; nothing is
+asserted unless its paired confidence interval excludes zero.</span></div>
+<div class="diff"><b>6 · Honesty as a deliverable</b><span>Negative and unresolved results, and our own
+corrections, are reported rather than buried — and a pharmacist-gated pathway turns triage toward a
+validated detector.</span></div>
+</div>
+
+<h3 id="prior-vs-ours">Prior work vs. this work</h3>
+<div class="tablewrap"><table><thead><tr>
+<th>Dimension</th><th>Prior DDI side-effect work<br><span class="tmut">(Decagon, DeepDDI, typical pipelines)</span></th><th>This work — “Don’t Drop the Tail”</th></tr></thead><tbody>
+<tr><td>Rare / serious labels</td><td>deleted by a frequency cut → the tail is removed</td><td><b>kept</b> — all 12,725 labels, incl. 1,098 serious-rare</td></tr>
+<tr><td>Non-graph drugs (biologics, vaccines, electrolytes, combinations)</td><td>dropped (≈25% of pairs)</td><td><b>kept via a layered multi-modal representation</b>; graph slot zeroed, never faked</td></tr>
+<tr><td>Inclusion criterion</td><td>raw frequency</td><td><b>disproportionality</b> (PRR / IC025) — reliability over frequency</td></tr>
+<tr><td>Evaluation</td><td>macro / micro averages — the tail hides</td><td><b>per-band + severity-weighted</b>, denominator-honest</td></tr>
+<tr><td>Evidence of a gain</td><td>often a single run</td><td><b>multi-seed confidence intervals</b> on every claim</td></tr>
+<tr><td>Negative results</td><td>rarely reported</td><td><b>reported as deliverables</b> (3A starvation, 3C harm, Stage-4 null)</td></tr>
+<tr><td>Representation gaps</td><td>ignored</td><td><b>audited</b> (5-state taxonomy + intermediate-source recovery)</td></tr>
+<tr><td>Path to the clinic</td><td>implied</td><td><b>explicit pharmacist-gated validation pathway</b></td></tr>
+</tbody></table></div>
 
 <h2 id="questions">The supporting questions</h2>
 <p class="lede">Q1 and Q2 are the headline; the project answers seven research questions in all,
@@ -582,13 +630,14 @@ exactly what needs validating; metrics are explained in plain language.</span>
 <a href="#metrics-explained">Metrics, explained →</a></div></div>
 </div>
 
-<div class="banner"><strong>The honest headline, up front.</strong> Keeping the tail beats deleting it
-(deletion predicts <em>none</em> of the tail), but serious-rare superiority between our two best
-models is <strong>statistically unresolved</strong> (multi-seed paired CIs include zero);
-intermediate-source representation recovery is a <strong>predictive null</strong>; lexical label
-semantics is <strong>net-harmful</strong>; and the scores are <strong>uncalibrated</strong> ranking
-signals (ECE 0.14–0.28). The contribution is a reproducible, CI-gated, audit-controlled
-<em>methodology</em> — not a tail-accuracy headline.</div>
+<div class="banner"><strong>We refuse to overclaim — that is the point.</strong> Keeping the tail beats
+deleting it (deletion predicts <em>none</em> of it). The rest is reported exactly as the confidence
+intervals show: serious-rare superiority between our two best models is <strong>statistically
+unresolved</strong> (multi-seed paired CIs include zero), representation recovery is a
+<strong>predictive null</strong>, lexical label semantics is <strong>net-harmful</strong>, and the
+scores are <strong>uncalibrated</strong> ranking signals (ECE 0.14–0.28). Reporting this honestly,
+instead of cherry-picking a lucky seed, is the discipline a serious venue rewards — the contribution
+is the reproducible, CI-gated, audit-controlled <em>method</em>, not a tail-accuracy headline.</div>
 
 <div class="kpis">
 <div class="kpi"><b>63%</b><span>of labels a ≥200 cut deletes — including all 1,098 serious-rare</span></div>
