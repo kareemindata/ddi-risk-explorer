@@ -291,10 +291,10 @@ validated detector.
    evidence packets → external corroboration → human adjudication → gold standard → calibration →
    external validation), with the clinical-judgment boundary respected at every step.
 
-**One-line differentiation:** *Not "we predict the rare serious tail better," but "we are the first
-to keep the entire tail, evaluate it honestly with severity-weighting and multi-seed CIs, prove where
-the noise floor is, and lay an audit-controlled, pharmacist-gated path to close the signal→interaction
-gap."*
+**One-line differentiation:** *Not "we predict the rare serious tail better," but "to our knowledge,
+among the first to keep the entire tail, evaluate it honestly with severity-weighting and multi-seed
+CIs, prove where the noise floor is, and lay an audit-controlled, pharmacist-gated path to close the
+signal→interaction gap."*
 
 ---
 

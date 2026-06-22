@@ -24,11 +24,12 @@ rather than deleting them. Under a hard cold-drug inductive split and **multi-se
 intervals (5 seeds)**, we evaluate (i) imbalance-aware losses, (ii) frequency-stratified decoupled
 heads with transfer initialization, (iii) lexical label semantics, and (iv) intermediate-source
 representation recovery. Our central findings are deliberately and rigorously **negative or
-unresolved**: asymmetric loss (ASL) lifts serious-rare band AUPRC ≈ 3.4× over BCE; transfer-
-initialized stratified heads recover starved tail-head signal ≈ 4–5× over from-scratch heads and
-lead on the aggregate metrics that survive multi-seed testing (common AUPRC, Precision@15); but the
-**serious-rare clinical-tail superiority between the two strongest models is statistically
-unresolved** (paired Δ confidence intervals include zero, seed winners flip), lexical label
+unresolved**: asymmetric loss (ASL) lifts serious-rare band AUPRC ≈ 3.4× over BCE *(single-seed
+development)*; transfer-initialized stratified heads recover starved tail-head signal ≈ 4–5× over
+from-scratch heads *(single-seed development)* and lead on the aggregate metrics that survive
+multi-seed testing (common AUPRC, Precision@15); but the **serious-rare clinical-tail superiority
+between the two strongest models is statistically unresolved under multi-seed testing** (paired Δ
+confidence intervals include zero, seed winners flip), lexical label
 semantics is net-harmful, and a controlled representation-recovery experiment yields a **predictive
 null**. An operating-point analysis confirms the scores are uncalibrated ranking signals at the
 serious-rare noise floor (expected calibration error 0.14–0.28; global top-K retrieval is 100%
@@ -422,7 +423,8 @@ representation and classifier for long-tailed recognition," in *Proc. Int. Conf.
 (ICLR)*, 2020.
 
 [8] Y. Zhang, B. Kang, B. Hooi, S. Yan, and J. Feng, "Deep long-tailed learning: A survey," *IEEE
-Trans. Pattern Anal. Mach. Intell.*, vol. 45, no. 9, pp. 10795–10816, 2023.
+Trans. Pattern Anal. Mach. Intell.*, vol. 45, no. 9, pp. 10795–10816, 2023,
+doi: 10.1109/TPAMI.2023.3268118.
 
 [9] W. Hu, B. Liu, J. Gomes, M. Zitnik, P. Liang, V. Pande, and J. Leskovec, "Strategies for
 pre-training graph neural networks," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2020.
@@ -445,22 +447,24 @@ Pharmacol.*, vol. 54, no. 4, pp. 315–321, 1998, doi: 10.1007/s002280050466.
 
 [14] G. N. Norén, A. Bate, R. Orre, and I. R. Edwards, "Extending the methods used to screen the
 WHO drug safety database towards analysis of complex associations and improved accuracy for rare
-events," *Stat. Med.*, vol. 25, no. 21, pp. 3740–3757, 2006, doi: 10.1002/sim.2473.
+events," *Stat. Med.*, vol. 25, no. 21, pp. 3740–3757, 2006.
 
 [15] E. G. Brown, L. Wood, and S. Wood, "The medical dictionary for regulatory activities
 (MedDRA)," *Drug Saf.*, vol. 20, no. 2, pp. 109–117, 1999.
 
 [16] S. J. Nelson, K. Zeng, J. Kilbourne, T. Powell, and R. Moore, "Normalized names for clinical
-drugs: RxNorm at 6 years," *J. Am. Med. Inform. Assoc.*, vol. 18, no. 4, pp. 441–448, 2011.
+drugs: RxNorm at 6 years," *J. Am. Med. Inform. Assoc.*, vol. 18, no. 4, pp. 441–448, 2011,
+doi: 10.1136/amiajnl-2011-000116.
 
 [17] S. Kim, J. Chen, T. Cheng, et al., "PubChem 2023 update," *Nucleic Acids Res.*, vol. 51,
-no. D1, pp. D1373–D1380, 2023.
+no. D1, pp. D1373–D1380, 2023, doi: 10.1093/nar/gkac956.
 
 [18] D. Mendez, A. Gaulton, A. P. Bento, et al., "ChEMBL: Towards direct deposition of bioassay
-data," *Nucleic Acids Res.*, vol. 47, no. D1, pp. D930–D940, 2019.
+data," *Nucleic Acids Res.*, vol. 47, no. D1, pp. D930–D940, 2019, doi: 10.1093/nar/gky1075.
 
 [19] D. S. Wishart, Y. D. Feunang, A. C. Guo, et al., "DrugBank 5.0: A major update to the DrugBank
-database for 2018," *Nucleic Acids Res.*, vol. 46, no. D1, pp. D1074–D1082, 2018.
+database for 2018," *Nucleic Acids Res.*, vol. 46, no. D1, pp. D1074–D1082, 2018,
+doi: 10.1093/nar/gkx1037.
 
 [20] G. Landrum, *RDKit: Open-Source Cheminformatics*. [Online]. Available: https://www.rdkit.org
 
@@ -480,8 +484,8 @@ Rev.*, vol. 78, no. 1, pp. 1–3, 1950.
 [25] E. P. van Puijenbroek, A. Bate, H. G. M. Leufkens, M. Lindquist, R. Orre, and A. C. G.
 Egberts, "A comparison of measures of disproportionality for signal detection in spontaneous
 reporting systems for adverse drug reactions," *Pharmacoepidemiol. Drug Saf.*, vol. 11, no. 1,
-pp. 3–10, 2002.
+pp. 3–10, 2002, doi: 10.1002/pds.668.
 
-*FAERS — U.S. FDA Adverse Event Reporting System (public resource). TWOSIDES/OFFSIDES [1]. The
-software/database resources [17]–[21] should be cited at the exact edition used in the final
-camera-ready.*
+*FAERS — U.S. FDA Adverse Event Reporting System (public resource). TWOSIDES/OFFSIDES [1].
+Locators for [1]–[25] were verified against the publisher records; database resources
+([17]–[19]) should be re-pinned to the exact edition used at camera-ready time.*
