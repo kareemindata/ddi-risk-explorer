@@ -530,23 +530,21 @@ def build() -> str:
     toc.append(("Overview", 1, "Overview", "overview"))
     toc.append(("Overview", 2, "Why this work exists", "why"))
     toc.append(("Overview", 2, "Contribution & how it differs", "contribution"))
-    toc.append(("Overview", 2, "The supporting questions", "questions"))
+    toc.append(("Overview", 2, "The seven research questions", "questions"))
     toc.append(("Overview", 2, "Who this is for", "audience"))
     hero_html = """
 <section id="overview">
 <div class="hero">
 <p class="kicker">Drug–drug-interaction safety · TWOSIDES · the research questions</p>
 <div class="bigq"><span class="qtag">Q1</span><div class="qbody">
-<p class="qz">Is it ethical to delete serious — even fatal — drug-interaction side effects from a model
-just because they happen rarely?</p>
-<p class="stake">The routine ≥200-frequency cut erases <mark>63% of all side-effect labels — and every
-one of the 1,098 serious, rare, and fatal events with them.</mark></p></div></div>
+<p class="qz">Is it ethical to delete serious — even fatal — side effects from a model
+<mark>just because they’re rare?</mark></p></div></div>
 <div class="bigq"><span class="qtag">Q2</span><div class="qbody">
-<p class="qz">If we refuse — keeping every drug and every label through a layered, no-drop
-representation — can we predict the serious-rare tail, and prove it?</p>
-<p class="stake">Nothing is dropped: molecular-graph, identity, name and category layers fuse so even
-biologics and electrolytes are kept — and <mark>every claim is gated on multi-seed confidence
-intervals.</mark></p></div></div>
+<p class="qz">Is deleting <mark>63% of the labels</mark> “cleaning the data” — or
+<mark>hiding the risks that matter most?</mark></p></div></div>
+<div class="bigq"><span class="qtag">Q3</span><div class="qbody">
+<p class="qz">Why filter by how often a reaction is reported, when <mark>a third of what we delete are
+real safety signals?</mark></p></div></div>
 <p class="sub"><strong>“Don’t Drop the Tail”</strong> — a full-data, severity-aware study of
 long-tailed drug–drug-interaction side effects, every claim gated on multi-seed confidence
 intervals.</p>
@@ -600,21 +598,24 @@ validated detector.</span></div>
 <tr><td>Path to the clinic</td><td>implied</td><td><b>explicit pharmacist-gated validation pathway</b></td></tr>
 </tbody></table></div>
 
-<h2 id="questions">The supporting questions</h2>
-<p class="lede">Q1 and Q2 are the headline; the project answers seven research questions in all,
-each with computed evidence rather than assertion:</p>
+<h2 id="questions">The seven research questions</h2>
+<p class="lede">The three questions above are the provocative entry points. Beneath them, the project
+is structured around seven formal research questions, each answered with computed evidence rather
+than assertion:</p>
 <ul class="qsub">
 <li><b>RQ1.</b> Is the dataset complete, version-pinned, auditable, and clinically interpretable?</li>
+<li><b>RQ2.</b> Is frequency thresholding legitimate for sensitive healthcare data?</li>
 <li><b>RQ3.</b> Should rare side effects be called “outliers” at all?</li>
 <li><b>RQ4.</b> Is a graph-only, frequent-label benchmark clinically sufficient, when ≈25% of pairs
 involve non-graph drugs (biologics, vaccines, electrolytes, combinations)?</li>
+<li><b>RQ5.</b> Can long-tail learning preserve the rare side effects instead of removing them?</li>
 <li><b>RQ6.</b> Should disproportionality (PRR / IC025) replace raw frequency as the filtering
 criterion?</li>
 <li><b>RQ7.</b> Should evaluation be severity-weighted — so a missed serious-rare interaction costs
 more than a missed common one?</li>
 </ul>
-<p class="note">(Q1 above is <b>RQ2</b> — thresholding legitimacy; Q2 is <b>RQ5</b> — long-tail
-preservation. The seven together form the spine of the thesis.)</p>
+<p class="note">(The three headline questions are the provocative form of <b>RQ2</b>, <b>RQ3</b> and
+<b>RQ6</b>; <b>RQ5</b> — long-tail preservation — is the modeling core.)</p>
 
 <h2 id="audience">Who this is for</h2>
 <div class="aud">
