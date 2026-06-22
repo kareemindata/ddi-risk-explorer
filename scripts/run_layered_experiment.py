@@ -132,7 +132,7 @@ def train_one(arm, layer_cols, data, tr, va, seed, cfg, quick, device):
                 bl = model.forward_bands(run_feats, d1[jt], d2[jt]); loss = 0.0
                 for layer, logit in bl.items():
                     yb = torch.tensor(Y[j][:, layer_cols[layer]].toarray(), dtype=torch.float32, device=device)
-                    crit, w = losses[layer]; loss = loss + w * crit(logit, yb)
+                    lcrit, w = losses[layer]; loss = loss + w * lcrit(logit, yb)
             else:
                 logit = model(run_feats, d1[jt], d2[jt])
                 yb = torch.tensor(Y[j].toarray(), dtype=torch.float32, device=device)
