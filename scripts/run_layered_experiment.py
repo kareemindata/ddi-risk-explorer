@@ -269,6 +269,15 @@ def main() -> int:
     print("\n[artifacts] ->", OUT)
     print("  layered_results.csv, layered_results_raw.csv, target_gate.md, layered_summary.json,")
     print("  <arm>_<split>_seed<seed>.json (per run)")
+
+    # auto-build the human-readable summary from the final aggregated outputs
+    try:
+        import build_layered_summary as BLS
+        BLS.main()
+        print("  layered_results.md (auto-generated summary)")
+    except Exception as e:  # never fail the sweep over the summary step
+        print(f"  [summary] could not auto-build layered_results.md: {e}; "
+              "run `python scripts/build_layered_summary.py` manually.")
     return 0
 
 

@@ -130,6 +130,19 @@ def main() -> int:
                   if verdict else
                   "OVERFIT TEST: FAIL — even a well-populated rare/serious_rare label cannot be "
                   "memorised; heads/loss/mapping likely broken. DEBUG before the full run."))
+
+    import json
+    out = {"test": "overfit (train==eval on a tiny positive-bearing subset)",
+           "subset_pairs": int(len(rows)), "epochs": EPOCHS,
+           "loss_config_used": ("asl (forced)" if force_asl else
+                                {l: cfg["loss"][l]["type"] for l in LAYERS}),
+           "base_rate": {l: base[l] for l in LAYERS},
+           "trained_micro_ap": {l: trained_ap[l] for l in LAYERS},
+           "ap_lift_vs_base": {l: (trained_ap[l] / base[l] if base[l] > 0 else None) for l in LAYERS},
+           "densest_label_per_label_ap": {l: best_dense[l] for l in ("rare", "serious_rare")},
+           "verdict": "PASS" if verdict else "FAIL", "reproduce": "python scripts/overfit_layered.py"}
+    (ROOT / "artifacts" / "research" / "layered" / "overfit_result.json").write_text(
+        json.dumps(out, indent=2, default=str))
     return 0 if verdict else 3
 
 
