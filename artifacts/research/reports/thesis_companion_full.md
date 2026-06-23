@@ -1,4 +1,4 @@
-# Thesis Companion — "Don't Drop the Tail": Full Details, Metrics, Artifacts, Stories, Validation & Differentiation
+# Thesis Companion — "Keep the Fatal Few": Full Details, Metrics, Artifacts, Stories, Validation & Differentiation
 
 *Companion to `paper_ieee_dont_drop_the_tail.md`. This is the complete behind-the-paper record:
 every metric with its denominator, every committed artifact and what it proves, the narrative

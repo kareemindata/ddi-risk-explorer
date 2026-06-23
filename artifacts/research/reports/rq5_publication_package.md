@@ -1,4 +1,4 @@
-# RQ5 Publication / Thesis Package — Don't Drop the Tail
+# RQ5 Publication / Thesis Package — Keep the Fatal Few
 
 **Scope.** Writing/synthesis artifact only. Every statement below is backed by
 already-committed evidence (commits `ca42d43` Stage 1–3 synthesis, `395abb9`

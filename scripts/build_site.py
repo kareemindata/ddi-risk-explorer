@@ -545,7 +545,7 @@ def build() -> str:
 <div class="bigq"><span class="qtag">Q3</span><div class="qbody">
 <p class="qz">Why filter by how often a reaction is reported, when <mark>a third of what we delete are
 real safety signals?</mark></p></div></div>
-<p class="sub"><strong>“Don’t Drop the Tail”</strong> — a full-data, severity-aware study of
+<p class="sub"><strong>“Keep the Fatal Few”</strong> — a full-data, severity-aware study of
 long-tailed drug–drug-interaction side effects, every claim gated on multi-seed confidence
 intervals.</p>
 </div>
@@ -587,7 +587,7 @@ validated detector.</span></div>
 
 <h3 id="prior-vs-ours">Prior work vs. this work</h3>
 <div class="tablewrap"><table><thead><tr>
-<th>Dimension</th><th>Prior DDI side-effect work<br><span class="tmut">(Decagon, DeepDDI, typical pipelines)</span></th><th>This work — “Don’t Drop the Tail”</th></tr></thead><tbody>
+<th>Dimension</th><th>Prior DDI side-effect work<br><span class="tmut">(Decagon, DeepDDI, typical pipelines)</span></th><th>This work — “Keep the Fatal Few”</th></tr></thead><tbody>
 <tr><td>Rare / serious labels</td><td>deleted by a frequency cut → the tail is removed</td><td><b>kept</b> — all 12,725 labels, incl. 1,098 serious-rare</td></tr>
 <tr><td>Non-graph drugs (biologics, vaccines, electrolytes, combinations)</td><td>dropped (≈25% of pairs)</td><td><b>kept via a layered multi-modal representation</b>; graph slot zeroed, never faked</td></tr>
 <tr><td>Inclusion criterion</td><td>raw frequency</td><td><b>disproportionality</b> (PRR / IC025) — reliability over frequency</td></tr>
@@ -667,7 +667,7 @@ hover for a one-line definition, click for the formula and why it matters. See
         body.append(f'<section id="{sid}">{autolink(md_to_html(md, toc, group))}</section>')
 
     # sidebar
-    nav = ['<nav class="toc"><div class="brand">Don\'t Drop the Tail'
+    nav = ['<nav class="toc"><div class="brand">Keep the Fatal Few'
            '<small>DDI Risk Explorer — thesis package</small></div>']
     cur = None
     for group, lvl, text, hid in toc:
@@ -679,7 +679,7 @@ hover for a one-line definition, click for the formula and why it matters. See
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Don't Drop the Tail — DDI Risk Explorer thesis package</title>
+<title>Keep the Fatal Few — DDI Risk Explorer thesis package</title>
 <style>{CSS}</style></head><body>
 <div class="wrap">{''.join(nav)}<main>{''.join(body)}</main></div>
 {MERMAID}<script>{JS}</script></body></html>"""

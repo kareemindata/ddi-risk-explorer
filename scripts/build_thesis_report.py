@@ -28,7 +28,7 @@ from src.ddi_risk_explorer.research.rq_report import (  # noqa: E402
     ThesisReport, load_all_answers,
 )
 
-TITLE = ("Don't Drop the Tail: Disproportionality-Aware, Severity-Weighted "
+TITLE = ("Keep the Fatal Few: Disproportionality-Aware, Severity-Weighted "
          "Long-Tailed Learning for Drug-Drug Interaction Side Effects "
          "— Evidence Report")
 

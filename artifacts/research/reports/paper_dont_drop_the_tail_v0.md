@@ -1,4 +1,4 @@
-# Don't Drop the Tail: Disproportionality-Aware, Severity-Weighted Long-Tailed Learning for Drug–Drug Interaction Side Effects
+# Keep the Fatal Few: Disproportionality-Aware, Severity-Weighted Long-Tailed Learning for Drug–Drug Interaction Side Effects
 
 *Working manuscript (v0). All quantitative claims trace to committed artifacts in this
 repository; where a single-seed development value and a multi-seed confidence interval disagree,
