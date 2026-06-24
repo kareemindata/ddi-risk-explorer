@@ -210,19 +210,34 @@ def main() -> int:
              "The serious_rare layer combines rarity with clinical seriousness, so the most safety-critical "
              "events are modelled and scored on their own instead of vanishing into a macro average.\n")
 
+    # warm-split tail signal recovery (the strong-lift case)
+    def best_ap(split, layer):
+        s = agg[(agg.split == split) & (agg.layer == layer)]["micro_ap_mean"]
+        return float(s.max()) if len(s) else float("nan")
+    sr_warm = best_ap("warm", "serious_rare"); rare_warm = best_ap("warm", "rare")
+    sr_warm_br = base_rate("warm", "serious_rare"); rare_warm_br = base_rate("warm", "rare")
+    sr_warm_lift = sr_warm / sr_warm_br if sr_warm_br and sr_warm_br > 0 else float("nan")
+    rare_warm_lift = rare_warm / rare_warm_br if rare_warm_br and rare_warm_br > 0 else float("nan")
+
     # ---- 7. Paper-ready conclusion ----
     L.append("## 7. What this means for the thesis / paper\n")
     tail_low = (not np.isnan(sr_cold)) and sr_cold < cold_t
-    lift_strong = (not np.isnan(sr_lift)) and sr_lift >= 10
+    warm_lift_strong = (not np.isnan(sr_warm_lift)) and sr_warm_lift >= 10
+    cold_lift_strong = (not np.isnan(sr_lift)) and sr_lift >= 10
     if tail_low:
         L.append(f"- **Cold-split long-tail collapse (honest evidence).** rare/serious_rare AP stays well "
-                 f"below target on unseen drugs (serious_rare cold micro-AP {_fmt(sr_cold)} ≪ {cold_t:.2f}) — "
-                 "direct, leakage-free evidence that the clinically critical tail collapses out-of-distribution. "
-                 "This is a *result*, not a shortfall.")
-    if lift_strong:
-        L.append(f"- **Meaningful signal recovery (not target success).** That same layer sits ~{_fmt(sr_lift,0)}× "
-                 f"above its random AP baseline ({sr_cold_br:.2e}) — the model recovers real tail signal far above "
-                 "chance. Report it as signal recovery, explicitly **not** as hitting the 0.80/0.96 target.")
+                 f"below target on unseen drugs (serious_rare cold micro-AP {_fmt(sr_cold)} ≪ {cold_t:.2f}, "
+                 f"only ~{_fmt(sr_lift,0)}× over its random baseline) — direct, leakage-free evidence that the "
+                 "clinically critical tail collapses out-of-distribution. This is a *result*, not a shortfall.")
+    if warm_lift_strong:
+        L.append(f"- **Meaningful signal recovery on seen drugs (warm) — NOT target success.** On the warm split "
+                 f"the serious_rare layer reaches micro-AP {_fmt(sr_warm)} against a {sr_warm_br:.2e} random "
+                 f"baseline — an **AP lift of ~{_fmt(sr_warm_lift,0)}×** over chance (rare ~{_fmt(rare_warm_lift,0)}×). "
+                 "The model recovers real tail signal far above random when the drugs have been seen; report this "
+                 "as signal recovery, explicitly **not** as hitting the 0.96 target (the AP gate still fails).")
+    elif cold_lift_strong:
+        L.append(f"- **Meaningful signal recovery (not target success).** The serious_rare layer sits "
+                 f"~{_fmt(sr_lift,0)}× above its random AP baseline — real signal above chance, **not** a target pass.")
     L.append(f"- **No target claim.** The AP-based gate does **not** pass on the tail, so we do **not** claim the "
              "80%/96% condition; AUROC (high, ~0.9+) is reported only as context and is barred from the gate.")
     L.append("- **Headline.** Keeping and decomposing the tail + honest per-layer evaluation is the contribution; "
