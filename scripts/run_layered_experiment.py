@@ -189,6 +189,7 @@ def main() -> int:
     ap.add_argument("--seeds", default=None, help="comma list e.g. 42,123,456")
     ap.add_argument("--splits", default=None, help="cold,warm")
     ap.add_argument("--quick", action="store_true", help="tiny smoke run")
+    ap.add_argument("--resume", action="store_true", help="skip runs whose per-run json already exists")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
 
@@ -209,13 +210,14 @@ def main() -> int:
     gate_metric = cfg["target"]["gate_metric"]
     cold_t, warm_t = cfg["target"]["cold"], cfg["target"]["warm"]
 
-    records = []
     for split in splits:
         tr, va, te = make_splits(data["cold"], split)
         for arm_name in arms:
             arm = cfg["arms"][arm_name]
             for seed in seeds:
                 tag = f"{arm_name}_{split}_seed{seed}"
+                if args.resume and (OUT / f"{tag}.json").exists():
+                    log.info("=== %s (resume: skip, json exists) ===", tag); continue
                 log.info("=== %s ===", tag)
                 model, run_feats, info = train_one(arm, layer_cols, data, tr, va, seed, cfg, args.quick, device)
                 per_layer = evaluate(model, run_feats, data, te, layer_cols, k, rp, args.quick, device)
@@ -223,15 +225,24 @@ def main() -> int:
                 run = {"arm": arm_name, "arm_cfg": arm, "split": split, "seed": seed,
                        "quick": args.quick, "info": info, "per_layer": per_layer, "gate": gate}
                 (OUT / f"{tag}.json").write_text(json.dumps(run, indent=2, default=str))
-                for layer, m in per_layer.items():
-                    records.append({"arm": arm_name, "split": split, "seed": seed, "layer": layer,
-                                    **{kk: m[kk] for kk in ("micro_ap", "macro_ap", "recall_at_k",
-                                       "precision_at_k", "layer_success_score", "micro_auroc",
-                                       "n_labels", "n_positives", "coverage")}})
                 del model
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
+    # aggregate from ALL per-run jsons on disk (resumable: includes prior runs)
+    metric_keys = ("micro_ap", "macro_ap", "recall_at_k", "precision_at_k",
+                   "layer_success_score", "micro_auroc", "n_labels", "n_positives", "coverage")
+    records = []
+    for jf in sorted(OUT.glob("*_seed*.json")):
+        try:
+            d = json.loads(jf.read_text())
+        except Exception:
+            continue
+        if d.get("quick"):
+            continue  # never mix smoke runs into the real aggregate
+        for layer, m in d.get("per_layer", {}).items():
+            records.append({"arm": d["arm"], "split": d["split"], "seed": d["seed"], "layer": layer,
+                            **{kk: m.get(kk) for kk in metric_keys}})
     df = pd.DataFrame(records)
     df.to_csv(OUT / "layered_results_raw.csv", index=False)
     # aggregate mean +/- std across seeds
