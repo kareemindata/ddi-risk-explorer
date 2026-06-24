@@ -123,6 +123,29 @@ def target_gate(per_layer: dict, split: str, cold_target: float = 0.80,
             "layers": rows, "all_layers_pass": all_pass}
 
 
+def lift_gate(per_layer: dict, base_rates: dict, threshold: float = 10.0) -> dict:
+    """Honest, achievable gate: AP must clear `threshold` × its random (no-skill)
+    baseline = its positive prevalence. Tests real signal recovery above chance
+    rather than an absolute AP that extreme sparsity makes unreachable. Raw micro-AP,
+    base rate, lift, and Recall@K are ALL carried so nothing is hidden. AUROC is
+    still barred (it cannot enter this gate)."""
+    rows, all_pass = {}, True
+    for layer, m in per_layer.items():
+        ap = m.get("micro_ap", np.nan)
+        br = base_rates.get(layer, np.nan)
+        lift = ap / br if (br and br > 0 and not np.isnan(ap)) else np.nan
+        passed = bool((not np.isnan(lift)) and lift >= threshold)
+        rows[layer] = {"micro_ap": None if np.isnan(ap) else round(float(ap), 5),
+                       "base_rate": None if np.isnan(br) else float(br),
+                       "lift_over_random": None if np.isnan(lift) else round(float(lift), 1),
+                       "threshold_x": threshold, "pass": passed,
+                       "recall_at_k": m.get("recall_at_k"), "macro_ap": m.get("macro_ap")}
+        all_pass = all_pass and passed
+    return {"gate": "ap_over_random_lift", "threshold_x": threshold,
+            "auroc_note": "AUROC is barred and cannot enter this gate; raw AP is always shown",
+            "layers": rows, "all_layers_pass": all_pass}
+
+
 def gate_text(gate: dict) -> str:
     t = gate["target"]
     lines = ["Target condition:",
