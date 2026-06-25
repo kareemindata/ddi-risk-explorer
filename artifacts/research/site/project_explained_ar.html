@@ -1,0 +1,229 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح المشروع كامل — من الصفر، بالتفصيل، من غير ما نفوّت حاجة</title><style>
+:root{--ink:#1f2733;--mut:#5d6b7e;--line:#e6eaf0;--bg:#f4f7fb;--blue:#2f6fb0;--green:#3a8a52;--gold:#bf922a;--red:#b04a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);direction:rtl;
+ font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;line-height:1.95;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 90px}
+.hero{background:linear-gradient(135deg,#1f2733,#33507e);color:#fff;border-radius:0 0 18px 18px;
+ padding:34px 30px;margin-bottom:8px;box-shadow:0 8px 28px rgba(20,40,80,.18)}
+.hero h1{margin:0;font-size:25px;line-height:1.5}
+.hero p{margin:.6em 0 0;color:#d8e2f1;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 26px;margin:18px 0;
+ box-shadow:0 2px 10px rgba(30,50,90,.05)}
+h1{font-size:22px;margin:34px 0 12px;padding-top:10px;border-top:3px solid var(--line);color:#23324a}
+.card>h1:first-child{border-top:none;padding-top:6px}
+h2{font-size:19px;margin:24px 0 8px;color:#284067}
+h3{font-size:17px;margin:18px 0 6px;color:#33507e}
+p{margin:.7em 0}
+strong{color:#1a2533}
+em{color:var(--blue);font-style:normal;font-weight:600}
+a{color:var(--blue)}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+ul,ol{margin:.5em 0;padding-inline-start:26px}li{margin:6px 0}
+blockquote{border-inline-start:5px solid var(--gold);background:#fbf6e9;margin:16px 0;
+ padding:10px 18px;border-radius:0 10px 10px 0;color:#5a4a22}
+code{background:#eef2f7;padding:2px 7px;border-radius:6px;font-size:14px;
+ font-family:Consolas,"Courier New",monospace;direction:ltr;display:inline-block}
+pre.code{direction:ltr;text-align:left;background:#0f1722;color:#d7e3f2;padding:16px 18px;
+ border-radius:12px;overflow:auto;font-size:13.5px;line-height:1.6;font-family:Consolas,monospace}
+pre.code code{background:none;color:inherit;padding:0;display:inline}
+.tablewrap{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 13px;text-align:right;vertical-align:top}
+th{background:#eef3f9;font-weight:700;color:#23324a}
+tbody tr:nth-child(even){background:#f9fbfd}
+/* keep numbers/latin tidy inside RTL cells */
+td,th{unicode-bidi:plaintext}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 22px;margin:14px 0}
+.toc b{color:var(--mut);font-size:13px}
+@media(max-width:620px){body{font-size:16px}.card{padding:6px 16px}}
+@media print{body{background:#fff}.hero{box-shadow:none}.card{box-shadow:none}}
+</style></head><body>
+<div class="hero"><div class="wrap" style="padding-bottom:0">
+<h1>شرح المشروع كامل — من الصفر، بالتفصيل، من غير ما نفوّت حاجة</h1>
+<p>شرح كامل من الصفر — كل رقم متأكَّد منه بالكود (verify_project.py · 46/46). DDI Risk Explorer.</p>
+</div></div>
+<div class="wrap"><div class="card"><blockquote>كل رقم هنا متأكَّد منه بالكود فعلاً (سكربت <code>verify_project.py</code> — 46 فحص كلهم نجحوا). الشرح ده موجّه إنك تفهم كل خطوة حتى لو بديهية.</blockquote>
+<hr>
+<h2 id="s">الجزء ٠: المشروع ده بيعمل إيه أصلاً؟ (الفكرة الكبيرة)</h2>
+<p><strong>المشكلة الطبية:</strong> لما مريض ياخد <strong>دوايين مع بعض</strong> (polypharmacy)، التفاعل بينهم ممكن يسبّب <strong>عَرَض جانبي</strong> (side effect) — أحياناً خطير (فشل أعضاء، نزيف، اضطراب قلب). الأطباء محتاجين يعرفوا: الخلطة دي ممكن تسبّب إيه؟</p>
+<p><strong>هدف المشروع:</strong> نبني موديل ذكاء اصطناعي، تديله <strong>زوج أدوية</strong>، يقولك <strong>أنهي أعراض جانبية</strong> ممكن تحصل — من أصل <strong>12,725 عَرَض</strong> ممكن.</p>
+<p><strong>مثال بسيط:</strong></p>
+<ul>
+<li>المدخل (input): <code>Warfarin + Aspirin</code></li>
+<li>المخرج (output): قائمة احتمالات لكل عَرَض من الـ 12,725 (نزيف؟ صداع؟ ... إلخ).</li>
+</ul>
+<p>كده الموديل بيحلّ مسألة <strong>multi-label</strong> (كل زوج ممكن يكون عنده كذا عَرَض في نفس الوقت).</p>
+<hr>
+<h2 id="-1">الجزء ١: الداتا — كل حاجة جت منين بالظبط</h2>
+<p>في <strong>٤ مصادر بيانات</strong>، وكل واحد بيعمل <strong>شغلانة مختلفة</strong>. ده أهم جزء تفهمه كويس:</p>
+<h3 id="twosides">١-أ) TWOSIDES — <strong>ده التاسك نفسه</strong> (الداتا الأساسية)</h3>
+<ul>
+<li><strong>إيه هي:</strong> قاعدة بيانات بتجمّع، لكل <strong>زوج أدوية</strong>، الأعراض الجانبية اللي اتبلّغ عنها مع بعض في تقارير</li>
+</ul>
+<p>الأعراض بتاعة الـ FDA (نظام اسمه FAERS).</p>
+<ul>
+<li><strong>اللي فيها (متأكَّد منه):</strong></li>
+<ul>
+<li><strong>1,916 دواء</strong></li>
+<li><strong>211,989 زوج دواء</strong> (كل زوج = صف)</li>
+<li><strong>12,725 عَرَض جانبي</strong> (مصطلحات طبية اسمها MedDRA)</li>
+<li>يعني عندنا <strong>جدول كبير</strong>: 211,989 صف × 12,725 عمود، كل خانة فيها "نعم/لا" (الزوج ده بيسبّب العَرَض ده؟).</li>
+</ul>
+<li><strong>استخدمناها إزاي:</strong> ده <strong>اللي بنتنبأ بيه ونقيس عليه</strong>. كل التدريب، كل التقسيم، كل النتائج → على TWOSIDES.</li>
+</ul>
+<blockquote>✦ <strong>لو حد سألك "التقسيمة والنتائج على أنهي داتاسيت؟" الإجابة: TWOSIDES.</strong></blockquote>
+<h3 id="drugbank">١-ب) DrugBank — <strong>علّم الموديل يقرأ التركيب الكيميائي</strong> (قبل المشروع، مرة واحدة)</h3>
+<p>ده الجزء اللي بيلخبط، فخليني أوضّحه بمثال:</p>
+<blockquote><strong>تشبيه:</strong> قبل ما تدّي طالب كتاب صعب يقرأه، لازم الأول يكون <strong>اتعلّم القراءة</strong>. DrugBank هو "دروس تعليم القراءة" بتاعة <strong>الجزيئات</strong> (الأدوية). TWOSIDES هو الكتاب/الامتحان الحقيقي.</blockquote>
+<ul>
+<li><strong>إيه هي:</strong> قاعدة بيانات أدوية فيها <strong>التركيب الكيميائي</strong> للأدوية + <strong>تفاعلات أدوية معروفة</strong>.</li>
+<li><strong>استخدمناها إزاي:</strong> في المشروع جزء اسمه <strong>GINE encoder</strong> — ده اللي بيبصّ على شكل الجزيء (الذرات والروابط)</li>
+</ul>
+<p>ويحوّله لأرقام مفيدة. قبل ما نبدأ TWOSIDES، إحنا <strong>درّبنا الـ GINE encoder ده على DrugBank</strong> عشان يتعلّم "إزاي يقرأ جزيء ويفهمه". بعد ما اتعلّم، <strong>جمّدناه</strong> (ثبّتنا معلوماته) واستخدمناه كأداة جاهزة على TWOSIDES.</p>
+<ul>
+<li>ده اسمه <strong>Transfer Learning</strong> (تعلُّم منقول): تتعلّم حاجة على مهمة، وتنقل المعرفة لمهمة تانية.</li>
+<li><strong>مهم:</strong> إحنا <strong>مش بنتنبأ على DrugBank ولا بنقيس عليه</strong>. DrugBank ظهر مرة واحدة بس: عشان يدرّب القارئ</li>
+</ul>
+<p>الجزيئي. خلاص بعد كده اختفى جوّه الـ encoder المجمّد.</p>
+<blockquote>✦ الكود نفسه بيقول حرفياً: <em>"loads the trained <strong>DrugBank</strong> encoder weights and freezes them. The head trains from scratch on <strong>TwoSides</strong>."</em> (ملف <code>se_head.py</code>).</blockquote>
+<h3 id="pubchem-smiles">١-ج) PubChem — مصدر <strong>شكل الجزيء</strong> (SMILES)</h3>
+<ul>
+<li><strong>SMILES</strong> = سلسلة حروف بتمثّل تركيب الجزيء (مثلاً <code>CC(=O)Oc1ccccc1C(=O)O</code> = الأسبرين).</li>
+<li>جِبنا الـ SMILES بتاعة الـ 1,499 دواء (اللي ليها تركيب) من <strong>PubChem</strong> (متأكَّد: 100% من pubchem).</li>
+<li>الـ SMILES دي اللي بندخّلها للـ GINE encoder عشان يطلّع منها الأرقام.</li>
+</ul>
+<h3 id="rxnorm">١-د) RxNorm — <strong>معرّف الدواء</strong> (الهوية)</h3>
+<ul>
+<li>نظام بيدّي كل دواء <strong>رقم/اسم موحّد</strong>. استخدمناه في جزء "الهوية" (id) بتاع الموديل (هنشرحه تحت).</li>
+</ul>
+<h3 id="-2">ملخّص الجزء ١ في سطر:</h3>
+<div class="tablewrap"><table><thead><tr><th>المصدر</th><th>بيعمل إيه</th><th>اتستخدم في التقسيم/النتائج؟</th></tr></thead><tbody><tr><td><strong>TWOSIDES</strong></td><td>التاسك (الأزواج + الأعراض)</td><td>✅ <strong>أيوه — كل حاجة عليه</strong></td></tr><tr><td><strong>DrugBank</strong></td><td>درّب الـ GINE encoder الأول (transfer) ثم اتجمّد</td><td>❌ لأ</td></tr><tr><td><strong>PubChem</strong></td><td>مصدر الـ SMILES (شكل الجزيء)</td><td>❌ لأ</td></tr><tr><td><strong>RxNorm</strong></td><td>معرّف الدواء (الـ id)</td><td>❌ لأ</td></tr></tbody></table></div>
+<hr>
+<h2 id="-3">الجزء ٢: إزاي حوّلنا المشكلة الطبية لمسألة ذكاء اصطناعي</h2>
+<ul>
+<li><strong>المدخل:</strong> زوج أدوية (A، B).</li>
+<li><strong>المخرج:</strong> متجه (vector) طوله 12,725، كل خانة = احتمال إن الزوج ده يسبّب العَرَض ده.</li>
+<li>المسألة <strong>multi-label</strong>: ممكن كذا عَرَض يكونوا صح في نفس الوقت.</li>
+<li>التحدي الكبير: <strong>عدم التوازن الشديد</strong>. معظم الأعراض نادرة جداً. متوسط احتمال حدوث العَرَض النادر الخطير =</li>
+</ul>
+<p>0.00007 (يعني 7 في كل 100 ألف خانة). ده اللي بيخلّي المهمة صعبة جداً.</p>
+<hr>
+<h2 id="drugbank-1">الجزء ٣: إزاي بنمثّل الدواء الواحد (وهنا بيظهر دور DrugBank عملياً)</h2>
+<p>الموديل مش بيفهم "دواء"، بيفهم <strong>أرقام</strong>. فلازم نحوّل كل دواء لمتجه أرقام (vector). إحنا بنمثّل كل دواء بـ <strong>٤ طبقات (modalities)</strong> بنجمّعهم:</p>
+<div class="tablewrap"><table><thead><tr><th>الطبقة</th><th>بتمثّل إيه</th><th>الحجم</th><th>منين</th></tr></thead><tbody><tr><td><strong>graph</strong></td><td>شكل الجزيء الكيميائي</td><td>128</td><td>الـ <strong>GINE encoder المجمّد</strong> (المدرّب على DrugBank، المدخل SMILES من PubChem)</td></tr><tr><td><strong>id</strong></td><td>هوية الدواء المحدّد</td><td>64</td><td>embedding يتعلّم (RxNorm) — بيحفظ الأدوية المتشافة</td></tr><tr><td><strong>name</strong></td><td>حروف/مقاطع اسم الدواء</td><td>64</td><td>EmbeddingBag — بيعمّم على أدوية جديدة عن طريق المقاطع المشتركة</td></tr><tr><td><strong>category</strong></td><td>نوع الدواء (small-molecule / biologic / vaccine...)</td><td>16</td><td>embedding يتعلّم</td></tr></tbody></table></div>
+<p>بنجمّع الأربعة (≈273 رقم) ونمرّرهم على طبقة صغيرة → يطلع <strong>متجه الدواء <code>r</code> = 128 رقم</strong>.</p>
+<p><strong>فكرة "No-Drop" (ما بنرميش حاجة):</strong> بعض الأدوية (بيولوجي، لقاح، إلكتروليت = 417 دواء) <strong>ملهاش تركيب جزيئي</strong>، فخانة الـ graph بتتحط <strong>أصفار + علامة "مفيش graph"</strong>، والموديل يعتمد على الـ id/name/category. <strong>مفيش دواء بيتشال.</strong> ده عكس الأبحاث التانية اللي بترمي الأدوية دي.</p>
+<hr>
+<h2 id="-4">الجزء ٤: معمارية الموديل خطوة بخطوة (بالأرقام)</h2>
+<h3 id="a-gine-encoder-drugbank">خطوة A — اقرأ الجزيء (الـ GINE encoder — الجزء بتاع DrugBank)</h3>
+<ul>
+<li>المدخل لكل جزيء: <strong>77 صفة للذرّة</strong> + <strong>14 صفة للرابطة</strong> (بتتحسب من الـ SMILES بكود <code>graphs.py</code>).</li>
+<li><strong>4 طبقات GINEConv</strong> (نوع شبكة بتمشّي رسائل بين الذرات وبتستخدم صفات الروابط).</li>
+<li><strong>التجميع (readout):</strong> mean + max + sum للذرات → يطلع <strong>128 رقم</strong> للجزيء كله.</li>
+<li><strong>اتدرّب على DrugBank، واتجمّد</strong> (يعني أوزانه ثابتة، بنستخدمه قراية بس).</li>
+</ul>
+<h3 id="b">خطوة B — مثّل كل دواء (الجزء بتاع الجزء ٣)</h3>
+<p>دواء A → <code>r1</code> (128). دواء B → <code>r2</code> (128).</p>
+<h3 id="c">خطوة C — اجمع الدوايين في "ميزة الزوج"</h3>
+<p>بنوصف الزوج بـ <strong>٤ كتل</strong>:</p>
+<pre class="code"><code>ميزة الزوج = [ r1 , r2 , |r1 − r2| , r1 · r2 ]   →   512 رقم</code></pre>
+<ul>
+<li><code>|r1 − r2|</code> = الفرق بين الدوايين. <code>r1 · r2</code> = التفاعل بينهم (ضرب خانة-بخانة).</li>
+<li>متماثلة: A+B = B+A.</li>
+</ul>
+<h3 id="d-head">خطوة D — اتنبّأ بالأعراض (الـ head)</h3>
+<pre class="code"><code>512 → Linear → 256 → Linear → 12,725   (درجة لكل عَرَض)</code></pre>
+<p>نسختين:</p>
+<ol>
+<li><strong>head واحد</strong> على كل الـ 12,725 (الأساس/baseline).</li>
+<li><strong>4 heads متوازية</strong> (common / mid / rare / serious_rare) بيقروا <strong>نفس</strong> ميزة الزوج؛ كل head يطلّع أعراضه</li>
+</ol>
+<p>بس، وفي الآخر بنجمّعهم في المتجه الكامل (12,725). متأكَّد: التجميع بيحط كل head في أعمدته الصح.</p>
+<h3 id="-5">الرسمة العامة</h3>
+<pre class="code"><code>   دواء A: graph(128)+id(64)+name(64)+category(16) → دمج → r1(128)
+   دواء B: نفس الكلام                                       → r2(128)
+                       ↓
+        [r1, r2, |r1−r2|, r1·r2]  = 512
+                       ↓
+            head (512 → 256 → 12,725)
+                       ↓
+   إما head واحد، أو 4 heads (common/mid/rare/serious_rare)
+                       ↓
+            12,725 درجة لكل عَرَض</code></pre>
+<hr>
+<h2 id="cold-warm">الجزء ٥: التقسيم — Cold و Warm (مهم جداً)</h2>
+<p>عشان نقيس الموديل بأمانة، بنقسّم TWOSIDES لـ train / valid / test. في طريقتين:</p>
+<ul>
+<li><strong>Cold split (أدوية جديدة) — الصعب والواقعي:</strong> بنخبّي 15% من <strong>الأدوية</strong> بالكامل أثناء التدريب. أي زوج فيه</li>
+</ul>
+<p>دواء مخبّي → يروح للاختبار. يعني الموديل بيتمتحن على <strong>أدوية عمره ما شافها</strong>. الأحجام: train 119,810 / valid 38,139 / test 54,040. (متأكَّد: 100% من أزواج الاختبار فيها دواء جديد، وصفر تسريب.)</p>
+<ul>
+<li><strong>Warm split (أدوية متشافة) — الأسهل:</strong> بنقسّم عشوائياً بالصف (نفس الأحجام)، فالأدوية ممكن تكون اتشافت في</li>
+</ul>
+<p>التدريب. ده بيقيس الأداء على أدوية معروفة.</p>
+<p><strong>ليه الاتنين؟</strong> عشان نوضّح الفرق: الموديل قوي على الأدوية المعروفة (Warm)، وبيتعب على الأدوية الجديدة (Cold).</p>
+<hr>
+<h2 id="layers-12725">الجزء ٦: الـ Layers — ليه قسّمنا الـ 12,725 عَرَض</h2>
+<p>عشان "الأعراض النادرة الخطيرة" ما تضيعش وسط الأعراض الشائعة، قسّمنا الـ <strong>12,725 عَرَض</strong> لـ <strong>4 طبقات</strong> (المجموع = 12,725 ✓):</p>
+<div class="tablewrap"><table><thead><tr><th>الطبقة</th><th>إيه فيها</th><th>العدد</th></tr></thead><tbody><tr><td><strong>common</strong></td><td>أعراض متكررة (≥200 مرة)</td><td>4,684</td></tr><tr><td><strong>mid</strong></td><td>متوسطة (50–199)</td><td>1,967</td></tr><tr><td><strong>rare</strong></td><td>نادرة وغير خطيرة</td><td>4,879</td></tr><tr><td><strong>serious_rare</strong></td><td>نادرة <strong>و</strong> خطيرة/مميتة</td><td>1,195</td></tr></tbody></table></div>
+<p>وبنقيس النتيجة <strong>لكل طبقة لوحدها</strong>، عشان الطبقة الخطيرة ما تتخبّاش ورا المتوسط.</p>
+<hr>
+<h2 id="loss">الجزء ٧: التدريب والـ Loss</h2>
+<ul>
+<li><strong>الـ Loss</strong> = الرقم اللي الموديل بيحاول يقلّله عشان يتعلّم.</li>
+<li>استخدمنا <strong>ASL (Asymmetric Loss)</strong> — مصمّم للبيانات غير المتوازنة: بيقلّل وزن الأمثلة السهلة (السلبية الكتير)</li>
+</ul>
+<p>عشان الأمثلة النادرة الإيجابية ما تتلغبطش. (متأكَّد: ASL بيقلّل وزن السلبي السهل مقارنة بـ BCE العادي.)</p>
+<ul>
+<li>في النسخة الطبقية: كل طبقة ليها وزن أعلى للطبقات النادرة عشان الشائعة ما تسيطرش على التدريب.</li>
+</ul>
+<hr>
+<h2 id="ap-accuracy">الجزء ٨: المقاييس — وأهم نقطة: <strong>AP مش Accuracy</strong></h2>
+<ul>
+<li><strong>AUROC</strong>: قدرة الموديل يرتّب الإيجابي فوق السلبي. (0.5 = عشوائي، 1.0 = مثالي.)</li>
+<li><strong>AP (Average Precision)</strong>: مساحة تحت منحنى الـ precision-recall — المقياس الأمين للحالات النادرة.</li>
+<li><strong>النقطة اللي لازم تفهمها:</strong> الرقم 0.0002 <strong>مش "دقة 0.02%"</strong>. ده AP على <strong>أندر وأخطر عَرَض، على أدوية جديدة</strong>.</li>
+</ul>
+<p>الخط العشوائي (random baseline) للحالة دي = 0.00007، فـ 0.0002 = <strong>3 أضعاف العشوائي</strong>، وعلى الأدوية المعروفة = <strong>811 ضعف العشوائي</strong>. الـ "accuracy" الحرفي للمهمة دي = ~99.99% (لو قلت "مفيش عَرَض" دايماً) — وده رقم بلا معنى. فالعنوان الحقيقي هو AUROC و AP الكلي، مش الخانة الأصعب.</p>
+<hr>
+<h2 id="-6">الجزء ٩: التجارب اللي عملناها والنتيجة الأمينة</h2>
+<p>عملنا سلسلة تجارب (كلها متأكَّد منها):</p>
+<ol>
+<li><strong>اختيار الـ loss</strong> (Stage 2): ASL أحسن واحد للذيل النادر.</li>
+<li><strong>الطبقات + النقل</strong> (Stage 3): الـ heads المتوازية + نقل من common للنادر.</li>
+<li><strong>multi-seed</strong> (5 بذور): التفوق على الذيل الخطير "غير محسوم" إحصائياً.</li>
+<li><strong>استرجاع التمثيل</strong> (Stage 4): بلا تأثير تنبّؤي.</li>
+<li><strong>الإطار الطبقي الكامل</strong> (36 تجربة): الطبقي ≈ الأساس على الذيل البارد.</li>
+<li><strong>GINE fine-tuning</strong> (12 تجربة): فكّينا تجميد الـ encoder ودرّبناه كامل → <strong>ما حرّكش الذيل البارد خالص</strong>،</li>
+</ol>
+<p>وحسّن الـ warm شوية. → دليل قاطع إن المشكلة <strong>نقص معلومات في الداتا</strong>، مش الموديل.</p>
+<p><strong>النتيجة الأمينة في سطر:</strong> الذيل النادر-الخطير على الأدوية الجديدة <strong>عند الحد الأدنى</strong> — مش بسبب bug ولا قلة مجهود، لكن لأن المعلومة مش موجودة في الداتا لأدوية لم تُرَ. والأرقام الكلية <strong>قوية</strong>: AUROC 0.96–0.99، AP 0.34–0.70.</p>
+<hr>
+<h2 id="-7">الجزء ١٠: المقارنة بأقوى أبحاث المجال</h2>
+<div class="tablewrap"><table><thead><tr><th>الطريقة</th><th>الإعداد</th><th>عدد الأعراض</th><th>الأدوية</th><th>AUROC</th><th>AUPRC</th></tr></thead><tbody><tr><td><strong>Decagon (2018)</strong></td><td>متشاف</td><td><strong>964</strong> (المتكررة بس)</td><td>متشافة</td><td>0.872</td><td>0.832</td></tr><tr><td>SOTA (tensor)</td><td>متشاف</td><td>963</td><td>متشافة</td><td>0.97–0.99</td><td>0.97</td></tr><tr><td><strong>بتاعنا — Warm</strong></td><td>متشاف</td><td><strong>12,725 (الكل)</strong></td><td>متشافة</td><td><strong>0.988</strong></td><td><strong>0.702</strong></td></tr><tr><td><strong>بتاعنا — Cold</strong></td><td><strong>أدوية جديدة</strong></td><td><strong>12,725</strong></td><td><strong>جديدة</strong></td><td><strong>0.956</strong></td><td><strong>0.337</strong></td></tr></tbody></table></div>
+<p><strong>المهم:</strong> أرقام المجال العالية على <strong>شريحة أسهل بكتير</strong> — أعراض متكررة بس (964 مقابل 12,725 عندنا)، وعيّنات سلبية متوازنة (base rate 0.5 مقابل 0.00007 عندنا)، وأدوية متشافة بس. على نفس الإعداد (Warm) الـ AUROC 0.988 بتاعنا <strong>≥</strong> بتاع Decagon، وفوقها بنعمل الذيل الكامل + الأدوية الجديدة اللي <strong>محدش بيجرّبها</strong>.</p>
+<hr>
+<h2 id="drugbank-2">الجزء ١١: فين DrugBank بالظبط؟ (ملخّص نهائي واضح)</h2>
+<ul>
+<li>DrugBank <strong>مش</strong> بنتنبأ عليه ولا بنقيس عليه ولا بنقسّمه.</li>
+<li>DrugBank ظهر <strong>مرة واحدة قبل المشروع</strong>: درّبنا عليه الـ <strong>GINE encoder</strong> (القارئ الجزيئي) عشان يتعلّم يقرأ</li>
+</ul>
+<p>الجزيئات. بعد كده <strong>جمّدناه</strong> واستخدمناه كأداة جاهزة على TWOSIDES.</p>
+<ul>
+<li>يعني DrugBank "ساكن" جوّه طبقة الـ graph (المجمّدة) في الموديل. لما فكّينا تجميده ودرّبناه على TWOSIDES</li>
+</ul>
+<p>(تجربة GINE fine-tuning)، ما اتغيّرش الذيل البارد — فأكّدنا إن الحد مش في الـ encoder.</p>
+<hr>
+<h2 id="-8">الجزء ١٢: الخلاصة في ٥ نقاط</h2>
+<ol>
+<li><strong>TWOSIDES</strong> = التاسك (الأزواج + الـ 12,725 عَرَض + التقسيم + النتائج).</li>
+<li><strong>DrugBank</strong> = درّب القارئ الجزيئي (GINE) مرة واحدة، ثم اتجمّد. <strong>PubChem</strong> = SMILES. <strong>RxNorm</strong> = id.</li>
+<li><strong>الموديل</strong> = يمثّل كل دواء بـ 4 طبقات (graph+id+name+category) → ميزة الزوج → head (أو 4 heads طبقية).</li>
+<li><strong>الـ layers</strong> = تقسيم الـ 12,725 عَرَض حسب التكرار + الخطورة (common/mid/rare/serious_rare).</li>
+<li><strong>النتيجة</strong> = قوية إجمالاً (AUROC 0.96–0.99، AP 0.34–0.70)؛ والذيل النادر-الخطير على الأدوية الجديدة عند</li>
+</ol>
+<p>الحد الأدنى لأن المعلومة مش في الداتا — وده مثبت بأمانة، مش فشل.</p></div></div>
+</body></html>
