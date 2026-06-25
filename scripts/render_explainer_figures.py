@@ -217,10 +217,32 @@ def fig_benchmark():
     fig.savefig(OUT / "ar_benchmark.png"); plt.close(fig)
 
 
+# ---------------- FAIR benchmark (same protocol) ----------------
+def fig_fair_benchmark():
+    fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    groups = ["Decagon\n2018", "Ours\n(same protocol)", "tensor\nSOTA"]
+    auroc = [0.872, 0.900, 0.98]; auprc = [0.832, 0.908, 0.97]
+    x = np.arange(3); w = 0.38
+    bars1 = ax.bar(x - w / 2, auroc, w, color=BLUE, label="macro-AUROC")
+    bars2 = ax.bar(x + w / 2, auprc, w, color=GOLD, label="macro-AUPRC")
+    ax.bar(x[1] - w / 2, auroc[1], w, color=GREEN); ax.bar(x[1] + w / 2, auprc[1], w, color="#5fae74")
+    for i in range(3):
+        ax.text(i - w / 2, auroc[i] + .008, f"{auroc[i]:.3f}", ha="center", fontsize=9.5)
+        ax.text(i + w / 2, auprc[i] + .008, f"{auprc[i]:.3f}", ha="center", fontsize=9.5)
+    ax.set_ylim(0.7, 1.05); ax.set_xticks(x); ax.set_xticklabels(groups, fontsize=10)
+    ax.set_ylabel("score"); ax.legend(fontsize=9.5, loc="lower left")
+    ax.set_title("Fair head-to-head (SAME protocol: 964 frequent labels, balanced 1:1, seen drugs)",
+                 fontsize=11, weight="bold")
+    ax.annotate("we BEAT Decagon", xy=(1, 0.908), xytext=(0.30, 0.965), fontsize=10, color=GREEN,
+                weight="bold", arrowprops=dict(arrowstyle="->", color=GREEN))
+    clean(ax)
+    fig.savefig(OUT / "ar_fair_benchmark.png"); plt.close(fig)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for f in (fig_example, fig_real_example, fig_architecture, fig_gnn, fig_data,
-              fig_layers, fig_metrics, fig_results, fig_benchmark):
+              fig_layers, fig_metrics, fig_results, fig_benchmark, fig_fair_benchmark):
         f(); print("wrote", f.__name__.replace("fig_", "ar_") + ".png")
     return 0
 

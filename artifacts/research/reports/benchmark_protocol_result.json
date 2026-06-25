@@ -1,0 +1,46 @@
+{
+  "A_ours_full": {
+    "protocol": "ours (all 12,725 labels, full natural imbalance)",
+    "micro_auroc": 0.9880998512048583,
+    "micro_ap": 0.6974679790596506,
+    "base_rate": 0.015947429463267326
+  },
+  "B_decagon_style": {
+    "protocol": "Decagon-style (train_freq>=500, balanced 1:1)",
+    "n_labels": 3472,
+    "macro_auroc": 0.9408047231763945,
+    "macro_auroc_std": 4.159289932898127e-05,
+    "macro_ap": 0.9422053648535096,
+    "macro_ap_std": 3.3298756605191834e-05,
+    "micro_auroc": 0.8594223693775612,
+    "micro_auroc_std": 3.614687925563319e-05,
+    "micro_ap": 0.8676634135354269,
+    "micro_ap_std": 3.116068224997191e-05
+  },
+  "C_decagon_matched": {
+    "protocol": "Decagon-matched (top-964 labels, balanced 1:1)",
+    "n_labels": 964,
+    "macro_auroc": 0.8999762359840714,
+    "macro_auroc_std": 8.183371702799248e-06,
+    "macro_ap": 0.9083025476218687,
+    "macro_ap_std": 2.876596679355697e-05,
+    "micro_auroc": 0.858014194127126,
+    "micro_auroc_std": 2.4525277837283884e-05,
+    "micro_ap": 0.8705910827069646,
+    "micro_ap_std": 2.168166567623812e-05
+  },
+  "published": {
+    "Decagon_2018": {
+      "auroc": 0.872,
+      "auprc": 0.832,
+      "labels": 964,
+      "balanced": true
+    },
+    "tensor_SOTA": {
+      "auroc": "0.97-0.99",
+      "auprc": 0.97,
+      "labels": 963,
+      "balanced": true
+    }
+  }
+}
