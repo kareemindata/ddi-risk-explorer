@@ -1,0 +1,78 @@
+
+==============================================================================
+1. DATA — recomputed from committed artifacts
+==============================================================================
+  [PASS] total drugs                                            = 1916
+  [PASS] graph-encodable drugs                                  = 1499
+  [PASS] non-graph drugs                                        = 417
+    non-graph fine_category breakdown: {'small_molecule_unmapped': 178, 'biologic': 99, 'combination': 62, 'inorganic': 58, 'vaccine': 20}
+  [PASS] unique pairs                                           = 211989
+  [PASS] cold split train                                       = 119810
+  [PASS] cold split valid                                       = 38139
+  [PASS] cold split test                                        = 54040
+  [PASS] label matrix shape pairs                               = 211989
+  [PASS] label matrix shape labels                              = 12725
+  [PASS] band common=4684                                       = 4684
+  [PASS] band counts sum to 12725                               = 12725
+    bands: {'common': 4684, 'extreme': 3254, 'rare': 2363, 'mid': 1967, 'absent': 457}
+    severity: {'moderate': 10013, 'severe': 1382, 'serious': 1070, 'mild': 221, 'fatal': 39}
+  [PASS] layer serious_rare=1195                                = 1195
+  [PASS] layers sum to 12725                                    = 12725
+    layers: {'rare': 4879, 'common': 4684, 'mid': 1967, 'serious_rare': 1195}
+
+==============================================================================
+2. MODELS — instantiated and run (synthetic forward)
+==============================================================================
+  [PASS] MultiModalDrugModel forward shape                      = (16, 200)
+  [PASS] MultiModalDrugModel param count >0                     = 503992
+  [PASS] drug_reps shape                                        = (50, 128)
+  [PASS] layer cols partition all labels once                   = 200
+  [PASS] layered forward shape                                  = (16, 200)
+  [PASS] scatter maps each head to correct columns              = True
+  [PASS] head sizes == |layer|                                  = True
+  [PASS] transfer warm-start leak-guard (final NOT copied)      = {'mid': True, 'rare': True, 'serious_rare': True}
+
+==============================================================================
+3. LOSSES — synthetic; scalar, finite, gradient flows
+==============================================================================
+  [PASS] loss 'bce' scalar+finite+grad                          = 0.8601
+  [PASS] loss 'weighted_bce' scalar+finite+grad                 = 1.2492
+  [PASS] loss 'focal' scalar+finite+grad                        = 0.2617
+  [PASS] loss 'asl' scalar+finite+grad                          = 0.2229
+  [PASS] loss 'db' scalar+finite+grad                           = 3.0238
+  [PASS] ASL down-weights easy negatives vs BCE                 = asl=-0.0000 < bce=0.0486
+
+==============================================================================
+4. METRICS — synthetic cases with KNOWN answers
+==============================================================================
+  [PASS] AP perfect ranking == 1.0                              = 1.0
+  [PASS] AUROC perfect ranking == 1.0                           = 1.0
+  [PASS] random AP ~= base rate (no-skill)                      = 0.0092 (base 0.01)
+  [PASS] Recall@2 (2 hits of 2 true in top2) == 1.0             = 1.0
+  [PASS] Precision@2 == 1.0                                     = 1.0
+  [PASS] lift_gate: a(50x) PASS, b(1.4x) FAIL                   = a=50.0x b=1.4x
+  [PASS] lift_gate bars AUROC (raises)                          = raised ValueError
+
+==============================================================================
+5. COMMITTED RESULTS — numbers I cited vs the actual files
+==============================================================================
+  [PASS] Stage2 ASL cold micro_auroc 0.956                      = 0.9564
+  [PASS] Stage2 ASL cold micro_ap 0.337                         = 0.3372
+  [PASS] Stage2 ASL cold serious_rare_ap 0.00203                = 0.00203
+  [PASS] threshold-delete eval 0 serious-rare                   = NaN (0 serious-rare labels evaluated)
+  [PASS] Stage2 ASL warm micro_auroc 0.988                      = 0.9884
+  [PASS] Stage2 ASL warm micro_ap 0.702                         = 0.7023
+  [PASS] GINE warm serious_rare frozen 0.047                    = 0.047
+  [PASS] GINE warm serious_rare finetune 0.049                  = 0.0486
+  [PASS] GINE cold serious_rare flat (~0.00016)                 = 0.000155
+
+==============================================================================
+6. LEAKAGE — re-checked at the pair level
+==============================================================================
+  [PASS] no duplicate unordered pairs                           = 0
+  [PASS] cold: 0 train/test pair overlap                        = 0
+  [PASS] cold: 100% test pairs have an unseen drug (true holdout) = 1.0
+
+==============================================================================
+VERIFICATION COMPLETE:  46 PASS  /  0 FAIL  (of 46 checks)
+==============================================================================
