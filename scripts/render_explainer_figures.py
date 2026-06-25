@@ -206,7 +206,8 @@ def fig_benchmark():
         ax.text(i - w / 2, auroc[i] + .012, f"{auroc[i]:.3f}", ha="center", fontsize=9)
         ax.text(i + w / 2, ap[i] + .012, f"{ap[i]:.3f}", ha="center", fontsize=9)
     ax.set_ylim(0, 1.1); ax.set_xticks(x); ax.set_xticklabels(groups, fontsize=10)
-    ax.set_title("vs the field — note the label count & sampling differ", fontsize=12, weight="bold")
+    ax.set_title("NOT a fair head-to-head — different labels & negative sampling\n(compare AUROC; AUPRC scales are different)",
+                 fontsize=11, weight="bold")
     ax.legend(fontsize=9.5, loc="upper left"); clean(ax)
     for i, note in enumerate(["964 labels · balanced neg.\nseen drugs",
                               "12,725 labels · full imbalance\nseen drugs",
