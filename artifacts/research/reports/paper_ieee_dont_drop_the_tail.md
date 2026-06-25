@@ -36,7 +36,10 @@ serious-rare noise floor (expected calibration error 0.14–0.28; global top-K r
 common-band). The contribution is therefore methodological: a reproducible, CI-gated, audit-
 controlled pipeline that preserves and triages rare serious DDI signals honestly, plus an explicit
 evidence/validation pathway — expert-adjudication protocol and external pharmacovigilance
-corroboration — from no-drop triage toward a future validated serious-rare DDI detector.
+corroboration — from no-drop triage toward a future validated serious-rare DDI detector. Under the
+field-standard balanced/frequent-label protocol, the same model is competitive with prior work,
+exceeding the foundational Decagon result (matched-protocol macro-AUROC 0.900 / macro-AUPRC 0.908 vs
+0.872 / 0.832) while remaining below specialized tensor-factorization methods.
 
 **Index Terms** — drug–drug interaction, pharmacovigilance, long-tailed learning, multi-label
 classification, asymmetric loss, decoupled classifiers, disproportionality analysis, TWOSIDES,
@@ -329,6 +332,36 @@ malignancy events** whose high PRR likely reflects **indication confounding** (s
 treatment, not a DDI), and **19/200 unsupported controls** carry an unexpected external signal and
 require reclassification. A dual-reviewer adjudication protocol and an ingestion/QC harness are
 prepared; **no final labels are produced by code.**
+
+### H. Comparison to prior work under a matched evaluation protocol
+
+Our default evaluation (all 12,725 labels, full natural class imbalance, base rate ≈ 0.016) is
+deliberately harsher than, and not directly comparable to, the field-standard protocol of Decagon [2]
+and tensor-factorization successors, which evaluate **frequent side effects only** (≈963–964 types)
+with **balanced 1:1 negative sampling** (base rate 0.5) in a **transductive** setting. To enable an
+honest, comparable number, we re-score our full-data multi-modal ASL model — trained on the warm
+(transductive) split — under that exact protocol (`run_benchmark_protocol.py`): restricting to
+frequent labels and, per label, evaluating all positives against an equal number of sampled
+negatives (mean ± std over five negative-sampling seeds).
+
+| Method | Setting | #labels | macro-AUROC | macro-AUPRC |
+|---|---|---:|---:|---:|
+| Decagon [2] (published) | balanced 1:1, transductive | 964 | 0.872 | 0.832 |
+| Tensor-factorization SOTA (published) | balanced 1:1, transductive | 963 | ≈0.98 | ≈0.97 |
+| **Ours (matched protocol)** | balanced 1:1, transductive | 964 (top-frequency) | **0.900 ± 0.000** | **0.908 ± 0.000** |
+| **Ours (matched protocol)** | balanced 1:1, transductive | 3,472 (freq ≥ 500) | **0.941 ± 0.000** | **0.942 ± 0.000** |
+
+Under the field's own protocol, our general multi-modal model **exceeds the foundational Decagon
+result** (macro-AUROC 0.900 vs 0.872; macro-AUPRC 0.908 vs 0.832) while remaining below the
+specialized tensor-factorization SOTA (≈0.97). **Two honesty caveats are essential.** (i) This is a
+*protocol-matched* comparison on our own version-pinned TWOSIDES curation, **not** a reproduction on
+an identical benchmark; absolute numbers depend on the exact label/drug set, so it is *indicative*,
+and a same-dataset re-run of the baselines is future work. (ii) The comparison concerns only the
+*frequent-label, balanced, transductive* slice; our contribution is that we **additionally** report
+the full 12,725-label space (including the serious-rare tail) and the inductive cold-drug split — the
+settings the field excludes by construction (§VI-A, §VI-D). The low absolute serious-rare cold AUPRC
+elsewhere in this paper is therefore not a deficit relative to the field; it measures a strictly
+harder problem the field does not attempt.
 
 ---
 
