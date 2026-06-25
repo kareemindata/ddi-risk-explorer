@@ -84,10 +84,19 @@ evidence.
 
 **Polypharmacy DDI side-effect prediction.** Decagon [2] models polypharmacy side effects as a
 multi-relational link-prediction problem over a protein–drug–side-effect graph; DeepDDI [3]
-predicts interaction types from structural similarity profiles. Both, and most successors, restrict
-the label space to frequent side effects and the drug space to structurally encodable molecules.
-**Our work differs by refusing both restrictions**: we keep every reachable label and every drug,
-and we treat the deletion shortcut itself as the object of study (RQ2/RQ3).
+predicts interaction types from structural similarity profiles. Both, and most successors (including
+tensor-factorization methods that report ≈0.97 AUROC/AUPRC), restrict the label space to frequent
+side effects and the drug space to structurally encodable molecules. Equally important — and rarely
+foregrounded — is their **evaluation protocol**: scores are reported over ≈963–964 frequent
+side-effect types with **balanced 1:1 negative sampling** (base rate 0.5) under a **transductive**
+split. That protocol makes the headline AUPRC numbers attractive but optimistic: a balanced test set
+removes the very class imbalance that dominates the real problem, and a transductive split never
+tests unseen drugs. **Our work differs by refusing the label/drug restrictions** (we keep every
+reachable label and every drug, and treat the deletion shortcut itself as the object of study —
+RQ2/RQ3) **and by evaluating under the full natural imbalance and a cold-drug inductive split.** For
+a comparable number we also re-score our model under the field's own balanced/frequent-label
+protocol (§VI-H), where it exceeds the foundational Decagon result while remaining below the
+specialized factorization SOTA.
 
 **Long-tailed and imbalanced multi-label learning.** Re-weighting and re-sampling, focal loss [5],
 asymmetric loss (ASL) [4], and distribution-balanced loss [6] address head/tail imbalance.
