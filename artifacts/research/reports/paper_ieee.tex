@@ -1,0 +1,288 @@
+\documentclass[conference]{IEEEtran}
+
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{graphicx}
+
+\usepackage{booktabs}
+
+\usepackage{array}
+
+\usepackage{textcomp}
+
+\usepackage{url}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{cite}
+
+\begin{document}
+
+\title{Keep the Fatal Few: Disproportionality-Aware, Severity-Weighted, Full-Data Learning of Long-Tailed Drug--Drug-Interaction Side Effects\thanks{IEEE-format manuscript (v1). Every quantitative value traces to a committed artifact in this repository and is reproducible from the named file. Where a single-seed development value and a multi-seed confidence interval disagree, \textbf{the multi-seed CI is authoritative} and the disagreement is footnoted as a known RNG-state effect, not a transcription error.}}
+
+\author{\IEEEauthorblockN{Kareem Khaled}
+\IEEEauthorblockA{\textit{Prepared as a full research manuscript for IEEE submission.}}}
+
+\maketitle
+
+\begin{abstract}
+Polypharmacy drug--drug-interaction (DDI) side-effect prediction on TWOSIDES is an extreme long-tailed, multi-label problem in which the clinically most important events --- serious, rare adverse reactions --- are precisely those that conventional pipelines discard. The standard practice of deleting low-frequency labels (a frequency cut at $\geq$200 occurrences) removes 58--63\% of the TWOSIDES label space, \emph{including the entire serious/severe/fatal tail}, while inflating row-weighted metrics computed only over the retained slice. We argue this is not data cleaning but a clinical-safety decision in disguise, and we build a \textbf{full-data, no-drop} system that retains all 211,989 drug pairs and all 12,725 reachable side-effect labels, representing non-graph-encodable drugs (biologics, vaccines, electrolytes, fixed-dose combinations) through multi-modal features rather than deleting them. Under a hard cold-drug inductive split and \textbf{multi-seed confidence intervals (5 seeds)}, we evaluate (i) imbalance-aware losses, (ii) frequency-stratified decoupled heads with transfer initialization, (iii) lexical label semantics, and (iv) intermediate-source representation recovery. Our central findings are deliberately and rigorously \textbf{negative or unresolved}: asymmetric loss (ASL) lifts serious-rare band AUPRC $\approx$ 3.4$\times$ over BCE \emph{(single-seed development)}; transfer-initialized stratified heads recover starved tail-head signal $\approx$ 4--5$\times$ over from-scratch heads \emph{(single-seed development)} and lead on the aggregate metrics that survive multi-seed testing (common AUPRC, Precision@15); but the \textbf{serious-rare clinical-tail superiority between the two strongest models is statistically unresolved under multi-seed testing} (paired $\Delta$ confidence intervals include zero, seed winners flip), lexical label semantics is net-harmful, and a controlled representation-recovery experiment yields a \textbf{predictive null}. An operating-point analysis confirms the scores are uncalibrated ranking signals at the serious-rare noise floor (expected calibration error 0.14--0.28; global top-K retrieval is 100\% common-band). The contribution is therefore methodological: a reproducible, CI-gated, audit- controlled pipeline that preserves and triages rare serious DDI signals honestly, plus an explicit evidence/validation pathway --- expert-adjudication protocol and external pharmacovigilance corroboration --- from no-drop triage toward a future validated serious-rare DDI detector. Under the field-standard balanced/frequent-label protocol, the same model is competitive with prior work, exceeding the foundational Decagon result (matched-protocol macro-AUROC 0.900 / macro-AUPRC 0.908 vs 0.872 / 0.832) while remaining below specialized tensor-factorization methods.
+\end{abstract}
+
+\begin{IEEEkeywords}
+drug--drug interaction, pharmacovigilance, long-tailed learning, multi-label classification, asymmetric loss, decoupled classifiers, disproportionality analysis, TWOSIDES, graph neural networks, model calibration, severity-weighted evaluation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Drug--drug interactions are a major source of preventable adverse drug events. The TWOSIDES resource \cite{ref1}, mined from the FDA Adverse Event Reporting System (FAERS), quantifies for $\approx$211,989 drug pairs the side effects co-reported above chance across 12,725 named MedDRA \cite{ref15} terms. The label-frequency distribution spans four orders of magnitude, and the conventional response --- in DDI side-effect modeling \cite{ref2}, \cite{ref3} and long-tailed learning practice alike --- is to keep only frequent labels. We make three observations that motivate this work.
+
+\begin{enumerate}
+\item \textbf{Deletion is a safety decision, not data cleaning.} A $\geq$200-frequency cut removes 58--63\% of labels while retaining $\approx$99\% of positive rows; row-weighted metrics improve, but the deleted labels include the serious/severe/fatal events (cancers, organ failure, fatal arrhythmias) that occur at frequency 1. In our committed run the threshold-delete arm evaluates \textbf{0} serious-rare labels (serious-rare AUPRC = NaN) versus 771 for the full-data arm (\S{}VI-A). Calling the deleted labels ``outliers'' mislabels a clinical-safety choice as preprocessing.
+\item \textbf{Non-graph drugs are not noise.} Biologics, vaccines, peptides, electrolytes, and fixed-dose combinations cannot be encoded as small-molecule graphs, but they participate in real, serious interactions. A graph-only design drops $\approx$25.5\% of pairs (\S{}VI-A, arm D), silently narrowing the clinical scope.
+\item \textbf{The tail is hard, and honesty about that is the contribution.} At a realistic cold-drug inductive split, serious-rare performance sits at the noise floor. The tier-1 contribution is not a single accuracy headline but a \textbf{rigorous, reproducible, audit-controlled methodology} that never lets the tail hide behind a macro average and never converts a statistical signal into a clinical claim by code.
+\end{enumerate}
+We organize the work around seven research questions --- RQ1 auditability, RQ2 thresholding, RQ3 outlier framing, RQ4 benchmark sufficiency, RQ5 long-tail modeling, RQ6 disproportionality, RQ7 severity-weighted evaluation --- and answer each with computed evidence rather than assertion. The narrative motivation for each RQ is provided in the companion document; this paper reports the evidence.
+
+\section{Related Work}
+\textbf{Polypharmacy DDI side-effect prediction.} Decagon \cite{ref2} models polypharmacy side effects as a multi-relational link-prediction problem over a protein--drug--side-effect graph; DeepDDI \cite{ref3} predicts interaction types from structural similarity profiles. Both, and most successors (including tensor-factorization methods that report $\approx$0.97 AUROC/AUPRC), restrict the label space to frequent side effects and the drug space to structurally encodable molecules. Equally important --- and rarely foregrounded --- is their \textbf{evaluation protocol}: scores are reported over $\approx$963--964 frequent side-effect types with \textbf{balanced 1:1 negative sampling} (base rate 0.5) under a \textbf{transductive} split. That protocol makes the headline AUPRC numbers attractive but optimistic: a balanced test set removes the very class imbalance that dominates the real problem, and a transductive split never tests unseen drugs. \textbf{Our work differs by refusing the label/drug restrictions} (we keep every reachable label and every drug, and treat the deletion shortcut itself as the object of study --- RQ2/RQ3) \textbf{and by evaluating under the full natural imbalance and a cold-drug inductive split.} For a comparable number we also re-score our model under the field's own balanced/frequent-label protocol (\S{}VI-H), where it exceeds the foundational Decagon result while remaining below the specialized factorization SOTA.
+
+\textbf{Long-tailed and imbalanced multi-label learning.} Re-weighting and re-sampling, focal loss \cite{ref5}, asymmetric loss (ASL) \cite{ref4}, and distribution-balanced loss \cite{ref6} address head/tail imbalance. Decoupling representation learning from classifier learning \cite{ref7} --- the observation that a good representation can be paired with a re-balanced classifier --- motivates our frequency-stratified heads. Deep long-tailed learning surveys \cite{ref8} frame these as competing inductive biases; we adopt ASL and decoupled heads and, crucially, \textbf{gate every comparison on multi-seed confidence intervals}, which long-tailed papers rarely do for the extreme tail.
+
+\textbf{Molecular representation.} GIN \cite{ref10} and its edge-aware pre-trained variant (GINE) \cite{ref9} encode small molecules; nothing graph-based represents biologics or mixtures, which prior DDI work typically excludes. We use a \emph{frozen} GINE branch and route non-graph drugs through non-structural modalities (\S{}IV-A).
+
+\textbf{Pharmacovigilance signal detection.} Disproportionality statistics --- the proportional reporting ratio (PRR) \cite{ref11}, the reporting odds ratio (ROR) \cite{ref12}, and the Bayesian confidence propagation neural network information component IC/IC025 \cite{ref13}, \cite{ref14} (see also \cite{ref25}) --- are the standard signal- detection bars. We use them both as a scientific inclusion criterion (RQ6) and as independent external corroboration (\S{}VI-G), while stating explicitly that disproportionality is a statistical signal, not proof of causation.
+
+\section{Data and Problem Formulation}
+We ingest the version-pinned TWOSIDES release through a Phase-0 audit gate (RQ1) that rejects unfit data: a broken cached copy is rejected, the pinned release passes, and the decision is recorded in \texttt{phase0\_data\_card.json}. After RxNorm \cite{ref16}$\rightarrow$SMILES resolution (PubChem \cite{ref17} / DrugBank \cite{ref19}) and an RDKit \cite{ref20} QC gate (\texttt{smiles\_qc.py}), the drug inventory is \textbf{1,916 drugs}:
+
+\begin{table}[t]
+\centering
+
+\setlength{\tabcolsep}{4pt}
+\caption{Drug inventory}
+\begin{tabular}{lll}
+\hline
+Class & Count & Graph-encodable \\
+\hline
+Validated molecular graph & 1,499 & yes \\
+Unresolved small molecule & 178 & no (mapping gap) \\
+Biologic / macromolecule & 99 & no (not a small molecule) \\
+Fixed-dose combination & 62 & no (multi-component) \\
+Inorganic / electrolyte & 58 & no (no informative graph) \\
+Vaccine & 20 & no \\
+\textbf{Total} & \textbf{1,916} & \textbf{1,499 / 417} \\
+\hline
+\end{tabular}
+\end{table}
+The modeling dataset is the full \textbf{211,989 unique pairs $\times$ 12,725 reachable labels}; duplicate (pair, side-effect) rows are binarized. Labels are assigned to frequency bands from \textbf{training} prevalence (common $\geq$200, mid 50--200, rare 10--50, extreme 1--10, \textbf{absent} 0 $\rightarrow$ kept as a separate untrainable band, \emph{not} folded into extreme), and to severity categories (mild$\rightarrow$fatal) via an auditable keyword map (\texttt{severity.py}). The primary split is a \textbf{cold-drug inductive split} (15\% of drugs held out $\rightarrow$ test): \textbf{train 119,810 / valid 38,139 / test 54,040 pairs} --- generalization to \emph{unseen} drugs (\texttt{rq5\_train\_val\_test\_split.csv}). A random split is used only as a sanity check (\texttt{*\_random} artifacts). \textbf{serious-rare} is defined as severity $\in$ \{serious, severe, fatal\} $\wedge$ band $\in$ \{rare, extreme\}; 771 such labels are evaluable on the full-data arm.
+
+\section{Methods}
+\subsection{Full-data no-drop multi-modal model}
+Each drug is represented by a fused embedding (\texttt{MultiModalDrugModel} in \texttt{research/multimodal.py}): a \textbf{frozen GINE} \cite{ref9} molecular-graph branch where a structure exists, plus a learned \textbf{RxNorm-id} embedding, a \textbf{name-token} \texttt{EmbeddingBag}, a \textbf{drug-category} embedding, and explicit \textbf{modality flags}. For non-graph drugs the graph slot is \textbf{zeroed, not faked}, and the modality flag records the absence. A pair is scored from \texttt{[r1, r2, |r1-r2|, r1.r2]} through an MLP head over the full 12,725-label space. This lets the system predict for \emph{every} drug --- including biologics and electrolytes via non-structural modalities --- with no pair or label deleted (the ``no-drop'' mechanism). The graph-only configuration (arm D) is retained as an \textbf{ablation}, never the system.
+
+\subsection{Losses and stratified heads}
+On the full label space we compare BCE, weighted-BCE, focal \cite{ref5}, \textbf{ASL} \cite{ref4}, and distribution-balanced loss \cite{ref6} (Stage 2). For decoupling \cite{ref7}, \texttt{StratifiedMultiModalModel} adds parallel band-specific heads over a shared pair representation. \textbf{Transfer initialization (Stage 3B)} warm-starts the starved mid/rare/extreme head \emph{trunks} from the trained common head, leaving the final classifiers fresh and zero-biased; a bias-leak guard verifies the final rare classifier is not copied from the common head (\texttt{PASS} recorded in \texttt{rq5\_stage3b\_metrics.json}). Stage 3C adds a lexical MedDRA-name label-semantic projection (char-n-gram TF-IDF $\rightarrow$ LSA), with a learned semantic scale.
+
+\subsection{Multi-seed protocol}
+Optimization is fixed: AdamW \cite{ref23} (lr 1e-3, wd 1e-5), batch 4096, ASL $\gamma^{-}$=4 / $\gamma^{+}$=1 / clip=0.05, 40-epoch budget with patience-5 early stopping; Stage 3B is two-phase (common-head pretrain $\rightarrow$ warm-start $\rightarrow$ stratified fine-tune). We retrain the two serious contenders (Stage-2 ASL single head, Stage-3B transfer) on \textbf{5 seeds} (42 / 123 / 456 / 789 / 1000); only training/initialization randomness varies, the cold-drug split is fixed. Confidence intervals are Student-t two-sided 95\%; model-vs-model contrasts are \textbf{paired} (3B$-$ASL). A unified evaluation computes per-label AP once; the absent band is kept separate.
+
+\subsection{Intermediate-source representation recovery (Stage 4)}
+For the 417 non-graph drugs we attempt \textbf{class-appropriate} recovery via RxNav ingredient normalization, PubChem/ChEMBL \cite{ref18} (exact-name + \texttt{molecule\_type}-gated) structure mapping, UniChem cross-reference, and DailyMed. Biologics and electrolytes are explicitly \textbf{not} forced into fake graphs. Recovered single graphs and mean-pooled component graphs are inserted through the same frozen GINE encoder, and a controlled \textbf{2$\times$2 experiment} (\{current, recovered\} $\times$ \{ASL, 3B\}) re-tests under the identical multi-seed protocol.
+
+\subsection{Metrics}
+Per-band macro-AUPRC, serious-rare AUPRC, macro/micro AUPRC, Recall@15 / Precision@15, AP-threshold counts (labels with AP$>$0.05/0.1/0.2), expected calibration error (ECE) and Brier score \cite{ref24} for the operating-point analysis, and disproportionality (PRR \cite{ref11} / ROR \cite{ref12} / IC025 \cite{ref14}) for RQ6 and external corroboration. \textbf{All AUPRC values are reported with their evaluation denominator} (number of labels evaluated, number of serious-rare labels evaluated) so that aggregate numbers across arms with different label spaces are never silently compared.
+
+\section{Experimental Setup}
+All Stage 1--4 runs execute on a single NVIDIA GeForce RTX 3070 Laptop GPU. Representative cost: the full-data ASL arm trains in 8 epochs / 44.6 s / 4.14 GB at $\approx$3.97 M parameters; the heaviest arm (distribution-balanced loss) runs 26 epochs / 116.9 s. Per-arm epochs, best validation loss, runtime, memory, and parameter counts are committed in \texttt{rq5\_full\_metrics.json -> costs}. The multi-seed runs and their per-label AP, raw, sanity, pairwise, stability, and serious-rare-seed tables are committed under \texttt{artifacts/research/rq5/rq5\_multiseed\_*}.
+
+\section{Results}
+\subsection{Thresholding and outlier framing (RQ2, RQ3) --- and the denominator caveat}
+Stage-1/2 single-seed results on the cold split (\texttt{rq5\_full\_metrics.json}):
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Thresholding and outlier framing (RQ2, RQ3) --- and the denominator caveat}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\hline
+Arm & Labels eval. & Serious-rare eval. & Common AP & Rare AP & Serious-rare AP & Macro AP & Micro AP & P@15 \\
+\hline
+A --- threshold-delete ($\geq$200, BCE) & 4,684 & \textbf{0} & 0.0714 & --- & \textbf{NaN} & \textbf{0.0714} & 0.3513 & 0.6740 \\
+B --- id/name/cat (BCE) & 10,773 & 771 & 0.0511 & 0.00067 & 0.00072 & 0.0227 & 0.3327 & 0.6750 \\
+C --- hybrid (BCE) & 10,773 & 771 & 0.0701 & 0.00093 & 0.00060 & 0.0312 & 0.3502 & 0.6762 \\
+D --- graph-only ablation (BCE) & 10,565 & 724 & 0.0664 & 0.00111 & 0.00074 & 0.0302 & 0.3449 & 0.6906 \\
+E --- hybrid + \textbf{ASL} & 10,773 & 771 & 0.0649 & \textbf{0.00390} & \textbf{0.00203} & 0.0304 & 0.3372 & 0.6695 \\
+F --- hybrid + weighted-BCE & 10,773 & 771 & 0.0688 & 0.00077 & 0.00056 & 0.0305 & \textbf{0.1348} & 0.5218 \\
+G --- hybrid + focal & 10,773 & 771 & 0.0724 & 0.00257 & 0.00148 & 0.0330 & 0.3430 & 0.6743 \\
+H --- hybrid + DB-loss & 10,773 & 771 & 0.0641 & 0.00110 & 0.00076 & 0.0287 & 0.3345 & 0.6755 \\
+\hline
+\end{tabular}}
+\end{table*}
+\begin{quote}
+\textbf{Denominator caveat (critical for honest reading).} Arm A's macro-AP (0.0714) is \emph{higher} than the full-data ASL macro (0.0304) \textbf{only because it is averaged over 4,684 retained labels with serious-rare AUPRC undefined (0 serious-rare labels evaluated)}, whereas the full-data arms average over 10,773 labels including 771 serious-rare labels. Arm A predicts \textbf{none} of the deleted tail and reports a \texttt{missed\_serious\_rate} of 0.967. The two macros are \textbf{not comparable}; the higher number is the artifact of a smaller, easier denominator, which is exactly RQ3's point.
+\end{quote}
+Roughly one-third of the deleted labels are strong PRR/IC025 disproportionality signals (RQ6), so \textbf{frequency is a scientifically weaker inclusion rule than disproportionality}.
+
+\subsection{No-drop feasibility and loss selection (RQ5, Stage 1--2)}
+Full-data no-drop modeling is feasible: the multi-modal hybrid (arm C) is the best keep-all BCE configuration, and the graph-only ablation (arm D) achieves a \emph{higher Precision@15} (0.6906) only by dropping 25.5\% of pairs (88,201 train / 40,973 test) and 47 serious-rare labels --- coverage paid for in scope. Weighted-BCE (arm F) is \textbf{rejected}: micro-AP collapses to 0.135 vs 0.337 (unstable). \textbf{ASL} (arm E) lifts serious-rare AUPRC to 0.00203 --- \textbf{$\approx$3.4$\times$ over the BCE hybrid} (0.00060) and $\approx$2.8$\times$ over id/name/cat --- and raises the count of rare labels with AP$>$0.05 from 1 to \textbf{44} (and AP$>$0.2 from 0 to 9). ASL is selected as the conservative clinical-tail baseline. Focal (arm G) is a close sensitivity, not selected.
+
+\subsection{Stratified heads and transfer (Stage 3, single-seed)}
+\texttt{rq5\_stage3\{a,b,c\}\_metrics.json} (cold, single seed):
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Stratified heads and transfer (Stage 3, single-seed)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\hline
+Stage & Common & Rare & Extreme & Serious-rare & Macro & Micro \\
+\hline
+2 --- ASL single head & 0.0649 & 0.00390 & 0.00197 & 0.00203 & 0.0304 & 0.3372 \\
+3A --- stratified, \textbf{from scratch} & 0.0606 & 0.00049 & 0.00025 & 0.00038 & 0.0268 & 0.3333 \\
+3B --- stratified, \textbf{transfer-init} & 0.0739 & 0.00233 & 0.00113 & 0.00166 & 0.0336 & 0.3411 \\
+3C --- 3B + \textbf{lexical semantics} & 0.0738 & 0.00042 & 0.00021 & 0.00036 & 0.0326 & 0.3420 \\
+\hline
+\end{tabular}}
+\end{table*}
+Stratified heads from scratch (3A) are \textbf{under-signaled} (rare/extreme heads starved of positive signal). \textbf{Transfer initialization (3B) recovers that signal $\approx$4--5$\times$ \emph{relative to 3A}} (rare 0.00049$\rightarrow$0.00233 = 4.8$\times$; serious-rare 0.00038$\rightarrow$0.00166 = 4.4$\times$; extreme 0.00025$\rightarrow$0.00113 = 4.5$\times$) and is the strongest aggregate architecture. Lexical label semantics (3C) is \textbf{net-harmful} to the tail (275 serious-rare labels helped, 546 hurt; \texttt{rq5\_stage3c\_helped\_nothelped.csv}), collapsing serious-rare to 0.00036 --- \emph{below 3A} --- because lexical name overlap aligns with clinical relatedness only sometimes (cancer families) and otherwise injects noise.
+
+\begin{quote}
+\textbf{Single-seed $\leftrightarrow$ multi-seed footnote (1/2).} At this single development seed, Stage-2 ASL serious-rare (0.00203) \emph{exceeds} Stage-3B (0.00166). The multi-seed estimate (\S{}VI-D) reverses the direction (3B 0.0015 $>$ ASL 0.0008). This is a known RNG-state effect (isolated-seed vs sequential initialization changes the fragile tail; the stable metrics reproduce); the multi-seed CI is authoritative. The ``4--5$\times$ recovery'' claim is \textbf{3A$\rightarrow$3B}, never Stage-2$\rightarrow$3B.
+\end{quote}
+\subsection{Multi-seed confidence intervals --- the central result (RQ5)}
+Across 5 seeds (\texttt{rq5\_multiseed\_summary.csv}, \texttt{\_pairwise.csv}, \texttt{\_stability.csv}):
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Multi-seed confidence intervals --- the central result (RQ5)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\hline
+Metric & Stage-2 ASL (mean$\pm$95\% CI) & Stage-3B transfer (mean$\pm$95\% CI) & Paired $\Delta$ (3B$-$ASL) & Verdict \\
+\hline
+Common & 0.0656$\pm$0.0053 & 0.0709$\pm$0.0053 & +0.0053 $\pm$ 0.0046 & \textbf{3B (CI excl. 0)} \\
+Mid & 0.0025$\pm$0.0005 & 0.0033$\pm$0.0010 & +0.0008 $\pm$ 0.0011 & unresolved \\
+Rare & 0.0014$\pm$0.0004 & 0.0020$\pm$0.0014 & +0.0006 $\pm$ 0.0015 & unresolved \\
+Extreme & 0.0008$\pm$0.0002 & 0.0011$\pm$0.0004 & +0.0003 $\pm$ 0.0004 & unresolved \\
+\textbf{Serious-rare} & \textbf{0.0008$\pm$0.0002} & \textbf{0.0015$\pm$0.0012} & \textbf{+0.0007 $\pm$ 0.0013} & \textbf{UNRESOLVED} \\
+Macro & 0.0294$\pm$0.0023 & 0.0320$\pm$0.0021 & +0.0026 $\pm$ 0.0022 & 3B (marginal) \\
+Micro & 0.3249$\pm$0.0181 & 0.3105$\pm$0.0265 & $-$0.0144 $\pm$ 0.0232 & unresolved (leans ASL) \\
+Recall@15 & 0.1430$\pm$0.0009 & 0.1435$\pm$0.0002 & +0.0005 $\pm$ 0.0009 & unresolved \\
+Precision@15 & 0.6724$\pm$0.0015 & 0.6748$\pm$0.0006 & +0.0023 $\pm$ 0.0013 & \textbf{3B (CI excl. 0)} \\
+\hline
+\end{tabular}}
+\end{table*}
+The paired serious-rare difference \textbf{includes zero}, and seed-by-seed winners \textbf{flip} (3B 4 / ASL 1; 3B's mean is inflated by one high-variance seed, 1000: 0.0031 vs its own 0.0007--0.0018). Rare and extreme paired CIs also include zero. \textbf{Conclusion: ASL-vs-3B clinical-tail superiority is statistically unresolved.} 3B is significantly better only on \textbf{common} and \textbf{Precision@15} (macro marginal); micro and Recall@15 are not stable wins (micro point-estimate leans ASL). ASL is retained as the conservative clinical-tail baseline on \textbf{stability} grounds (serious-rare std 0.0002 vs 3B 0.0010), \emph{not} on proven superiority.
+
+\subsection{Representation recovery (Stage 4) --- a predictive null}
+Recovery is honest and class-aware (\texttt{stage4\_recovery\_report.*}): \textbf{5/178} true-mapping-failure drugs become genuine single graphs, \textbf{27/62} combinations become component-graph sets; 58 electrolytes and 119 biologics/vaccines remain non-graph (no fake graphs). Coverage improves with the no-drop invariant intact (both-graph pairs 157,889$\rightarrow$161,346; reachable labels 12,503$\rightarrow$12,520; serious-rare reachability +2). Of the remaining unresolved drugs, \textbf{142 are scientifically unavoidable} (biologics/polymers/proteins, confirmed by ChEMBL \texttt{molecule\_type}) and 58 are improvable mapping gaps. A controlled 2$\times$2 experiment (5 seeds) yields a \textbf{predictive null}: serious-rare/rare/extreme paired CIs include zero for both ASL and 3B; common/micro are not degraded. \textbf{Recovery is a representation-quality / auditability gain, not a predictive gain.}
+
+\begin{quote}
+\textbf{Transparency correction.} An initial run mis-counted single-graph recoveries (67) because a fuzzy ChEMBL search matched biologics (e.g. Filgrastim, Enoxaparin) to unrelated small molecules. Exact-name + \texttt{molecule\_type=="Small molecule"} gating plus a polymer/enzyme name guard reduced this to the correct \textbf{5}. The error was surfaced and fixed \emph{before} the result was committed.
+\end{quote}
+\subsection{Calibration and operating-point triage (RQ7)}
+On the held-out test set, mean predicted score $\approx$0.22 vs true positive rate $\approx$0.015 (rare/extreme predict $\approx$0.14 where observed $\approx$0.0001); \textbf{ECE 0.14--0.28} --- expected, since ASL deliberately distorts the probability scale for imbalance. Global top-K retrieval is \textbf{100\% common-band} (serious-rare Recall@K = 0; true serious-rare labels rank $\approx$7,000--12,000 globally). The serious-rare \textbf{restricted} ranking is the usable view but low (Recall@15 $\approx$0.02, @50 $\approx$0.07). A naive global-top-K review-priority heuristic collapses to a single bucket; a revised heuristic ranking by the serious-rare-restricted score is validated --- its top decile is \textbf{2.18$\times$ enriched} for a true serious-rare event versus a 2.6\% base rate (\texttt{phase4\_priority\_thresholds.json}, \texttt{phase4\_report.md}). \textbf{Scores are uncalibrated ranking signals, not probabilities.}
+
+\subsection{External corroboration and a gold-standard pathway}
+We assemble a \textbf{335-candidate} serious-rare evaluation pool (explicitly \emph{not yet} a gold standard) and corroborate each against \textbf{openFDA FAERS, drug labels, and PubMed} \cite{ref21} (licensed MedDRA/UMLS/commercial DBs reserved, not scraped). FAERS disproportionality \textbf{discriminates the design}: provisional positives carry a PRR$\geq$2 signal at \textbf{0.525} vs \textbf{0.095} for unsupported controls and \textbf{0.0} for hard negatives. Two honest caveats emerge: \textbf{30/80 positives are malignancy events} whose high PRR likely reflects \textbf{indication confounding} (shared disease/ treatment, not a DDI), and \textbf{19/200 unsupported controls} carry an unexpected external signal and require reclassification. A dual-reviewer adjudication protocol and an ingestion/QC harness are prepared; \textbf{no final labels are produced by code.}
+
+\subsection{Comparison to prior work under a matched evaluation protocol}
+Our default evaluation (all 12,725 labels, full natural class imbalance, base rate $\approx$ 0.016) is deliberately harsher than, and not directly comparable to, the field-standard protocol of Decagon \cite{ref2} and tensor-factorization successors, which evaluate \textbf{frequent side effects only} ($\approx$963--964 types) with \textbf{balanced 1:1 negative sampling} (base rate 0.5) in a \textbf{transductive} setting. To enable an honest, comparable number, we re-score our full-data multi-modal ASL model --- trained on the warm (transductive) split --- under that exact protocol (\texttt{run\_benchmark\_protocol.py}): restricting to frequent labels and, per label, evaluating all positives against an equal number of sampled negatives (mean $\pm$ std over five negative-sampling seeds).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison to prior work under a matched evaluation protocol}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\hline
+Method & Setting & \#labels & macro-AUROC & macro-AUPRC \\
+\hline
+Decagon \cite{ref2} (published) & balanced 1:1, transductive & 964 & 0.872 & 0.832 \\
+Tensor-factorization SOTA (published) & balanced 1:1, transductive & 963 & $\approx$0.98 & $\approx$0.97 \\
+\textbf{Ours (matched protocol)} & balanced 1:1, transductive & 964 (top-frequency) & \textbf{0.900 $\pm$ 0.000} & \textbf{0.908 $\pm$ 0.000} \\
+\textbf{Ours (matched protocol)} & balanced 1:1, transductive & 3,472 (freq $\geq$ 500) & \textbf{0.941 $\pm$ 0.000} & \textbf{0.942 $\pm$ 0.000} \\
+\hline
+\end{tabular}}
+\end{table*}
+Under the field's own protocol, our general multi-modal model \textbf{exceeds the foundational Decagon result} (macro-AUROC 0.900 vs 0.872; macro-AUPRC 0.908 vs 0.832) while remaining below the specialized tensor-factorization SOTA ($\approx$0.97). \textbf{Two honesty caveats are essential.} (i) This is a \emph{protocol-matched} comparison on our own version-pinned TWOSIDES curation, \textbf{not} a reproduction on an identical benchmark; absolute numbers depend on the exact label/drug set, so it is \emph{indicative}, and a same-dataset re-run of the baselines is future work. (ii) The comparison concerns only the \emph{frequent-label, balanced, transductive} slice; our contribution is that we \textbf{additionally} report the full 12,725-label space (including the serious-rare tail) and the inductive cold-drug split --- the settings the field excludes by construction (\S{}VI-A, \S{}VI-D). The low absolute serious-rare cold AUPRC elsewhere in this paper is therefore not a deficit relative to the field; it measures a strictly harder problem the field does not attempt.
+
+\section{Discussion}
+The work's value is its \textbf{discipline}. Every superiority claim is gated on multi-seed confidence intervals; honest negatives (3A under-signaled, 3C lexical-harmful) and an unresolved central comparison are reported as evidence, not buried. The recurring theme --- across the multi-seed CIs, the Stage-4 experiment, the calibration audit, and global-top-K retrieval --- is a single coherent truth: \textbf{serious-rare DDI prediction at a realistic cold-drug split is at the noise floor.} This is \emph{not} a failure of the no-drop thesis. Deletion \emph{cannot predict the tail at all}; the full-data system at least preserves and triages it with severity-aware ranking and known-signal evidence.
+
+The most defensible pipeline therefore keeps the full label space, gates inclusion by disproportionality (reliability) rather than frequency, weights evaluation by severity (importance), models the tail with transfer-initialized decoupled heads, and reports per-band + severity-weighted metrics so the tail can never hide behind a macro average.
+
+\section{Limitations}
+Single cold-drug split (the delete-vs-keep pattern is confirmed on a random split, but that is not a substitute for external validation); frozen-feature / head-level experiments (the GINE encoder is not fine-tuned); lexical-only label semantics (MedDRA names, no definitions / UMLS relations); extreme serious-rare sparsity ($\approx$2 train positives per extreme label) makes tail metrics fragile; low absolute AUPRC in the honest inductive regime; uncalibrated scores; and an evaluation set that is \textbf{not yet expert-adjudicated}. External corroboration uses free public sources only and is subject to FAERS reporting bias and indication confounding.
+
+\section{Conclusion and Future Work}
+Full-data, no-drop, severity-aware modeling of long-tailed DDI side effects is feasible and preserves the serious-rare signals that frequency deletion discards. Under multi-seed confidence intervals, asymmetric loss is the most stable conservative clinical-tail baseline and transfer-initialized stratified heads are the strongest aggregate architecture on the metrics that survive seeds, but \textbf{serious-rare superiority between them is statistically unresolved}, lexical semantics is insufficient, and intermediate-source representation recovery is a data-quality gain with \textbf{no seed-stable predictive effect}. The contribution is a reproducible, CI-gated, audit-controlled methodology and an explicit pathway from no-drop pharmacovigilance triage toward a validated serious-rare DDI detector. Future work, each gated on multi-seed CIs: a \textbf{gold-standard serious-rare evaluation set} (expert adjudication, in progress); \textbf{rich clinical label semantics} (MedDRA hierarchy / UMLS / biomedical encoders --- the highest-value lever, since lexical failed); \textbf{encoder fine-tuning}; \textbf{probability calibration} (isotonic/Platt); and \textbf{external/prospective validation}.
+
+\section*{Reproducibility}
+All results derive from committed artifacts: the Phase-0 data card and provenance (\texttt{phase0\_data\_card.json}, \texttt{twosides\_provenance.json}); the full-data RQ5 dataset, representation map, and band index (\texttt{rq5\_full\_pairs\_dataset.csv}, \texttt{rq5\_drug\_representation\_map.csv}, \texttt{rq5\_full\_label\_band\_index.csv}); per-stage metrics (\texttt{rq5\_full\_metrics.json}, \texttt{rq5\_stage3\{a,b,c\}\_metrics.json}); the multi-seed summary / pairwise / stability / per-label-AP / sanity tables (\texttt{rq5\_multiseed\_*}); the Stage-4 recovery report, manifest, and 2$\times$2 experiment tables; the calibration/triage artifacts (\texttt{product\_eval/}); and the candidate pool, external- evidence summary, and adjudication harness. Materialization, training, and evaluation scripts, checkpoints, and synthesis generators are included. Figures 1--3 and Tables 1--3 are rendered from the committed CSVs by \texttt{scripts/render\_paper\_figures.py}. Git identity and commit history provide the audit trail.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1} N. P. Tatonetti, P. P. Ye, R. Daneshjou, and R. B. Altman, ``Data-driven prediction of drug effects and interactions,'' \emph{Sci. Transl. Med.}, vol. 4, no. 125, p. 125ra31, 2012, doi: 10.1126/scitranslmed.3003377.
+
+\bibitem{ref2} M. Zitnik, M. Agrawal, and J. Leskovec, ``Modeling polypharmacy side effects with graph convolutional networks,'' \emph{Bioinformatics}, vol. 34, no. 13, pp. i457--i466, 2018, doi: 10.1093/bioinformatics/bty294.
+
+\bibitem{ref3} J. Y. Ryu, H. U. Kim, and S. Y. Lee, ``Deep learning improves prediction of drug--drug and drug--food interactions,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 115, no. 18, pp. E4304--E4311, 2018.
+
+\bibitem{ref4} T. Ridnik, E. Ben-Baruch, N. Zamir, A. Noy, I. Friedman, M. Protter, and L. Zelnik-Manor, ``Asymmetric loss for multi-label classification,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2021, pp. 82--91.
+
+\bibitem{ref5} T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Doll\'ar, ``Focal loss for dense object detection,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017.
+
+\bibitem{ref6} T. Wu, Q. Huang, Z. Liu, Y. Wang, and D. Lin, ``Distribution-balanced loss for multi-label classification in long-tailed datasets,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2020.
+
+\bibitem{ref7} B. Kang, S. Xie, M. Rohrbach, Z. Yan, A. Gordo, J. Feng, and Y. Kalantidis, ``Decoupling representation and classifier for long-tailed recognition,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2020.
+
+\bibitem{ref8} Y. Zhang, B. Kang, B. Hooi, S. Yan, and J. Feng, ``Deep long-tailed learning: A survey,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 45, no. 9, pp. 10795--10816, 2023, doi: 10.1109/TPAMI.2023.3268118.
+
+\bibitem{ref9} W. Hu, B. Liu, J. Gomes, M. Zitnik, P. Liang, V. Pande, and J. Leskovec, ``Strategies for pre-training graph neural networks,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2020. (GINE edge-aware convolution.)
+
+\bibitem{ref10} K. Xu, W. Hu, J. Leskovec, and S. Jegelka, ``How powerful are graph neural networks?,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2019.
+
+\bibitem{ref11} S. J. W. Evans, P. C. Waller, and S. Davis, ``Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports,'' \emph{Pharmacoepidemiol. Drug Saf.}, vol. 10, no. 6, pp. 483--486, 2001, doi: 10.1002/pds.677.
+
+\bibitem{ref12} K. J. Rothman, S. Lanes, and S. T. Sacks, ``The reporting odds ratio and its advantages over the proportional reporting ratio,'' \emph{Pharmacoepidemiol. Drug Saf.}, vol. 13, no. 8, pp. 519--523, 2004, doi: 10.1002/pds.1001.
+
+\bibitem{ref13} A. Bate, M. Lindquist, I. R. Edwards, S. Olsson, R. Orre, A. Lansner, and R. M. De Freitas, ``A Bayesian neural network method for adverse drug reaction signal generation,'' \emph{Eur. J. Clin. Pharmacol.}, vol. 54, no. 4, pp. 315--321, 1998, doi: 10.1007/s002280050466.
+
+\bibitem{ref14} G. N. Nor\'en, A. Bate, R. Orre, and I. R. Edwards, ``Extending the methods used to screen the WHO drug safety database towards analysis of complex associations and improved accuracy for rare events,'' \emph{Stat. Med.}, vol. 25, no. 21, pp. 3740--3757, 2006.
+
+\bibitem{ref15} E. G. Brown, L. Wood, and S. Wood, ``The medical dictionary for regulatory activities (MedDRA),'' \emph{Drug Saf.}, vol. 20, no. 2, pp. 109--117, 1999.
+
+\bibitem{ref16} S. J. Nelson, K. Zeng, J. Kilbourne, T. Powell, and R. Moore, ``Normalized names for clinical drugs: RxNorm at 6 years,'' \emph{J. Am. Med. Inform. Assoc.}, vol. 18, no. 4, pp. 441--448, 2011, doi: 10.1136/amiajnl-2011-000116.
+
+\bibitem{ref17} S. Kim, J. Chen, T. Cheng, et al., ``PubChem 2023 update,'' \emph{Nucleic Acids Res.}, vol. 51, no. D1, pp. D1373--D1380, 2023, doi: 10.1093/nar/gkac956.
+
+\bibitem{ref18} D. Mendez, A. Gaulton, A. P. Bento, et al., ``ChEMBL: Towards direct deposition of bioassay data,'' \emph{Nucleic Acids Res.}, vol. 47, no. D1, pp. D930--D940, 2019, doi: 10.1093/nar/gky1075.
+
+\bibitem{ref19} D. S. Wishart, Y. D. Feunang, A. C. Guo, et al., ``DrugBank 5.0: A major update to the DrugBank database for 2018,'' \emph{Nucleic Acids Res.}, vol. 46, no. D1, pp. D1074--D1082, 2018, doi: 10.1093/nar/gkx1037.
+
+\bibitem{ref20} G. Landrum, \emph{RDKit: Open-Source Cheminformatics}. [Online]. Available: \url{https://www.rdkit.org}
+
+\bibitem{ref21} T. A. Kass-Hout, Z. Xu, P. Mohebbi, et al., ``OpenFDA: An innovative platform providing access to a wealth of FDA's publicly available data,'' \emph{J. Am. Med. Inform. Assoc.}, vol. 23, no. 3, pp. 596--600, 2016.
+
+\bibitem{ref22} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2017.
+
+\bibitem{ref23} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2019.
+
+\bibitem{ref24} G. W. Brier, ``Verification of forecasts expressed in terms of probability,'' \emph{Mon. Weather Rev.}, vol. 78, no. 1, pp. 1--3, 1950.
+
+\bibitem{ref25} E. P. van Puijenbroek, A. Bate, H. G. M. Leufkens, M. Lindquist, R. Orre, and A. C. G. Egberts, ``A comparison of measures of disproportionality for signal detection in spontaneous reporting systems for adverse drug reactions,'' \emph{Pharmacoepidemiol. Drug Saf.}, vol. 11, no. 1, pp. 3--10, 2002, doi: 10.1002/pds.668. \emph{FAERS --- U.S. FDA Adverse Event Reporting System (public resource). TWOSIDES/OFFSIDES [1]. Locators for [1]--[25] were verified against the publisher records; database resources ([17]--[19]) should be re-pinned to the exact edition used at camera-ready time.}
+
+\end{thebibliography}
+
+\end{document}
