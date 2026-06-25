@@ -1,0 +1,52 @@
+{
+  "focused_top964_frozen": {
+    "n_labels": 964,
+    "runtime_sec": 113.0,
+    "macro_auroc": 0.903,
+    "macro_auroc_std": 0.0,
+    "macro_ap": 0.9105,
+    "macro_ap_std": 0.0,
+    "micro_auroc": 0.8633,
+    "micro_auroc_std": 0.0,
+    "micro_ap": 0.875,
+    "micro_ap_std": 0.0
+  },
+  "focused_top964_finetune": {
+    "n_labels": 964,
+    "runtime_sec": 178.4,
+    "macro_auroc": 0.9076,
+    "macro_auroc_std": 0.0,
+    "macro_ap": 0.9142,
+    "macro_ap_std": 0.0,
+    "micro_auroc": 0.8726,
+    "micro_auroc_std": 0.0,
+    "micro_ap": 0.8829,
+    "micro_ap_std": 0.0
+  },
+  "focused_freq500_frozen": {
+    "n_labels": 3472,
+    "runtime_sec": 193.7,
+    "macro_auroc": 0.9374,
+    "macro_auroc_std": 0.0,
+    "macro_ap": 0.9392,
+    "macro_ap_std": 0.0,
+    "micro_auroc": 0.8529,
+    "micro_auroc_std": 0.0,
+    "micro_ap": 0.8625,
+    "micro_ap_std": 0.0
+  },
+  "reference": {
+    "all12725_on_top964 (baseline)": {
+      "macro_auroc": 0.9,
+      "macro_ap": 0.908
+    },
+    "Decagon_2018": {
+      "macro_auroc": 0.872,
+      "macro_ap": 0.832
+    },
+    "tensor_SOTA": {
+      "macro_auroc": "~0.98",
+      "macro_ap": "~0.97"
+    }
+  }
+}
