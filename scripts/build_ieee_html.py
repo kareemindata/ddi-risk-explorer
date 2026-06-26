@@ -4,6 +4,7 @@ then (separately) Chrome headless prints it to PDF. UTF-8 throughout, so unicode
 math (>=, x, gamma, Delta) is kept as-is. Output: artifacts/research/reports/paper_ieee.html
 """
 from __future__ import annotations
+import base64
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "artifacts" / "research" / "reports" / "paper_ieee_dont_drop_the_tail.md"
 OUT = ROOT / "artifacts" / "research" / "reports" / "paper_ieee.html"
+FIGDIR = ROOT / "artifacts" / "research" / "reports" / "figures"
+
+
+def figure(png: str, num: int, caption: str, wide: bool = True) -> str:
+    b64 = base64.b64encode((FIGDIR / png).read_bytes()).decode()
+    cls = "figwrap wide" if wide else "figwrap"
+    return (f'<figure class="{cls}"><img src="data:image/png;base64,{b64}"/>'
+            f'<figcaption><strong>Fig. {num}.</strong> {caption}</figcaption></figure>')
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
@@ -59,7 +68,7 @@ def table(header, sep, rows, num, caption):
     return "\n".join(out)
 
 
-def convert_body(lines):
+def convert_body(lines, figs):
     out, i, n = [], 0, len(lines)
     cur_head, sec, tnum = "Results", 0, 0
     while i < n:
@@ -73,7 +82,12 @@ def convert_body(lines):
         m = re.match(r"^## [IVX]+\.\s+(.*)$", ln)
         if m:
             cur_head = m.group(1); sec += 1
-            out.append(f'<h2 class="sec">{inline(ln[3:].strip())}</h2>'); i += 1; continue
+            out.append(f'<h2 class="sec">{inline(ln[3:].strip())}</h2>')
+            if cur_head.startswith("Data and Problem") and "layers" in figs:
+                out.append(figs["layers"])
+            if cur_head.startswith("Methods") and "arch" in figs:
+                out.append(figs["arch"])
+            i += 1; continue
         m = re.match(r"^## (.*)$", ln)
         if m:
             cur_head = m.group(1)
@@ -149,6 +163,11 @@ table.ieee td { padding: 1.5pt 4pt; }
 a { color: #000; text-decoration: none; }
 h2.refhead { text-align: center; font-variant: small-caps; font-size: 10pt; margin: 9pt 0 3pt; }
 .ref { font-size: 8pt; text-indent: -1.1em; padding-left: 1.1em; margin-bottom: 2pt; text-align: left; }
+.figwrap { margin: 6pt 0 7pt; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.figwrap.wide { column-span: all; -webkit-column-span: all; }
+.figwrap img { width: 100%; max-width: 100%; height: auto; }
+.figwrap.wide img { width: 90%; }
+figcaption { font-size: 8pt; text-align: justify; margin: 3pt auto 0; text-indent: 0; max-width: 92%; }
 """
 
 
@@ -164,9 +183,24 @@ def main() -> int:
     ixm = re.search(r"\*\*Index Terms\*\*\s*[—-]+\s*(.*?)\n\n", md, re.S)
     keywords = " ".join(ixm.group(1).split()) if ixm else ""
 
+    figs = {
+        "layers": figure(
+            "fig_paper_layers.png", 1,
+            "The four frequency layers partitioning all 12,725 side-effect labels. The base (common) "
+            "holds 98.9% of reports; the serious-rare apex is the clinically critical tail. A "
+            "&ge;200-frequency cut keeps only the common base and deletes the other three bands "
+            "(8,041 labels), including the entire serious/severe/fatal tail (1,195 labels)."),
+        "arch": figure(
+            "fig_paper_arch.png", 2,
+            "Multi-modal no-drop architecture. Each drug is encoded from graph (frozen GINE) + "
+            "RxNorm-id + name-token + category modalities (the graph slot is zeroed, not faked, for "
+            "non-graph drugs); the pair feature [r1, r2, |r1&minus;r2|, r1&middot;r2] is scored "
+            "through frequency-stratified decoupled heads with common&rarr;tail transfer "
+            "initialization, over the full 12,725-label space &mdash; no pair or label dropped."),
+    }
     body_start = next(k for k, l in enumerate(lines) if l.startswith("## I. Introduction"))
     refs_start = next(k for k, l in enumerate(lines) if l.startswith("## References"))
-    body = convert_body(lines[body_start:refs_start])
+    body = convert_body(lines[body_start:refs_start], figs)
 
     refs = []
     for e in re.split(r"\n(?=\[\d+\])", "\n".join(lines[refs_start + 1:]).strip()):
@@ -190,7 +224,40 @@ def main() -> int:
         "</body></html>",
     ]
     OUT.write_text("\n".join(html), encoding="utf-8")
-    print(f"wrote {OUT.name} ({len(OUT.read_text(encoding='utf-8'))} chars, {len(refs)} refs)")
+
+    readme = """# IEEE paper - PDF and sources
+
+## The PDF (deliverable)
+**`paper_ieee.pdf`** - 7-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
+Few"), with two embedded illustration figures (Fig. 1 = the four frequency layers; Fig. 2 =
+the multi-modal no-drop architecture). Open it directly; nothing else is needed to read it.
+
+How it is produced (no LaTeX engine is installed on this machine):
+```
+python scripts/render_paper_diagrams.py   # the two illustration figures
+python scripts/build_ieee_html.py         # markdown -> paper_ieee.html (IEEE two-column CSS, figures embedded)
+chrome --headless=new --disable-gpu --no-pdf-header-footer \\
+       --print-to-pdf="paper_ieee.pdf" "file:///.../paper_ieee.html"
+```
+
+## Want the exact IEEEtran (LaTeX) PDF instead?
+`paper_ieee.tex` is a complete IEEEtran two-column source (from `scripts/build_ieee_tex.py`),
+including the two figures via `\\includegraphics{figures/fig_paper_*.png}`. It needs a LaTeX
+engine, which is **not installed here**:
+1. overleaf.com -> New Project -> Blank Project.
+2. Upload `paper_ieee.tex` **and** the `figures/fig_paper_layers.png` / `fig_paper_arch.png`
+   (keep the `figures/` folder path); compiler = pdfLaTeX; **Recompile**.
+   (Local alternative: MiKTeX/TeX Live -> `pdflatex paper_ieee.tex` twice.)
+
+## Files
+- `paper_ieee.pdf`  - the compiled two-column PDF (Chrome print engine), figures embedded.
+- `paper_ieee.html` - IEEE-styled two-column HTML (intermediate; viewable in a browser).
+- `paper_ieee.tex`  - IEEEtran LaTeX source for the exact IEEE-class PDF (Overleaf).
+- `figures/fig_paper_layers.png`, `figures/fig_paper_arch.png` - the two illustration figures.
+- `scripts/render_paper_diagrams.py`, `scripts/build_ieee_html.py`, `scripts/build_ieee_tex.py` - generators.
+"""
+    (OUT.parent / "paper_ieee_README.md").write_text(readme, encoding="utf-8")
+    print(f"wrote {OUT.name} ({len(OUT.read_text(encoding='utf-8'))} chars, {len(refs)} refs) + README")
     return 0
 
 

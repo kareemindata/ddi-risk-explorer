@@ -117,6 +117,23 @@ def caption_of(prev: str) -> str:
     return inline(t[:120]) if t else "Results."
 
 
+FIG_LAYERS = (r"\begin{figure*}[t]\centering"
+              r"\includegraphics[width=0.92\textwidth]{figures/fig_paper_layers.png}"
+              r"\caption{The four frequency layers partitioning all 12,725 side-effect labels. "
+              r"The common base holds 98.9\% of reports; the serious-rare apex is the clinically "
+              r"critical tail. A $\geq$200-frequency cut keeps only the common base and deletes the "
+              r"other three bands (8,041 labels), including the entire serious/severe/fatal tail "
+              r"(1,195 labels).}\label{fig:layers}\end{figure*}")
+FIG_ARCH = (r"\begin{figure*}[t]\centering"
+            r"\includegraphics[width=0.92\textwidth]{figures/fig_paper_arch.png}"
+            r"\caption{Multi-modal no-drop architecture. Each drug is encoded from a frozen GINE "
+            r"graph branch plus RxNorm-id, name-token, and category modalities (the graph slot is "
+            r"zeroed, not faked, for non-graph drugs); the pair feature "
+            r"$[r_1, r_2, |r_1-r_2|, r_1\cdot r_2]$ is scored through frequency-stratified decoupled "
+            r"heads with common$\rightarrow$tail transfer initialization, over the full "
+            r"12,725-label space --- no pair or label dropped.}\label{fig:arch}\end{figure*}")
+
+
 def convert_body(lines):
     out = []
     i, n = 0, len(lines)
@@ -134,7 +151,12 @@ def convert_body(lines):
         m = re.match(r"^## [IVX]+\.\s+(.*)$", ln)          # numbered section
         if m:
             cur_head = m.group(1)
-            out.append("\\section{" + inline(m.group(1)) + "}"); i += 1; continue
+            out.append("\\section{" + inline(m.group(1)) + "}")
+            if cur_head.startswith("Data and Problem"):
+                out.append(FIG_LAYERS)
+            if cur_head.startswith("Methods"):
+                out.append(FIG_ARCH)
+            i += 1; continue
         m = re.match(r"^## (.*)$", ln)                      # unnumbered section (Reproducibility)
         if m:
             cur_head = m.group(1)
@@ -226,29 +248,8 @@ def main() -> int:
     tex.append("\\end{document}")
 
     OUT.write_text("\n\n".join(tex) + "\n", encoding="utf-8")
-
-    readme = (
-        "# Compiling the IEEE paper PDF\n\n"
-        "`paper_ieee.tex` is a complete IEEEtran two-column manuscript.\n\n"
-        "## Easiest: Overleaf (no install)\n"
-        "1. Go to overleaf.com -> New Project -> Blank Project.\n"
-        "2. Replace `main.tex` with the contents of `paper_ieee.tex` (or upload the file).\n"
-        "3. Compiler is `pdfLaTeX` (default). Click **Recompile** -> two-column PDF.\n"
-        "   IEEEtran.cls and all packages are bundled by Overleaf.\n\n"
-        "## Local: with a TeX distribution (MiKTeX / TeX Live)\n"
-        "```\npdflatex paper_ieee.tex\npdflatex paper_ieee.tex   # twice for refs/labels\n```\n\n"
-        "## Notes\n"
-        "- Generated from `paper_ieee_dont_drop_the_tail.md` by `scripts/build_ieee_tex.py` "
-        "(re-run after editing the markdown).\n"
-        "- Figures are not auto-embedded (the markdown does not place them). To add the rendered "
-        "figures, drop e.g. `\\begin{figure}\\includegraphics[width=\\columnwidth]{figures/fig3_multiseed_forest.png}"
-        "\\caption{...}\\end{figure}` where appropriate.\n"
-        "- Wide results tables use `table*` (span both columns) with `\\resizebox` to fit.\n"
-        "- This file was generated without a local LaTeX engine; if a package is missing on your "
-        "system, Overleaf will still compile it.\n"
-    )
-    (OUT.parent / "paper_ieee_README.md").write_text(readme, encoding="utf-8")
-    print(f"wrote {OUT.name} ({len(OUT.read_text(encoding='utf-8'))} chars, {len(bib)} references) + README")
+    # README is authored by build_ieee_html.py (the PDF builder) to avoid clobbering.
+    print(f"wrote {OUT.name} ({len(OUT.read_text(encoding='utf-8'))} chars, {len(bib)} references)")
     return 0
 
 
