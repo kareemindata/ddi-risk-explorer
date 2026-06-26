@@ -146,6 +146,12 @@ FIG_GNN = _fig("fig_paper_gnn.png", "gnn",
     r"\textbf{The frozen GINE molecular encoder.} A drug's atom/bond graph passes through four "
     r"edge-aware GINEConv layers and mean+max+sum pooling to a 128-d vector; pretrained on "
     r"DrugBank, then frozen. Non-graph drugs (biologics, vaccines, electrolytes) bypass this branch.")
+FIG_GNNLAYERS = _fig("fig_paper_gnn_layers.png", "gnnlayers",
+    r"\textbf{How the GNN works across its layers.} Message passing on a molecule graph: at each "
+    r"GINEConv layer every atom updates its vector by aggregating its neighbours' vectors along the "
+    r"bond (edge) features. After $k$ layers a node $v$ encodes its $k$-hop neighbourhood --- its "
+    r"receptive field grows --- so four layers give every atom a 4-hop view, then pooled to the "
+    r"128-d drug vector.")
 
 
 def convert_body(lines):
@@ -172,7 +178,7 @@ def convert_body(lines):
             elif cur_head.startswith("Data and Problem"):
                 pending += [FIG_LAYERS, FIG_SPLIT]
             elif cur_head.startswith("Methods"):
-                pending += [FIG_ARCH, FIG_GNN]
+                pending += [FIG_ARCH, FIG_GNN, FIG_GNNLAYERS]
             i += 1; continue
         m = re.match(r"^## (.*)$", ln)                      # unnumbered section (Reproducibility)
         if m:

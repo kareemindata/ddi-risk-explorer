@@ -89,7 +89,7 @@ def convert_body(lines, figs):
             elif cur_head.startswith("Data and Problem"):
                 pending += [figs["layers"], figs["split"]]
             elif cur_head.startswith("Methods"):
-                pending += [figs["arch"], figs["gnn"]]
+                pending += [figs["arch"], figs["gnn"], figs["gnn_layers"]]
             i += 1; continue
         m = re.match(r"^## (.*)$", ln)
         if m:
@@ -222,6 +222,13 @@ def main() -> int:
             "through four edge-aware GINEConv layers and mean+max+sum pooling to a 128-d vector; "
             "pretrained on DrugBank, then frozen. Non-graph drugs (biologics, vaccines, "
             "electrolytes) bypass this branch."),
+        "gnn_layers": figure(
+            "fig_paper_gnn_layers.png", 6,
+            "<strong>How the GNN works across its layers.</strong> Message passing on a molecule "
+            "graph: at each GINEConv layer every atom updates its vector by aggregating its "
+            "neighbours' vectors along the bond (edge) features. After k layers a node v encodes "
+            "its k-hop neighbourhood &mdash; its receptive field grows (gold) &mdash; so four "
+            "layers give every atom a 4-hop view, then pooled to the 128-d drug vector."),
     }
     body_start = next(k for k, l in enumerate(lines) if l.startswith("## I. Introduction"))
     refs_start = next(k for k, l in enumerate(lines) if l.startswith("## References"))
@@ -253,10 +260,10 @@ def main() -> int:
     readme = """# IEEE paper - PDF and sources
 
 ## The PDF (deliverable)
-**`paper_ieee.pdf`** - 8-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
-Few"), with five embedded illustration figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four
-frequency layers; Fig. 3 cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE
-encoder). Open it directly; nothing else is needed to read it.
+**`paper_ieee.pdf`** - two-column IEEE-style manuscript ("Keep the Fatal Few"), with six
+embedded illustration figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four frequency layers;
+Fig. 3 cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE encoder; Fig. 6 GNN
+message passing across layers). Open it directly; nothing else is needed to read it.
 
 How it is produced (no LaTeX engine is installed on this machine):
 ```

@@ -220,9 +220,66 @@ def fig_gnn():
     fig.savefig(OUT / "fig_paper_gnn.png"); plt.close(fig)
 
 
+# ------------------------------------------- how the GNN works across layers
+def fig_gnn_layers():
+    fig, ax = plt.subplots(figsize=(12.8, 5.6)); ax.axis("off")
+    ax.set_xlim(0, 13.8); ax.set_ylim(0, 6.4)
+    NODES = {0: (1.35, 1.0), 1: (2.15, 1.65), 2: (2.95, 1.0), 3: (2.15, 0.35),
+             4: (0.55, 1.6), 5: (0.55, 0.4)}
+    EDGES = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 4), (0, 5)]
+    TARGET = 4
+    panels = [(0.4, "after 1 layer  (1-hop)", {0, 4}, [(0, 4)]),
+              (4.6, "after 2 layers  (2-hop)", {0, 1, 3, 4, 5}, [(1, 0), (3, 0), (5, 0)]),
+              (8.8, "after 3 layers  (3-hop)", {0, 1, 2, 3, 4, 5}, [(2, 1), (2, 3)])]
+    oy = 2.3
+
+    def P(k, ox):
+        return (NODES[k][0] + ox, NODES[k][1] + oy)
+
+    for ox, label, reached, arrows in panels:
+        for i, j in EDGES:
+            x1, y1 = P(i, ox); x2, y2 = P(j, ox)
+            ax.plot([x1, x2], [y1, y2], color="#c7ccd6", lw=2.2, zorder=1)
+        for u, v in arrows:
+            ax.add_patch(FancyArrowPatch(P(u, ox), P(v, ox), arrowstyle="-|>", mutation_scale=13,
+                         lw=2.0, color=GREEN, shrinkA=7, shrinkB=9, zorder=2))
+        for k, (x, y) in NODES.items():
+            px, py = x + ox, y + oy
+            if k == TARGET:
+                ax.add_patch(Circle((px, py), 0.26, fc=RED, ec=RED, lw=1.6, zorder=3))
+                ax.text(px, py, "v", ha="center", va="center", color="white", fontsize=10,
+                        weight="bold", zorder=4)
+            elif k in reached:
+                ax.add_patch(Circle((px, py), 0.24, fc=GOLD, ec="white", lw=1.4, zorder=3))
+            else:
+                ax.add_patch(Circle((px, py), 0.22, fc="#d7dbe2", ec="white", lw=1.4, zorder=3))
+        ax.text(ox + 1.75, oy + 2.2, label, ha="center", fontsize=10, weight="bold", color=INK)
+    for x in (4.0, 8.2):
+        ax.add_patch(FancyArrowPatch((x, oy + 1.0), (x + 0.5, oy + 1.0), arrowstyle="-|>",
+                     mutation_scale=15, lw=1.8, color=INK))
+    # legend (horizontal, top)
+    ly = 5.7
+    for x, c, t in [(0.6, RED, "target node v"), (3.7, GOLD, "info has reached v"),
+                    (6.9, "#d7dbe2", "not yet reached")]:
+        ax.add_patch(Circle((x, ly), 0.16, fc=c, ec="white", lw=1.2))
+        ax.text(x + 0.3, ly, t, va="center", fontsize=8.8)
+    ax.add_patch(FancyArrowPatch((9.7, ly), (10.15, ly), arrowstyle="-|>", mutation_scale=13,
+                 lw=2.0, color=GREEN))
+    ax.text(10.3, ly, "message along a bond", va="center", fontsize=8.8)
+    # update-rule box
+    box(ax, 0.7, 0.3, 12.4, 1.95,
+        "GINEConv update — each layer, each node v:\n"
+        r"$h_v \leftarrow \mathrm{MLP}\left((1+\epsilon)h_v + "
+        r"\sum_{u \in N(v)} \mathrm{ReLU}(h_u + e_{uv})\right)$" "\n"
+        "every atom mixes in its neighbours' vectors along the bond features;\n"
+        "after 4 layers each atom encodes its 4-hop neighbourhood — then pooled to the 128-d drug vector.",
+        "#f3f6fa", INK, 9.2)
+    fig.savefig(OUT / "fig_paper_gnn_layers.png"); plt.close(fig)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (fig_nodrop, fig_layers, fig_split, fig_arch, fig_gnn):
+    for f in (fig_nodrop, fig_layers, fig_split, fig_arch, fig_gnn, fig_gnn_layers):
         f(); print("wrote", f.__name__.replace("fig_", "fig_paper_") + ".png")
     return 0
 
