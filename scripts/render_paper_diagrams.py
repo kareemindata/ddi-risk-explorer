@@ -11,7 +11,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Polygon
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Polygon, Circle
 
 OUT = Path(__file__).resolve().parents[1] / "artifacts" / "research" / "reports" / "figures"
 BLUE, SLATE, GOLD, RED, INK, GREY, GREEN, PURP = \
@@ -35,10 +35,8 @@ def arrow(ax, x1, y1, x2, y2, c=INK, style="-|>", lw=1.8, ls="-"):
 
 # ----------------------------------------------------------------- architecture
 def fig_arch():
-    fig, ax = plt.subplots(figsize=(12.0, 6.6)); ax.axis("off")
-    ax.set_xlim(0, 14.4); ax.set_ylim(0, 8.4)
-    ax.set_title("Multi-modal no-drop architecture with frequency-stratified heads",
-                 fontsize=14, weight="bold", pad=12)
+    fig, ax = plt.subplots(figsize=(12.0, 6.2)); ax.axis("off")
+    ax.set_xlim(0, 14.4); ax.set_ylim(0, 7.9)
 
     box(ax, 0.2, 5.05, 1.7, 1.0, "Drug A", "#e9f1fb", BLUE, 11)
     box(ax, 0.2, 2.05, 1.7, 1.0, "Drug B", "#e9f1fb", BLUE, 11)
@@ -84,10 +82,8 @@ def fig_arch():
 
 # --------------------------------------------------------------------- layers
 def fig_layers():
-    fig, ax = plt.subplots(figsize=(12.0, 6.8)); ax.axis("off")
-    ax.set_xlim(0, 14.6); ax.set_ylim(0, 8.0)
-    ax.set_title("The four frequency layers — a partition of all 12,725 side-effect labels",
-                 fontsize=14, weight="bold", pad=10)
+    fig, ax = plt.subplots(figsize=(12.0, 6.4)); ax.axis("off")
+    ax.set_xlim(0, 14.6); ax.set_ylim(0, 7.5)
 
     # pyramid: base = common (98.9% of reports), apex = serious-rare (the fatal few)
     cx, y0, y1 = 3.5, 0.7, 6.3
@@ -139,10 +135,95 @@ def fig_layers():
     fig.savefig(OUT / "fig_paper_layers.png"); plt.close(fig)
 
 
+# --------------------------------------------------------- delete vs no-drop
+def fig_nodrop():
+    fig, ax = plt.subplots(figsize=(12.4, 5.0)); ax.axis("off")
+    ax.set_xlim(0, 15.2); ax.set_ylim(0, 7.0)
+    ax.text(0.3, 6.55, "Field standard  —  delete low-frequency labels", fontsize=11.5,
+            weight="bold", color=GREY)
+    box(ax, 0.4, 4.7, 2.6, 1.4, "TWOSIDES\n12,725 labels", "#eef2f8", SLATE, 9.6)
+    arrow(ax, 3.0, 5.4, 3.8, 5.4, GREY)
+    box(ax, 3.8, 4.7, 2.4, 1.4, "frequency cut\nkeep freq ≥ 200", "#f1f1f1", GREY, 9.4, GREY)
+    arrow(ax, 6.2, 5.4, 7.0, 5.4, GREY)
+    box(ax, 7.0, 4.7, 2.5, 1.4, "4,684\nfrequent labels", "#eef2f8", SLATE, 9.6)
+    arrow(ax, 9.5, 5.4, 10.3, 5.4, GREY)
+    box(ax, 10.3, 4.55, 4.5, 1.7, "serious / severe / fatal tail\nDELETED\n(0 serious-rare evaluated)",
+        "#f4e9e9", RED, 9.8, RED, weight="bold")
+
+    ax.text(0.3, 3.35, "Ours  —  no-drop  +  severity triage", fontsize=11.5, weight="bold", color=GREEN)
+    box(ax, 0.4, 1.5, 2.6, 1.4, "TWOSIDES\n12,725 labels", "#e9f1fb", BLUE, 9.6)
+    arrow(ax, 3.0, 2.2, 3.8, 2.2, GREEN)
+    box(ax, 3.8, 1.5, 2.4, 1.4, "keep ALL\n211,989 pairs", "#eafaef", GREEN, 9.4, GREEN)
+    arrow(ax, 6.2, 2.2, 7.0, 2.2, GREEN)
+    box(ax, 7.0, 1.5, 2.5, 1.4, "multi-modal\nno-drop model", "#eafaef", GREEN, 9.6, GREEN)
+    arrow(ax, 9.5, 2.2, 10.3, 2.2, GREEN)
+    box(ax, 10.3, 1.35, 4.5, 1.75, "all 12,725 labels kept\nincl. 1,195 serious-rare,\ntriaged by severity",
+        "#eafaef", GREEN, 9.8, GREEN, weight="bold")
+    fig.savefig(OUT / "fig_paper_nodrop.png"); plt.close(fig)
+
+
+# ----------------------------------------------------- cold vs warm split
+def _circles(ax, x0, y0, n, color, cols=3, dx=0.66, dy=0.62):
+    for k in range(n):
+        r, c = divmod(k, cols)
+        ax.add_patch(Circle((x0 + c * dx, y0 - r * dy), 0.2, color=color, ec="white", lw=1.3, zorder=3))
+
+
+def fig_split():
+    fig, ax = plt.subplots(figsize=(12.6, 4.9)); ax.axis("off")
+    ax.set_xlim(0, 15.6); ax.set_ylim(0, 6.4)
+    # COLD (left)
+    ax.text(3.6, 5.95, "COLD-drug split (inductive) — the realistic regime", ha="center",
+            fontsize=10.8, weight="bold", color=BLUE)
+    box(ax, 0.5, 3.35, 3.3, 2.0, "", "#eef4fb", BLUE)
+    ax.text(2.15, 5.05, "Train drugs  (~85%)", ha="center", fontsize=9, color=BLUE, weight="bold")
+    _circles(ax, 1.3, 4.45, 6, BLUE)
+    box(ax, 0.5, 0.75, 3.3, 1.95, "", "#fbeceb", RED)
+    ax.text(2.15, 2.4, "Test drugs  (~15%, UNSEEN)", ha="center", fontsize=9, color=RED, weight="bold")
+    _circles(ax, 1.6, 1.8, 4, RED, cols=2)
+    ax.text(4.05, 1.65, "a test pair joins two\nUNSEEN drugs  →\ngeneralize to brand-new drugs",
+            ha="left", va="center", fontsize=8.7, color=INK, linespacing=1.35)
+    # divider
+    ax.plot([8.0, 8.0], [0.7, 5.6], color=GREY, lw=1.0, ls=(0, (4, 3)))
+    # WARM (right)
+    ax.text(11.8, 5.95, "WARM / random split (transductive) — sanity check only", ha="center",
+            fontsize=10.8, weight="bold", color=GREY)
+    box(ax, 8.7, 2.45, 3.7, 2.9, "", "#f2f4f7", GREY)
+    ax.text(10.55, 5.05, "All drugs seen in training", ha="center", fontsize=9, color=INK, weight="bold")
+    _circles(ax, 9.5, 4.45, 8, SLATE, cols=4)
+    ax.text(12.7, 3.4, "a test pair is a\nNEW combination\nof SEEN drugs",
+            ha="left", va="center", fontsize=8.7, color=INK, linespacing=1.35)
+    ax.text(7.8, 0.18, "Cold split:  119,810 train  /  38,139 valid  /  54,040 test pairs   ·   1,916 drugs",
+            ha="center", fontsize=8.8, color=INK, style="italic")
+    fig.savefig(OUT / "fig_paper_split.png"); plt.close(fig)
+
+
+# ----------------------------------------------------- GINE encoder
+def fig_gnn():
+    fig, ax = plt.subplots(figsize=(12.2, 3.7)); ax.axis("off")
+    ax.set_xlim(0, 14.6); ax.set_ylim(0, 5.0)
+    pos = {0: (1.7, 2.9), 1: (2.8, 3.9), 2: (3.9, 2.9), 3: (2.8, 1.9), 4: (0.6, 3.7), 5: (0.6, 2.0)}
+    for i, j in [(0, 1), (1, 2), (2, 3), (3, 0), (0, 4), (0, 5)]:
+        ax.plot([pos[i][0], pos[j][0]], [pos[i][1], pos[j][1]], color=GREY, lw=2.6, zorder=1)
+    for x, y in pos.values():
+        ax.add_patch(Circle((x, y), 0.27, color=BLUE, zorder=2, ec="white", lw=1.6))
+    ax.text(2.2, 0.55, "molecule\n(atoms = nodes, bonds = edges)\n77 atom + 14 bond features",
+            ha="center", fontsize=9, linespacing=1.35)
+    arrow(ax, 4.5, 2.9, 5.7, 2.9)
+    box(ax, 5.7, 2.05, 2.9, 1.7, "4× message passing\n(GINEConv,\nedge-aware)", "#eef7f0", GREEN, 9.8)
+    arrow(ax, 8.8, 2.9, 9.8, 2.9)
+    box(ax, 9.8, 2.05, 2.5, 1.7, "pool\nmean + max + sum", "#fdf6e6", GOLD, 9.6)
+    arrow(ax, 12.5, 2.9, 13.0, 2.9)
+    box(ax, 12.8, 2.2, 1.6, 1.35, "128-d\nvector", "#e9f1fb", BLUE, 9.5)
+    ax.text(7.3, 0.2, "Pretrained on DrugBank, then frozen.", ha="center", fontsize=9.6,
+            color=PURP, style="italic")
+    fig.savefig(OUT / "fig_paper_gnn.png"); plt.close(fig)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    fig_arch(); print("wrote fig_paper_arch.png")
-    fig_layers(); print("wrote fig_paper_layers.png")
+    for f in (fig_nodrop, fig_layers, fig_split, fig_arch, fig_gnn):
+        f(); print("wrote", f.__name__.replace("fig_", "fig_paper_") + ".png")
     return 0
 
 

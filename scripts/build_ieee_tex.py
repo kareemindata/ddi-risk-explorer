@@ -117,27 +117,42 @@ def caption_of(prev: str) -> str:
     return inline(t[:120]) if t else "Results."
 
 
-FIG_LAYERS = (r"\begin{figure*}[t]\centering"
-              r"\includegraphics[width=0.92\textwidth]{figures/fig_paper_layers.png}"
-              r"\caption{The four frequency layers partitioning all 12,725 side-effect labels. "
-              r"The common base holds 98.9\% of reports; the serious-rare apex is the clinically "
-              r"critical tail. A $\geq$200-frequency cut keeps only the common base and deletes the "
-              r"other three bands (8,041 labels), including the entire serious/severe/fatal tail "
-              r"(1,195 labels).}\label{fig:layers}\end{figure*}")
-FIG_ARCH = (r"\begin{figure*}[t]\centering"
-            r"\includegraphics[width=0.92\textwidth]{figures/fig_paper_arch.png}"
-            r"\caption{Multi-modal no-drop architecture. Each drug is encoded from a frozen GINE "
-            r"graph branch plus RxNorm-id, name-token, and category modalities (the graph slot is "
-            r"zeroed, not faked, for non-graph drugs); the pair feature "
-            r"$[r_1, r_2, |r_1-r_2|, r_1\cdot r_2]$ is scored through frequency-stratified decoupled "
-            r"heads with common$\rightarrow$tail transfer initialization, over the full "
-            r"12,725-label space --- no pair or label dropped.}\label{fig:arch}\end{figure*}")
+def _fig(png, label, cap):
+    return (r"\begin{figure*}[t]\centering"
+            r"\includegraphics[width=0.92\textwidth]{figures/" + png + "}"
+            r"\caption{" + cap + r"}\label{fig:" + label + r"}\end{figure*}")
+
+
+FIG_NODROP = _fig("fig_paper_nodrop.png", "nodrop",
+    r"\textbf{Delete vs.\ keep.} The field deletes low-frequency labels (a $\geq$200 cut), "
+    r"discarding the entire serious/severe/fatal tail (0 serious-rare evaluated); our no-drop "
+    r"system keeps all 211,989 pairs and 12,725 labels and triages the tail by severity.")
+FIG_LAYERS = _fig("fig_paper_layers.png", "layers",
+    r"\textbf{The four frequency layers} partitioning all 12,725 side-effect labels. The common "
+    r"base holds 98.9\% of reports; the serious-rare apex is the clinically critical tail. A "
+    r"$\geq$200-frequency cut keeps only the common base and deletes the other three bands "
+    r"(8,041 labels), including the entire serious/severe/fatal tail (1,195 labels).")
+FIG_SPLIT = _fig("fig_paper_split.png", "split",
+    r"\textbf{Cold-drug inductive vs.\ warm transductive evaluation.} The cold split holds out "
+    r"whole drugs (unseen at test) --- the realistic deployment regime; the warm/random split "
+    r"shares drugs across train and test and is used only as a sanity check.")
+FIG_ARCH = _fig("fig_paper_arch.png", "arch",
+    r"\textbf{Multi-modal no-drop architecture.} Each drug is encoded from a frozen GINE graph "
+    r"branch plus RxNorm-id, name-token, and category modalities (the graph slot is zeroed, not "
+    r"faked, for non-graph drugs); the pair feature $[r_1, r_2, |r_1-r_2|, r_1\cdot r_2]$ is "
+    r"scored through frequency-stratified decoupled heads with common$\rightarrow$tail transfer "
+    r"initialization, over the full 12,725-label space --- no pair or label dropped.")
+FIG_GNN = _fig("fig_paper_gnn.png", "gnn",
+    r"\textbf{The frozen GINE molecular encoder.} A drug's atom/bond graph passes through four "
+    r"edge-aware GINEConv layers and mean+max+sum pooling to a 128-d vector; pretrained on "
+    r"DrugBank, then frozen. Non-graph drugs (biologics, vaccines, electrolytes) bypass this branch.")
 
 
 def convert_body(lines):
     out = []
     i, n = 0, len(lines)
     cur_head = "Results"
+    pending = []
     while i < n:
         ln = lines[i]
         if not ln.strip():
@@ -152,10 +167,12 @@ def convert_body(lines):
         if m:
             cur_head = m.group(1)
             out.append("\\section{" + inline(m.group(1)) + "}")
-            if cur_head.startswith("Data and Problem"):
-                out.append(FIG_LAYERS)
-            if cur_head.startswith("Methods"):
-                out.append(FIG_ARCH)
+            if cur_head.startswith("Introduction"):
+                pending += [FIG_NODROP]
+            elif cur_head.startswith("Data and Problem"):
+                pending += [FIG_LAYERS, FIG_SPLIT]
+            elif cur_head.startswith("Methods"):
+                pending += [FIG_ARCH, FIG_GNN]
             i += 1; continue
         m = re.match(r"^## (.*)$", ln)                      # unnumbered section (Reproducibility)
         if m:
@@ -197,6 +214,8 @@ def convert_body(lines):
             buf.append(lines[i].strip()); i += 1
         para = " ".join(buf); last_para = para
         out.append(inline(para) + "\n")
+        if pending:
+            out.extend(pending); pending = []
     return "\n".join(out)
 
 
@@ -236,8 +255,8 @@ def main() -> int:
     tex.append("\\begin{document}")
     thanks = ("\\thanks{" + inline(note) + "}") if note else ""
     tex.append("\\title{" + inline(title, body=False) + thanks + "}")
-    tex.append("\\author{\\IEEEauthorblockN{Kareem Khaled}\n"
-               "\\IEEEauthorblockA{\\textit{Prepared as a full research manuscript for IEEE submission.}}}")
+    tex.append("\\author{\\IEEEauthorblockN{Kareem Waly}\n"
+               "\\IEEEauthorblockA{karimkhaled350@gmail.com}}")
     tex.append("\\maketitle")
     tex.append("\\begin{abstract}\n" + inline(abstract) + "\n\\end{abstract}")
     tex.append("\\begin{IEEEkeywords}\n" + inline(index_terms) + "\n\\end{IEEEkeywords}")

@@ -71,6 +71,7 @@ def table(header, sep, rows, num, caption):
 def convert_body(lines, figs):
     out, i, n = [], 0, len(lines)
     cur_head, sec, tnum = "Results", 0, 0
+    pending = []
     while i < n:
         ln = lines[i]
         if not ln.strip() or re.match(r"^---+\s*$", ln):
@@ -83,10 +84,12 @@ def convert_body(lines, figs):
         if m:
             cur_head = m.group(1); sec += 1
             out.append(f'<h2 class="sec">{inline(ln[3:].strip())}</h2>')
-            if cur_head.startswith("Data and Problem") and "layers" in figs:
-                out.append(figs["layers"])
-            if cur_head.startswith("Methods") and "arch" in figs:
-                out.append(figs["arch"])
+            if cur_head.startswith("Introduction"):
+                pending += [figs["nodrop"]]
+            elif cur_head.startswith("Data and Problem"):
+                pending += [figs["layers"], figs["split"]]
+            elif cur_head.startswith("Methods"):
+                pending += [figs["arch"], figs["gnn"]]
             i += 1; continue
         m = re.match(r"^## (.*)$", ln)
         if m:
@@ -123,6 +126,8 @@ def convert_body(lines, figs):
         while i < n and lines[i].strip() and not re.match(r"^(#|\||>|\s*(\d+\.|[-*])\s|---+\s*$)", lines[i]):
             buf.append(lines[i].strip()); i += 1
         out.append("<p>" + inline(" ".join(buf)) + "</p>")
+        if pending:
+            out.extend(pending); pending = []
     return "\n".join(out)
 
 
@@ -184,19 +189,39 @@ def main() -> int:
     keywords = " ".join(ixm.group(1).split()) if ixm else ""
 
     figs = {
+        "nodrop": figure(
+            "fig_paper_nodrop.png", 1,
+            "<strong>Delete vs. keep.</strong> The field deletes low-frequency labels (a "
+            "&ge;200 cut), discarding the entire serious/severe/fatal tail (0 serious-rare "
+            "evaluated); our no-drop system keeps all 211,989 pairs and 12,725 labels and "
+            "triages the tail by severity."),
         "layers": figure(
-            "fig_paper_layers.png", 1,
-            "The four frequency layers partitioning all 12,725 side-effect labels. The base (common) "
-            "holds 98.9% of reports; the serious-rare apex is the clinically critical tail. A "
-            "&ge;200-frequency cut keeps only the common base and deletes the other three bands "
-            "(8,041 labels), including the entire serious/severe/fatal tail (1,195 labels)."),
+            "fig_paper_layers.png", 2,
+            "<strong>The four frequency layers</strong> partitioning all 12,725 side-effect "
+            "labels. The common base holds 98.9% of reports; the serious-rare apex is the "
+            "clinically critical tail. A &ge;200-frequency cut keeps only the common base and "
+            "deletes the other three bands (8,041 labels), including the entire "
+            "serious/severe/fatal tail (1,195 labels)."),
+        "split": figure(
+            "fig_paper_split.png", 3,
+            "<strong>Cold-drug inductive vs. warm transductive evaluation.</strong> The cold "
+            "split holds out whole drugs (unseen at test) &mdash; the realistic deployment "
+            "regime; the warm/random split shares drugs across train and test and is used only "
+            "as a sanity check."),
         "arch": figure(
-            "fig_paper_arch.png", 2,
-            "Multi-modal no-drop architecture. Each drug is encoded from graph (frozen GINE) + "
-            "RxNorm-id + name-token + category modalities (the graph slot is zeroed, not faked, for "
-            "non-graph drugs); the pair feature [r1, r2, |r1&minus;r2|, r1&middot;r2] is scored "
-            "through frequency-stratified decoupled heads with common&rarr;tail transfer "
-            "initialization, over the full 12,725-label space &mdash; no pair or label dropped."),
+            "fig_paper_arch.png", 4,
+            "<strong>Multi-modal no-drop architecture.</strong> Each drug is encoded from a "
+            "frozen GINE graph branch + RxNorm-id + name-token + category modalities (the graph "
+            "slot is zeroed, not faked, for non-graph drugs); the pair feature [r1, r2, "
+            "|r1&minus;r2|, r1&middot;r2] is scored through frequency-stratified decoupled heads "
+            "with common&rarr;tail transfer initialization, over the full 12,725-label space "
+            "&mdash; no pair or label dropped."),
+        "gnn": figure(
+            "fig_paper_gnn.png", 5,
+            "<strong>The frozen GINE molecular encoder.</strong> A drug's atom/bond graph passes "
+            "through four edge-aware GINEConv layers and mean+max+sum pooling to a 128-d vector; "
+            "pretrained on DrugBank, then frozen. Non-graph drugs (biologics, vaccines, "
+            "electrolytes) bypass this branch."),
     }
     body_start = next(k for k, l in enumerate(lines) if l.startswith("## I. Introduction"))
     refs_start = next(k for k, l in enumerate(lines) if l.startswith("## References"))
@@ -213,8 +238,8 @@ def main() -> int:
         "<!DOCTYPE html><html><head><meta charset='utf-8'>",
         f"<title>{esc(title)}</title><style>{CSS}</style></head><body>",
         f'<div class="title">{inline(title)}</div>',
-        '<div class="author">Kareem Khaled<br>'
-        '<span style="font-size:9pt;font-style:italic">Prepared as a full research manuscript for IEEE submission.</span></div>',
+        '<div class="author">Kareem Waly<br>'
+        '<span style="font-size:9.5pt">karimkhaled350@gmail.com</span></div>',
         f'<div class="fnote">{inline(fnote)}</div>' if fnote else "",
         f'<p class="abstract"><span class="lead">Abstract&mdash;</span>{inline(abstract)}</p>',
         f'<p class="keywords"><span class="lead">Index Terms&mdash;</span>{inline(keywords)}</p>',
@@ -228,9 +253,10 @@ def main() -> int:
     readme = """# IEEE paper - PDF and sources
 
 ## The PDF (deliverable)
-**`paper_ieee.pdf`** - 7-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
-Few"), with two embedded illustration figures (Fig. 1 = the four frequency layers; Fig. 2 =
-the multi-modal no-drop architecture). Open it directly; nothing else is needed to read it.
+**`paper_ieee.pdf`** - 8-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
+Few"), with five embedded illustration figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four
+frequency layers; Fig. 3 cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE
+encoder). Open it directly; nothing else is needed to read it.
 
 How it is produced (no LaTeX engine is installed on this machine):
 ```

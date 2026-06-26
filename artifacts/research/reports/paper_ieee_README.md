@@ -1,9 +1,10 @@
 # IEEE paper - PDF and sources
 
 ## The PDF (deliverable)
-**`paper_ieee.pdf`** - 7-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
-Few"), with two embedded illustration figures (Fig. 1 = the four frequency layers; Fig. 2 =
-the multi-modal no-drop architecture). Open it directly; nothing else is needed to read it.
+**`paper_ieee.pdf`** - 8-page, US-Letter, two-column IEEE-style manuscript ("Keep the Fatal
+Few"), with five embedded illustration figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four
+frequency layers; Fig. 3 cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE
+encoder). Open it directly; nothing else is needed to read it.
 
 How it is produced (no LaTeX engine is installed on this machine):
 ```
