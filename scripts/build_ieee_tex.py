@@ -152,6 +152,12 @@ FIG_GNNLAYERS = _fig("fig_paper_gnn_layers.png", "gnnlayers",
     r"bond (edge) features. After $k$ layers a node $v$ encodes its $k$-hop neighbourhood --- its "
     r"receptive field grows --- so four layers give every atom a 4-hop view, then pooled to the "
     r"128-d drug vector.")
+FIG_RESULTS = _fig("fig_paper_results.png", "results",
+    r"\textbf{The central multi-seed result (5 seeds).} Paired difference $\Delta$ = 3B "
+    r"(transfer-stratified) $-$ ASL per metric, with 95\% confidence intervals; the dashed line is "
+    r"$\Delta$ = 0. Transfer-stratified heads win on common, macro, and Precision@15 (CI excludes "
+    r"0), but the serious-rare clinical tail and the other tail bands cross zero --- statistically "
+    r"unresolved. This honest ``no clear winner on the tail'' is the paper's central finding.")
 
 
 def convert_body(lines):
@@ -168,7 +174,10 @@ def convert_body(lines):
         m = re.match(r"^### [A-Z]\.\s+(.*)$", ln)         # subsection
         if m:
             cur_head = m.group(1)
-            out.append("\\subsection{" + inline(m.group(1)) + "}"); i += 1; continue
+            out.append("\\subsection{" + inline(m.group(1)) + "}")
+            if cur_head.startswith("Multi-seed confidence intervals"):
+                pending += [FIG_RESULTS]
+            i += 1; continue
         m = re.match(r"^## [IVX]+\.\s+(.*)$", ln)          # numbered section
         if m:
             cur_head = m.group(1)

@@ -79,7 +79,10 @@ def convert_body(lines, figs):
         m = re.match(r"^### [A-Z]\.\s+(.*)$", ln)
         if m:
             cur_head = m.group(1)
-            out.append(f'<h3 class="subsec">{inline(ln[4:].strip())}</h3>'); i += 1; continue
+            out.append(f'<h3 class="subsec">{inline(ln[4:].strip())}</h3>')
+            if cur_head.startswith("Multi-seed confidence intervals"):
+                pending += [figs["results"]]
+            i += 1; continue
         m = re.match(r"^## [IVX]+\.\s+(.*)$", ln)
         if m:
             cur_head = m.group(1); sec += 1
@@ -229,6 +232,14 @@ def main() -> int:
             "neighbours' vectors along the bond (edge) features. After k layers a node v encodes "
             "its k-hop neighbourhood &mdash; its receptive field grows (gold) &mdash; so four "
             "layers give every atom a 4-hop view, then pooled to the 128-d drug vector."),
+        "results": figure(
+            "fig_paper_results.png", 7,
+            "<strong>The central multi-seed result (5 seeds).</strong> Paired difference "
+            "&Delta; = 3B (transfer-stratified) &minus; ASL per metric, with 95% confidence "
+            "intervals; the dashed line is &Delta; = 0. Transfer-stratified heads win on common, "
+            "macro, and Precision@15 (CI excludes 0), but the serious-rare clinical tail and the "
+            "other tail bands cross zero &mdash; statistically unresolved. This honest "
+            "&lsquo;no clear winner on the tail&rsquo; is the paper's central finding."),
     }
     body_start = next(k for k, l in enumerate(lines) if l.startswith("## I. Introduction"))
     refs_start = next(k for k, l in enumerate(lines) if l.startswith("## References"))
@@ -260,10 +271,11 @@ def main() -> int:
     readme = """# IEEE paper - PDF and sources
 
 ## The PDF (deliverable)
-**`paper_ieee.pdf`** - two-column IEEE-style manuscript ("Keep the Fatal Few"), with six
-embedded illustration figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four frequency layers;
-Fig. 3 cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE encoder; Fig. 6 GNN
-message passing across layers). Open it directly; nothing else is needed to read it.
+**`paper_ieee.pdf`** - two-column IEEE-style manuscript ("Keep the Fatal Few"), with seven
+embedded figures (Fig. 1 delete-vs-no-drop; Fig. 2 the four frequency layers; Fig. 3
+cold-vs-warm split; Fig. 4 the architecture; Fig. 5 the GINE encoder; Fig. 6 GNN message
+passing across layers; Fig. 7 the central multi-seed forest plot). Open it directly; nothing
+else is needed to read it.
 
 How it is produced (no LaTeX engine is installed on this machine):
 ```

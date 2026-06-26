@@ -277,9 +277,52 @@ def fig_gnn_layers():
     fig.savefig(OUT / "fig_paper_gnn_layers.png"); plt.close(fig)
 
 
+# ----------------------------------- central multi-seed result (forest plot)
+def fig_results():
+    # exact values from rq5_multiseed_pairwise.csv  (Delta = 3B - ASL, 95% CI half-width)
+    rows = [("Common", 0.0053, 0.0046, True, False),
+            ("Mid", 0.0008, 0.0011, False, False),
+            ("Rare", 0.0006, 0.0015, False, False),
+            ("Extreme", 0.0003, 0.0004, False, False),
+            ("Serious-rare", 0.0007, 0.0013, False, True),
+            ("Macro", 0.0026, 0.0022, True, False),
+            ("Micro", -0.0144, 0.0232, False, False),
+            ("Recall@15", 0.0005, 0.0009, False, False),
+            ("Precision@15", 0.0023, 0.0013, True, False)]
+    fig, ax = plt.subplots(figsize=(11.4, 5.3))
+    n = len(rows)
+    ax.axvspan(-0.0007, 0.0007, color="#f0f1f3", zorder=0)  # subtle near-zero band
+    ax.axvline(0, color=RED, lw=1.4, ls=(0, (5, 3)), zorder=1)
+    for k, (label, d, ci, sig, hl) in enumerate(rows):
+        y = n - k
+        c = GREEN if sig else GREY
+        ax.errorbar(d, y, xerr=ci, fmt="o", color=c, ecolor=c, elinewidth=2.4,
+                    capsize=4, ms=7.5, zorder=3)
+        ax.text(0.0135, y, f"{d:+.4f}  ± {ci:.4f}", va="center", ha="left",
+                fontsize=8.4, color=INK)
+    ax.axhline(n - 4.5, color="#d0d4da", lw=1.0, zorder=1)
+    ax.set_yticks([n - k for k in range(n)])
+    ax.set_yticklabels([r[0] for r in rows], fontsize=9.3)
+    for tick, (label, d, ci, sig, hl) in zip(ax.get_yticklabels(), rows):
+        if hl:
+            tick.set_color(RED); tick.set_fontweight("bold")
+        elif sig:
+            tick.set_fontweight("bold")
+    ax.set_xlim(-0.045, 0.013); ax.set_ylim(0.4, n + 0.9)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xticks([-0.04, -0.03, -0.02, -0.01, 0, 0.01]); ax.tick_params(axis="x", labelsize=8.5)
+    ax.set_xlabel("paired difference   Δ = 3B − ASL   (average-precision units)", fontsize=9.6)
+    ax.errorbar([], [], fmt="o", color=GREEN, label="CI excludes 0  (3B better)")
+    ax.errorbar([], [], fmt="o", color=GREY, label="CI crosses 0  (unresolved)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=False, fontsize=8.8)
+    fig.savefig(OUT / "fig_paper_results.png", bbox_inches="tight"); plt.close(fig)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (fig_nodrop, fig_layers, fig_split, fig_arch, fig_gnn, fig_gnn_layers):
+    for f in (fig_nodrop, fig_layers, fig_split, fig_arch, fig_gnn, fig_gnn_layers, fig_results):
         f(); print("wrote", f.__name__.replace("fig_", "fig_paper_") + ".png")
     return 0
 
