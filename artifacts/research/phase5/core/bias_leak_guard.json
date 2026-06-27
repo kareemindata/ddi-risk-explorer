@@ -1,0 +1,32 @@
+{
+  "M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.016939109191298485,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.016915712505578995,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.018022026866674423,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.016934586688876152,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01691065914928913,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01801781728863716,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  }
+}

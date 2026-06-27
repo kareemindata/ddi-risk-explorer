@@ -1,0 +1,19 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "commit": "89f03d5"
+  },
+  "device": "cuda",
+  "train_pairs": 107246,
+  "valid_pairs": 4323,
+  "test_pairs": 4439,
+  "train_test_drug_overlap": 0,
+  "bands_from_train_only": true,
+  "trainable_labels": 11922,
+  "serious_rare_test_evaluable": 478,
+  "uses_strict_layer_index": true,
+  "test_read_during_training": false,
+  "target_semantics": "observed_signal_vs_unobserved",
+  "schema_fields_present": true,
+  "PASS": true
+}

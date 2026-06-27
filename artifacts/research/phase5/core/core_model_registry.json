@@ -1,0 +1,21 @@
+{
+  "_provenance": {"date": "2026-06-26", "branch": "refactor/risk-stratified-progressive-transfer",
+                  "harness": "scripts/phase5_strict_train.py", "note": "no .pt checkpoints persisted (in-memory training); run_id unique per split+model+view+metric"},
+  "target_semantics": "observed_signal_vs_unobserved (O; zeros UNOBSERVED, not negatives; s = ranking score)",
+  "models": {
+    "M0_random": {"type": "baseline", "scores": "uniform random", "uses_target": false, "lineage": "clean floor"},
+    "M1_prevalence": {"type": "baseline", "scores": "train label frequency (constant per label)", "uses_target": "train-only", "lineage": "clean prior; == no-skill macro floor"},
+    "M2_train_only_popularity": {"type": "baseline", "scores": "log1p(train_deg d1)+log1p(train_deg d2) PER SPLIT", "uses_target": "train-only", "lineage": "clean; on strict cold collapses to floor (unseen drugs have 0 train degree)"},
+    "M3_asl": {"type": "deep", "model": "MultiModalDrugModel", "id": "full", "loss": "ASL", "transfer": false, "two_phase": false},
+    "M4_asl_downweighted_unobserved": {"type": "deep", "model": "MultiModalDrugModel", "id": "full", "loss": "downweighted-unobserved (w<1)", "transfer": false, "status": "weak_label_sensitivity (5E)"},
+    "M5_asl_sampled_unobserved": {"type": "deep", "model": "MultiModalDrugModel", "id": "full", "loss": "sampled-unobserved / ranking", "transfer": false, "status": "weak_label_sensitivity (5E)"},
+    "M6_asl_no_id": {"type": "deep", "model": "MultiModalDrugModel(use_id=False)", "id": "no_id", "loss": "ASL", "transfer": false},
+    "M7_asl_oov_id": {"type": "deep", "model": "MultiModalDrugModel + shared OOV index", "id": "oov", "loss": "ASL", "transfer": false},
+    "M8_transfer_stratified": {"type": "deep", "model": "StratifiedMultiModalModel", "id": "full", "loss": "ASL per-band", "transfer": "common->{mid,rare,extreme} trunk (Stage-3B); fresh zero-biased final classifiers", "two_phase": true, "bias_leak_guard": true},
+    "M9_progressive_transfer": {"type": "deep", "model": "LayeredMultiModalModel", "id": "full", "loss": "ASL per-layer up-weighted (common 1.0/mid 1.5/rare 2.0/extreme 2.0)", "transfer": "common pretrain -> warm_start_from_common trunk into tail heads; fresh zero-biased classifiers; absent_untrainable separate; serious_rare derived view (not a head)", "two_phase": true, "bias_leak_guard": true}
+  },
+  "head_bands": ["common", "mid", "rare", "extreme"],
+  "serious_rare": "derived view over rare+extreme heads (band in {rare,extreme} AND severity serious/severe/fatal); NOT a competing head",
+  "bias_leak_guard": "warm_start_band copies trunk only and zeros the target head's final-classifier bias; bias_leak_guard.json asserts tail bias != common bias",
+  "baselines_every_deep_model_compared_to": ["M0_random/no-skill floor", "M1_prevalence", "M2_train_only_popularity"]
+}
