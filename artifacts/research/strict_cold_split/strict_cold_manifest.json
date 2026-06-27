@@ -1,0 +1,194 @@
+{
+  "date": "2026-06-26",
+  "commit": "ab51a8e",
+  "script": "scripts/phase3_5_build_strict_cold_split.py",
+  "source_files": [
+    "rq5_full_pairs_dataset.csv",
+    "product_universe_table.csv",
+    "rq5_full_labels.npz",
+    "layers/layer_index.csv"
+  ],
+  "ratios": [
+    "A_70_15_15",
+    "B_80_10_10",
+    "C_75_10_15",
+    "D_85_5_10"
+  ],
+  "modes": [
+    "label_blind_random",
+    "product_degree_stratified"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "gate": {
+    "min_test_pairs": 3000,
+    "min_valid_pairs": 1000,
+    "require_nongraph_in_train_and_test": true
+  },
+  "report_only": {
+    "sr_test_evaluable_target": 100,
+    "trainable_frac_of_reachable_target": 0.5
+  },
+  "selection_rule": "max(serious_rare_test_evaluable, trainable_label_count, stratified, -seed) among GATE-passing; PREDECLARED",
+  "n_candidates": 24,
+  "n_gate_pass": 12,
+  "reference_materialization_for_wiring": {
+    "ratio": "A_70_15_15",
+    "mode": "label_blind_random",
+    "seed": 123
+  },
+  "repeated_eval_benchmark": {
+    "n_splits": 12,
+    "splits": [
+      {
+        "ratio": "A_70_15_15",
+        "mode": "label_blind_random",
+        "seed": 42,
+        "test_pairs": 4392,
+        "serious_rare_test_evaluable": 226,
+        "test_mean_degree": 40848.9
+      },
+      {
+        "ratio": "A_70_15_15",
+        "mode": "label_blind_random",
+        "seed": 123,
+        "test_pairs": 4439,
+        "serious_rare_test_evaluable": 478,
+        "test_mean_degree": 46937.4
+      },
+      {
+        "ratio": "A_70_15_15",
+        "mode": "label_blind_random",
+        "seed": 456,
+        "test_pairs": 6278,
+        "serious_rare_test_evaluable": 473,
+        "test_mean_degree": 54009.4
+      },
+      {
+        "ratio": "A_70_15_15",
+        "mode": "product_degree_stratified",
+        "seed": 42,
+        "test_pairs": 4316,
+        "serious_rare_test_evaluable": 149,
+        "test_mean_degree": 39250.4
+      },
+      {
+        "ratio": "A_70_15_15",
+        "mode": "product_degree_stratified",
+        "seed": 123,
+        "test_pairs": 4542,
+        "serious_rare_test_evaluable": 236,
+        "test_mean_degree": 41509.2
+      },
+      {
+        "ratio": "A_70_15_15",
+        "mode": "product_degree_stratified",
+        "seed": 456,
+        "test_pairs": 4647,
+        "serious_rare_test_evaluable": 167,
+        "test_mean_degree": 40183.8
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "label_blind_random",
+        "seed": 42,
+        "test_pairs": 4392,
+        "serious_rare_test_evaluable": 210,
+        "test_mean_degree": 40991.2
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "label_blind_random",
+        "seed": 123,
+        "test_pairs": 4414,
+        "serious_rare_test_evaluable": 436,
+        "test_mean_degree": 47065.9
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "label_blind_random",
+        "seed": 456,
+        "test_pairs": 6273,
+        "serious_rare_test_evaluable": 443,
+        "test_mean_degree": 54193.5
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "product_degree_stratified",
+        "seed": 42,
+        "test_pairs": 4316,
+        "serious_rare_test_evaluable": 137,
+        "test_mean_degree": 39250.4
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "product_degree_stratified",
+        "seed": 123,
+        "test_pairs": 4542,
+        "serious_rare_test_evaluable": 222,
+        "test_mean_degree": 41509.2
+      },
+      {
+        "ratio": "C_75_10_15",
+        "mode": "product_degree_stratified",
+        "seed": 456,
+        "test_pairs": 4647,
+        "serious_rare_test_evaluable": 148,
+        "test_mean_degree": 40183.8
+      }
+    ],
+    "serious_rare_test_evaluable_range": [
+      137,
+      478
+    ],
+    "note": "Phase-4+ cold CLAIM must be mean+/-CI across these gate-passing splits; the chosen split is only a REFERENCE materialization for wiring (single-split optimism: sr_test_evaluable swings 2x across seeds)."
+  },
+  "warnings": [],
+  "chosen_metrics": {
+    "ratio": "A_70_15_15",
+    "mode": "label_blind_random",
+    "seed": 123,
+    "train_drugs": 1341,
+    "valid_drugs": 287,
+    "test_drugs": 288,
+    "train_pairs": 107246,
+    "valid_pairs": 4323,
+    "test_pairs": 4439,
+    "cross_partition_withheld_pairs": 95981,
+    "pct_pairs_retained": 54.72,
+    "pct_pairs_withheld": 45.28,
+    "trainable_label_count": 11922,
+    "test_evaluable_label_count": 8586,
+    "trainable_frac_of_reachable": 0.954,
+    "serious_rare_trainable": 1135,
+    "serious_rare_test_evaluable": 478,
+    "common": 4303,
+    "mid": 1909,
+    "rare": 2398,
+    "extreme": 3312,
+    "absent_untrainable": 803,
+    "train_nongraph_drugs": 292,
+    "test_nongraph_drugs": 60,
+    "base_rate_train": 0.01584,
+    "base_rate_test": 0.01836,
+    "unobserved_rate_test": 0.98164,
+    "train_mean_degree": 45466.6,
+    "valid_mean_degree": 39554.3,
+    "test_mean_degree": 46937.4,
+    "nongraph_in_train_and_test": true,
+    "GATE_pass": true
+  },
+  "integrity": {
+    "drug_overlap_train_test": 0,
+    "drug_overlap_train_valid": 0,
+    "drug_overlap_valid_test": 0,
+    "pair_overlap_train_test": 0,
+    "pair_overlap_train_valid": 0,
+    "pair_overlap_valid_test": 0,
+    "cross_partition_withheld_pairs": 95981,
+    "train_pairs_only_train_drugs": true
+  }
+}

@@ -1,0 +1,52 @@
+# Strict drug-disjoint cold split — reusable config for future model training (Phase 3.5).
+# NOT executed here (no deep training in Phase 3.5). Consumed in Phase 4+.
+provenance:
+  date: "2026-06-26"
+  branch: refactor/risk-stratified-progressive-transfer
+  builder: scripts/phase3_5_build_strict_cold_split.py
+  benchmark_name: strict_drug_disjoint_cold
+
+split:
+  type: strict_drug_disjoint_cold        # train/valid/test DRUG sets disjoint; cross-partition pairs withheld
+  reference_materialization:             # single split for WIRING ONLY — never the headline
+    ratio: A_70_15_15
+    mode: label_blind_random
+    seed: 123
+    file: artifacts/research/strict_cold_split/strict_cold_canonical_split.csv
+    drug_partitions: artifacts/research/strict_cold_split/strict_cold_drug_partitions.csv
+  cross_partition_split_value: cross_partition_withheld   # MUST be excluded from train/valid/test
+
+# The HEADLINE benchmark is the repeated set, not the single split.
+repeated_evaluation:
+  required: true
+  candidates: artifacts/research/strict_cold_split/strict_cold_candidate_splits.csv
+  use: all_gate_passing            # ratios A (70/15/15) and C (75/10/15), both modes, seeds 42/123/456
+  report: mean_plus_minus_CI
+  conservative_anchor: product_degree_stratified   # harder, product-balanced splits
+  reason: "single-split optimism (serious_rare_test_evaluable 137-478); test_mean_degree confound r=0.91"
+
+labels:
+  schema: phase2_canonical               # recomputed PER SPLIT from STRICT train_freq
+  frequency_band_from: train_frequency_only
+  bands: {common: ">=200", mid: "50-199", rare: "10-49", extreme: "1-9", absent_untrainable: "0"}
+  serious_rare: "frequency_band in {rare, extreme} AND severity_heuristic in {serious, severe, fatal}"
+  absent_untrainable_separate_from_extreme: true
+  layer_index: artifacts/research/strict_cold_split/strict_cold_layer_index.csv
+
+target_semantics:                        # from weak_labels/observation_model.md
+  matrix: observed_signal_O
+  zero_means: unobserved_not_negative
+  score_means: ranking_triage_not_probability
+
+forbidden_claims:
+  - clinical DDI detector
+  - causal adverse-event prediction
+  - calibrated clinical probability
+  - clinically validated serious-rare prediction
+  - serious-rare superiority without multi-split confidence intervals
+  - "drug-disjoint / fully cold" applied to the OLD semi-cold split
+
+power_warnings:
+  - "serious-rare on strict both-unseen is scarce (137-478 across splits) -> noisy per-label AUPRC"
+  - "valid is small (4,323 pairs); early-stopping only"
+  - "45% of pairs withheld (cross-partition) -> strict trades coverage for disjointness"

@@ -1,0 +1,1917 @@
+drug_id,name,product_type,has_valid_graph,degree,partition
+1191,Aspirin,small_molecule_graph_valid,True,932218,train
+161,Acetaminophen,small_molecule_graph_valid,True,905851,train
+4603,Furosemide,small_molecule_graph_valid,True,819747,train
+7646,Omeprazole,small_molecule_graph_valid,True,773916,test
+10582,levothyroxine,small_molecule_graph_valid,True,728678,train
+8640,Prednisone,small_molecule_graph_valid,True,657452,valid
+6918,Metoprolol,small_molecule_graph_valid,True,647058,test
+17767,Amlodipine,small_molecule_graph_valid,True,638174,test
+36567,Simvastatin,small_molecule_graph_valid,True,619628,test
+435,Albuterol,small_molecule_graph_valid,True,588579,train
+83367,atorvastatin,small_molecule_graph_valid,True,584978,train
+29046,Lisinopril,small_molecule_graph_valid,True,576850,train
+40790,pantoprazole,small_molecule_graph_valid,True,571006,train
+283742,Esomeprazole,small_molecule_graph_valid,True,555042,train
+25480,gabapentin,small_molecule_graph_valid,True,553803,train
+5489,Hydrocodone,small_molecule_graph_valid,True,550898,test
+11289,Warfarin,small_molecule_graph_valid,True,536771,train
+6470,Lorazepam,small_molecule_graph_valid,True,529020,train
+39993,zolpidem,small_molecule_graph_valid,True,521040,train
+6809,Metformin,small_molecule_graph_valid,True,514582,train
+5487,Hydrochlorothiazide,small_molecule_graph_valid,True,499306,train
+596,Alprazolam,small_molecule_graph_valid,True,499036,train
+8591,Potassium Chloride,inorganic_or_electrolyte,False,491559,valid
+7804,Oxycodone,small_molecule_graph_valid,True,481468,train
+17128,lansoprazole,small_molecule_graph_valid,True,481152,test
+4511,Folic Acid,small_molecule_graph_valid,True,475254,train
+2598,Clonazepam,small_molecule_graph_valid,True,439363,train
+3264,Dexamethasone,small_molecule_graph_valid,True,436704,test
+10689,Tramadol,small_molecule_graph_valid,True,432626,train
+5640,Ibuprofen,small_molecule_graph_valid,True,431029,valid
+7052,Morphine,small_molecule_graph_valid,True,425804,train
+1202,Atenolol,small_molecule_graph_valid,True,422772,train
+41126,fluticasone,small_molecule_graph_valid,True,399503,test
+32968,clopidogrel,small_molecule_graph_valid,True,399255,test
+9143,Ranitidine,small_molecule_graph_valid,True,398327,valid
+4337,Fentanyl,small_molecule_graph_valid,True,393487,valid
+26225,Ondansetron,small_molecule_graph_valid,True,391426,train
+11253,Vitamin D,unresolved_small_molecule,False,390792,train
+519,Allopurinol,small_molecule_graph_valid,True,380089,train
+36437,Sertraline,small_molecule_graph_valid,True,378583,train
+6851,Methotrexate,small_molecule_graph_valid,True,368803,train
+6915,Metoclopramide,small_molecule_graph_valid,True,356709,train
+2556,Citalopram,small_molecule_graph_valid,True,355045,train
+3322,Diazepam,small_molecule_graph_valid,True,351963,train
+187832,pregabalin,small_molecule_graph_valid,True,350607,train
+6902,Methylprednisolone,small_molecule_graph_valid,True,345274,train
+704,Amitriptyline,small_molecule_graph_valid,True,342339,train
+3407,Digoxin,small_molecule_graph_valid,True,341428,train
+82003,Docusate,small_molecule_graph_valid,True,337575,test
+69749,valsartan,small_molecule_graph_valid,True,336184,train
+2551,Ciprofloxacin,small_molecule_graph_valid,True,334312,train
+82122,Levofloxacin,small_molecule_graph_valid,True,334045,train
+1895,Calcium,inorganic_or_electrolyte,False,333944,train
+4450,Fluconazole,small_molecule_graph_valid,True,333203,valid
+9997,Spironolactone,small_molecule_graph_valid,True,330734,train
+35296,Ramipril,small_molecule_graph_valid,True,330519,valid
+321988,Escitalopram,small_molecule_graph_valid,True,330369,train
+32937,Paroxetine,small_molecule_graph_valid,True,329977,train
+140587,celecoxib,small_molecule_graph_valid,True,329965,train
+3498,Diphenhydramine,small_molecule_graph_valid,True,329095,train
+4278,Famotidine,small_molecule_graph_valid,True,328559,train
+10180,Sulfamethoxazole,small_molecule_graph_valid,True,327760,valid
+8745,Promethazine,small_molecule_graph_valid,True,325991,test
+20352,carvedilol,small_molecule_graph_valid,True,324679,train
+72625,duloxetine,small_molecule_graph_valid,True,324390,train
+39786,venlafaxine,small_molecule_graph_valid,True,318811,train
+8638,prednisolone,small_molecule_graph_valid,True,318305,test
+42347,Bupropion,small_molecule_graph_valid,True,314548,test
+4493,Fluoxetine,small_molecule_graph_valid,True,314521,valid
+10737,Trazodone,small_molecule_graph_valid,True,310229,train
+3443,Diltiazem,small_molecule_graph_valid,True,306206,valid
+1897,Calcium Carbonate,small_molecule_graph_valid,True,303694,train
+301542,rosuvastatin,small_molecule_graph_valid,True,302359,valid
+4917,Nitroglycerin,small_molecule_graph_valid,True,299481,train
+36117,salmeterol,small_molecule_graph_valid,True,298735,valid
+51272,quetiapine,small_molecule_graph_valid,True,297825,train
+88249,montelukast,small_molecule_graph_valid,True,289770,train
+52175,Losartan,small_molecule_graph_valid,True,286891,test
+46041,Alendronate,small_molecule_graph_valid,True,278373,train
+77655,zoledronic acid,small_molecule_graph_valid,True,275121,train
+342369,lenalidomide,small_molecule_graph_valid,True,273093,train
+21949,cyclobenzaprine,small_molecule_graph_valid,True,270475,train
+274783,Insulin Glargine,biologic_or_macromolecule,False,269030,test
+327361,adalimumab,biologic_or_macromolecule,False,268027,valid
+7258,Naproxen,small_molecule_graph_valid,True,267484,train
+1819,Buprenorphine,small_molecule_graph_valid,True,267135,train
+3827,Enalapril,small_molecule_graph_valid,True,263387,test
+281,Acyclovir,small_molecule_graph_valid,True,259842,valid
+67108,Enoxaparin,unresolved_small_molecule,False,259369,train
+69120,tiotropium,small_molecule_graph_valid,True,256345,train
+20610,Cetirizine,small_molecule_graph_valid,True,253365,train
+5553,Hydroxyzine,small_molecule_graph_valid,True,251482,train
+42463,Pravastatin,small_molecule_graph_valid,True,247571,train
+3355,Diclofenac,small_molecule_graph_valid,True,247342,valid
+77492,tamsulosin,small_molecule_graph_valid,True,246795,train
+723,Amoxicillin,small_molecule_graph_valid,True,245851,train
+2599,Clonidine,small_molecule_graph_valid,True,243098,train
+8704,Prochlorperazine,small_molecule_graph_valid,True,242541,train
+5224,heparin,biologic_or_macromolecule,False,241652,test
+18631,Azithromycin,small_molecule_graph_valid,True,241258,train
+40254,Valproate,small_molecule_graph_valid,True,236734,train
+5492,Hydrocortisone,small_molecule_graph_valid,True,234867,train
+6387,Lidocaine,small_molecule_graph_valid,True,234488,valid
+6922,Metronidazole,small_molecule_graph_valid,True,233564,train
+87636,fexofenadine,small_molecule_graph_valid,True,233074,train
+28889,Loratadine,small_molecule_graph_valid,True,232603,train
+8588,Potassium,inorganic_or_electrolyte,False,229781,train
+10355,Temazepam,small_molecule_graph_valid,True,227025,train
+10829,Trimethoprim,small_molecule_graph_valid,True,222272,train
+3002,Cyclophosphamide,small_molecule_graph_valid,True,221446,train
+15996,Mirtazapine,small_molecule_graph_valid,True,219632,valid
+4099,"Estrogens, Conjugated (USP)",small_molecule_graph_valid,True,218763,train
+232158,rofecoxib,small_molecule_graph_valid,True,218502,test
+3423,Hydromorphone,small_molecule_graph_valid,True,218496,train
+8785,Propoxyphene,small_molecule_graph_valid,True,217831,train
+703,Amiodarone,small_molecule_graph_valid,True,217132,train
+11124,Vancomycin,small_molecule_graph_valid,True,214814,test
+2670,Codeine,small_molecule_graph_valid,True,214065,train
+19484,Bisoprolol,small_molecule_graph_valid,True,213509,train
+1151,Ascorbic Acid,small_molecule_graph_valid,True,211269,train
+114979,rabeprazole,small_molecule_graph_valid,True,209983,train
+8703,Fenofibrate,small_molecule_graph_valid,True,209278,train
+7213,Ipratropium,small_molecule_graph_valid,True,206138,train
+7417,Nifedipine,small_molecule_graph_valid,True,205756,train
+6057,Isosorbide,small_molecule_graph_valid,True,203570,valid
+24947,ferrous sulfate,small_molecule_graph_valid,True,201290,train
+35636,Risperidone,small_molecule_graph_valid,True,197396,train
+11246,Vitamin A,small_molecule_graph_valid,True,196874,train
+6582,Magnesium Oxide,inorganic_or_electrolyte,False,196024,train
+221147,POLYETHYLENE GLYCOL 3350,unresolved_small_molecule,False,195441,train
+4821,Glipizide,small_molecule_graph_valid,True,194838,train
+341248,ezetimibe,small_molecule_graph_valid,True,191374,test
+11170,Verapamil,small_molecule_graph_valid,True,191231,train
+214354,candesartan,small_molecule_graph_valid,True,190503,valid
+61381,olanzapine,small_molecule_graph_valid,True,190041,train
+41493,meloxicam,small_molecule_graph_valid,True,189764,test
+4815,Glyburide,small_molecule_graph_valid,True,188145,train
+5032,Guaifenesin,small_molecule_graph_valid,True,186603,train
+38404,topiramate,small_molecule_graph_valid,True,185324,valid
+2231,Cephalexin,small_molecule_graph_valid,True,185233,test
+4083,Estradiol,small_molecule_graph_valid,True,183983,train
+25789,glimepiride,small_molecule_graph_valid,True,182107,train
+11248,Vitamin B 12,small_molecule_graph_valid,True,181897,train
+3008,Cyclosporine,small_molecule_graph_valid,True,181765,train
+1292,Baclofen,small_molecule_graph_valid,True,180552,test
+105694,Epoetin Alfa,small_molecule_graph_valid,True,180188,train
+25255,formoterol,small_molecule_graph_valid,True,178108,valid
+6218,Lactulose,small_molecule_graph_valid,True,177876,train
+28439,lamotrigine,small_molecule_graph_valid,True,176524,train
+6468,Loperamide,small_molecule_graph_valid,True,175768,test
+8787,Propranolol,small_molecule_graph_valid,True,174248,train
+10759,Triamcinolone,small_molecule_graph_valid,True,172626,train
+19831,Budesonide,small_molecule_graph_valid,True,171468,train
+108118,Mometasone,small_molecule_graph_valid,True,168953,train
+7597,Nystatin,small_molecule_graph_valid,True,166673,train
+2002,Carbamazepine,small_molecule_graph_valid,True,166254,train
+83818,irbesartan,small_molecule_graph_valid,True,165303,train
+48203,Clavulanate,small_molecule_graph_valid,True,165263,train
+2193,Ceftriaxone,small_molecule_graph_valid,True,164765,train
+42316,Tacrolimus,small_molecule_graph_valid,True,164726,train
+321064,olmesartan,small_molecule_graph_valid,True,164621,valid
+33738,pioglitazone,small_molecule_graph_valid,True,164454,train
+2101,Carisoprodol,small_molecule_graph_valid,True,163427,train
+73645,valacyclovir,small_molecule_graph_valid,True,162683,valid
+90176,Iron,inorganic_or_electrolyte,False,162304,train
+86009,Insulin Lispro,fixed_dose_combination,False,159276,train
+51428,"Insulin, Aspart, Human",fixed_dose_combination,False,158667,train
+2582,Clindamycin,small_molecule_graph_valid,True,156801,train
+5521,Hydroxychloroquine,small_molecule_graph_valid,True,155770,valid
+9863,Sodium Chloride,inorganic_or_electrolyte,False,155337,train
+214555,Etanercept,unresolved_small_molecule,False,155155,test
+21212,Clarithromycin,small_molecule_graph_valid,True,153878,train
+5093,Haloperidol,small_molecule_graph_valid,True,151532,valid
+18867,benazepril,small_molecule_graph_valid,True,151481,train
+3640,Doxycycline,small_molecule_graph_valid,True,149282,test
+32675,oxybutynin,small_molecule_graph_valid,True,146966,train
+3639,Doxorubicin,small_molecule_graph_valid,True,146751,train
+121191,rituximab,biologic_or_macromolecule,False,145238,train
+7393,Niacin,small_molecule_graph_valid,True,144831,train
+191831,infliximab,biologic_or_macromolecule,False,143876,train
+114477,Levetiracetam,small_molecule_graph_valid,True,143461,train
+57258,tizanidine,small_molecule_graph_valid,True,143279,train
+6574,Magnesium,inorganic_or_electrolyte,False,142365,train
+8183,Phenytoin,small_molecule_graph_valid,True,142322,train
+68149,mycophenolate mofetil,small_molecule_graph_valid,True,141824,test
+6813,Methadone,small_molecule_graph_valid,True,141563,train
+73056,Risedronate,small_molecule_graph_valid,True,141548,train
+84857,anastrozole,small_molecule_graph_valid,True,141394,train
+136411,sildenafil,small_molecule_graph_valid,True,141325,train
+139462,moxifloxacin,small_molecule_graph_valid,True,138526,train
+11256,Vitamin E,small_molecule_graph_valid,True,137862,train
+84108,rosiglitazone,small_molecule_graph_valid,True,137646,train
+40001,zopiclone,small_molecule_graph_valid,True,136635,train
+283838,darbepoetin alfa,unresolved_small_molecule,False,136628,train
+38413,torsemide,small_molecule_graph_valid,True,135930,train
+89013,aripiprazole,small_molecule_graph_valid,True,135854,train
+49276,Doxazosin,small_molecule_graph_valid,True,133951,train
+68442,Filgrastim,unresolved_small_molecule,False,133159,train
+6472,Lovastatin,small_molecule_graph_valid,True,130444,train
+10156,Sucralfate,unresolved_small_molecule,False,129682,train
+4124,Ethinyl Estradiol,small_molecule_graph_valid,True,129591,train
+593411,sitagliptin,small_molecule_graph_valid,True,129151,test
+253337,bevacizumab,biologic_or_macromolecule,False,128335,train
+7806,Oxygen,inorganic_or_electrolyte,False,127990,train
+1605101,"insulin, isophane",biologic_or_macromolecule,False,125704,train
+6960,Midazolam,small_molecule_graph_valid,True,125348,train
+119565,tolterodine,small_molecule_graph_valid,True,124407,valid
+591622,varenicline,small_molecule_graph_valid,True,122019,train
+1256,Azathioprine,small_molecule_graph_valid,True,121898,train
+72962,docetaxel,small_molecule_graph_valid,True,120989,train
+56946,Paclitaxel,small_molecule_graph_valid,True,120916,train
+11473,pamidronate,small_molecule_graph_valid,True,119564,train
+6581,Magnesium Hydroxide,inorganic_or_electrolyte,False,118689,train
+72302,ropinirole,small_molecule_graph_valid,True,118404,train
+1596,Bisacodyl,small_molecule_graph_valid,True,117534,test
+32915,Teriparatide,biologic_or_macromolecule,False,117516,valid
+6676,Meclizine,small_molecule_graph_valid,True,117242,test
+36387,"sennosides, USP",unresolved_small_molecule,False,116870,valid
+9344,Ribavirin,small_molecule_graph_valid,True,116498,train
+11202,Vincristine,small_molecule_graph_valid,True,116467,test
+221166,standardized senna concentrate,small_molecule_graph_valid,True,114711,train
+40048,Carboplatin,small_molecule_graph_valid,True,114697,train
+2358,Chlorhexidine,small_molecule_graph_valid,True,113974,train
+75917,Interferon beta-1a,biologic_or_macromolecule,False,113883,valid
+8339,Piperacillin,small_molecule_graph_valid,True,113131,valid
+9899,Sodium Oxybate,small_molecule_graph_valid,True,113094,train
+1827,Buspirone,small_molecule_graph_valid,True,113065,test
+3626,Domperidone,small_molecule_graph_valid,True,112237,test
+253182,"Regular Insulin, Human",biologic_or_macromolecule,False,109842,test
+37418,Sumatriptan,small_molecule_graph_valid,True,109678,test
+4492,Fluorouracil,small_molecule_graph_valid,True,108032,train
+7454,Nitrofurantoin,small_molecule_graph_valid,True,108003,test
+10432,Thalidomide,small_molecule_graph_valid,True,107976,train
+746741,Pramipexole,small_molecule_graph_valid,True,107900,test
+194000,capecitabine,small_molecule_graph_valid,True,107287,train
+52582,mesalamine,small_molecule_graph_valid,True,106971,train
+8896,Pseudoephedrine,small_molecule_graph_valid,True,106304,train
+6703,Megestrol,small_molecule_graph_valid,True,106114,test
+10438,Theophylline,small_molecule_graph_valid,True,105713,train
+358258,bortezomib,small_molecule_graph_valid,True,105467,train
+4719,Gemfibrozil,small_molecule_graph_valid,True,105268,train
+73494,telmisartan,small_molecule_graph_valid,True,105263,train
+1808,Bumetanide,small_molecule_graph_valid,True,105217,train
+4845,Glucosamine,small_molecule_graph_valid,True,104258,valid
+461016,Eszopiclone,small_molecule_graph_valid,True,103481,train
+5470,Hydralazine,small_molecule_graph_valid,True,103324,train
+135447,donepezil,small_molecule_graph_valid,True,102622,valid
+30125,modafinil,small_molecule_graph_valid,True,101525,train
+35208,quinapril,small_molecule_graph_valid,True,100665,train
+3361,Dicyclomine,small_molecule_graph_valid,True,100484,train
+7531,Nortriptyline,small_molecule_graph_valid,True,98556,train
+27169,leflunomide,small_molecule_graph_valid,True,98429,train
+6058,Isosorbide Dinitrate,small_molecule_graph_valid,True,98158,valid
+25025,Finasteride,small_molecule_graph_valid,True,97673,train
+12574,gemcitabine,small_molecule_graph_valid,True,97590,train
+237159,Levalbuterol,small_molecule_graph_valid,True,97503,train
+3500,Diphenoxylate,small_molecule_graph_valid,True,97261,train
+2400,Chlorpheniramine,small_molecule_graph_valid,True,96982,test
+35827,Ketorolac,small_molecule_graph_valid,True,96736,train
+2418,Cholecalciferol,small_molecule_graph_valid,True,96528,test
+1244014,vitamin D3,small_molecule_graph_valid,True,96439,train
+26237,Granisetron,small_molecule_graph_valid,True,96360,test
+6901,Methylphenidate,small_molecule_graph_valid,True,95823,test
+1894,Calcitriol,small_molecule_graph_valid,True,95671,train
+1514,Betamethasone,small_molecule_graph_valid,True,95519,train
+6916,Metolazone,small_molecule_graph_valid,True,95046,valid
+19860,butalbital,small_molecule_graph_valid,True,94843,train
+37798,Terazosin,small_molecule_graph_valid,True,94193,train
+59078,metaxalone,small_molecule_graph_valid,True,93777,test
+6313,Leucovorin,small_molecule_graph_valid,True,93750,train
+10763,Triamterene,small_molecule_graph_valid,True,93462,train
+6375,Levodopa,small_molecule_graph_valid,True,92532,train
+2555,Cisplatin,small_molecule_graph_valid,True,92439,test
+85762,Ritonavir,small_molecule_graph_valid,True,91827,train
+6754,Meperidine,small_molecule_graph_valid,True,91500,train
+8782,Propofol,small_molecule_graph_valid,True,91275,train
+10379,Testosterone,small_molecule_graph_valid,True,91258,train
+2626,Clozapine,small_molecule_graph_valid,True,91024,train
+43611,latanoprost,small_molecule_graph_valid,True,90835,train
+4053,Erythromycin,small_molecule_graph_valid,True,90814,train
+60548,exenatide,biologic_or_macromolecule,False,90125,valid
+2683,Colchicine,small_molecule_graph_valid,True,90081,train
+54552,Perindopril,small_molecule_graph_valid,True,89559,train
+36676,Sodium Bicarbonate,small_molecule_graph_valid,True,89154,test
+2623,Clotrimazole,small_molecule_graph_valid,True,88884,train
+2194,Cefuroxime,small_molecule_graph_valid,True,87304,test
+42351,Lithium Carbonate,small_molecule_graph_valid,True,87203,valid
+3992,Epinephrine,small_molecule_graph_valid,True,87199,train
+1347,Beclomethasone,small_molecule_graph_valid,True,86092,train
+6845,Methocarbamol,small_molecule_graph_valid,True,85609,train
+6718,Melphalan,small_molecule_graph_valid,True,84147,valid
+4018,Ergocalciferol,small_molecule_graph_valid,True,83439,train
+214824,sevelamer,unresolved_small_molecule,False,82876,train
+9071,Quinine,small_molecule_graph_valid,True,82404,train
+1998,Captopril,small_molecule_graph_valid,True,82211,train
+7407,Nicotine,small_molecule_graph_valid,True,81455,train
+29561,meropenem,small_molecule_graph_valid,True,81048,train
+1037042,dabigatran etexilate,small_molecule_graph_valid,True,80779,train
+4179,Etoposide,small_molecule_graph_valid,True,80092,test
+2180,Cefazolin,small_molecule_graph_valid,True,80090,train
+3041,Cytarabine,small_molecule_graph_valid,True,79871,train
+32624,oxcarbazepine,small_molecule_graph_valid,True,79843,train
+9524,Sulfasalazine,small_molecule_graph_valid,True,79587,test
+2541,Cimetidine,small_molecule_graph_valid,True,79320,train
+10324,Tamoxifen,small_molecule_graph_valid,True,78884,train
+11251,Vitamin B Complex,fixed_dose_combination,False,78834,train
+28908,loxoprofen,small_molecule_graph_valid,True,78191,train
+115698,ziprasidone,small_molecule_graph_valid,True,77582,train
+31555,nebivolol,small_molecule_graph_valid,True,77405,train
+31448,nabumetone,small_molecule_graph_valid,True,76123,train
+357977,sunitinib,small_molecule_graph_valid,True,75707,valid
+5781,Indomethacin,small_molecule_graph_valid,True,75652,test
+10454,Thiamine,small_molecule_graph_valid,True,75584,train
+18993,benzonatate,small_molecule_graph_valid,True,75408,train
+4816,Gliclazide,small_molecule_graph_valid,True,75116,train
+42375,Leuprolide,small_molecule_graph_valid,True,74991,valid
+68244,Lamivudine,small_molecule_graph_valid,True,73773,train
+6185,Labetalol,small_molecule_graph_valid,True,73494,train
+6585,Magnesium Sulfate,small_molecule_graph_valid,True,73057,train
+6691,Medroxyprogesterone,small_molecule_graph_valid,True,72815,train
+3638,Doxepin,small_molecule_graph_valid,True,72760,valid
+275635,desloratadine,small_molecule_graph_valid,True,72728,train
+484348,Omega-3 Acid Ethyl Esters (USP),unresolved_small_molecule,False,72656,train
+278567,valdecoxib,small_molecule_graph_valid,True,72530,train
+7781,Oxazepam,small_molecule_graph_valid,True,72340,train
+9947,Sotalol,small_molecule_graph_valid,True,72237,train
+115264,Ibandronate,small_molecule_graph_valid,True,71859,train
+72143,Raloxifene,small_molecule_graph_valid,True,71797,train
+4316,Felodipine,small_molecule_graph_valid,True,71642,valid
+20481,cefepime,small_molecule_graph_valid,True,71045,train
+322167,Solifenacin,small_molecule_graph_valid,True,70303,valid
+50166,Fosinopril,small_molecule_graph_valid,True,68998,train
+153970,Hyoscyamine,small_molecule_graph_valid,True,68768,train
+6142,Ketoprofen,small_molecule_graph_valid,True,68400,valid
+24605,Etodolac,small_molecule_graph_valid,True,68031,valid
+1749,Bromazepam,small_molecule_graph_valid,True,67528,valid
+72965,letrozole,small_molecule_graph_valid,True,67508,train
+18603,azelastine,small_molecule_graph_valid,True,66960,train
+338036,pegfilgrastim,unresolved_small_molecule,False,66556,train
+1116632,Ticagrelor,small_molecule_graph_valid,True,66181,test
+120608,peginterferon alfa-2a,biologic_or_macromolecule,False,65743,train
+300195,tenofovir disoproxil,small_molecule_graph_valid,True,65493,train
+4850,Glucose,small_molecule_graph_valid,True,64843,train
+1596450,Gentamicin,small_molecule_graph_valid,True,64743,train
+70618,Penicillin,small_molecule_graph_valid,True,63946,train
+224905,trastuzumab,biologic_or_macromolecule,False,63743,test
+1886,Caffeine,small_molecule_graph_valid,True,63627,train
+42331,Misoprostol,small_molecule_graph_valid,True,63308,train
+62427,Ursodeoxycholate,small_molecule_graph_valid,True,62892,train
+993449,denosumab,biologic_or_macromolecule,False,62696,train
+5764,Indapamide,small_molecule_graph_valid,True,62591,train
+121243,voriconazole,small_molecule_graph_valid,True,62481,valid
+12062,Alfacalcidol,small_molecule_graph_valid,True,62287,train
+6719,Memantine,small_molecule_graph_valid,True,62227,test
+3521,Dipyridamole,small_molecule_graph_valid,True,61141,train
+1100699,Linagliptin,small_molecule_graph_valid,True,61064,test
+1223,Atropine,small_molecule_graph_valid,True,60955,test
+337525,erlotinib,small_molecule_graph_valid,True,60219,valid
+139825,insulin detemir,biologic_or_macromolecule,False,59854,train
+3288,Dextroamphetamine,small_molecule_graph_valid,True,59788,train
+32592,oxaliplatin,small_molecule_graph_valid,True,59681,train
+41127,fluvastatin,small_molecule_graph_valid,True,59548,train
+21406,coenzyme Q10,small_molecule_graph_valid,True,59387,train
+620,Amantadine,small_molecule_graph_valid,True,58291,train
+190376,linezolid,small_molecule_graph_valid,True,58175,test
+1114195,rivaroxaban,small_molecule_graph_valid,True,57722,train
+8928,Psyllium,small_molecule_graph_valid,True,57688,test
+75207,bosentan,small_molecule_graph_valid,True,56554,valid
+6135,Ketoconazole,small_molecule_graph_valid,True,56508,train
+42954,Vitamin B6,small_molecule_graph_valid,True,56163,valid
+214342,calcium acetate,small_molecule_graph_valid,True,55762,train
+2403,Chlorpromazine,small_molecule_graph_valid,True,55497,train
+1908,Calcium Gluconate,fixed_dose_combination,False,55496,train
+2356,Chlordiazepoxide,small_molecule_graph_valid,True,55118,train
+8134,Phenobarbital,small_molecule_graph_valid,True,54715,train
+42372,Mupirocin,small_molecule_graph_valid,True,54361,train
+47613,Calcium Citrate,fixed_dose_combination,False,54322,train
+197,Acetylcysteine,small_molecule_graph_valid,True,53882,train
+2019,Carbidopa,small_molecule_graph_valid,True,53696,train
+228790,Dutasteride,small_molecule_graph_valid,True,53573,train
+3628,Dopamine,small_molecule_graph_valid,True,53437,train
+6711,Melatonin,small_molecule_graph_valid,True,53247,valid
+282388,imatinib,small_molecule_graph_valid,True,53086,train
+6448,Lithium,inorganic_or_electrolyte,False,53054,train
+21107,cilostazol,small_molecule_graph_valid,True,52614,train
+141704,everolimus,small_molecule_graph_valid,True,52347,train
+4301,Omega-3 Fatty Acids,unresolved_small_molecule,False,52262,train
+10600,Timolol,small_molecule_graph_valid,True,52262,valid
+3109,Daunorubicin,small_molecule_graph_valid,True,52224,train
+6038,isoniazid,small_molecule_graph_valid,True,51872,valid
+10767,Triazolam,small_molecule_graph_valid,True,51853,train
+37801,terbinafine,small_molecule_graph_valid,True,51841,train
+2590,Clobetasol,small_molecule_graph_valid,True,51830,train
+73044,repaglinide,small_molecule_graph_valid,True,51681,train
+253453,peginterferon alfa-2b,biologic_or_macromolecule,False,51491,train
+358263,tadalafil,small_molecule_graph_valid,True,51474,train
+354770,natalizumab,biologic_or_macromolecule,False,51043,test
+6980,Minocycline,small_molecule_graph_valid,True,50683,train
+50097,fluindione,small_molecule_graph_valid,True,50204,train
+134615,brimonidine,small_molecule_graph_valid,True,50109,train
+1424,Benztropine,small_molecule_graph_valid,True,50036,train
+19790,brotizolam,small_molecule_graph_valid,True,49342,train
+734064,Desvenlafaxine,small_molecule_graph_valid,True,48742,train
+1012892,fingolimod,small_molecule_graph_valid,True,48724,train
+37617,tazobactam,small_molecule_graph_valid,True,48686,valid
+28031,Itraconazole,small_molecule_graph_valid,True,48575,test
+24698,fludarabine,small_molecule_graph_valid,True,48561,train
+2473,Chondroitin Sulfates,unresolved_small_molecule,False,48423,train
+732,Amphotericin B,small_molecule_graph_valid,True,48306,train
+67109,Dalteparin,unresolved_small_molecule,False,47877,valid
+2878,Cortisone,small_molecule_graph_valid,True,47627,train
+612,Aluminum Hydroxide,inorganic_or_electrolyte,False,47004,train
+9384,Rifampin,small_molecule_graph_valid,True,46716,test
+6205,Lactobacillus acidophilus,unresolved_small_molecule,False,46615,train
+495881,sorafenib,small_molecule_graph_valid,True,46539,test
+8120,Phenazopyridine,small_molecule_graph_valid,True,46451,valid
+10572,thyroid (USP),unresolved_small_molecule,False,46423,train
+51499,irinotecan,small_molecule_graph_valid,True,46355,train
+31748,Nicorandil,small_molecule_graph_valid,True,45938,train
+6406,Lipase,unresolved_small_molecule,False,45933,train
+183379,rivastigmine,small_molecule_graph_valid,True,45903,valid
+2191,Ceftazidime,small_molecule_graph_valid,True,45127,train
+9601,Scopolamine,small_molecule_graph_valid,True,44935,train
+228476,gatifloxacin,small_molecule_graph_valid,True,44858,train
+135391,olopatadine,small_molecule_graph_valid,True,44322,train
+407990,cinacalcet,small_molecule_graph_valid,True,44215,train
+275891,valganciclovir,small_molecule_graph_valid,True,44100,train
+11413,Zidovudine,small_molecule_graph_valid,True,43865,train
+39541,vinorelbine,small_molecule_graph_valid,True,43832,train
+258494,exemestane,small_molecule_graph_valid,True,43669,test
+612865,tocilizumab,biologic_or_macromolecule,False,43582,train
+358274,ambrisentan,small_molecule_graph_valid,True,43531,train
+190521,abacavir,small_molecule_graph_valid,True,42935,train
+2353,clorazepate,small_molecule_graph_valid,True,42404,train
+733,Ampicillin,small_molecule_graph_valid,True,42319,test
+614373,deferasirox,small_molecule_graph_valid,True,42207,train
+6579,Magnesium Chloride,inorganic_or_electrolyte,False,41872,train
+36118,salmon calcitonin,biologic_or_macromolecule,False,41648,valid
+139778,tegaserod,small_molecule_graph_valid,True,41464,train
+29421,mecobalamin,small_molecule_graph_valid,True,41457,train
+325646,aliskiren,small_molecule_graph_valid,True,41447,train
+70561,palonosetron,small_molecule_graph_valid,True,41332,train
+1901,Calcium Chloride,inorganic_or_electrolyte,False,41173,train
+897018,dalfampridine,small_molecule_graph_valid,True,40829,train
+83008,bicalutamide,small_molecule_graph_valid,True,40814,train
+8691,Primidone,small_molecule_graph_valid,True,40404,train
+7512,Norepinephrine,small_molecule_graph_valid,True,40266,train
+1369,Bendroflumethiazide,small_molecule_graph_valid,True,40143,train
+8375,placebo,unresolved_small_molecule,False,39796,train
+114202,Lactate,small_molecule_graph_valid,True,39456,valid
+17300,alfuzosin,small_molecule_graph_valid,True,39280,train
+816346,dexlansoprazole,small_molecule_graph_valid,True,38982,train
+1102261,telaprevir,small_molecule_graph_valid,True,38968,train
+8356,Piroxicam,small_molecule_graph_valid,True,38955,train
+195085,efavirenz,small_molecule_graph_valid,True,38821,valid
+10627,Tobramycin,small_molecule_graph_valid,True,38678,train
+5691,Imipramine,small_molecule_graph_valid,True,38664,train
+7226,Nadolol,small_molecule_graph_valid,True,38601,train
+88014,rizatriptan,small_molecule_graph_valid,True,38482,train
+684879,pyridoxine,small_molecule_graph_valid,True,37947,train
+35302,Sirolimus,small_molecule_graph_valid,True,37776,train
+318341,cetuximab,biologic_or_macromolecule,False,37626,test
+7617,Octreotide,small_molecule_graph_valid,True,37454,train
+38454,trandolapril,small_molecule_graph_valid,True,37421,train
+72257,interferon beta-1b,biologic_or_macromolecule,False,37381,train
+4460,Flunitrazepam,small_molecule_graph_valid,True,37309,train
+1606853,polyethylene glycol 9000,unresolved_small_molecule,False,37283,train
+73710,paricalcitol,small_molecule_graph_valid,True,37165,train
+9796,Simethicone,small_molecule_graph_valid,True,37011,test
+68446,pemetrexed,small_molecule_graph_valid,True,37009,test
+8727,Progesterone,small_molecule_graph_valid,True,37006,test
+3289,Dextromethorphan,small_molecule_graph_valid,True,36971,train
+623033,lubiprostone,small_molecule_graph_valid,True,36892,train
+2409,Chlorthalidone,small_molecule_graph_valid,True,36583,train
+135056,lercanidipine,small_molecule_graph_valid,True,36456,train
+7623,Ofloxacin,small_molecule_graph_valid,True,36375,train
+356887,levocetirizine,small_molecule_graph_valid,True,36088,train
+25037,cefdinir,small_molecule_graph_valid,True,36086,train
+5666,Immunoglobulin G,biologic_or_macromolecule,False,36049,train
+141626,colesevelam,unresolved_small_molecule,False,36000,train
+4441,Flecainide,small_molecule_graph_valid,True,35866,test
+283809,travoprost,small_molecule_graph_valid,True,35817,valid
+709271,certolizumab pegol,biologic_or_macromolecule,False,35801,train
+283810,bimatoprost,small_molecule_graph_valid,True,35774,train
+2447,Cholestyramine Resin,unresolved_small_molecule,False,35556,train
+7396,Nicardipine,small_molecule_graph_valid,True,35255,valid
+4452,Fludrocortisone,small_molecule_graph_valid,True,35155,valid
+358255,aprepitant,small_molecule_graph_valid,True,35127,train
+8013,Pentoxifylline,small_molecule_graph_valid,True,35127,valid
+10402,dronabinol,small_molecule_graph_valid,True,35118,train
+2023,Carbocysteine,small_molecule_graph_valid,True,34871,train
+39998,zonisamide,small_molecule_graph_valid,True,34840,test
+103,mercaptopurine,small_molecule_graph_valid,True,34689,valid
+302379,omalizumab,biologic_or_macromolecule,False,34478,test
+480167,lapatinib,small_molecule_graph_valid,True,34336,train
+11416,Zinc,inorganic_or_electrolyte,False,34277,train
+4678,Ganciclovir,small_molecule_graph_valid,True,34043,test
+7688,metaproterenol,small_molecule_graph_valid,True,33637,test
+644,Amiloride,small_molecule_graph_valid,True,33514,valid
+3523,Dipyrone,small_molecule_graph_valid,True,33463,train
+60207,dorzolamide,small_molecule_graph_valid,True,33344,train
+8150,Phenprocoumon,small_molecule_graph_valid,True,33167,valid
+8163,Phenylephrine,small_molecule_graph_valid,True,32695,train
+7984,Penicillin V,small_molecule_graph_valid,True,32607,train
+321208,fondaparinux,biologic_or_macromolecule,False,32604,train
+154,Acenocoumarol,small_molecule_graph_valid,True,32555,train
+5552,hydroxyurea,small_molecule_graph_valid,True,32378,train
+282357,fulvestrant,small_molecule_graph_valid,True,32228,valid
+828529,"Albumin Human, USP",unresolved_small_molecule,False,32223,valid
+614391,abatacept,unresolved_small_molecule,False,32089,train
+25120,flunisolide,small_molecule_graph_valid,True,32039,train
+641,Amikacin,small_molecule_graph_valid,True,31523,train
+37776,temozolomide,small_molecule_graph_valid,True,30964,train
+1362746,geranylgeranylacetone,small_molecule_graph_valid,True,30942,train
+7242,Naloxone,small_molecule_graph_valid,True,30749,train
+325887,micafungin,small_molecule_graph_valid,True,30676,train
+343047,Atazanavir,small_molecule_graph_valid,True,30497,train
+31565,nefazodone,small_molecule_graph_valid,True,30485,valid
+56512,Sodium polystyrene sulfonate,unresolved_small_molecule,False,30393,valid
+24941,Ferrous fumarate,small_molecule_graph_valid,True,30301,test
+44,Mesna,small_molecule_graph_valid,True,30200,train
+641465,armodafinil,small_molecule_graph_valid,True,30043,train
+42355,Fluvoxamine,small_molecule_graph_valid,True,29338,train
+1373478,dimethyl fumarate,small_molecule_graph_valid,True,29283,train
+10594,Ticlopidine,small_molecule_graph_valid,True,29210,train
+10167,Sulbactam,small_molecule_graph_valid,True,29184,train
+74667,zaleplon,small_molecule_graph_valid,True,29159,train
+3616,Dobutamine,small_molecule_graph_valid,True,29078,train
+719872,raltegravir,small_molecule_graph_valid,True,29028,train
+1588,Biotin,small_molecule_graph_valid,True,28851,test
+1102129,boceprevir,small_molecule_graph_valid,True,28588,train
+42319,Nizatidine,small_molecule_graph_valid,True,28510,test
+6984,Minoxidil,small_molecule_graph_valid,True,28379,test
+68091,Dolasetron,small_molecule_graph_valid,True,28166,train
+662281,nilotinib,small_molecule_graph_valid,True,28037,test
+10814,liothyronine,small_molecule_graph_valid,True,27866,test
+6404,Linseed Oil,fixed_dose_combination,False,27608,train
+22697,dexchlorpheniramine,small_molecule_graph_valid,True,27487,valid
+3108,Dapsone,small_molecule_graph_valid,True,27485,valid
+37925,orlistat,small_molecule_graph_valid,True,27474,train
+274332,nateglinide,small_molecule_graph_valid,True,27415,train
+10368,Terbutaline,small_molecule_graph_valid,True,27212,train
+50610,Goserelin,small_molecule_graph_valid,True,27084,train
+6373,Levonorgestrel,small_molecule_graph_valid,True,27037,train
+38400,atomoxetine,small_molecule_graph_valid,True,26980,test
+591781,eculizumab,biologic_or_macromolecule,False,26977,valid
+7145,Mycophenolic Acid,small_molecule_graph_valid,True,26912,valid
+3995,Epirubicin,small_molecule_graph_valid,True,26827,valid
+596205,ramelteon,small_molecule_graph_valid,True,26820,train
+214582,Glatiramer,unresolved_small_molecule,False,26649,valid
+107044,Rabbit anti-human T-lymphocyte globulin,biologic_or_macromolecule,False,26593,train
+1815,Bupivacaine,small_molecule_graph_valid,True,26512,test
+35829,ranolazine,small_molecule_graph_valid,True,26440,test
+167,Acetazolamide,small_molecule_graph_valid,True,26311,train
+2597,Clomipramine,small_molecule_graph_valid,True,26147,test
+4110,Ethambutol,small_molecule_graph_valid,True,26136,train
+260101,Oseltamivir,small_molecule_graph_valid,True,26064,valid
+7824,Oxytocin,small_molecule_graph_valid,True,26040,valid
+7994,Pentamidine,small_molecule_graph_valid,True,25991,valid
+460132,darunavir,small_molecule_graph_valid,True,25861,valid
+6963,Midodrine,small_molecule_graph_valid,True,25773,train
+136198,darifenacin,small_molecule_graph_valid,True,25739,train
+7440,Nitrazepam,small_molecule_graph_valid,True,25724,train
+475968,liraglutide,biologic_or_macromolecule,False,25251,train
+1251,Azacitidine,small_molecule_graph_valid,True,25136,train
+298869,eplerenone,small_molecule_graph_valid,True,25024,train
+3364,Didanosine,small_molecule_graph_valid,True,24763,train
+306674,vardenafil,small_molecule_graph_valid,True,24721,valid
+4501,Flurazepam,small_molecule_graph_valid,True,24532,train
+233698,dronedarone,small_molecule_graph_valid,True,24460,train
+57021,Teicoplanin,biologic_or_macromolecule,False,24252,test
+59763,Stavudine,small_molecule_graph_valid,True,24240,test
+1828,Busulfan,small_molecule_graph_valid,True,23978,train
+149,Acebutolol,small_molecule_graph_valid,True,23964,test
+7715,Orphenadrine,small_molecule_graph_valid,True,23953,train
+140108,Caspofungin,small_molecule_graph_valid,True,23917,valid
+8328,Pilocarpine,small_molecule_graph_valid,True,23896,train
+6064,Isotretinoin,small_molecule_graph_valid,True,23866,train
+214525,doxorubicin liposome,unresolved_small_molecule,False,23816,train
+5657,Ifosfamide,small_molecule_graph_valid,True,23754,train
+22299,Daptomycin,biologic_or_macromolecule,False,23716,test
+10811,Trihexyphenidyl,small_molecule_graph_valid,True,23650,train
+7005,Mitoxantrone,small_molecule_graph_valid,True,23602,train
+61148,Somatropin,unresolved_small_molecule,False,23335,valid
+1589,Biperiden,small_molecule_graph_valid,True,23246,valid
+16681,Acarbose,small_molecule_graph_valid,True,23205,test
+10395,Tetracycline,small_molecule_graph_valid,True,23173,train
+214549,"Estrogens, Esterified (USP)",unresolved_small_molecule,False,23162,train
+1712,Botulinum Toxin Type A,unresolved_small_molecule,False,23110,train
+20063,calcium polycarbophil,unresolved_small_molecule,False,23076,train
+135091,mosapride,small_molecule_graph_valid,True,23031,test
+8629,Prazosin,small_molecule_graph_valid,True,22970,train
+8001,Pentazocine,small_molecule_graph_valid,True,22958,train
+21241,clobazam,small_molecule_graph_valid,True,22929,train
+24942,ferrous gluconate,fixed_dose_combination,False,22872,train
+6628,Mannitol,small_molecule_graph_valid,True,22702,train
+6932,Miconazole,small_molecule_graph_valid,True,22640,train
+10237,Sulindac,small_molecule_graph_valid,True,22628,valid
+588250,milnacipran,small_molecule_graph_valid,True,22603,test
+343048,Treprostinil,small_molecule_graph_valid,True,22572,train
+10691,Tranexamic Acid,small_molecule_graph_valid,True,22548,train
+8152,Phentermine,small_molecule_graph_valid,True,22271,train
+236594,amphotericin B liposomal,small_molecule_graph_valid,True,22059,train
+11636,drospirenone,small_molecule_graph_valid,True,22054,valid
+73689,febuxostat,small_molecule_graph_valid,True,21757,test
+10826,Trimetazidine,small_molecule_graph_valid,True,21534,train
+53654,Nevirapine,small_molecule_graph_valid,True,21415,train
+70167,lenograstim,unresolved_small_molecule,False,21149,train
+2186,Cefotaxime,small_molecule_graph_valid,True,21131,train
+10239,Sulpiride,small_molecule_graph_valid,True,21066,train
+7514,Norethindrone,small_molecule_graph_valid,True,21042,train
+8754,Propafenone,small_molecule_graph_valid,True,20972,train
+24909,iron sucrose,unresolved_small_molecule,False,20583,train
+3013,Cyproheptadine,small_molecule_graph_valid,True,20445,train
+135775,zolmitriptan,small_molecule_graph_valid,True,20164,test
+8814,Epoprostenol,small_molecule_graph_valid,True,19997,train
+68139,Rocuronium,small_molecule_graph_valid,True,19984,train
+8308,Vitamin K 1,small_molecule_graph_valid,True,19906,train
+679314,paliperidone,small_molecule_graph_valid,True,19901,valid
+8076,Perphenazine,small_molecule_graph_valid,True,19884,train
+22892,dichloralphenazone,fixed_dose_combination,False,19829,valid
+3444,Dimenhydrinate,fixed_dose_combination,False,19781,train
+69646,tinzaparin,unresolved_small_molecule,False,19757,train
+4462,Fluocinonide,small_molecule_graph_valid,True,19713,train
+32613,oxaprozin,small_molecule_graph_valid,True,19545,train
+114970,zafirlukast,small_molecule_graph_valid,True,19345,train
+475342,dasatinib,small_molecule_graph_valid,True,19268,train
+39230,urapidil,small_molecule_graph_valid,True,19205,train
+1310594,polyethylene glycol 4000,unresolved_small_molecule,False,19200,train
+28894,lormetazepam,small_molecule_graph_valid,True,18966,valid
+44151,clofarabine,small_molecule_graph_valid,True,18875,train
+857974,saxagliptin,small_molecule_graph_valid,True,18841,train
+49247,dofetilide,small_molecule_graph_valid,True,18817,train
+231049,eletriptan,small_molecule_graph_valid,True,18743,train
+276237,emtricitabine,small_molecule_graph_valid,True,18655,train
+11258,Vitamin K,small_molecule_graph_valid,True,18524,valid
+54987,Potassium Acetate,small_molecule_graph_valid,True,18315,train
+134547,bendamustine,small_molecule_graph_valid,True,18273,train
+117055,alemtuzumab,biologic_or_macromolecule,False,18272,train
+68099,famciclovir,small_molecule_graph_valid,True,18188,valid
+236778,Trospium,small_molecule_graph_valid,True,18116,train
+595060,ranibizumab,biologic_or_macromolecule,False,18107,train
+25486,Gadopentetate Dimeglumine,fixed_dose_combination,False,18017,train
+4637,Galantamine,small_molecule_graph_valid,True,17879,train
+234416,lanthanum carbonate,small_molecule_graph_valid,True,17817,train
+30257,moxonidine,small_molecule_graph_valid,True,17600,train
+6876,Methyldopa,small_molecule_graph_valid,True,17512,train
+1307404,linaclotide,biologic_or_macromolecule,False,17426,train
+105695,epoetin beta,unresolved_small_molecule,False,17191,train
+613391,prasugrel,small_molecule_graph_valid,True,16886,train
+4955,Glycopyrrolate,small_molecule_graph_valid,True,16848,train
+2977,Cyclizine,small_molecule_graph_valid,True,16793,train
+117466,Tenofovir,small_molecule_graph_valid,True,16774,test
+448,Ethanol,small_molecule_graph_valid,True,16773,train
+6130,Ketamine,small_molecule_graph_valid,True,16771,valid
+52769,Milrinone,small_molecule_graph_valid,True,16709,train
+7814,Oxymorphone,small_molecule_graph_valid,True,16617,valid
+6835,Methimazole,small_molecule_graph_valid,True,16578,train
+23088,dihydrocodeine,small_molecule_graph_valid,True,16541,train
+4910,Glycerin,small_molecule_graph_valid,True,16535,train
+7285,Nefopam,small_molecule_graph_valid,True,16525,train
+274964,ciclesonide,small_molecule_graph_valid,True,16465,train
+35255,Cisapride,small_molecule_graph_valid,True,16402,test
+1156,ASPARAGINASE,unresolved_small_molecule,False,16368,train
+54993,potassium citrate,small_molecule_graph_valid,True,16320,train
+31914,tiagabine,small_molecule_graph_valid,True,16145,test
+36453,sevoflurane,small_molecule_graph_valid,True,16139,valid
+46303,Amisulpride,small_molecule_graph_valid,True,16000,test
+6929,Mianserin,small_molecule_graph_valid,True,15892,valid
+8410,alteplase,unresolved_small_molecule,False,15807,train
+40138,Iloprost,small_molecule_graph_valid,True,15806,test
+623400,lacosamide,small_molecule_graph_valid,True,15734,train
+3403,Digitoxin,small_molecule_graph_valid,True,15716,train
+328134,gefitinib,small_molecule_graph_valid,True,15681,test
+3251,desmopressin,small_molecule_graph_valid,True,15548,train
+1309210,Oil of garlic,fixed_dose_combination,False,15496,train
+819300,golimumab,biologic_or_macromolecule,False,15188,train
+4077,Estazolam,small_molecule_graph_valid,True,15136,train
+71535,Vecuronium,small_molecule_graph_valid,True,15113,train
+6760,Meprobamate,small_molecule_graph_valid,True,15103,train
+307296,etoricoxib,small_molecule_graph_valid,True,14974,valid
+1291,Bacitracin,small_molecule_graph_valid,True,14961,valid
+38685,trimethobenzamide,small_molecule_graph_valid,True,14750,train
+8611,Povidone-Iodine,unresolved_small_molecule,False,14736,train
+714438,pazopanib,small_molecule_graph_valid,True,14729,train
+56795,Sufentanil,small_molecule_graph_valid,True,14726,valid
+274786,telithromycin,small_molecule_graph_valid,True,14717,train
+1085787,butylscopolamine,small_molecule_graph_valid,True,14607,test
+805452,romiplostim,unresolved_small_molecule,False,14587,train
+1374,Benserazide,small_molecule_graph_valid,True,14535,valid
+60212,Atovaquone,small_molecule_graph_valid,True,14503,train
+21877,cyamemazine,small_molecule_graph_valid,True,14444,test
+1236136,Tocopherol,small_molecule_graph_valid,True,14412,train
+9641,Selenium,inorganic_or_electrolyte,False,14387,train
+861634,pitavastatin,small_molecule_graph_valid,True,14231,train
+60307,entacapone,small_molecule_graph_valid,True,14162,valid
+196102,basiliximab,biologic_or_macromolecule,False,14107,test
+33767,pirbuterol,small_molecule_graph_valid,True,14055,train
+6926,Mexiletine,small_molecule_graph_valid,True,14044,test
+8987,Pyrazinamide,small_molecule_graph_valid,True,13918,test
+797195,fesoterodine,small_molecule_graph_valid,True,13915,train
+2578,Clemastine,small_molecule_graph_valid,True,13712,train
+1622,Bleomycin,small_molecule_graph_valid,True,13687,train
+10753,Tretinoin,small_molecule_graph_valid,True,13619,test
+1511,BETAHISTINE,small_molecule_graph_valid,True,13594,train
+2176,Cefaclor,small_molecule_graph_valid,True,13559,train
+1092437,belimumab,biologic_or_macromolecule,False,13557,valid
+2653,Cocaine,small_molecule_graph_valid,True,13552,train
+2011,carbazochrome,small_molecule_graph_valid,True,13552,train
+42612,Cromolyn,small_molecule_graph_valid,True,13551,valid
+55679,rilmenidine,small_molecule_graph_valid,True,13449,train
+8825,Protamine Sulfate (USP),unresolved_small_molecule,False,13394,train
+7299,Neomycin,small_molecule_graph_valid,True,13380,train
+19257,Bethanechol,small_molecule_graph_valid,True,13377,train
+263034,panitumumab,biologic_or_macromolecule,False,13335,train
+8091,Petrolatum,unresolved_small_molecule,False,13314,train
+10154,Succinylcholine,small_molecule_graph_valid,True,13289,train
+10772,Trichlormethiazide,small_molecule_graph_valid,True,13263,train
+42781,Vitamin K 2,small_molecule_graph_valid,True,13159,train
+139896,enfuvirtide,biologic_or_macromolecule,False,13090,test
+1369713,pomalidomide,small_molecule_graph_valid,True,13084,valid
+282446,posaconazole,small_molecule_graph_valid,True,13068,train
+1056,Aprotinin,biologic_or_macromolecule,False,13012,train
+1357536,tofacitinib,small_molecule_graph_valid,True,12914,train
+400008,"Insulin, Glulisine, Human",biologic_or_macromolecule,False,12792,train
+5650,Idarubicin,small_molecule_graph_valid,True,12722,valid
+7435,Nisoldipine,small_molecule_graph_valid,True,12688,train
+33688,picosulfate sodium,small_molecule_graph_valid,True,12643,train
+1193326,ruxolitinib,small_molecule_graph_valid,True,12597,test
+319864,Cisatracurium,small_molecule_graph_valid,True,12585,valid
+8196,Phloroglucinol,small_molecule_graph_valid,True,12523,train
+194881,brinzolamide,small_molecule_graph_valid,True,12459,train
+11002,Urea,small_molecule_graph_valid,True,12344,valid
+10390,Tetrabenazine,small_molecule_graph_valid,True,12328,test
+41144,gadodiamide,small_molecule_graph_valid,True,12323,train
+47579,cabergoline,small_molecule_graph_valid,True,12315,train
+1418,Benzoyl Peroxide,small_molecule_graph_valid,True,12307,train
+134527,Nelfinavir,small_molecule_graph_valid,True,12252,test
+1150094,Bifidobacterium lactis,unresolved_small_molecule,False,12211,test
+195088,lopinavir,small_molecule_graph_valid,True,12167,train
+52356,magnesium citrate,fixed_dose_combination,False,12001,train
+9000,Pyridostigmine,small_molecule_graph_valid,True,11972,train
+285148,Bifidobacterium bifidum,unresolved_small_molecule,False,11951,test
+3489,Diosmin,small_molecule_graph_valid,True,11938,train
+105669,Polysaccharide iron complex,fixed_dose_combination,False,11930,valid
+5509,hydroquinone,small_molecule_graph_valid,True,11927,train
+3648,Droperidol,small_molecule_graph_valid,True,11924,train
+35619,rifaximin,small_molecule_graph_valid,True,11888,valid
+10510,Thiothixene,small_molecule_graph_valid,True,11878,train
+475969,etravirine,small_molecule_graph_valid,True,11706,train
+625,Ambroxol,small_molecule_graph_valid,True,11702,valid
+83395,Saquinavir,small_molecule_graph_valid,True,11504,train
+1091836,Roflumilast,small_molecule_graph_valid,True,11482,train
+20489,cefpodoxime,small_molecule_graph_valid,True,11476,train
+700810,Lisdexamfetamine,small_molecule_graph_valid,True,11243,train
+100278,Lactobacillus casei rhamnosus,unresolved_small_molecule,False,11241,valid
+325642,ertapenem,small_molecule_graph_valid,True,11223,valid
+9639,Selegiline,small_molecule_graph_valid,True,11218,valid
+787390,tapentadol,small_molecule_graph_valid,True,11191,train
+2540,Cilastatin,small_molecule_graph_valid,True,11100,train
+1307298,enzalutamide,small_molecule_graph_valid,True,11068,valid
+37985,tetrazepam,small_molecule_graph_valid,True,11021,valid
+657797,temsirolimus,small_molecule_graph_valid,True,10884,train
+5690,Imipenem,small_molecule_graph_valid,True,10875,train
+22396,deflazacort,small_molecule_graph_valid,True,10874,train
+1364430,apixaban,small_molecule_graph_valid,True,10869,train
+7243,Naltrexone,small_molecule_graph_valid,True,10844,test
+3247,Desipramine,small_molecule_graph_valid,True,10743,test
+36108,Salsalate,small_molecule_graph_valid,True,10735,valid
+720825,silodosin,small_molecule_graph_valid,True,10732,train
+3254,Desonide,small_molecule_graph_valid,True,10720,valid
+44281,cevimeline,small_molecule_graph_valid,True,10650,test
+57308,Topotecan,small_molecule_graph_valid,True,10650,test
+9793,silver sulfadiazine,small_molecule_graph_valid,True,10646,train
+4496,Fluphenazine,small_molecule_graph_valid,True,10608,train
+1272,Aztreonam,small_molecule_graph_valid,True,10583,train
+36717,sodium selenate,small_molecule_graph_valid,True,10558,train
+27334,hypromellose,unresolved_small_molecule,False,10550,train
+11198,Vinblastine,small_molecule_graph_valid,True,10519,train
+10800,Trifluoperazine,small_molecule_graph_valid,True,10499,train
+228833,gadoversetamide,small_molecule_graph_valid,True,10442,train
+1100072,abiraterone,small_molecule_graph_valid,True,10441,valid
+10502,Thioridazine,small_molecule_graph_valid,True,10392,valid
+52177,loteprednol etabonate,small_molecule_graph_valid,True,10360,valid
+8627,Prazepam,small_molecule_graph_valid,True,10305,train
+1086769,vilazodone,small_molecule_graph_valid,True,10304,train
+6873,Methylcellulose,unresolved_small_molecule,False,10216,train
+38967,tulobuterol,small_molecule_graph_valid,True,10213,train
+33747,estropipate,small_molecule_graph_valid,True,10195,test
+4502,Flurbiprofen,small_molecule_graph_valid,True,10092,train
+7238,Nalbuphine,small_molecule_graph_valid,True,10068,train
+8718,Procyclidine,small_molecule_graph_valid,True,10055,train
+155046,Pentosan Polysulfate,unresolved_small_molecule,False,10052,test
+2685,Colestipol,unresolved_small_molecule,False,10040,train
+6972,Mineral Oil,fixed_dose_combination,False,10038,valid
+7517,Norfloxacin,small_molecule_graph_valid,True,10025,train
+4177,Etomidate,small_molecule_graph_valid,True,9998,train
+11516,Doxercalciferol,small_molecule_graph_valid,True,9985,test
+9002,Pyridoxal,small_molecule_graph_valid,True,9963,test
+29365,calcipotriene,small_molecule_graph_valid,True,9947,train
+1310520,teriflunomide,small_molecule_graph_valid,True,9845,test
+62356,Folate,small_molecule_graph_valid,True,9804,train
+1841,Butorphanol,small_molecule_graph_valid,True,9772,valid
+1525,Bezafibrate,small_molecule_graph_valid,True,9763,train
+4100,Estrogens,small_molecule_graph_valid,True,9742,train
+11359,Lutein,small_molecule_graph_valid,True,9733,test
+7812,Oxymetazoline,small_molecule_graph_valid,True,9713,train
+10825,Trimeprazine,small_molecule_graph_valid,True,9704,train
+235379,Pancrelipase,unresolved_small_molecule,False,9681,train
+3966,Ephedrine,small_molecule_graph_valid,True,9672,train
+31994,norgestimate,small_molecule_graph_valid,True,9634,train
+725,Amphetamine,small_molecule_graph_valid,True,9632,valid
+711942,eltrombopag,small_molecule_graph_valid,True,9627,train
+73032,remifentanil,small_molecule_graph_valid,True,9593,train
+7315,Neostigmine,small_molecule_graph_valid,True,9504,train
+190353,Daclizumab,biologic_or_macromolecule,False,9500,train
+3743,Econazole,small_molecule_graph_valid,True,9462,train
+53694,nimesulide,small_molecule_graph_valid,True,9433,train
+40114,Guanfacine,small_molecule_graph_valid,True,9411,train
+75635,eptifibatide,small_molecule_graph_valid,True,9352,train
+9068,Quinidine,small_molecule_graph_valid,True,9326,train
+34132,pegaspargase,unresolved_small_molecule,False,9307,valid
+1520,Betaxolol,small_molecule_graph_valid,True,9288,train
+321952,Pimecrolimus,small_molecule_graph_valid,True,9265,train
+6026,Isoflurane,small_molecule_graph_valid,True,9194,train
+6475,Loxapine,small_molecule_graph_valid,True,9189,train
+39954,Zinc Sulfate,small_molecule_graph_valid,True,9189,train
+7023,Molsidomine,small_molecule_graph_valid,True,9151,valid
+39684,epinastine,small_molecule_graph_valid,True,9148,train
+18651,azosemide,small_molecule_graph_valid,True,9061,train
+4333,Fenoterol,small_molecule_graph_valid,True,9056,valid
+1484911,sofosbuvir,small_molecule_graph_valid,True,9032,train
+6536,Lysine,small_molecule_graph_valid,True,9028,train
+847083,ustekinumab,biologic_or_macromolecule,False,9027,train
+3098,Dacarbazine,small_molecule_graph_valid,True,9000,train
+6750,Menthol,small_molecule_graph_valid,True,8988,train
+11295,Water,inorganic_or_electrolyte,False,8924,test
+5880,Interferon Alfa-2b,fixed_dose_combination,False,8910,train
+32863,pantethine,small_molecule_graph_valid,True,8864,train
+5514,Hydroxocobalamin,small_molecule_graph_valid,True,8831,train
+1094833,ipilimumab,biologic_or_macromolecule,False,8822,train
+70727,Fiber,unresolved_small_molecule,False,8794,train
+9794,Silymarin,small_molecule_graph_valid,True,8787,train
+1426454,Immunoglobulin A,biologic_or_macromolecule,False,8782,train
+689,Aminophylline,fixed_dose_combination,False,8759,test
+1294580,Gemtuzumab ozogamicin,biologic_or_macromolecule,False,8749,train
+91516,Cyanocobalamin Co57,small_molecule_graph_valid,True,8691,valid
+33910,Isradipine,small_molecule_graph_valid,True,8687,train
+358262,fosamprenavir,small_molecule_graph_valid,True,8631,train
+33562,Foscarnet,small_molecule_graph_valid,True,8551,test
+304962,arformoterol,small_molecule_graph_valid,True,8546,train
+37935,tetrahydrozoline,small_molecule_graph_valid,True,8521,train
+1760,Bromocriptine,small_molecule_graph_valid,True,8498,train
+23163,dihydroxyaluminum sodium carbonate,small_molecule_graph_valid,True,8484,train
+2177,Cefadroxil,small_molecule_graph_valid,True,8430,train
+194337,Vorinostat,small_molecule_graph_valid,True,8428,train
+134748,rasagiline,small_molecule_graph_valid,True,8405,valid
+119771,doripenem,small_molecule_graph_valid,True,8370,train
+113608,Fusidate,small_molecule_graph_valid,True,8340,test
+1753,Bromhexine,small_molecule_graph_valid,True,8330,train
+29410,mebeverine,small_molecule_graph_valid,True,8329,test
+139953,Pramlintide,biologic_or_macromolecule,False,8318,valid
+261435,Sodium ferric gluconate complex,fixed_dose_combination,False,8314,train
+1311287,Calcitonin,biologic_or_macromolecule,False,8268,valid
+125933,Cranberry preparation,unresolved_small_molecule,False,8263,train
+2105,Carmustine,small_molecule_graph_valid,True,8261,train
+2346,Chlorambucil,small_molecule_graph_valid,True,8234,test
+10493,Thiopental,small_molecule_graph_valid,True,8229,train
+1399,Benzocaine,small_molecule_graph_valid,True,8220,train
+36709,sodium phosphate,small_molecule_graph_valid,True,8219,train
+5956,Iohexol,small_molecule_graph_valid,True,8195,valid
+616739,Rotigotine,small_molecule_graph_valid,True,8133,train
+30225,morniflumate,small_molecule_graph_valid,True,8018,test
+164,Acetate,small_molecule_graph_valid,True,7976,valid
+2393,Chloroquine,small_molecule_graph_valid,True,7846,train
+7883,Pancuronium,small_molecule_graph_valid,True,7803,train
+19478,bismuth subsalicylate,small_molecule_graph_valid,True,7787,train
+8686,Prilocaine,small_molecule_graph_valid,True,7731,train
+8698,Probenecid,small_molecule_graph_valid,True,7712,train
+5281,Hesperidin,small_molecule_graph_valid,True,7678,train
+338817,agalsidase beta,unresolved_small_molecule,False,7647,train
+36514,sibutramine,small_molecule_graph_valid,True,7578,train
+30009,miglitol,small_molecule_graph_valid,True,7560,valid
+1309227,"cinnamon oil, leaf",fixed_dose_combination,False,7549,train
+596554,vildagliptin,small_molecule_graph_valid,True,7498,valid
+9873,Sodium Fluoride,inorganic_or_electrolyte,False,7340,train
+114176,Zuclopenthixol,small_molecule_graph_valid,True,7300,valid
+24524,ethyl loflazepate,small_molecule_graph_valid,True,7272,valid
+997261,sipuleucel-T,unresolved_small_molecule,False,7264,train
+69634,sargramostim,unresolved_small_molecule,False,7221,valid
+1649480,ivabradine,small_molecule_graph_valid,True,7197,train
+7980,Penicillin G,small_molecule_graph_valid,True,7181,train
+2410,Chlorzoxazone,small_molecule_graph_valid,True,7155,test
+784649,Asenapine,small_molecule_graph_valid,True,7130,train
+2438,Cholesterol,small_molecule_graph_valid,True,7117,valid
+324072,dimethicone,unresolved_small_molecule,False,7106,test
+1300786,mirabegron,small_molecule_graph_valid,True,7077,train
+1992,Capsaicin,small_molecule_graph_valid,True,7071,train
+35780,ropivacaine,small_molecule_graph_valid,True,7042,valid
+358257,tolvaptan,small_molecule_graph_valid,True,7011,test
+30131,moexipril,small_molecule_graph_valid,True,6979,train
+1302966,carfilzomib,small_molecule_graph_valid,True,6853,train
+20498,Celiprolol,small_molecule_graph_valid,True,6844,train
+384455,tigecycline,small_molecule_graph_valid,True,6844,train
+5966,Iopamidol,small_molecule_graph_valid,True,6836,test
+10473,Thiotepa,small_molecule_graph_valid,True,6786,train
+1147220,Vemurafenib,small_molecule_graph_valid,True,6765,train
+27392,tropisetron,small_molecule_graph_valid,True,6678,train
+83929,abciximab,biologic_or_macromolecule,False,6616,train
+5228,Heparinoids,biologic_or_macromolecule,False,6598,valid
+2709,Colistin,small_molecule_graph_valid,True,6574,test
+60245,imidapril,small_molecule_graph_valid,True,6568,valid
+2669,Cod Liver Oil,fixed_dose_combination,False,6565,test
+4832,Glucagon,biologic_or_macromolecule,False,6480,train
+236344,Saw palmetto extract,fixed_dose_combination,False,6476,train
+25126,fluocinolone,small_molecule_graph_valid,True,6470,test
+55672,Rifabutin,small_molecule_graph_valid,True,6455,train
+296,Adenosine,small_molecule_graph_valid,True,6453,train
+1364347,ponatinib,small_molecule_graph_valid,True,6390,train
+3634,Dothiepin,small_molecule_graph_valid,True,6383,valid
+1114326,indacaterol,small_molecule_graph_valid,True,6381,test
+729596,Methoxy polyethylene glycol-epoetin beta,unresolved_small_molecule,False,6355,train
+114289,Indinavir,small_molecule_graph_valid,True,6336,train
+1767,Brompheniramine,small_molecule_graph_valid,True,6259,train
+1310171,Gadolinium,inorganic_or_electrolyte,False,6259,valid
+8536,Polymyxin B,unresolved_small_molecule,False,6249,train
+3102,Danazol,small_molecule_graph_valid,True,6238,train
+306266,entecavir,small_molecule_graph_valid,True,6237,valid
+1385,Benzbromarone,small_molecule_graph_valid,True,6234,train
+17305,alginic acid,unresolved_small_molecule,False,6222,train
+3418,Dihydroergotamine,small_molecule_graph_valid,True,6218,train
+236719,"Sodium Phosphate, Dibasic",small_molecule_graph_valid,True,6192,train
+1242999,axitinib,small_molecule_graph_valid,True,6185,train
+2396,Chlorothiazide,small_molecule_graph_valid,True,6165,train
+4089,Estramustine,small_molecule_graph_valid,True,6161,test
+21090,ciclopirox,small_molecule_graph_valid,True,6138,valid
+142131,Magnesium Aspartate,fixed_dose_combination,False,6129,train
+67031,Nadroparin,unresolved_small_molecule,False,6070,test
+236809,Ginkgo biloba extract,fixed_dose_combination,False,6065,train
+637366,WHEAT DEXTRIN,unresolved_small_molecule,False,6057,train
+1298944,pertuzumab,biologic_or_macromolecule,False,6046,train
+257844,Mefenamate,small_molecule_graph_valid,True,5986,train
+2622,clotiazepam,small_molecule_graph_valid,True,5965,train
+14851,Vigabatrin,small_molecule_graph_valid,True,5926,test
+62372,hyaluronate,unresolved_small_molecule,False,5915,train
+598,Alprostadil,small_molecule_graph_valid,True,5887,test
+19552,cefprozil,small_molecule_graph_valid,True,5876,train
+18747,balsalazide,small_molecule_graph_valid,True,5865,valid
+141366,naratriptan,small_molecule_graph_valid,True,5834,train
+15657,decitabine,small_molecule_graph_valid,True,5829,train
+56466,sodium citrate,small_molecule_graph_valid,True,5823,train
+11423,Zinc Oxide,inorganic_or_electrolyte,False,5799,train
+6146,Ketotifen,small_molecule_graph_valid,True,5790,train
+66958,Pristinamycin,fixed_dose_combination,False,5772,train
+618970,Canrenoate,small_molecule_graph_valid,True,5769,valid
+25033,Cefixime,small_molecule_graph_valid,True,5769,train
+10834,Trimipramine,small_molecule_graph_valid,True,5756,train
+38252,tianeptine,small_molecule_graph_valid,True,5699,valid
+7476,Nitroprusside,unresolved_small_molecule,False,5692,train
+16818,Acitretin,small_molecule_graph_valid,True,5651,train
+3105,Dantrolene,small_molecule_graph_valid,True,5628,train
+25483,gadoteridol,small_molecule_graph_valid,True,5552,train
+1148495,crizotinib,small_molecule_graph_valid,True,5548,valid
+620216,maraviroc,small_molecule_graph_valid,True,5487,train
+8514,Polyethylene Glycol 400,unresolved_small_molecule,False,5406,train
+42955,Levocarnitine,small_molecule_graph_valid,True,5390,test
+68503,ziconotide,biologic_or_macromolecule,False,5387,train
+8702,Procarbazine,small_molecule_graph_valid,True,5376,train
+265323,MYCOPHENOLATE,small_molecule_graph_valid,True,5365,test
+1043,Apomorphine,small_molecule_graph_valid,True,5361,train
+9478,Roxithromycin,small_molecule_graph_valid,True,5277,valid
+60819,bivalirudin,biologic_or_macromolecule,False,5273,valid
+283821,Rasburicase,unresolved_small_molecule,False,5273,train
+121047,Propionate,small_molecule_graph_valid,True,5255,train
+99,6-Aminocaproic Acid,small_molecule_graph_valid,True,5234,train
+337623,Dornase Alfa,unresolved_small_molecule,False,5231,train
+228783,frovatriptan,small_molecule_graph_valid,True,5220,train
+37806,terconazole,small_molecule_graph_valid,True,5106,train
+9525,Salicylic Acid,small_molecule_graph_valid,True,5015,train
+33739,pipamperone,small_molecule_graph_valid,True,5014,train
+3541,Disopyramide,small_molecule_graph_valid,True,5007,train
+1218,Atracurium,small_molecule_graph_valid,True,4992,train
+2062,Carboxymethylcellulose,unresolved_small_molecule,False,4874,train
+100213,Bifidobacterium Infantis,unresolved_small_molecule,False,4872,valid
+42682,Etidronate,small_molecule_graph_valid,True,4843,train
+48937,Dexmedetomidine,small_molecule_graph_valid,True,4841,test
+11204,Vindesine,small_molecule_graph_valid,True,4813,test
+337523,ixabepilone,small_molecule_graph_valid,True,4778,train
+55685,risedronic acid,small_molecule_graph_valid,True,4767,test
+5933,Iodine,inorganic_or_electrolyte,False,4744,train
+21311,cloxazolam,small_molecule_graph_valid,True,4742,train
+1442981,Ibrutinib,small_molecule_graph_valid,True,4661,train
+8351,Piracetam,small_molecule_graph_valid,True,4661,train
+3304,Heroin,small_molecule_graph_valid,True,4655,train
+11371,Xipamide,small_molecule_graph_valid,True,4635,train
+535,alpha 1-Antitrypsin,unresolved_small_molecule,False,4629,train
+3554,Disulfiram,small_molecule_graph_valid,True,4614,train
+1425,Benzydamine,small_molecule_graph_valid,True,4571,train
+190548,tipranavir,small_molecule_graph_valid,True,4562,train
+7486,Nitrous Oxide,small_molecule_graph_valid,True,4560,test
+89903,Potassium gluconate,small_molecule_graph_valid,True,4538,train
+4126,Amifostine,small_molecule_graph_valid,True,4498,train
+2188,Cefotiam,small_molecule_graph_valid,True,4497,train
+104129,Ispaghula husk,unresolved_small_molecule,False,4487,test
+722,Amoxapine,small_molecule_graph_valid,True,4481,valid
+55175,propiverine,small_molecule_graph_valid,True,4477,train
+72435,anakinra,unresolved_small_molecule,False,4436,valid
+9346,Riboflavin,small_molecule_graph_valid,True,4430,train
+1442132,Macitentan,small_molecule_graph_valid,True,4424,train
+19666,Nesiritide,biologic_or_macromolecule,False,4414,valid
+6832,Methenamine,small_molecule_graph_valid,True,4393,test
+596723,cerivastatin,small_molecule_graph_valid,True,4382,train
+34347,pramoxine,small_molecule_graph_valid,True,4365,train
+1232150,aflibercept,unresolved_small_molecule,False,4364,train
+22701,dexpanthenol,small_molecule_graph_valid,True,4358,valid
+10819,Trimebutine,small_molecule_graph_valid,True,4352,valid
+82819,acamprosate,small_molecule_graph_valid,True,4335,test
+35185,quazepam,small_molecule_graph_valid,True,4304,valid
+9945,Sorbitol,small_molecule_graph_valid,True,4286,test
+3100,Dactinomycin,small_molecule_graph_valid,True,4286,train
+27729,iodixanol,biologic_or_macromolecule,False,4284,valid
+7895,Papaverine,small_molecule_graph_valid,True,4273,train
+7398,Nicergoline,small_molecule_graph_valid,True,4248,train
+72236,fosphenytoin,small_molecule_graph_valid,True,4240,train
+10485,Thioguanine,small_molecule_graph_valid,True,4235,train
+6646,Maprotiline,small_molecule_graph_valid,True,4229,train
+19836,buflomedil,small_molecule_graph_valid,True,4203,valid
+1040028,lurasidone,small_molecule_graph_valid,True,4199,train
+15202,argatroban,small_molecule_graph_valid,True,4173,train
+287637,Calcium Aspartate,small_molecule_graph_valid,True,4159,test
+3642,Doxylamine,small_molecule_graph_valid,True,4141,valid
+3131,Deferoxamine,small_molecule_graph_valid,True,4105,train
+8047,Pergolide,small_molecule_graph_valid,True,4054,train
+712566,ofatumumab,biologic_or_macromolecule,False,4053,train
+262307,Felbinac,small_molecule_graph_valid,True,4051,train
+475230,degarelix,biologic_or_macromolecule,False,4042,valid
+4508,Flutamide,small_molecule_graph_valid,True,4036,valid
+253166,"synthetic conjugated estrogens, A",small_molecule_graph_valid,True,4035,train
+14584,Etonogestrel,small_molecule_graph_valid,True,4029,valid
+1304974,icosapent ethyl,small_molecule_graph_valid,True,4014,valid
+235535,Carbomer,unresolved_small_molecule,False,4004,train
+10597,Tilidine,small_molecule_graph_valid,True,3964,train
+279645,almotriptan,small_molecule_graph_valid,True,3959,valid
+8214,Lecithin,small_molecule_graph_valid,True,3947,train
+52358,MAGNESIUM GLUCONATE,fixed_dose_combination,False,3946,test
+2020,Carbimazole,small_molecule_graph_valid,True,3933,train
+9010,Pyrimethamine,small_molecule_graph_valid,True,3881,test
+6816,Methamphetamine,small_molecule_graph_valid,True,3857,train
+1147320,brentuximab vedotin,biologic_or_macromolecule,False,3855,train
+18330,arsenic trioxide,inorganic_or_electrolyte,False,3827,train
+596724,anagrelide,small_molecule_graph_valid,True,3827,train
+3393,Diflunisal,small_molecule_graph_valid,True,3823,train
+7441,Nitrendipine,small_molecule_graph_valid,True,3813,train
+2348,Chloramphenicol,small_molecule_graph_valid,True,3812,train
+4491,Fluorometholone,small_molecule_graph_valid,True,3803,train
+1546356,dabigatran,small_molecule_graph_valid,True,3794,train
+23043,difluprednate,small_molecule_graph_valid,True,3781,train
+3449,Dimethindene,small_molecule_graph_valid,True,3771,test
+83515,eprosartan,small_molecule_graph_valid,True,3742,train
+6204,Lactobacillus,unresolved_small_molecule,False,3741,train
+27340,desflurane,small_molecule_graph_valid,True,3728,train
+262323,ibritumomab tiuxetan,biologic_or_macromolecule,False,3701,train
+78484,danaparoid,unresolved_small_molecule,False,3671,train
+7880,Pancreatin,small_molecule_graph_valid,True,3663,train
+996051,cabazitaxel,small_molecule_graph_valid,True,3655,train
+6852,Methotrimeprazine,small_molecule_graph_valid,True,3637,train
+1045453,eribulin,small_molecule_graph_valid,True,3581,train
+632,Mitomycin,small_molecule_graph_valid,True,3568,train
+70223,Aldesleukin,unresolved_small_molecule,False,3553,test
+38782,Triptorelin,small_molecule_graph_valid,True,3548,train
+3356,Dicloxacillin,small_molecule_graph_valid,True,3532,train
+38574,trichloroacetaldehyde,small_molecule_graph_valid,True,3517,train
+4448,Floxacillin,small_molecule_graph_valid,True,3509,train
+8742,Promazine,small_molecule_graph_valid,True,3473,test
+232540,red yeast rice,unresolved_small_molecule,False,3466,train
+29170,magnesium trisilicate,small_molecule_graph_valid,True,3460,train
+8123,Phenelzine,small_molecule_graph_valid,True,3434,valid
+23796,ebastine,small_molecule_graph_valid,True,3413,train
+49737,esmolol,small_molecule_graph_valid,True,3407,train
+1599832,C1 esterase inhibitor,unresolved_small_molecule,False,3402,valid
+8589,Potassium Aspartate,fixed_dose_combination,False,3393,train
+16738,racecadotril,small_molecule_graph_valid,True,3375,train
+1482790,simeprevir,small_molecule_graph_valid,True,3373,train
+6606,Malathion,small_molecule_graph_valid,True,3355,train
+1363268,cabozantinib,small_molecule_graph_valid,True,3354,valid
+5879,Interferon Alfa-2a,biologic_or_macromolecule,False,3344,train
+59744,interferon alfacon-1,biologic_or_macromolecule,False,3335,train
+1371041,ado-trastuzumab emtansine,biologic_or_macromolecule,False,3334,train
+47622,calcium lactate,small_molecule_graph_valid,True,3320,train
+3255,Desoximetasone,small_molecule_graph_valid,True,3303,train
+8794,Propylthiouracil,small_molecule_graph_valid,True,3279,train
+2406,Chlorprothixene,small_molecule_graph_valid,True,3252,train
+42627,Deoxycholate,small_molecule_graph_valid,True,3248,test
+4885,Glutamine,small_molecule_graph_valid,True,3247,valid
+1011,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",vaccine,False,3214,test
+22656,Desogestrel,small_molecule_graph_valid,True,3211,test
+59943,imiquimod,small_molecule_graph_valid,True,3199,train
+23247,methylsulfonylmethane,small_molecule_graph_valid,True,3156,valid
+52885,monofluorophosphate,unresolved_small_molecule,False,3153,train
+4495,Flupenthixol,small_molecule_graph_valid,True,3153,test
+27792,ioversol,small_molecule_graph_valid,True,3152,train
+34322,potassium phosphate,small_molecule_graph_valid,True,3150,train
+1427022,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",vaccine,False,3137,train
+857953,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",vaccine,False,3137,valid
+1304122,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",vaccine,False,3137,train
+1303851,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",vaccine,False,3137,test
+352374,drotrecogin alfa,unresolved_small_molecule,False,3132,train
+1373458,canagliflozin,small_molecule_graph_valid,True,3127,train
+272,Activated Charcoal,inorganic_or_electrolyte,False,3099,valid
+37416,sultopride,small_molecule_graph_valid,True,3091,train
+21102,Cilazapril,small_molecule_graph_valid,True,3074,test
+27781,iopromide,small_molecule_graph_valid,True,3058,train
+21149,ciprofibrate,small_molecule_graph_valid,True,2984,train
+10171,Sulfadiazine,small_molecule_graph_valid,True,2968,test
+228656,Amprenavir,small_molecule_graph_valid,True,2959,valid
+29954,metopimazine,small_molecule_graph_valid,True,2950,train
+38085,thiocolchicoside,small_molecule_graph_valid,True,2936,train
+1312397,regorafenib,small_molecule_graph_valid,True,2931,test
+44157,Cladribine,small_molecule_graph_valid,True,2876,train
+863035,bepotastine,small_molecule_graph_valid,True,2874,train
+480,Alfentanil,small_molecule_graph_valid,True,2819,train
+55244,prothipendyl,small_molecule_graph_valid,True,2798,train
+8770,propiomazine,small_molecule_graph_valid,True,2795,train
+473387,ferumoxytol,inorganic_or_electrolyte,False,2793,valid
+11194,Vidarabine,small_molecule_graph_valid,True,2782,train
+22696,dexbrompheniramine,small_molecule_graph_valid,True,2766,train
+60223,adapalene,small_molecule_graph_valid,True,2762,train
+4457,Flumazenil,small_molecule_graph_valid,True,2760,test
+7236,Nafronyl,small_molecule_graph_valid,True,2743,train
+194279,palivizumab,biologic_or_macromolecule,False,2737,test
+83682,cefditoren,small_molecule_graph_valid,True,2723,train
+41397,Lactase,unresolved_small_molecule,False,2715,valid
+1303098,aclidinium,small_molecule_graph_valid,True,2705,train
+38260,tibolone,small_molecule_graph_valid,True,2692,train
+7676,Opium,unresolved_small_molecule,False,2676,train
+352372,dexmethylphenidate,small_molecule_graph_valid,True,2650,train
+27403,ifenprodil,small_molecule_graph_valid,True,2638,valid
+8700,Procainamide,small_molecule_graph_valid,True,2589,train
+7233,Nafcillin,small_molecule_graph_valid,True,2579,train
+2184,Cefoperazone,small_molecule_graph_valid,True,2568,test
+376,Corticotropin,biologic_or_macromolecule,False,2563,valid
+356988,efalizumab,biologic_or_macromolecule,False,2559,train
+1889,Calcifediol,small_molecule_graph_valid,True,2537,test
+21842,cuprous oxide,inorganic_or_electrolyte,False,2521,train
+274771,nelarabine,small_molecule_graph_valid,True,2490,train
+1098413,Vandetanib,small_molecule_graph_valid,True,2473,train
+203219,Evening primrose oil,fixed_dose_combination,False,2449,valid
+16521,adefovir,small_molecule_graph_valid,True,2427,train
+20890,lornoxicam,small_molecule_graph_valid,True,2384,train
+1489913,Droxidopa,small_molecule_graph_valid,True,2382,train
+629565,alglucosidase alfa,unresolved_small_molecule,False,2376,train
+1368001,alogliptin,small_molecule_graph_valid,True,2374,train
+1424884,vilanterol,small_molecule_graph_valid,True,2374,test
+854974,pneumococcal capsular polysaccharide type 9V vaccine,vaccine,False,2371,train
+8332,Pindolol,small_molecule_graph_valid,True,2358,train
+7674,Opipramol,small_molecule_graph_valid,True,2351,valid
+7773,Oxacillin,small_molecule_graph_valid,True,2350,train
+40003,zotepine,small_molecule_graph_valid,True,2343,train
+76895,Reteplase,unresolved_small_molecule,False,2267,train
+40575,zileuton,small_molecule_graph_valid,True,2264,train
+640062,regadenoson,small_molecule_graph_valid,True,2249,test
+2837,Copper,inorganic_or_electrolyte,False,2246,train
+29275,manidipine,small_molecule_graph_valid,True,2231,train
+1488564,dapagliflozin,small_molecule_graph_valid,True,2223,test
+1311190,Gold,inorganic_or_electrolyte,False,2219,train
+5882,Interferon gamma-1b,biologic_or_macromolecule,False,2212,train
+8175,Phenylpropanolamine,small_molecule_graph_valid,True,2205,train
+3014,Cyproterone,small_molecule_graph_valid,True,2204,train
+3551,distigmine,small_molecule_graph_valid,True,2189,train
+2449,Choline,small_molecule_graph_valid,True,2187,test
+877015,levoleucovorin,small_molecule_graph_valid,True,2184,valid
+7906,Paraffin,unresolved_small_molecule,False,2184,train
+2106,Carnitine,small_molecule_graph_valid,True,2170,valid
+1364479,lomitapide,small_molecule_graph_valid,True,2155,train
+59308,CHROMIUM PICOLINATE,fixed_dose_combination,False,2141,train
+4025,Ergotamine,small_molecule_graph_valid,True,2138,train
+10588,Tiapride,small_molecule_graph_valid,True,2136,test
+33055,pentaerythritol,small_molecule_graph_valid,True,2130,test
+29787,methyl salicylate,small_molecule_graph_valid,True,2108,valid
+8353,Piribedil,small_molecule_graph_valid,True,2107,train
+349908,"CALCIUM CARBONATE, PRECIPITATED",small_molecule_graph_valid,True,2085,valid
+4256,Factor VIIa,biologic_or_macromolecule,False,2079,valid
+1359091,"TOCOPHERYL NICOTINATE, D-.ALPHA.",small_molecule_graph_valid,True,2061,train
+2189,Cefoxitin,small_molecule_graph_valid,True,2050,valid
+880350,krill oil,fixed_dose_combination,False,2045,train
+33764,Pirarubicin,small_molecule_graph_valid,True,2028,test
+4440,Flavoxate,small_molecule_graph_valid,True,2024,valid
+28395,lactitol,small_molecule_graph_valid,True,2004,train
+42736,Dexrazoxane,small_molecule_graph_valid,True,2002,test
+83171,Cidofovir,small_molecule_graph_valid,True,1997,train
+10109,Streptomycin,small_molecule_graph_valid,True,1995,train
+7405,Niacinamide,small_molecule_graph_valid,True,1995,train
+2496,Chromium,inorganic_or_electrolyte,False,1981,test
+2129,Castor Oil,fixed_dose_combination,False,1967,train
+1546277,bicarbonate ion,small_molecule_graph_valid,True,1953,valid
+618278,Azelate,small_molecule_graph_valid,True,1932,train
+85248,alosetron,small_molecule_graph_valid,True,1921,train
+299635,alefacept,unresolved_small_molecule,False,1914,train
+91601,Lymphocyte immune globulin,vaccine,False,1898,train
+9991,Spiramycin,small_molecule_graph_valid,True,1898,train
+4094,Estriol,small_molecule_graph_valid,True,1889,train
+8570,Polyvinyl Alcohol,unresolved_small_molecule,False,1888,train
+7975,Penicillamine,small_molecule_graph_valid,True,1877,test
+411,Air,unresolved_small_molecule,False,1867,train
+1439816,riociguat,small_molecule_graph_valid,True,1863,valid
+1952,Camphor,small_molecule_graph_valid,True,1862,train
+733003,Plerixafor,small_molecule_graph_valid,True,1826,train
+8766,periciazine,small_molecule_graph_valid,True,1826,train
+68092,lanreotide,small_molecule_graph_valid,True,1825,test
+1373037,turmeric oil,fixed_dose_combination,False,1825,train
+203223,digoxin antibodies Fab fragments,unresolved_small_molecule,False,1807,train
+31447,nabilone,small_molecule_graph_valid,True,1797,train
+6759,Mepivacaine,small_molecule_graph_valid,True,1781,train
+3363,Zalcitabine,small_molecule_graph_valid,True,1778,train
+84959,imiglucerase,unresolved_small_molecule,False,1766,test
+28382,lacidipine,small_molecule_graph_valid,True,1748,train
+10734,Tranylcypromine,small_molecule_graph_valid,True,1748,train
+6964,Mifepristone,small_molecule_graph_valid,True,1742,valid
+8011,Pentostatin,small_molecule_graph_valid,True,1742,train
+69722,Zanamivir,small_molecule_graph_valid,True,1740,valid
+602811,Lactobacillus rhamnosus GG,unresolved_small_molecule,False,1734,train
+78904,Chlormadinone,small_molecule_graph_valid,True,1727,train
+235496,"Sodium Phosphate, Monobasic",small_molecule_graph_valid,True,1716,train
+33724,pinaverium,small_molecule_graph_valid,True,1711,train
+1982,Canrenone,small_molecule_graph_valid,True,1705,valid
+24812,felbamate,small_molecule_graph_valid,True,1702,test
+1492727,apremilast,small_molecule_graph_valid,True,1699,train
+10869,Tropicamide,small_molecule_graph_valid,True,1690,test
+1110783,pimobendan,small_molecule_graph_valid,True,1687,valid
+60842,reboxetine,small_molecule_graph_valid,True,1686,valid
+974779,obinutuzumab,biologic_or_macromolecule,False,1686,test
+10528,Thrombin,unresolved_small_molecule,False,1680,train
+25193,flupirtine,small_molecule_graph_valid,True,1652,valid
+18880,benfluorex,small_molecule_graph_valid,True,1643,train
+7426,Nimodipine,small_molecule_graph_valid,True,1642,train
+19737,bromfenac,small_molecule_graph_valid,True,1641,train
+6466,Lomustine,small_molecule_graph_valid,True,1633,train
+17311,alizapride,small_molecule_graph_valid,True,1623,train
+29899,methylnaltrexone,small_molecule_graph_valid,True,1616,train
+196319,Palifermin,unresolved_small_molecule,False,1575,train
+16689,aceclofenac,small_molecule_graph_valid,True,1559,train
+41208,halobetasol,small_molecule_graph_valid,True,1544,train
+6465,Lofepramine,small_molecule_graph_valid,True,1541,train
+298665,nepafenac,small_molecule_graph_valid,True,1539,train
+314683,"Insulin, Zinc, Human",biologic_or_macromolecule,False,1522,train
+1430438,Afatinib,small_molecule_graph_valid,True,1518,train
+341018,anidulafungin,small_molecule_graph_valid,True,1514,train
+34296,potassium bicarbonate,small_molecule_graph_valid,True,1496,train
+278739,pegvisomant,unresolved_small_molecule,False,1478,train
+658708,ecallantide,biologic_or_macromolecule,False,1451,train
+34530,Procaterol,small_molecule_graph_valid,True,1442,train
+73137,tirofiban,small_molecule_graph_valid,True,1441,test
+1813,Levobunolol,small_molecule_graph_valid,True,1418,train
+283753,Perflutren,small_molecule_graph_valid,True,1410,train
+3274,Dextran 70,unresolved_small_molecule,False,1409,train
+968804,Cytarabine liposome,small_molecule_graph_valid,True,1409,train
+853491,canakinumab,biologic_or_macromolecule,False,1402,train
+3155,Nordazepam,small_molecule_graph_valid,True,1387,train
+4257,Factor VIII,biologic_or_macromolecule,False,1385,train
+53692,nilvadipine,small_molecule_graph_valid,True,1374,train
+1112973,belatacept,unresolved_small_molecule,False,1363,valid
+1311261,Maltose,small_molecule_graph_valid,True,1361,train
+8331,Pimozide,small_molecule_graph_valid,True,1357,train
+3143,prasterone,small_molecule_graph_valid,True,1350,train
+10223,Sulfur,inorganic_or_electrolyte,False,1343,train
+138099,gemifloxacin,small_molecule_graph_valid,True,1339,valid
+3392,Diflucortolone,small_molecule_graph_valid,True,1330,train
+18752,bamifylline,small_molecule_graph_valid,True,1326,test
+9949,Soybean Oil,fixed_dose_combination,False,1302,test
+4135,Ethosuximide,small_molecule_graph_valid,True,1301,train
+29495,menatetrenone,small_molecule_graph_valid,True,1298,train
+4550,Fosfomycin,small_molecule_graph_valid,True,1291,test
+69036,rufinamide,small_molecule_graph_valid,True,1290,train
+1372540,Cytosine,small_molecule_graph_valid,True,1284,train
+7821,Oxytetracycline,small_molecule_graph_valid,True,1282,train
+21766,crotamiton,small_molecule_graph_valid,True,1276,train
+1009,Antithrombin III,unresolved_small_molecule,False,1248,train
+10635,Tolbutamide,small_molecule_graph_valid,True,1241,train
+1091,Arginine,small_molecule_graph_valid,True,1240,valid
+36345,selenium sulfide,inorganic_or_electrolyte,False,1231,train
+5254,Heptaminol,small_molecule_graph_valid,True,1228,train
+618060,Thioctate,small_molecule_graph_valid,True,1224,train
+20823,chlorocresol,small_molecule_graph_valid,True,1222,train
+29528,mequitazine,small_molecule_graph_valid,True,1213,train
+8352,Pirenzepine,small_molecule_graph_valid,True,1204,train
+83947,tazarotene,small_molecule_graph_valid,True,1197,train
+2116,Carteolol,small_molecule_graph_valid,True,1182,train
+2549,Cinnarizine,small_molecule_graph_valid,True,1173,train
+4451,Flucytosine,small_molecule_graph_valid,True,1173,train
+72610,troglitazone,small_molecule_graph_valid,True,1152,train
+3007,Cycloserine,small_molecule_graph_valid,True,1145,test
+4127,Ethionamide,small_molecule_graph_valid,True,1138,test
+41967,salmon oil,fixed_dose_combination,False,1132,train
+430,Albendazole,small_molecule_graph_valid,True,1119,train
+4986,Chorionic Gonadotropin,small_molecule_graph_valid,True,1114,test
+1248798,peginesatide,unresolved_small_molecule,False,1108,train
+1311089,defibrotide,unresolved_small_molecule,False,1107,train
+38893,troxerutin,small_molecule_graph_valid,True,1106,train
+9511,Saccharomyces cerevisiae,unresolved_small_molecule,False,1088,train
+237162,Dexketoprofen,small_molecule_graph_valid,True,1076,train
+1370983,chondroitin sulfate (chicken),unresolved_small_molecule,False,1065,valid
+237116,Grape Seed Extract,fixed_dose_combination,False,1065,test
+857917,"Influenza Virus Vaccine, Inactivated A-Brisbane-59-2007, IVR-148 (H1N1) strain",vaccine,False,1065,train
+38409,Toremifene,small_molecule_graph_valid,True,1065,valid
+259280,Tenecteplase,unresolved_small_molecule,False,1060,train
+10391,Tetracaine,small_molecule_graph_valid,True,1059,test
+30121,Moclobemide,small_molecule_graph_valid,True,1056,valid
+35465,Rho(D) Immune Globulin,vaccine,False,1052,train
+28818,lithium sulfate,small_molecule_graph_valid,True,1033,train
+1112990,ezogabine,small_molecule_graph_valid,True,1032,train
+1242987,vismodegib,small_molecule_graph_valid,True,1023,train
+1424911,dabrafenib,small_molecule_graph_valid,True,1014,train
+739,Amsacrine,small_molecule_graph_valid,True,996,train
+1433868,dolutegravir,small_molecule_graph_valid,True,986,train
+1436,Bepridil,small_molecule_graph_valid,True,983,test
+5531,Hetastarch,unresolved_small_molecule,False,981,test
+38508,treosulfan,small_molecule_graph_valid,True,971,test
+1307619,bosutinib,small_molecule_graph_valid,True,968,train
+114200,Citrate,small_molecule_graph_valid,True,959,train
+2625,Cloxacillin,small_molecule_graph_valid,True,959,valid
+10639,Tolperisone,small_molecule_graph_valid,True,955,valid
+1011650,Pegloticase,unresolved_small_molecule,False,949,valid
+90613,85 Strontium,inorganic_or_electrolyte,False,939,train
+3001,Cyclopentolate,small_molecule_graph_valid,True,935,train
+19768,bromopride,small_molecule_graph_valid,True,934,train
+57257,tixocortol,small_molecule_graph_valid,True,932,test
+228080,pirenoxine,small_molecule_graph_valid,True,931,train
+72937,tolcapone,small_molecule_graph_valid,True,922,test
+26397,arbekacin,small_molecule_graph_valid,True,908,valid
+2592,Clofazimine,small_molecule_graph_valid,True,905,train
+1425099,trametinib,small_molecule_graph_valid,True,897,train
+7779,Oxandrolone,small_molecule_graph_valid,True,893,train
+6069,Ivermectin,unresolved_small_molecule,False,892,train
+2620,clothiapine,small_molecule_graph_valid,True,888,train
+62349,Ethacrynate,small_molecule_graph_valid,True,881,train
+21099,cifenline,small_molecule_graph_valid,True,878,valid
+631657,"insulin human, rDNA origin",biologic_or_macromolecule,False,878,train
+3409,Dihydralazine,small_molecule_graph_valid,True,873,test
+569,Eflornithine,small_molecule_graph_valid,True,867,train
+3319,Diatrizoate,small_molecule_graph_valid,True,861,train
+59839,penciclovir,small_molecule_graph_valid,True,859,valid
+3154,Demeclocycline,small_molecule_graph_valid,True,854,train
+76469,"BCG, Live, Connaught Strain",unresolved_small_molecule,False,849,train
+1356135,Ginko biloba leaf oil,fixed_dose_combination,False,848,train
+23370,diphenidol,small_molecule_graph_valid,True,848,valid
+1300701,lorcaserin,small_molecule_graph_valid,True,838,train
+35623,Riluzole,small_molecule_graph_valid,True,834,valid
+2382,Proguanil,small_molecule_graph_valid,True,832,train
+8004,Pentobarbital,small_molecule_graph_valid,True,831,test
+8042,Perazine,small_molecule_graph_valid,True,821,valid
+797752,Hepatitis B Surface Antigen Vaccine,vaccine,False,819,train
+73178,iloperidone,small_molecule_graph_valid,True,817,train
+1111103,fidaxomicin,small_molecule_graph_valid,True,817,train
+33770,piretanide,small_molecule_graph_valid,True,812,valid
+155122,Phenolphthalein,small_molecule_graph_valid,True,804,valid
+83816,Delavirdine,small_molecule_graph_valid,True,801,test
+8263,Phosphorus,inorganic_or_electrolyte,False,801,test
+39841,xylometazoline,small_molecule_graph_valid,True,790,train
+42405,Muromonab-CD3,unresolved_small_molecule,False,788,train
+7442,Nitric Oxide,inorganic_or_electrolyte,False,788,train
+2596,Clomiphene,small_molecule_graph_valid,True,787,train
+1731071,fosaprepitant,small_molecule_graph_valid,True,787,train
+1054,Aprindine,small_molecule_graph_valid,True,779,test
+4582,Tegafur,small_molecule_graph_valid,True,777,train
+18516,attapulgite,unresolved_small_molecule,False,775,train
+233272,bexarotene,small_molecule_graph_valid,True,774,test
+7004,Mitotane,small_molecule_graph_valid,True,770,train
+2635,Coal Tar,unresolved_small_molecule,False,766,train
+6878,Methylene blue,small_molecule_graph_valid,True,765,train
+140480,icodextrin,unresolved_small_molecule,False,758,train
+89781,"belladonna extract, USP",fixed_dose_combination,False,753,valid
+7833,aminosalicylic acid,small_molecule_graph_valid,True,747,valid
+4890,Glutathione,small_molecule_graph_valid,True,747,train
+8373,Pizotyline,small_molecule_graph_valid,True,745,train
+47461,butenafine,small_molecule_graph_valid,True,744,test
+118886,Verteporfin,unresolved_small_molecule,False,740,train
+6694,Mefloquine,small_molecule_graph_valid,True,738,valid
+27130,cefpirome,small_molecule_graph_valid,True,726,train
+24272,eprazinone,small_molecule_graph_valid,True,725,train
+1148138,icatibant,small_molecule_graph_valid,True,719,valid
+392509,Laronidase,unresolved_small_molecule,False,714,train
+6054,Isoproterenol,small_molecule_graph_valid,True,713,train
+318,Adenosine Triphosphate,small_molecule_graph_valid,True,709,train
+236782,Saccharomyces boulardii,unresolved_small_molecule,False,707,train
+386938,Follitropin Alfa,unresolved_small_molecule,False,707,train
+8597,Potassium Iodide,inorganic_or_electrolyte,False,703,train
+9518,salicylamide,small_molecule_graph_valid,True,699,train
+114817,roxatidine,small_molecule_graph_valid,True,698,test
+33290,phenol,small_molecule_graph_valid,True,698,train
+8132,Pheniramine,small_molecule_graph_valid,True,696,train
+34905,proparacaine,small_molecule_graph_valid,True,695,valid
+52105,lithium citrate,small_molecule_graph_valid,True,692,test
+6111,Karaya Gum,unresolved_small_molecule,False,691,train
+21183,Citric Acid,small_molecule_graph_valid,True,683,train
+16695,acemetacin,small_molecule_graph_valid,True,678,train
+10553,Thymol,small_molecule_graph_valid,True,676,train
+1544460,idelalisib,small_molecule_graph_valid,True,673,train
+10995,Uracil,small_molecule_graph_valid,True,663,train
+106212,Calamine,inorganic_or_electrolyte,False,659,valid
+21116,Eucalyptol,small_molecule_graph_valid,True,654,train
+4459,Flunarizine,small_molecule_graph_valid,True,648,train
+11149,Vasopressin (USP),unresolved_small_molecule,False,647,train
+6099,Kanamycin,small_molecule_graph_valid,True,645,valid
+9853,Sodium,inorganic_or_electrolyte,False,645,valid
+108074,Clobetasone,small_molecule_graph_valid,True,644,train
+1363352,hydroxyethyl starch 130-0.4,unresolved_small_molecule,False,634,train
+6674,Mechlorethamine,small_molecule_graph_valid,True,633,train
+29151,magaldrate,small_molecule_graph_valid,True,631,train
+10471,Thiethylperazine,small_molecule_graph_valid,True,624,train
+10362,Teniposide,small_molecule_graph_valid,True,621,train
+279950,parecoxib,small_molecule_graph_valid,True,621,train
+52364,Magnesium Salicylate,fixed_dose_combination,False,619,train
+33431,pholcodine,small_molecule_graph_valid,True,619,valid
+19143,Beta Carotene,small_molecule_graph_valid,True,617,train
+37534,Tadenan,small_molecule_graph_valid,True,616,train
+5992,Iron-Dextran Complex,fixed_dose_combination,False,614,train
+108088,Alclometasone,small_molecule_graph_valid,True,614,train
+1356552,perampanel,small_molecule_graph_valid,True,610,test
+1243041,ivacaftor,small_molecule_graph_valid,True,608,train
+1919,calcium phosphate,small_molecule_graph_valid,True,599,train
+24506,vinpocetine,small_molecule_graph_valid,True,599,train
+1227,Auranofin,fixed_dose_combination,False,596,train
+1455099,vortioxetine,small_molecule_graph_valid,True,591,train
+10464,Thiamylal,small_molecule_graph_valid,True,589,test
+618597,Eicosapentaenoate,small_molecule_graph_valid,True,589,train
+644101,idursulfase,unresolved_small_molecule,False,587,train
+28627,levocabastine,small_molecule_graph_valid,True,581,train
+11055,Urokinase,unresolved_small_molecule,False,579,train
+1311214,Serotonin,small_molecule_graph_valid,True,575,train
+54236,oxatomide,small_molecule_graph_valid,True,573,train
+1547545,pembrolizumab,biologic_or_macromolecule,False,572,train
+37255,Succinic Acid,small_molecule_graph_valid,True,552,train
+37790,tenoxicam,small_molecule_graph_valid,True,552,test
+237057,lepirudin,biologic_or_macromolecule,False,551,train
+1441660,oxalate,small_molecule_graph_valid,True,548,train
+3350,Clodronic Acid,small_molecule_graph_valid,True,542,train
+578033,galsulfase,unresolved_small_molecule,False,540,valid
+6805,Metaraminol,small_molecule_graph_valid,True,540,train
+70598,fumarate,small_molecule_graph_valid,True,539,train
+8761,Propantheline,small_molecule_graph_valid,True,538,train
+214470,denileukin diftitox,unresolved_small_molecule,False,534,train
+29008,lycopene,small_molecule_graph_valid,True,528,train
+1091643,azilsartan,small_molecule_graph_valid,True,526,train
+29523,meprednisone,small_molecule_graph_valid,True,523,train
+1314344,Coenzyme A,small_molecule_graph_valid,True,523,train
+253174,"Hepatitis A Vaccine, Inactivated",vaccine,False,521,test
+1044977,Panthenol,small_molecule_graph_valid,True,520,train
+1244607,tafluprost,small_molecule_graph_valid,True,520,train
+10106,Streptokinase,unresolved_small_molecule,False,515,test
+2890,Cosyntropin,biologic_or_macromolecule,False,505,train
+4335,fenspiride,small_molecule_graph_valid,True,505,valid
+58939,COLLAGENASE,small_molecule_graph_valid,True,501,valid
+10169,Sulfacetamide,small_molecule_graph_valid,True,488,train
+152610,certoparin,unresolved_small_molecule,False,487,valid
+1102270,Rilpivirine,small_molecule_graph_valid,True,477,train
+39990,zofenopril,small_molecule_graph_valid,True,475,train
+1482913,Technetium Tc 99m Sestamibi,fixed_dose_combination,False,471,train
+1044584,tesamorelin,biologic_or_macromolecule,False,469,test
+498509,pegaptanib,unresolved_small_molecule,False,469,valid
+1606218,daclatasvir,small_molecule_graph_valid,True,463,train
+33094,Peppermint oil,fixed_dose_combination,False,460,train
+17627,alverine,small_molecule_graph_valid,True,458,train
+31930,nomegestrol,small_molecule_graph_valid,True,457,test
+308814,Brown mixture,unresolved_small_molecule,False,455,valid
+1433693,ferric carboxymaltose,unresolved_small_molecule,False,453,train
+31805,nilutamide,small_molecule_graph_valid,True,451,valid
+24441,etifoxine,small_molecule_graph_valid,True,450,train
+34693,Propylene glycol,small_molecule_graph_valid,True,448,train
+33199,Permethrin,small_molecule_graph_valid,True,445,train
+1546438,glycopyrronium,small_molecule_graph_valid,True,443,train
+1292422,Varicella-Zoster Virus Vaccine Live (Oka-Merck) strain,vaccine,False,443,train
+259453,Levobupivacaine,small_molecule_graph_valid,True,439,train
+19777,bromperidol,small_molecule_graph_valid,True,438,train
+1311370,Sodium succinate,small_molecule_graph_valid,True,435,train
+91311,Diflorasone,small_molecule_graph_valid,True,435,valid
+618442,Tiaprofenate,small_molecule_graph_valid,True,431,valid
+1001,Antipyrine,small_molecule_graph_valid,True,420,train
+139994,Oprelvekin,unresolved_small_molecule,False,420,test
+31563,Nedocromil,small_molecule_graph_valid,True,419,train
+25357,follitropin beta,unresolved_small_molecule,False,419,test
+2372,Chlormethiazole,small_molecule_graph_valid,True,415,train
+7518,Norgestrel,small_molecule_graph_valid,True,415,test
+2404,Chlorpropamide,small_molecule_graph_valid,True,409,train
+743,Amylases,unresolved_small_molecule,False,393,train
+7244,Nandrolone,small_molecule_graph_valid,True,383,train
+474128,telbivudine,small_molecule_graph_valid,True,382,train
+25138,Fluorescein,small_molecule_graph_valid,True,382,train
+38876,tropatepine,small_molecule_graph_valid,True,381,train
+20220,carbinoxamine,small_molecule_graph_valid,True,378,train
+8701,Procaine,small_molecule_graph_valid,True,375,train
+1364105,pasireotide,small_molecule_graph_valid,True,370,train
+6672,Mebendazole,small_molecule_graph_valid,True,370,train
+37415,sultamicillin,small_molecule_graph_valid,True,370,train
+662019,Pralatrexate,small_molecule_graph_valid,True,367,valid
+34318,potassium perchlorate,small_molecule_graph_valid,True,354,train
+36122,phenyl salicylate,small_molecule_graph_valid,True,350,train
+1426865,lysozyme,biologic_or_macromolecule,False,348,train
+38866,trolamine salicylate,fixed_dose_combination,False,342,train
+168,Acetic Acid,small_molecule_graph_valid,True,341,train
+4024,"ergoloid mesylates, USP",unresolved_small_molecule,False,341,train
+3327,Diazoxide,small_molecule_graph_valid,True,337,test
+59639,Atosiban,small_molecule_graph_valid,True,336,train
+6765,tiopronin,small_molecule_graph_valid,True,336,train
+877510,romidepsin,small_molecule_graph_valid,True,331,train
+1597876,nivolumab,biologic_or_macromolecule,False,328,train
+1000492,resveratrol,small_molecule_graph_valid,True,328,train
+1306284,cobicistat,small_molecule_graph_valid,True,327,train
+636827,guaiacolsulfonate,small_molecule_graph_valid,True,325,train
+259351,ALPHA-D-GALACTOSIDASE ENZYME,biologic_or_macromolecule,False,324,train
+38610,triclofos,small_molecule_graph_valid,True,323,train
+1487514,umeclidinium,small_molecule_graph_valid,True,322,valid
+8948,Purified Protein Derivative of Tuberculin,biologic_or_macromolecule,False,318,valid
+6883,Methylergonovine,small_molecule_graph_valid,True,317,valid
+284637,HYLAN G-F 20,unresolved_small_molecule,False,314,train
+6513,Lymecycline,small_molecule_graph_valid,True,313,test
+6211,Lactose,small_molecule_graph_valid,True,312,train
+1331,Barium Sulfate,small_molecule_graph_valid,True,310,train
+1592254,pirfenidone,small_molecule_graph_valid,True,307,train
+1242806,ingenol mebutate,small_molecule_graph_valid,True,305,train
+11645,deferiprone,small_molecule_graph_valid,True,305,train
+239,Aclarubicin,small_molecule_graph_valid,True,302,train
+10337,Taurine,small_molecule_graph_valid,True,300,valid
+6398,Lincomycin,small_molecule_graph_valid,True,299,train
+1364468,teduglutide,biologic_or_macromolecule,False,298,valid
+47686,carbamide peroxide,small_molecule_graph_valid,True,296,test
+32385,olsalazine,small_molecule_graph_valid,True,295,test
+1309388,Oil of ginger,fixed_dose_combination,False,295,train
+8886,Protriptyline,small_molecule_graph_valid,True,292,train
+4112,Ethamsylate,small_molecule_graph_valid,True,291,train
+3706,Dydrogesterone,small_molecule_graph_valid,True,290,test
+58300,Zinc Gluconate,fixed_dose_combination,False,288,train
+1370971,Ospemifene,small_molecule_graph_valid,True,285,train
+819911,besifloxacin,small_molecule_graph_valid,True,284,train
+1428835,ferric hydroxide,inorganic_or_electrolyte,False,284,test
+8699,Probucol,small_molecule_graph_valid,True,282,test
+618365,"synthetic conjugated estrogens, B",unresolved_small_molecule,False,281,train
+29155,magnesium carbonate,small_molecule_graph_valid,True,276,test
+21232,clidinium,small_molecule_graph_valid,True,273,train
+8687,Primaquine,small_molecule_graph_valid,True,271,train
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,fixed_dose_combination,False,271,train
+78903,Capreomycin,fixed_dose_combination,False,267,test
+1603350,panobinostat,small_molecule_graph_valid,True,267,train
+8050,Perhexiline,small_molecule_graph_valid,True,266,train
+4385,Fibrinogen,unresolved_small_molecule,False,265,train
+2955,Curcumin,small_molecule_graph_valid,True,259,train
+4182,Etretinate,small_molecule_graph_valid,True,256,train
+25734,Gestodene,small_molecule_graph_valid,True,255,train
+7966,Pemoline,small_molecule_graph_valid,True,246,train
+423,Ajmaline,small_molecule_graph_valid,True,246,train
+5095,Halothane,small_molecule_graph_valid,True,244,train
+32526,orgotein,inorganic_or_electrolyte,False,244,train
+9392,Ritodrine,small_molecule_graph_valid,True,243,train
+8871,Prothionamide,small_molecule_graph_valid,True,239,valid
+10803,Trifluridine,small_molecule_graph_valid,True,237,train
+25793,gliquidone,small_molecule_graph_valid,True,234,train
+57047,terizidone,small_molecule_graph_valid,True,232,train
+70599,gluconate,small_molecule_graph_valid,True,231,valid
+3022,Cysteamine,small_molecule_graph_valid,True,217,train
+798268,"L1 protein, Human papillomavirus type 6 Vaccine",vaccine,False,216,test
+402316,Miglustat,small_molecule_graph_valid,True,214,train
+1314364,ethylene glycol,small_molecule_graph_valid,True,213,train
+89785,Methscopolamine,small_molecule_graph_valid,True,210,test
+2373,Chlormezanone,small_molecule_graph_valid,True,206,test
+1512,Betaine,small_molecule_graph_valid,True,205,train
+35825,ganirelix,biologic_or_macromolecule,False,202,train
+38365,tofisopam,small_molecule_graph_valid,True,201,train
+10240,sulthiame,small_molecule_graph_valid,True,198,valid
+31819,nitazoxanide,small_molecule_graph_valid,True,195,train
+1150096,Bifidobacterium longum,unresolved_small_molecule,False,191,train
+4952,thyrotropin alfa,unresolved_small_molecule,False,190,train
+22178,cytomegalovirus immune globulin,vaccine,False,190,valid
+196239,raltitrexed,small_molecule_graph_valid,True,184,train
+7891,Pantothenic Acid,small_molecule_graph_valid,True,184,train
+17665,amezinium,small_molecule_graph_valid,True,183,train
+107051,Horse antihuman thymocyte gamma globulin,biologic_or_macromolecule,False,183,train
+10173,Sulfadoxine,small_molecule_graph_valid,True,182,train
+1312375,Influenza A virus,unresolved_small_molecule,False,181,train
+8984,Pyrantel,small_molecule_graph_valid,True,180,valid
+17804,Amorolfine,small_molecule_graph_valid,True,180,train
+56790,succinylated gelatin,unresolved_small_molecule,False,179,valid
+1040005,ceftaroline,small_molecule_graph_valid,True,179,train
+22968,dienogest,small_molecule_graph_valid,True,178,train
+7701,Ornidazole,small_molecule_graph_valid,True,177,valid
+14845,apraclonidine,small_molecule_graph_valid,True,176,train
+10633,Tolazamide,small_molecule_graph_valid,True,176,train
+3389,Diethylpropion,small_molecule_graph_valid,True,175,train
+24853,Fenoldopam,small_molecule_graph_valid,True,174,train
+597392,Human vaccinia immune globulin,vaccine,False,173,train
+4249,factor IX,biologic_or_macromolecule,False,173,train
+2239,Cephradine,small_molecule_graph_valid,True,170,train
+57330,tranilast,small_molecule_graph_valid,True,170,train
+1359,Belladonna Alkaloids,unresolved_small_molecule,False,168,train
+1591922,ledipasvir,small_molecule_graph_valid,True,168,train
+1592255,Lactobacillus casei,unresolved_small_molecule,False,167,train
+753340,Sapropterin,small_molecule_graph_valid,True,166,test
+642274,retapamulin,small_molecule_graph_valid,True,166,test
+2037,Carbon Monoxide,inorganic_or_electrolyte,False,165,train
+6923,Metyrapone,small_molecule_graph_valid,True,163,train
+46967,beractant,unresolved_small_molecule,False,159,train
+6529,Lynestrenol,small_molecule_graph_valid,True,159,train
+37855,testosterone 17-phenylpropionate,small_molecule_graph_valid,True,159,test
+125921,ginger root,unresolved_small_molecule,False,158,train
+3478,Dinoprostone,small_molecule_graph_valid,True,155,valid
+7456,Nitrogen,inorganic_or_electrolyte,False,155,test
+2714,Collagen,unresolved_small_molecule,False,154,train
+30077,mivacurium,small_molecule_graph_valid,True,154,train
+233562,helicidine,unresolved_small_molecule,False,153,test
+10636,Tolmetin,small_molecule_graph_valid,True,152,train
+3416,Dihydroergocristine,small_molecule_graph_valid,True,148,train
+19959,acrivastine,small_molecule_graph_valid,True,148,test
+5464,Hyaluronidase,unresolved_small_molecule,False,146,train
+42527,Amphotericin,small_molecule_graph_valid,True,145,train
+6826,Methazolamide,small_molecule_graph_valid,True,144,valid
+2236,Cephalothin,small_molecule_graph_valid,True,143,train
+26143,Glycyrrhizic Acid,small_molecule_graph_valid,True,142,train
+34299,potassium bromide,inorganic_or_electrolyte,False,142,valid
+4125,Ethiodized Oil,fixed_dose_combination,False,141,train
+1431738,asparaginase Erwinia chrysanthemi,unresolved_small_molecule,False,141,train
+34369,prednicarbate,small_molecule_graph_valid,True,139,train
+18751,bambuterol,small_molecule_graph_valid,True,137,train
+1535922,ramucirumab,biologic_or_macromolecule,False,136,train
+6837,Methionine,small_molecule_graph_valid,True,135,valid
+16817,acipimox,small_molecule_graph_valid,True,133,valid
+7337,Netilmicin,small_molecule_graph_valid,True,132,train
+6383,Luteinizing Hormone,unresolved_small_molecule,False,132,train
+62400,pantothenate,small_molecule_graph_valid,True,132,test
+81647,phenylbutyrate,small_molecule_graph_valid,True,127,train
+25806,calcium glubionate,fixed_dose_combination,False,125,train
+1309250,olive oil,fixed_dose_combination,False,125,train
+623,Ambenonium,small_molecule_graph_valid,True,124,train
+229369,dalfopristin,small_molecule_graph_valid,True,124,train
+81638,Strontium-89,inorganic_or_electrolyte,False,123,train
+997602,Citicoline,small_molecule_graph_valid,True,122,train
+1309230,orange oil,fixed_dose_combination,False,122,valid
+4419,Fish Oils,fixed_dose_combination,False,121,test
+6084,Josamycin,small_molecule_graph_valid,True,120,valid
+56443,Sodium Acetate,small_molecule_graph_valid,True,119,test
+9386,Rimantadine,small_molecule_graph_valid,True,118,train
+3268,Dexfenfluramine,small_molecule_graph_valid,True,116,test
+1318915,Potassium Ion,inorganic_or_electrolyte,False,116,train
+68147,cetrorelix,small_molecule_graph_valid,True,116,train
+7019,Molindone,small_molecule_graph_valid,True,115,train
+5021,Griseofulvin,small_molecule_graph_valid,True,114,train
+68905,borage oil,fixed_dose_combination,False,113,train
+3920,Enflurane,small_molecule_graph_valid,True,113,train
+235996,Erwinia asparaginase,unresolved_small_molecule,False,111,valid
+234449,iodine-131-tositumomab,biologic_or_macromolecule,False,108,train
+20492,ceftibuten,small_molecule_graph_valid,True,107,train
+7247,Naphazoline,small_molecule_graph_valid,True,106,train
+973,Antilymphocyte Immunoglobulin,biologic_or_macromolecule,False,106,valid
+221050,"BCG, Live, Tice Strain",unresolved_small_molecule,False,103,train
+31782,nifuroxazide,small_molecule_graph_valid,True,103,train
+2399,Chlorphenesin,small_molecule_graph_valid,True,102,valid
+93108,"Insulin, Zinc, Pork",biologic_or_macromolecule,False,102,train
+4716,Gelatin,unresolved_small_molecule,False,101,valid
+27084,homatropine,small_molecule_graph_valid,True,101,train
+142407,Calcium ascorbate,fixed_dose_combination,False,101,train
+7892,Papain,unresolved_small_molecule,False,98,test
+214468,Daunorubicin Liposomal,fixed_dose_combination,False,97,train
+1597381,dasabuvir,small_molecule_graph_valid,True,96,train
+237115,GRAPE SEED,unresolved_small_molecule,False,96,train
+153974,Chloride Ion,inorganic_or_electrolyte,False,96,test
+1373,Benperidol,small_molecule_graph_valid,True,95,valid
+2178,Cefamandole,small_molecule_graph_valid,True,95,train
+196342,SAMARIUM Sm153,inorganic_or_electrolyte,False,95,train
+820,Anethole Trithione,small_molecule_graph_valid,True,95,train
+55681,rimexolone,small_molecule_graph_valid,True,94,train
+9624,Secobarbital,small_molecule_graph_valid,True,93,train
+1489543,ANTIOXIDANT 119,biologic_or_macromolecule,False,93,train
+27946,isometheptene,small_molecule_graph_valid,True,93,test
+5973,Ioxaglate,small_molecule_graph_valid,True,93,train
+8463,podofilox,small_molecule_graph_valid,True,92,train
+592464,Articaine,small_molecule_graph_valid,True,92,valid
+8516,Polyethylene Glycols,unresolved_small_molecule,False,91,train
+10612,Tinidazole,small_molecule_graph_valid,True,91,train
+87639,iobitridol,small_molecule_graph_valid,True,90,valid
+10114,Streptozocin,small_molecule_graph_valid,True,90,train
+898492,collagenase Clostridium histolyticum,unresolved_small_molecule,False,89,train
+235935,DOBESILIC ACID,small_molecule_graph_valid,True,89,valid
+55018,Dibasic potassium phosphate,small_molecule_graph_valid,True,89,train
+18469,sparfloxacin,small_molecule_graph_valid,True,87,train
+221109,"Insulin, Regular, Pork",biologic_or_macromolecule,False,86,train
+1312358,Aldosterone,small_molecule_graph_valid,True,86,train
+6761,Meptazinol,small_molecule_graph_valid,True,86,test
+21660,cortivazol,small_molecule_graph_valid,True,81,valid
+477468,Morphine Liposomal,unresolved_small_molecule,False,79,train
+39085,ubiquinol,small_molecule_graph_valid,True,79,train
+47858,methsuximide,small_molecule_graph_valid,True,78,valid
+480639,alvimopan,small_molecule_graph_valid,True,78,train
+7533,Noscapine,small_molecule_graph_valid,True,77,valid
+798306,"tetanus toxoid vaccine, inactivated",vaccine,False,74,valid
+8160,Phenylbutazone,small_molecule_graph_valid,True,74,train
+3384,Diethylcarbamazine,small_molecule_graph_valid,True,73,train
+1364504,bedaquiline,small_molecule_graph_valid,True,73,train
+1362699,Indium,inorganic_or_electrolyte,False,73,train
+6371,Levamisole,small_molecule_graph_valid,True,72,train
+34316,potassium nitrate,small_molecule_graph_valid,True,72,train
+263010,tositumomab,biologic_or_macromolecule,False,72,valid
+46241,aluminum chloride,small_molecule_graph_valid,True,71,train
+10032,Stanozolol,small_molecule_graph_valid,True,71,train
+7909,Paraldehyde,small_molecule_graph_valid,True,71,train
+1607976,ferric pyrophosphate,fixed_dose_combination,False,71,train
+253157,Bee pollen,unresolved_small_molecule,False,70,train
+4500,Flurandrenolide,small_molecule_graph_valid,True,69,train
+89821,Witch Hazel,unresolved_small_molecule,False,69,test
+1309477,Tea Leaf Oil,fixed_dose_combination,False,68,train
+1652103,asunaprevir,small_molecule_graph_valid,True,68,valid
+10898,Tryptophan,small_molecule_graph_valid,True,68,train
+39918,zeaxanthin,small_molecule_graph_valid,True,68,train
+594680,docosanol,small_molecule_graph_valid,True,68,train
+860178,rimabotulinumtoxinB,biologic_or_macromolecule,False,68,test
+31476,naftifine,small_molecule_graph_valid,True,67,train
+42547,Aurothiomalate,small_molecule_graph_valid,True,67,valid
+3829,Enalaprilat,small_molecule_graph_valid,True,66,train
+5784,Indoramin,small_molecule_graph_valid,True,66,train
+41996,sertindole,small_molecule_graph_valid,True,65,train
+17599,althiazide,small_molecule_graph_valid,True,65,test
+1999,Carbachol,small_molecule_graph_valid,True,65,train
+797541,Isopropyl Alcohol,small_molecule_graph_valid,True,64,train
+1424174,RADIUM CHLORIDE RA-223,unresolved_small_molecule,False,64,test
+5301,Hexetidine,small_molecule_graph_valid,True,64,test
+2580,Clenbuterol,small_molecule_graph_valid,True,64,train
+33272,phendimetrazine,small_molecule_graph_valid,True,63,test
+7418,Niflumic Acid,small_molecule_graph_valid,True,62,valid
+19850,bunazosin,small_molecule_graph_valid,True,61,train
+9884,Sodium Iodide,inorganic_or_electrolyte,False,61,train
+10637,Tolnaftate,small_molecule_graph_valid,True,61,train
+56570,somatrem,small_molecule_graph_valid,True,60,test
+36685,sodium carbonate,small_molecule_graph_valid,True,60,train
+1309239,Coconut Oil,fixed_dose_combination,False,60,train
+9060,Quercetin,small_molecule_graph_valid,True,60,train
+25082,flopropione,small_molecule_graph_valid,True,58,train
+1000082,alcaftadine,small_molecule_graph_valid,True,58,valid
+1433212,levomilnacipran,small_molecule_graph_valid,True,57,train
+1825,Buserelin,small_molecule_graph_valid,True,57,test
+236381,Poractant alfa,unresolved_small_molecule,False,57,valid
+42769,Licorice,unresolved_small_molecule,False,57,train
+5499,Hydrogen Peroxide,inorganic_or_electrolyte,False,56,test
+76887,quinagolide,small_molecule_graph_valid,True,56,train
+6818,Methandrostenolone,small_molecule_graph_valid,True,55,train
+37546,talinolol,small_molecule_graph_valid,True,54,train
+35617,rifapentine,small_molecule_graph_valid,True,54,train
+6833,Methenolone,small_molecule_graph_valid,True,54,valid
+1545653,empagliflozin,small_molecule_graph_valid,True,53,train
+8156,Phenylalanine,small_molecule_graph_valid,True,53,test
+69440,policosanol,unresolved_small_molecule,False,52,train
+2182,Cefmetazole,small_molecule_graph_valid,True,52,train
+18346,artesunate,small_molecule_graph_valid,True,50,train
+4488,Floxuridine,small_molecule_graph_valid,True,50,valid
+1494066,miltefosine,small_molecule_graph_valid,True,50,test
+36726,sodium thiosulfate,small_molecule_graph_valid,True,48,test
+58295,Zinc Acetate,small_molecule_graph_valid,True,47,train
+6102,Kaolin,unresolved_small_molecule,False,47,train
+4169,Etilefrine,small_molecule_graph_valid,True,47,valid
+193,Acetylcarnitine,small_molecule_graph_valid,True,46,train
+19295,bifonazole,small_molecule_graph_valid,True,46,test
+10122,Strontium,inorganic_or_electrolyte,False,45,test
+18889,Benoxinate,small_molecule_graph_valid,True,45,train
+1483317,Hypochlorite,inorganic_or_electrolyte,False,45,test
+1310568,Methanol,inorganic_or_electrolyte,False,44,train
+24305,erdosteine,small_molecule_graph_valid,True,44,test
+10591,Ticarcillin,small_molecule_graph_valid,True,44,valid
+7813,Oxymetholone,small_molecule_graph_valid,True,44,train
+105655,Ferrous glycine sulfate,small_molecule_graph_valid,True,43,test
+2898,coumarin,small_molecule_graph_valid,True,43,test
+847728,lumefantrine,small_molecule_graph_valid,True,43,train
+9260,Reserpine,small_molecule_graph_valid,True,43,test
+8347,Pipobroman,small_molecule_graph_valid,True,43,train
+25284,fosfestrol,small_molecule_graph_valid,True,42,test
+5333,Histamine,small_molecule_graph_valid,True,42,valid
+134404,Urofollitropin,small_molecule_graph_valid,True,41,train
+202912,Interferon Alfa-n1,biologic_or_macromolecule,False,41,valid
+214688,Magnesium lactate,small_molecule_graph_valid,True,41,test
+3024,Cysteine,small_molecule_graph_valid,True,41,train
+1306286,elvitegravir,small_molecule_graph_valid,True,40,train
+23161,aldioxa,small_molecule_graph_valid,True,40,train
+84990,gadobutrol,small_molecule_graph_valid,True,39,train
+18343,artemether,small_molecule_graph_valid,True,38,train
+1534770,Yttrium,inorganic_or_electrolyte,False,37,train
+26344,guar gum,unresolved_small_molecule,False,37,train
+8628,Praziquantel,small_molecule_graph_valid,True,37,valid
+2567,Citrulline,small_molecule_graph_valid,True,37,train
+19008,benzthiazide,small_molecule_graph_valid,True,36,test
+32649,oxitropium,small_molecule_graph_valid,True,35,train
+284110,FE HEME POLYPEPTIDE,biologic_or_macromolecule,False,35,train
+6384,Gonadorelin,small_molecule_graph_valid,True,35,train
+1538097,vedolizumab,biologic_or_macromolecule,False,35,valid
+236268,biclotymol,small_molecule_graph_valid,True,34,train
+32987,pectin,small_molecule_graph_valid,True,34,train
+473837,telavancin,biologic_or_macromolecule,False,33,test
+487252,Spirulina,unresolved_small_molecule,False,32,train
+1535457,ceritinib,small_molecule_graph_valid,True,32,test
+323994,ALFALFA OIL,fixed_dose_combination,False,31,train
+4328,Fenfluramine,small_molecule_graph_valid,True,31,train
+32926,paregoric,unresolved_small_molecule,False,31,train
+1311067,Barium,inorganic_or_electrolyte,False,31,train
+274403,mecasermin,unresolved_small_molecule,False,30,train
+4103,Estrone,small_molecule_graph_valid,True,30,test
+52103,Lithium acetate,small_molecule_graph_valid,True,30,test
+2051,Carboprost,small_molecule_graph_valid,True,30,test
+6758,Mephobarbital,small_molecule_graph_valid,True,30,test
+6847,Methohexital,small_molecule_graph_valid,True,30,train
+59203,Potassium chlorate,small_molecule_graph_valid,True,29,train
+61455,mizolastine,small_molecule_graph_valid,True,29,train
+1597371,ombitasvir,small_molecule_graph_valid,True,28,test
+89890,Yellow Fever Vaccine,vaccine,False,28,test
+797635,Neisseria meningitidis serogroup Y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,vaccine,False,28,train
+2388,Chlorophyll,small_molecule_graph_valid,True,27,train
+1102188,ferrous bisglycinate,small_molecule_graph_valid,True,27,test
+21247,clobutinol,small_molecule_graph_valid,True,27,test
+1546455,hypericin,small_molecule_graph_valid,True,27,train
+32633,oxetorone,small_molecule_graph_valid,True,26,train
+3390,Diethylstilbestrol,small_molecule_graph_valid,True,26,test
+70589,Benzoate,small_molecule_graph_valid,True,25,test
+73,Docosahexaenoate,small_molecule_graph_valid,True,25,train
+7704,Ornithine,small_molecule_graph_valid,True,25,train
+1242127,glucarpidase,inorganic_or_electrolyte,False,24,train
+1489914,ELOSULFASE ALFA,unresolved_small_molecule,False,24,train
+486456,methylfolic acid,unresolved_small_molecule,False,24,train
+34625,promestriene,small_molecule_graph_valid,True,24,train
+4021,Ergonovine,small_molecule_graph_valid,True,24,train
+1592737,nintedanib,small_molecule_graph_valid,True,23,test
+19044,benzyl benzoate,small_molecule_graph_valid,True,23,train
+20861,chloropyramine,small_molecule_graph_valid,True,23,valid
+223779,Potassium bitartrate,small_molecule_graph_valid,True,23,train
+627,Amdinocillin Pivoxil,small_molecule_graph_valid,True,23,test
+1421151,gadoterate meglumine,fixed_dose_combination,False,22,train
+285156,Lactobacillus reuteri,unresolved_small_molecule,False,22,train
+7934,Paromomycin,small_molecule_graph_valid,True,22,train
+7801,Oxprenolol,small_molecule_graph_valid,True,21,test
+57048,terlipressin,small_molecule_graph_valid,True,21,valid
+1431224,GRAPEFRUIT JUICE,unresolved_small_molecule,False,21,valid
+81971,Canrenoic Acid,small_molecule_graph_valid,True,20,train
+114052,Pregnenolone,small_molecule_graph_valid,True,20,valid
+59636,buclizine,small_molecule_graph_valid,True,19,train
+901805,velaglucerase alfa,unresolved_small_molecule,False,18,train
+73107,Levosimendan,small_molecule_graph_valid,True,18,train
+4331,Fenoprofen,small_molecule_graph_valid,True,18,train
+8610,Povidone,unresolved_small_molecule,False,18,train
+155060,Pyroglutamate,small_molecule_graph_valid,True,18,train
+6904,Methyltestosterone,small_molecule_graph_valid,True,18,train
+42635,Dextran,unresolved_small_molecule,False,17,train
+1482502,eslicarbazepine,small_molecule_graph_valid,True,17,train
+50975,histrelin,small_molecule_graph_valid,True,17,train
+9061,Quinacrine,small_molecule_graph_valid,True,17,train
+10849,Triprolidine,small_molecule_graph_valid,True,17,train
+27100,omacetaxine mepesuccinate,small_molecule_graph_valid,True,16,train
+1358977,CRANBERRY JUICE,unresolved_small_molecule,False,16,valid
+1311280,Platinum,inorganic_or_electrolyte,False,16,train
+9009,Pyrilamine,small_molecule_graph_valid,True,16,train
+798361,Hepatitis A Vaccine (Inactivated) Strain HM175,vaccine,False,16,train
+5833,Inositol,small_molecule_graph_valid,True,16,train
+1437983,HYPROMELLOSE 2910 (10000 MPA.S),unresolved_small_molecule,False,16,test
+28656,Nafarelin,small_molecule_graph_valid,True,15,test
+10735,Trapidil,small_molecule_graph_valid,True,15,valid
+38298,tioconazole,small_molecule_graph_valid,True,15,train
+1441386,bazedoxifene,small_molecule_graph_valid,True,15,train
+3637,Doxapram,small_molecule_graph_valid,True,15,train
+10795,Triclosan,small_molecule_graph_valid,True,15,train
+233603,clevidipine,small_molecule_graph_valid,True,15,train
+25437,fusafungin,small_molecule_graph_valid,True,15,train
+28872,lomefloxacin,small_molecule_graph_valid,True,15,train
+388084,Lutropin alfa,unresolved_small_molecule,False,15,train
+5942,Clioquinol,small_molecule_graph_valid,True,15,train
+2286,Cetylpyridinium,small_molecule_graph_valid,True,15,train
+1440046,lipegfilgrastim,unresolved_small_molecule,False,14,valid
+5084,Halcinonide,small_molecule_graph_valid,True,14,train
+5033,Guanabenz,small_molecule_graph_valid,True,14,test
+10256,Suramin,small_molecule_graph_valid,True,14,train
+6911,Methysergide,small_molecule_graph_valid,True,14,train
+1599,Bismuth,inorganic_or_electrolyte,False,13,train
+3455,Dimethyl Sulfoxide,small_molecule_graph_valid,True,13,train
+1307840,cetostearyl alcohol,unresolved_small_molecule,False,13,test
+25953,Glutathione Disulfide,small_molecule_graph_valid,True,12,train
+23744,dyclonine,small_molecule_graph_valid,True,12,test
+3417,Dihydroergocryptine,small_molecule_graph_valid,True,12,train
+46795,barbexaclone,fixed_dose_combination,False,11,train
+9549,Samarium,inorganic_or_electrolyte,False,11,train
+24468,ethenzamide,small_molecule_graph_valid,True,11,valid
+1309342,"Insulin, Pork",biologic_or_macromolecule,False,11,train
+10437,Theobromine,small_molecule_graph_valid,True,11,test
+4919,Glycine,small_molecule_graph_valid,True,11,train
+89778,Echothiophate,small_molecule_graph_valid,True,11,train
+8149,Phenoxybenzamine,small_molecule_graph_valid,True,10,train
+10798,Trientine,small_molecule_graph_valid,True,10,valid
+720,Amodiaquine,small_molecule_graph_valid,True,10,train
+1312602,hydroxycitric acid,small_molecule_graph_valid,True,9,train
+1546451,Iothalamic Acid,small_molecule_graph_valid,True,9,test
+802624,gadoxetate,small_molecule_graph_valid,True,9,train
+1311138,sodium bromide,inorganic_or_electrolyte,False,9,train
+2594,Clofibrate,small_molecule_graph_valid,True,8,train
+314517,belladonna leaf extract,fixed_dose_combination,False,8,train
+1484278,Trenbolone,small_molecule_graph_valid,True,8,train
+1099660,Xylazine,small_molecule_graph_valid,True,8,valid
+3429,Dihydrotachysterol,small_molecule_graph_valid,True,8,train
+7974,Penfluridol,small_molecule_graph_valid,True,7,train
+1599276,Sulfur Hexafluoride,small_molecule_graph_valid,True,7,train
+9789,Silver Nitrate,small_molecule_graph_valid,True,7,train
+36435,sertaconazole,small_molecule_graph_valid,True,7,train
+33742,Pipecuronium,small_molecule_graph_valid,True,7,train
+1344,BCG Vaccine,vaccine,False,7,test
+1433887,Choline Fenofibrate,fixed_dose_combination,False,6,test
+59087,Eucalyptus oil,fixed_dose_combination,False,6,train
+29998,ocriplasmin,unresolved_small_molecule,False,5,test
+27985,isopropyl myristate,small_molecule_graph_valid,True,5,train
+10878,Trypan Blue,small_molecule_graph_valid,True,5,train
+38655,triflusal,small_molecule_graph_valid,True,4,test
+49626,Enoximone,small_molecule_graph_valid,True,4,valid
+712,Ammonium Chloride,inorganic_or_electrolyte,False,4,test
+24608,etofenamate,small_molecule_graph_valid,True,3,train
+1310550,Butane,small_molecule_graph_valid,True,3,train
+38557,tribenoside,small_molecule_graph_valid,True,3,train
+194,Acetylcholine,small_molecule_graph_valid,True,3,valid
+1291301,avanafil,small_molecule_graph_valid,True,2,train
+353110,fibrinolysis inhibitor,biologic_or_macromolecule,False,2,train
+1429928,diethylene glycol,small_molecule_graph_valid,True,1,train
