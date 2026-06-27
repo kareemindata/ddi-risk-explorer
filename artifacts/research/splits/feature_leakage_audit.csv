@@ -1,0 +1,13 @@
+feature,source_code_ref,lineage,used_as,allowed_as_model_input,note
+graph_emb (frozen GINE 128),"multimodal.py:65,96-104",public_pre_prediction,model_input,yes,pretrained on DrugBank; structure-only; target-independent; frozen
+has_graph modality flag,multimodal.py:65-66,public_pre_prediction,model_input,yes,representation-quality flag; absence-as-information
+rxnorm_id embedding,"multimodal.py:43,68; load_everything:53-54",train_derived_identity,model_input,conditional,"vocab = ALL 1,916 drugs; held-out (292) rows random+untrained in cold (never in train pairs); transductive in warm. OOV/no-ID ablation REQUIRED before any cold-drug generalization claim (semi-cold optimism via seen partner)."
+name-token EmbeddingBag,"multimodal.py:45,70",public_pre_prediction,model_input,yes,drug name tokens; public; target-independent
+category embedding,"multimodal.py:47,72",public_pre_prediction,model_input,yes,product-type; public; target-independent
+"pair features [r1,r2,|r1-r2|,r1*r2]",multimodal.py:forward,derived_from_drug_reps,model_input,yes,symmetric pair construction; no target info
+train_freq / band,run_layered_experiment.py:58-62,train_derived,layer_assignment + loss_weight,yes,computed from TRAIN rows only (Y[train].sum(0)); verified NOT from test/full; drives band + per-layer loss weights
+severity heuristic,research/severity.py,public_pre_prediction,layer_tag + eval,yes,label-NAME keyword map; target-independent (Phase-2: 74% default)
+is_signal (disproportionality),build_rq5_dataset.py:69,full_universe_audit_only,evidence_only,no,"PRR/ROR/IC computed over ALL pairs incl. test; audit/evidence axis only, NOT a model input"
+test_freq / n_test_pos,run_rq5_fulldata_experiments.py:157,outcome_derived_test,eval_only,no,evaluation denominator only; never a training input (verified)
+valid_freq,phase2 join,outcome_derived_valid,eval / early_stopping_set,no,valid used only for early stopping; not a feature
+Y observed matrix (O),run_layered_experiment.py:52,observed_signal,target,n/a,binarized observed co-reports; zeros = UNOBSERVED (not negatives)

@@ -8,13 +8,13 @@
   },
   "direction": "Risk-Stratified Progressive Transfer for No-Drop Serious-Rare DDI Signal Triage",
   "framing_guardrail": "pharmacovigilance signal triage / audit / benchmark; NOT a clinical DDI detector; scores are ranking signals unless calibrated+validated",
-  "current_phase": 2,
-  "current_gate": "Phase 2 PASS (denominators/product-universe/layers resolved; tests 11/11) with 1 open item (full-universe valid_freq not reproducible); await go-ahead before Phase 3",
+  "current_phase": 3,
+  "current_gate": "Phase 3 NEEDS WORK (Gate A: pair-disjoint PASS but split is >=1-unseen-drug inductive, drug overlap 1,217 -> cold-generalization CLAIM blocked; Gate B: observation-model framing PASS). Phase 2.5 PASS. tests 22/22. Phase 4 allowed as infra only (no cold-generalization claim). Await go-ahead.",
   "phases": [
     {"id": 0, "name": "Safety setup", "state": "done", "evidence": ["branch created", "artifacts/orchestration/ created", "snapshot_baseline.md"]},
     {"id": 1, "name": "Repo & artifact audit (Cartography)", "state": "in-progress", "evidence": ["repo_map.md", "repo_graph.json"], "note": "initial inferred pass; code-verification of edges pending"},
     {"id": 2, "name": "Data/denominator/product universe/layers", "state": "done-with-open-item", "evidence": ["denominators/", "product_universe/", "layers/", "tests/test_phase2_universe.py 11/11", "phase2_review.md"], "open_item": "full-universe per-label valid_freq not reproducible"},
-    {"id": 3, "name": "Leakage & observation model", "state": "pending"},
+    {"id": 3, "name": "Leakage & observation model", "state": "done-needs-work", "evidence": ["splits/", "weak_labels/", "tests/test_phase3_splits.py 11/11", "phase3_review.md"], "verdict": "Gate A NEEDS WORK (semi-cold), Gate B PASS (framing); Phase 4 infra-only allowed"},
     {"id": 4, "name": "Baselines & metrics", "state": "pending"},
     {"id": 5, "name": "Progressive-transfer refactor", "state": "pending"},
     {"id": 6, "name": "Repeated cold-split/seed evaluation", "state": "pending"},
@@ -27,8 +27,8 @@
     {"id": 2, "name": "Data Provenance & Denominator", "phase": 2, "state": "done", "outputs": {"denominators/denominator_table.csv": "created", "denominators/denominator_report.md": "created", "denominators/denominator_sources.json": "created"}},
     {"id": 3, "name": "Clinical Product Universe", "phase": 2, "state": "done", "outputs": {"product_universe/product_universe_table.csv": "created", "product_universe/product_type_counts.csv": "created", "product_universe/pair_type_counts.csv": "created", "product_universe/representation_quality_report.md": "created"}},
     {"id": 4, "name": "Medical Validity & Safety Semantics", "phase": "2/7", "state": "pending", "outputs": {"medical_validity/clinical_validity_threats.md": null}},
-    {"id": 5, "name": "Positive-Unlabeled / Weak-Label", "phase": 3, "state": "pending", "outputs": {"weak_labels/observation_model.md": null, "weak_labels/pu_sensitivity_config.json": null}},
-    {"id": 6, "name": "Split & Leakage", "phase": 3, "state": "pending", "outputs": {"splits/split_integrity_report.md": null, "splits/rxnorm_id_leakage_report.md": null}},
+    {"id": 5, "name": "Positive-Unlabeled / Weak-Label", "phase": 3, "state": "done", "outputs": {"weak_labels/current_target_semantics_audit.md": "created", "weak_labels/observation_model.md": "created", "weak_labels/loss_sensitivity_plan.md": "created", "weak_labels/pu_sensitivity_config.json": "created", "weak_labels/metric_language_guard.md": "created"}},
+    {"id": 6, "name": "Split & Leakage", "phase": 3, "state": "done-needs-work", "outputs": {"splits/split_integrity_report.md": "created", "splits/split_overlap_counts.csv": "created", "splits/rxnorm_id_leakage_report.md": "created", "splits/feature_leakage_audit.csv": "created", "splits/split_artifact_lineage.json": "created"}},
     {"id": 7, "name": "Representation & Encoder", "phase": 5, "state": "pending", "outputs": {}},
     {"id": 8, "name": "Layer Definition", "phase": 2, "state": "done", "outputs": {"layers/canonical_layer_schema.json": "created", "layers/layer_index.csv": "created", "layers/layer_definition_report.md": "created", "layers/layer_conflict_resolution.md": "created"}},
     {"id": 9, "name": "Risk-Stratified Progressive Transfer", "phase": 5, "state": "pending", "outputs": {"progressive_transfer/transfer_design.md": null, "progressive_transfer/transfer_ablation_results.csv": null, "progressive_transfer/bias_leak_guard.json": null}},
@@ -61,7 +61,9 @@
     {"id": "F1", "severity": "resolved", "title": "layer/denominator scheme conflict RESOLVED into canonical 5-band + severity + evidence axes; serious_rare canonical 1,098 vs old 1,195 (97 absent-serious)", "owner_squads": [2, 8], "action": "done in Phase 2; paper-mix fix deferred to Phase 8"},
     {"id": "F5", "severity": "medium", "title": "full-universe per-label valid_freq not reproducible; rq5_associations.csv is both-graph subset only (157,889 pairs)", "owner_squads": [6], "action": "Data squad to materialize full-universe ledger before valid-freq analyses"},
     {"id": "F6", "severity": "high", "title": "74% of labels (9,448/12,725) get severity by default-fallback 'moderate' (no keyword match), silently weighted 2.0", "owner_squads": [4], "action": "replace keyword severity with IME/expert map before clinical reading"},
-    {"id": "F7", "severity": "resolved", "title": "Phase 2.5 forensic: 771 == serious_rare_test_evaluable (run_rq5_fulldata_experiments.py:158,170), NOT the Decagon denominator (964/3472). 771 INTERSECT 964 = 0. Paper does not conflate them; separate layer-scheme mix already logged for Phase 8.", "owner_squads": [15, 18], "action": "Phase 8: add disjointness footnote; keep 771 and 964 in separate sentences", "evidence": "artifacts/research/phase2_5_771_decagon/"}
+    {"id": "F7", "severity": "resolved", "title": "Phase 2.5 forensic: 771 == serious_rare_test_evaluable (run_rq5_fulldata_experiments.py:158,170), NOT the Decagon denominator (964/3472). 771 INTERSECT 964 = 0. Paper does not conflate them; separate layer-scheme mix already logged for Phase 8.", "owner_squads": [15, 18], "action": "Phase 8: add disjointness footnote; keep 771 and 964 in separate sentences", "evidence": "artifacts/research/phase2_5_771_decagon/"},
+    {"id": "F8", "severity": "high", "title": "cold split is NOT drug-disjoint: >=1-unseen-drug inductive (train/test drug overlap 1,217; only 3,906/54,040 test pairs strictly both-unseen; 92.8% have a trained seen-partner ID). Pair-disjoint (0) so not classic leakage, but cold-score is optimistic.", "owner_squads": [6, 18], "action": "Phase 5: run no_id/oov_id + strict both-unseen-subset eval; Phase 8: relabel '>=1-unseen-drug inductive', no unqualified 'cold/drug-disjoint' claim", "evidence": "artifacts/research/splits/"},
+    {"id": "F9", "severity": "high", "title": "target is positive-unlabelled: 98.4% of (pair,label) entries UNOBSERVED but all losses (BCE/wBCE/focal/ASL/DB) treat them as negatives; no confirmed negatives exist; O != Y*; AUPRC measures observed-co-report retrieval, not clinical outcome.", "owner_squads": [5, 18], "action": "Phase 5: run loss-sensitivity modes B+E; enforce observation-model language everywhere", "evidence": "artifacts/research/weak_labels/"}
   ],
   "did_not_do_this_pass": ["paper rewrite", "training/finetune", "expensive runs", "artifact deletion/overwrite", "PASS/FAIL verdicts", "denominator reconciliation", "any squad beyond Cartography initial pass"]
 }

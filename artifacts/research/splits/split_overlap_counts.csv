@@ -1,0 +1,19 @@
+metric,value,pass_condition,status
+train_drugs,1424,,
+valid_drugs,1408,,
+test_drugs,1677,,
+heldout_drugs_test_only,292,truly unseen,
+drug_overlap_train_test,1217,== 0 (strict cold),FAIL
+drug_overlap_train_valid,1208,,
+drug_overlap_valid_test,1317,,
+test_pairs_total,54040,,
+test_pairs_both_unseen,3906,strict-cold subset,
+test_pairs_one_unseen,50134,semi-cold (1 seen partner),
+test_pairs_zero_unseen,0,must be 0 for inductive,PASS
+canonical_pair_overlap_train_test,0,== 0,PASS
+canonical_pair_overlap_train_valid,0,== 0,PASS
+canonical_pair_overlap_valid_test,0,== 0,PASS
+reversed_pair_overlap_train_test,0,== 0,PASS
+duplicate_pair_id_rows,0,== 0,PASS
+duplicate_canonical_pairs,0,== 0,PASS
+self_pairs_ID1_eq_ID2,0,== 0,PASS

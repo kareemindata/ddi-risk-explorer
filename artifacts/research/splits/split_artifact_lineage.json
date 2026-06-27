@@ -1,0 +1,51 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "commit": "fa2b35a",
+    "script": "scripts/phase3_feature_lineage.py"
+  },
+  "split_artifacts": {
+    "rq5_full_pairs_dataset.csv (split col)": {
+      "role": "cold-split assignment (train/valid/test)",
+      "produced_by": "prep_rq5 pipeline",
+      "split_type": ">=1-unseen-drug inductive (NOT strictly drug-disjoint)",
+      "leakage_class": "pair-disjoint PASS; drug-overlap 1,217 (semi-cold optimism)",
+      "status": "active"
+    },
+    "rq5_train_val_test_split.csv": {
+      "role": "graph-subset (both-graph, 157,889) split + split_random",
+      "produced_by": "prep_rq5 pipeline",
+      "split_type": "graph-only-subset split",
+      "leakage_class": "separate universe; used by graph-only ablation",
+      "status": "active-secondary"
+    },
+    "rq5_drug_id_vocab.csv": {
+      "role": "RxNorm-ID vocabulary (all 1,916 drugs)",
+      "produced_by": "prep_rq5 pipeline",
+      "split_type": "n/a",
+      "leakage_class": "includes 292 held-out test drugs; their rows untrained in cold -> noise not leakage; OOV ablation recommended",
+      "status": "active"
+    },
+    "rq5_full_labels.npz (Y)": {
+      "role": "observed-positive (O) target matrix 211,989 x 12,725",
+      "produced_by": "materialize_rq5",
+      "split_type": "n/a",
+      "leakage_class": "98.4% entries UNOBSERVED (treated as zeros by losses); O != Y*",
+      "status": "active"
+    },
+    "band_index.train_freq": {
+      "role": "per-label train frequency for banding/loss",
+      "produced_by": "load_everything:58-62",
+      "split_type": "train-only",
+      "leakage_class": "train-derived; NO test-freq leakage (verified)",
+      "status": "active"
+    }
+  },
+  "summary": {
+    "model_inputs_allowed": 7,
+    "conditional (needs ablation)": 1,
+    "forbidden_as_model_input": 3,
+    "outcome_derived_features": 2,
+    "outcome_derived_used_as": "eval_only (none enter training) \u2014 verified"
+  }
+}

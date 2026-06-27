@@ -1,0 +1,67 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "author": "hand-authored this session (Phase 3 / Squad 5)",
+    "status": "config prepared; NOT executed (Phase 3 forbids training)",
+    "consumed_by": "scripts/run_layered_experiment.py (to be wired in Phase 5)"
+  },
+  "target_semantics": {
+    "positive_definition": "O_ij_l == 1 : observed/co-reported TWOSIDES/FAERS-style signal",
+    "zero_definition": "O_ij_l == 0 : UNOBSERVED (NOT a confirmed negative; NOT clinically safe)",
+    "latent_truth": "Y* (true causal clinical outcome) is unavailable",
+    "score_semantics": "s_ij_l is a ranking/triage score, not a probability unless calibrated"
+  },
+  "modes": {
+    "A_baseline_unobserved_as_negative": {
+      "enabled": true,
+      "unobserved_treatment": "FULL_NEGATIVE",
+      "loss": "asl",
+      "params": {"gamma_neg": 4, "gamma_pos": 1, "clip": 0.05},
+      "note": "current pipeline; reference"
+    },
+    "B_downweighted_unobserved": {
+      "enabled": false,
+      "unobserved_treatment": "NEGATIVE_DOWNWEIGHTED",
+      "loss": "asl_or_bce",
+      "params": {"negative_weight_w_grid": [1.0, 0.5, 0.25, 0.1], "clip_grid": [0.05, 0.1, 0.2]},
+      "note": "scalar sensitivity to the 0=negative assumption; cheapest"
+    },
+    "C_sampled_unobserved": {
+      "enabled": false,
+      "unobserved_treatment": "SAMPLED_NEGATIVE",
+      "loss": "bce_sampled",
+      "params": {"neg_per_pos_k": [1, 5, 25], "sampling": "uniform_within_label", "seed": 42},
+      "note": "report sampling rate; missingness-uniform assumption stated"
+    },
+    "D_pu_nnpu_prior_corrected": {
+      "enabled": false,
+      "unobserved_treatment": "UNLABELLED_PU",
+      "loss": "nnpu",
+      "params": {"prior_pi_source": "per_label_train_prevalence", "beta": 0.0,
+                 "rare_label_caveat": "pi ~ 0 for serious-rare -> unstable; exploratory only"},
+      "note": "scientifically strongest; unreliable on serious-rare"
+    },
+    "E_ranking_pos_vs_sampled_unobserved": {
+      "enabled": false,
+      "unobserved_treatment": "SAMPLED_UNLABELLED_LOWER_RANK",
+      "loss": "bpr_or_lambdaloss",
+      "params": {"neg_per_pos_k": 5, "objective": "pairwise"},
+      "note": "aligns with triage/ranking product; metrics = Recall@K / Precision@K / sr-restricted rank"
+    },
+    "F_label_prior_corrected_ranking": {
+      "enabled": false,
+      "unobserved_treatment": "SAMPLED_UNLABELLED_PRIOR_SHIFTED",
+      "loss": "bpr_prior_shift",
+      "params": {"prior_pi_source": "per_label_train_prevalence"},
+      "note": "E + per-label prior/logit shift"
+    }
+  },
+  "id_ablation_arms_model_side": ["full", "no_id", "oov_id", "strict_both_unseen_eval", "product_type_only"],
+  "required_min_for_phase5": ["B_downweighted_unobserved", "E_ranking_pos_vs_sampled_unobserved"],
+  "guardrails": [
+    "no mode relabels O=0 as confirmed negative",
+    "every run emits metric_language_guard schema fields including zero_definition",
+    "sensitivity tests robustness of the ranking conclusion, not a new performance headline"
+  ]
+}
