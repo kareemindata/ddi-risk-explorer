@@ -1,0 +1,7 @@
+product_type,n_drugs,n_with_graph
+biologic_or_macromolecule,99,0
+fixed_dose_combination,62,0
+inorganic_or_electrolyte,58,0
+small_molecule_graph_valid,1499,1499
+unresolved_small_molecule,178,0
+vaccine,20,0

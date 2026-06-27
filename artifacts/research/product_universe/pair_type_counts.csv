@@ -1,0 +1,11 @@
+pair_type,n_pairs,pct_of_modeled
+small_molecule_x_small_molecule,157889,74.48
+small_molecule_x_biologic,15928,7.51
+small_molecule_x_vaccine,358,0.17
+small_molecule_x_electrolyte,8722,4.11
+biologic_containing_pair,18041,8.51
+vaccine_containing_pair,405,0.19
+electrolyte_containing_pair,10207,4.81
+fdc_containing_pair,6458,3.05
+non_graph_containing_pair,54100,25.52
+unresolved_containing_pair,21887,10.32

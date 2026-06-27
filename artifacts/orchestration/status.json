@@ -8,12 +8,12 @@
   },
   "direction": "Risk-Stratified Progressive Transfer for No-Drop Serious-Rare DDI Signal Triage",
   "framing_guardrail": "pharmacovigilance signal triage / audit / benchmark; NOT a clinical DDI detector; scores are ranking signals unless calibrated+validated",
-  "current_phase": 1,
-  "current_gate": "report dependency graph and await go-ahead before Phase 2 (no scientific changes yet)",
+  "current_phase": 2,
+  "current_gate": "Phase 2 PASS (denominators/product-universe/layers resolved; tests 11/11) with 1 open item (full-universe valid_freq not reproducible); await go-ahead before Phase 3",
   "phases": [
     {"id": 0, "name": "Safety setup", "state": "done", "evidence": ["branch created", "artifacts/orchestration/ created", "snapshot_baseline.md"]},
     {"id": 1, "name": "Repo & artifact audit (Cartography)", "state": "in-progress", "evidence": ["repo_map.md", "repo_graph.json"], "note": "initial inferred pass; code-verification of edges pending"},
-    {"id": 2, "name": "Data/denominator/product universe/layers", "state": "blocked-pending", "blocks": "all modeling changes"},
+    {"id": 2, "name": "Data/denominator/product universe/layers", "state": "done-with-open-item", "evidence": ["denominators/", "product_universe/", "layers/", "tests/test_phase2_universe.py 11/11", "phase2_review.md"], "open_item": "full-universe per-label valid_freq not reproducible"},
     {"id": 3, "name": "Leakage & observation model", "state": "pending"},
     {"id": 4, "name": "Baselines & metrics", "state": "pending"},
     {"id": 5, "name": "Progressive-transfer refactor", "state": "pending"},
@@ -24,13 +24,13 @@
   ],
   "squads": [
     {"id": 1, "name": "Repository Cartography", "phase": 1, "state": "initial-pass", "outputs": {"repo_map.md": "created", "repo_graph.json": "created"}, "followup": "code-verify inferred edges; confirm candidate-duplicate scripts"},
-    {"id": 2, "name": "Data Provenance & Denominator", "phase": 2, "state": "pending", "outputs": {"denominators/denominator_table.csv": null, "denominators/denominator_report.md": null}},
-    {"id": 3, "name": "Clinical Product Universe", "phase": 2, "state": "pending", "outputs": {"product_universe/product_type_counts.csv": null, "product_universe/representation_quality_report.md": null}},
+    {"id": 2, "name": "Data Provenance & Denominator", "phase": 2, "state": "done", "outputs": {"denominators/denominator_table.csv": "created", "denominators/denominator_report.md": "created", "denominators/denominator_sources.json": "created"}},
+    {"id": 3, "name": "Clinical Product Universe", "phase": 2, "state": "done", "outputs": {"product_universe/product_universe_table.csv": "created", "product_universe/product_type_counts.csv": "created", "product_universe/pair_type_counts.csv": "created", "product_universe/representation_quality_report.md": "created"}},
     {"id": 4, "name": "Medical Validity & Safety Semantics", "phase": "2/7", "state": "pending", "outputs": {"medical_validity/clinical_validity_threats.md": null}},
     {"id": 5, "name": "Positive-Unlabeled / Weak-Label", "phase": 3, "state": "pending", "outputs": {"weak_labels/observation_model.md": null, "weak_labels/pu_sensitivity_config.json": null}},
     {"id": 6, "name": "Split & Leakage", "phase": 3, "state": "pending", "outputs": {"splits/split_integrity_report.md": null, "splits/rxnorm_id_leakage_report.md": null}},
     {"id": 7, "name": "Representation & Encoder", "phase": 5, "state": "pending", "outputs": {}},
-    {"id": 8, "name": "Layer Definition", "phase": 2, "state": "pending", "outputs": {"layers/layer_index.csv": null, "layers/layer_definition_report.md": null}},
+    {"id": 8, "name": "Layer Definition", "phase": 2, "state": "done", "outputs": {"layers/canonical_layer_schema.json": "created", "layers/layer_index.csv": "created", "layers/layer_definition_report.md": "created", "layers/layer_conflict_resolution.md": "created"}},
     {"id": 9, "name": "Risk-Stratified Progressive Transfer", "phase": 5, "state": "pending", "outputs": {"progressive_transfer/transfer_design.md": null, "progressive_transfer/transfer_ablation_results.csv": null, "progressive_transfer/bias_leak_guard.json": null}},
     {"id": 10, "name": "Model Baselines", "phase": 4, "state": "pending", "outputs": {"baselines/baseline_results.csv": null, "baselines/baseline_report.md": null}},
     {"id": 11, "name": "Losses & Optimization", "phase": 4, "state": "pending", "outputs": {"losses/loss_comparison_report.md": null}},
@@ -57,7 +57,10 @@
     {"id": "F1", "severity": "high", "title": "layer/denominator scheme conflict + shipped paper mixes schemes", "owner_squads": [2, 8], "action": "record only; reconcile in Phase 2"},
     {"id": "F2", "severity": "medium", "title": "three paper sources; two parallel long-tail manuscripts may have drifted; canonical undecided", "owner_squads": [18], "action": "decide canonical in Phase 8"},
     {"id": "F3", "severity": "low", "title": "candidate duplicate/stale scripts (multiseed pair; train/eval trio)", "owner_squads": [1], "action": "confirm in Cartography follow-up; none confirmed dead"},
-    {"id": "F4", "severity": "info", "title": "existing layered framework is a precursor of the new direction; extend not replace", "owner_squads": [9], "action": "preserve provenance"}
+    {"id": "F4", "severity": "info", "title": "existing layered framework is a precursor of the new direction; extend not replace", "owner_squads": [9], "action": "preserve provenance"},
+    {"id": "F1", "severity": "resolved", "title": "layer/denominator scheme conflict RESOLVED into canonical 5-band + severity + evidence axes; serious_rare canonical 1,098 vs old 1,195 (97 absent-serious)", "owner_squads": [2, 8], "action": "done in Phase 2; paper-mix fix deferred to Phase 8"},
+    {"id": "F5", "severity": "medium", "title": "full-universe per-label valid_freq not reproducible; rq5_associations.csv is both-graph subset only (157,889 pairs)", "owner_squads": [6], "action": "Data squad to materialize full-universe ledger before valid-freq analyses"},
+    {"id": "F6", "severity": "high", "title": "74% of labels (9,448/12,725) get severity by default-fallback 'moderate' (no keyword match), silently weighted 2.0", "owner_squads": [4], "action": "replace keyword severity with IME/expert map before clinical reading"}
   ],
   "did_not_do_this_pass": ["paper rewrite", "training/finetune", "expensive runs", "artifact deletion/overwrite", "PASS/FAIL verdicts", "denominator reconciliation", "any squad beyond Cartography initial pass"]
 }

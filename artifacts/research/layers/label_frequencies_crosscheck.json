@@ -1,0 +1,20 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "commit": "9133051",
+    "script": "scripts/phase2_label_frequencies.py"
+  },
+  "finding": "rq5_associations.csv = both-graph subset only (157,889 distinct pair_ids), NOT the full no-drop universe (211,989 pairs). It is the GRAPH-SUBSET ledger.",
+  "assoc_rows_streamed": 34655305,
+  "orphan_pair_ids": 0,
+  "graph_subset_train_positives_total": 19520515,
+  "graph_subset_valid_positives_total": 6503166,
+  "graph_subset_test_positives_total": 8631624,
+  "full_universe_train_positives_total_committed": 24769202,
+  "non_graph_train_positives_implied": 5248687,
+  "graph_counter_matches_join": true,
+  "full_universe_valid_freq": "UNAVAILABLE: no committed full-universe association ledger",
+  "reconciliation": "the earlier-observed train/test 'mismatch' is fully explained: join = graph subset (no non-graph pairs); committed band_index/arm-E = full universe.",
+  "runtime_sec": 17.9
+}

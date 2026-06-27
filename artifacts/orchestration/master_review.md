@@ -28,12 +28,13 @@ benchmark**, NOT a clinical DDI detector. Scores are ranking signals unless cali
 ```
 Phase 0  Safety setup ............ branch + snapshot + orchestration dir          [THIS PASS]
    |
-Phase 1  Repo & artifact audit ... Squad 1 (Cartography)                          [THIS PASS: initial]
-   |        gate: repo_map + repo_graph exist  ->  report & STOP   <=== WE ARE HERE
+Phase 1  Repo & artifact audit ... Squad 1 (Cartography)                          [DONE: initial]
+   |        gate: repo_map + repo_graph exist  ->  reported
    v
-Phase 2  Data / denominator / universe / layers ... Squads 2, 3, 8
+Phase 2  Data / denominator / universe / layers ... Squads 2, 3, 8                 [PASS w/ 1 open item]
    |        gate: every denominator named; product strata defined; 1 band/label;
-   |              absent kept separate.  BLOCKS all modeling changes.
+   |              absent kept separate.  -> phase2_review.md; tests 11/11.   <=== WE ARE HERE
+   |        open item: full-universe valid_freq not reproducible (-> Squad 6).
    v
 Phase 3  Leakage & observation model ............. Squads 6, 5
    |        gate: cold split drug-disjoint + ID-leakage audited; unobserved != negative

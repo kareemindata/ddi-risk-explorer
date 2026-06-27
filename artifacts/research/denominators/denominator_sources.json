@@ -1,0 +1,134 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "commit": "9133051",
+    "script": "scripts/phase2_denominators.py"
+  },
+  "denominators": {
+    "raw_label_universe": {
+      "value": 12725,
+      "source_file": "data/twosides_se_name_map.json",
+      "computation": "len(se_name_map) == rows(rq5_label_index)"
+    },
+    "reachable_label_universe": {
+      "value": 12503,
+      "source_file": "rq5_reachable_labels.csv",
+      "computation": "row count"
+    },
+    "modeled_label_universe": {
+      "value": 12725,
+      "source_file": "rq5_full_label_band_index.csv",
+      "computation": "row count == raw nameable; INCLUDES 222 unreachable labels"
+    },
+    "absent_untrainable_label_count": {
+      "value": 457,
+      "source_file": "layers/layer_index.csv",
+      "computation": "sum(train_freq==0)"
+    },
+    "train_evaluable_label_universe": {
+      "value": 12268,
+      "source_file": "layers/layer_index.csv (== coverage Trainable B-H)",
+      "computation": "sum(train_freq>0) == 12725-457"
+    },
+    "test_evaluable_label_universe": {
+      "value": 10773,
+      "source_file": "layers/layer_index.csv (== coverage Evaluated B/C/E/F/G/H)",
+      "computation": "sum(test_freq>0)"
+    },
+    "deleted_by_threshold_label_count": {
+      "value": 8041,
+      "source_file": "layers/layer_index.csv (== coverage A Deleted-by-Threshold)",
+      "computation": "sum(train_freq<200) == 12725-4684"
+    },
+    "deleted_by_graph_only_label_count": {
+      "value": 259,
+      "source_file": "layers/layer_index.csv",
+      "computation": "sum(train_freq>0 & graph_subset_train_freq==0)"
+    },
+    "serious_rare_total": {
+      "value": 1098,
+      "source_file": "layers/layer_index.csv",
+      "computation": "sum(is_serious_rare)"
+    },
+    "serious_rare_total_OLD": {
+      "value": 1195,
+      "source_file": "rq5/label_layer_summary.json",
+      "computation": "committed (NOT recomputed)"
+    },
+    "serious_rare_trainable": {
+      "value": 1098,
+      "source_file": "layers/layer_index.csv",
+      "computation": "sum(is_serious_rare_trainable)"
+    },
+    "serious_rare_test_evaluable": {
+      "value": 771,
+      "source_file": "layers/layer_index.csv",
+      "computation": "sum(is_serious_rare_test_evaluable)"
+    },
+    "raw_pair_count": {
+      "value": 211989,
+      "source_file": "rq5_full_pairs_dataset.csv",
+      "computation": "row count"
+    },
+    "modeled_pair_count": {
+      "value": 211989,
+      "source_file": "rq5_full_pairs_dataset.csv",
+      "computation": "row count"
+    },
+    "train_pair_count": {
+      "value": 119810,
+      "source_file": "rq5_full_pairs_dataset.csv split",
+      "computation": "value_counts(split)"
+    },
+    "valid_pair_count": {
+      "value": 38139,
+      "source_file": "rq5_full_pairs_dataset.csv split",
+      "computation": "value_counts(split)"
+    },
+    "test_pair_count": {
+      "value": 54040,
+      "source_file": "rq5_full_pairs_dataset.csv split",
+      "computation": "value_counts(split)"
+    },
+    "graph_encodable_pair_count": {
+      "value": 157889,
+      "source_file": "rq5_full_pairs_dataset.csv has_graph1&2",
+      "computation": "sum(has_graph1 & has_graph2)"
+    },
+    "non_graph_pair_count": {
+      "value": 54100,
+      "source_file": "rq5_full_pairs_dataset.csv",
+      "computation": "sum(not both-graph) == 211989-157889"
+    }
+  },
+  "evaluated_label_universe_per_arm": {
+    "A_threshold_delete": 4684,
+    "B_fulldata_id_name_cat": 10773,
+    "C_fulldata_hybrid": 10773,
+    "D_graph_only_ablation": 10565,
+    "E_fulldata_hybrid_asl": 10773,
+    "F_fulldata_hybrid_weighted_bce": 10773,
+    "G_fulldata_hybrid_focal": 10773,
+    "H_fulldata_hybrid_db": 10773
+  },
+  "serious_rare_evaluated_per_arm": {
+    "A_threshold_delete": 0,
+    "B_fulldata_id_name_cat": 771,
+    "C_fulldata_hybrid": 771,
+    "D_graph_only_ablation": 724,
+    "E_fulldata_hybrid_asl": 771,
+    "F_fulldata_hybrid_weighted_bce": 771,
+    "G_fulldata_hybrid_focal": 771,
+    "H_fulldata_hybrid_db": 771
+  },
+  "pairs_used_per_arm": {
+    "A_threshold_delete": 173850,
+    "B_fulldata_id_name_cat": 173850,
+    "C_fulldata_hybrid": 173850,
+    "D_graph_only_ablation": 129174,
+    "E_fulldata_hybrid_asl": 173850,
+    "F_fulldata_hybrid_weighted_bce": 173850,
+    "G_fulldata_hybrid_focal": 173850,
+    "H_fulldata_hybrid_db": 173850
+  }
+}

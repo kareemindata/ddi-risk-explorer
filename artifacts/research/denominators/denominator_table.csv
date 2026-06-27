@@ -1,0 +1,20 @@
+key,name,value,meaning,source_file,computation,evaluability
+raw_label_universe,Raw nameable label universe,12725,all MedDRA terms with a committed name,data/twosides_se_name_map.json,len(se_name_map) == rows(rq5_label_index),n/a (universe)
+reachable_label_universe,Reachable labels,12503,labels with >=1 positive anywhere in the modeled pair set,rq5_reachable_labels.csv,row count,reachable
+modeled_label_universe,Modeled labels (output space),12725,the model's full no-drop output dimension,rq5_full_label_band_index.csv,row count == raw nameable; INCLUDES 222 unreachable labels,modeled
+absent_untrainable_label_count,Absent-from-train labels,457,train_freq==0; kept SEPARATE from extreme (222 unreachable + 235 reachable-but-not-in-train),layers/layer_index.csv,sum(train_freq==0),untrainable
+train_evaluable_label_universe,Trainable labels,12268,train_freq>0; == modeled - absent,layers/layer_index.csv (== coverage Trainable B-H),sum(train_freq>0) == 12725-457,trainable
+test_evaluable_label_universe,Test-evaluable labels (full no-drop),10773,labels with >=1 TEST positive (AP defined),layers/layer_index.csv (== coverage Evaluated B/C/E/F/G/H),sum(test_freq>0),test-evaluable
+deleted_by_threshold_label_count,Deleted by >=200 threshold,8041,labels a >=200 frequency cut removes,layers/layer_index.csv (== coverage A Deleted-by-Threshold),sum(train_freq<200) == 12725-4684,deleted by arm A
+deleted_by_graph_only_label_count,Trainable labels lost in graph-only ablation,259,labels with a full train positive but 0 train positives among both-graph pairs,layers/layer_index.csv,sum(train_freq>0 & graph_subset_train_freq==0),ablation-only loss
+serious_rare_total,serious_rare total (CANONICAL),1098,"frequency_band in {rare,extreme} AND serious/severe/fatal heuristic (absent EXCLUDED)",layers/layer_index.csv,sum(is_serious_rare),derived view
+serious_rare_total_OLD,serious_rare total (OLD 4-stratum),1195,old layer scheme: rare/extreme/ABSENT AND serious (folded absent in),rq5/label_layer_summary.json,committed (NOT recomputed),legacy
+serious_rare_trainable,serious_rare trainable (CANONICAL),1098,serious_rare AND train_freq>0 (== total; rare/extreme always >=1),layers/layer_index.csv,sum(is_serious_rare_trainable),trainable
+serious_rare_test_evaluable,serious_rare test-evaluable (CANONICAL),771,serious_rare AND test_freq>0,layers/layer_index.csv,sum(is_serious_rare_test_evaluable),test-evaluable
+raw_pair_count,Raw / modeled pairs (no-drop),211989,"all candidate drug pairs among the 1,916 retained products (no-drop keeps non-graph)",rq5_full_pairs_dataset.csv,row count,modeled
+modeled_pair_count,Modeled pairs,211989,== raw (no-drop),rq5_full_pairs_dataset.csv,row count,modeled
+train_pair_count,Train pairs,119810,cold-split train,rq5_full_pairs_dataset.csv split,value_counts(split),train
+valid_pair_count,Valid pairs,38139,cold-split valid (early stopping),rq5_full_pairs_dataset.csv split,value_counts(split),valid
+test_pair_count,Test pairs,54040,cold-split test,rq5_full_pairs_dataset.csv split,value_counts(split),test
+graph_encodable_pair_count,Graph-encodable pairs (both drugs),157889,both drugs have a valid molecular graph (== exclusion-ledger 'usable'),rq5_full_pairs_dataset.csv has_graph1&2,sum(has_graph1 & has_graph2),graph-only subset
+non_graph_pair_count,Non-graph-containing pairs,54100,">=1 drug lacks a graph; KEPT by no-drop, DELETED by graph-only ablation",rq5_full_pairs_dataset.csv,sum(not both-graph) == 211989-157889,kept (no-drop)

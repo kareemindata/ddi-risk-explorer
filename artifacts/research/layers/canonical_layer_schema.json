@@ -1,0 +1,78 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "script": "scripts/phase2_layer_schema.py",
+    "commit": "9133051"
+  },
+  "axes": {
+    "frequency_band": {
+      "definition": "by FULL-universe train_freq",
+      "values": {
+        "common": ">=200",
+        "mid": "50-199",
+        "rare": "10-49",
+        "extreme": "1-9",
+        "absent_untrainable": "0"
+      },
+      "rule": "exactly one band per label; absent kept SEPARATE from extreme"
+    },
+    "severity_heuristic": {
+      "source": "research/severity.py keyword map (NOT clinical truth)",
+      "values": [
+        "non_serious_or_unknown",
+        "serious_heuristic",
+        "severe_heuristic",
+        "fatal_heuristic",
+        "ambiguous"
+      ],
+      "note": "default fallback ('moderate', no keyword match) -> non_serious_or_unknown; 'ambiguous' reserved/unpopulated; severity_is_default_fallback flags the fallback set"
+    },
+    "evidence_status": {
+      "values": [
+        "label_name_only",
+        "disproportionality_supported",
+        "external_public_evidence_supported",
+        "expert_adjudicated",
+        "confounded_or_ambiguous",
+        "unsupported_or_unknown"
+      ],
+      "populated": [
+        "disproportionality_supported",
+        "unsupported_or_unknown"
+      ],
+      "unavailable": [
+        "external_public_evidence_supported",
+        "expert_adjudicated",
+        "confounded_or_ambiguous",
+        "label_name_only"
+      ],
+      "note": "disproportionality_supported = has_disproportionality_signal_pair (is_signal = n_signal_pairs>0, a weak OR-over-a-label's-pairs existence test from RQ6 PRR/ROR/IC; NOT label-level validation)"
+    }
+  },
+  "serious_rare_derived": "frequency_band in {rare, extreme} AND severity_axis in {serious_heuristic, severe_heuristic, fatal_heuristic}; serious_rare is a VIEW, never a competing frequency band; absent EXCLUDED",
+  "counts": {
+    "labels": 12725,
+    "frequency_band": {
+      "common": 4684,
+      "extreme": 3254,
+      "rare": 2363,
+      "mid": 1967,
+      "absent_untrainable": 457
+    },
+    "severity_axis": {
+      "non_serious_or_unknown": 10234,
+      "severe_heuristic": 1382,
+      "serious_heuristic": 1070,
+      "fatal_heuristic": 39
+    },
+    "serious_rare_total_canonical": 1098,
+    "serious_rare_test_evaluable_canonical": 771,
+    "serious_rare_total_OLD_4stratum": 1195,
+    "severity_default_fallback_labels": 9448
+  },
+  "checks": {
+    "frequency_band_matches_committed_band_column": true,
+    "severity_recompute_matches_committed": true
+  }
+}
