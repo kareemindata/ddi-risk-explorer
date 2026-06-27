@@ -1,0 +1,63 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "parent_commit": "b26c8ad",
+    "author": "hand-authored this session (Supreme Orchestrator, emulated)",
+    "scope_this_pass": "FIRST ACTIONS only: inventory + scaffolding + report dependency graph, then STOP"
+  },
+  "direction": "Risk-Stratified Progressive Transfer for No-Drop Serious-Rare DDI Signal Triage",
+  "framing_guardrail": "pharmacovigilance signal triage / audit / benchmark; NOT a clinical DDI detector; scores are ranking signals unless calibrated+validated",
+  "current_phase": 1,
+  "current_gate": "report dependency graph and await go-ahead before Phase 2 (no scientific changes yet)",
+  "phases": [
+    {"id": 0, "name": "Safety setup", "state": "done", "evidence": ["branch created", "artifacts/orchestration/ created", "snapshot_baseline.md"]},
+    {"id": 1, "name": "Repo & artifact audit (Cartography)", "state": "in-progress", "evidence": ["repo_map.md", "repo_graph.json"], "note": "initial inferred pass; code-verification of edges pending"},
+    {"id": 2, "name": "Data/denominator/product universe/layers", "state": "blocked-pending", "blocks": "all modeling changes"},
+    {"id": 3, "name": "Leakage & observation model", "state": "pending"},
+    {"id": 4, "name": "Baselines & metrics", "state": "pending"},
+    {"id": 5, "name": "Progressive-transfer refactor", "state": "pending"},
+    {"id": 6, "name": "Repeated cold-split/seed evaluation", "state": "pending"},
+    {"id": 7, "name": "Calibration/triage + external evidence", "state": "pending"},
+    {"id": 8, "name": "Paper rewrite", "state": "pending"},
+    {"id": 9, "name": "Hardest Reviewer simulation", "state": "pending"}
+  ],
+  "squads": [
+    {"id": 1, "name": "Repository Cartography", "phase": 1, "state": "initial-pass", "outputs": {"repo_map.md": "created", "repo_graph.json": "created"}, "followup": "code-verify inferred edges; confirm candidate-duplicate scripts"},
+    {"id": 2, "name": "Data Provenance & Denominator", "phase": 2, "state": "pending", "outputs": {"denominators/denominator_table.csv": null, "denominators/denominator_report.md": null}},
+    {"id": 3, "name": "Clinical Product Universe", "phase": 2, "state": "pending", "outputs": {"product_universe/product_type_counts.csv": null, "product_universe/representation_quality_report.md": null}},
+    {"id": 4, "name": "Medical Validity & Safety Semantics", "phase": "2/7", "state": "pending", "outputs": {"medical_validity/clinical_validity_threats.md": null}},
+    {"id": 5, "name": "Positive-Unlabeled / Weak-Label", "phase": 3, "state": "pending", "outputs": {"weak_labels/observation_model.md": null, "weak_labels/pu_sensitivity_config.json": null}},
+    {"id": 6, "name": "Split & Leakage", "phase": 3, "state": "pending", "outputs": {"splits/split_integrity_report.md": null, "splits/rxnorm_id_leakage_report.md": null}},
+    {"id": 7, "name": "Representation & Encoder", "phase": 5, "state": "pending", "outputs": {}},
+    {"id": 8, "name": "Layer Definition", "phase": 2, "state": "pending", "outputs": {"layers/layer_index.csv": null, "layers/layer_definition_report.md": null}},
+    {"id": 9, "name": "Risk-Stratified Progressive Transfer", "phase": 5, "state": "pending", "outputs": {"progressive_transfer/transfer_design.md": null, "progressive_transfer/transfer_ablation_results.csv": null, "progressive_transfer/bias_leak_guard.json": null}},
+    {"id": 10, "name": "Model Baselines", "phase": 4, "state": "pending", "outputs": {"baselines/baseline_results.csv": null, "baselines/baseline_report.md": null}},
+    {"id": 11, "name": "Losses & Optimization", "phase": 4, "state": "pending", "outputs": {"losses/loss_comparison_report.md": null}},
+    {"id": 12, "name": "Evaluation Metrics", "phase": "4/6", "state": "pending", "outputs": {"evaluation/metrics_schema.json": null, "evaluation/evaluation_report.md": null}},
+    {"id": 13, "name": "Calibration & Triage", "phase": 7, "state": "pending", "outputs": {"calibration/calibration_report.md": null, "calibration/triage_enrichment.csv": null}},
+    {"id": 14, "name": "External Evidence & Corroboration", "phase": 7, "state": "pending", "outputs": {"external_evidence/evidence_schema.json": null, "external_evidence/corroboration_report.md": null}},
+    {"id": 15, "name": "Prior Work & Benchmark", "phase": 8, "state": "pending", "outputs": {"benchmarks/benchmark_comparison_report.md": null}},
+    {"id": 16, "name": "Statistical Rigor", "phase": 6, "state": "pending", "outputs": {"statistics/statistical_rigor_report.md": null}},
+    {"id": 17, "name": "Code Quality & Testing", "phase": "all", "state": "pending", "outputs": {"tests/test_report.md": null}},
+    {"id": 18, "name": "Paper Rewrite", "phase": 8, "state": "pending", "outputs": {"paper_rewrite_plan.md": null, "revised_abstract.md": null, "revised_contributions.md": null, "claim_audit_table.md": null}}
+  ],
+  "reviewer_board": {
+    "state": "not-run",
+    "roles": ["clinical_pharmacologist", "drug_safety_pv", "pharmacoepidemiologist", "biostatistician", "longtail_ml", "gnn_representation", "data_leakage_auditor", "reproducibility_auditor", "software_engineering", "paper_narrative"],
+    "output": "hardest_reviewer_report.md (Phase 9)"
+  },
+  "non_negotiables_assessment": {
+    "_note": "all rows not-yet-assessed in FIRST ACTIONS; no PASS/FAIL issued",
+    "medical": "not-yet-assessed (12 items)",
+    "technical": "not-yet-assessed (16 items)",
+    "logical": "not-yet-assessed (7 items)"
+  },
+  "open_findings": [
+    {"id": "F1", "severity": "high", "title": "layer/denominator scheme conflict + shipped paper mixes schemes", "owner_squads": [2, 8], "action": "record only; reconcile in Phase 2"},
+    {"id": "F2", "severity": "medium", "title": "three paper sources; two parallel long-tail manuscripts may have drifted; canonical undecided", "owner_squads": [18], "action": "decide canonical in Phase 8"},
+    {"id": "F3", "severity": "low", "title": "candidate duplicate/stale scripts (multiseed pair; train/eval trio)", "owner_squads": [1], "action": "confirm in Cartography follow-up; none confirmed dead"},
+    {"id": "F4", "severity": "info", "title": "existing layered framework is a precursor of the new direction; extend not replace", "owner_squads": [9], "action": "preserve provenance"}
+  ],
+  "did_not_do_this_pass": ["paper rewrite", "training/finetune", "expensive runs", "artifact deletion/overwrite", "PASS/FAIL verdicts", "denominator reconciliation", "any squad beyond Cartography initial pass"]
+}

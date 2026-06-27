@@ -1,0 +1,49 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "parent_commit": "b26c8ad",
+    "author": "hand-authored this session (Cartography Squad, emulated)",
+    "edge_confidence": "INFERRED from script names + configs/layered_ddi.yaml + research/config.py; NOT code-verified. Each edge is a hypothesis for the script-dependency agent to confirm by reading imports and file I/O.",
+    "read_only": true
+  },
+  "data_sources": {
+    "twosides_clean.csv": {"path": "data/twosides_clean.csv", "size": "2.4GB", "role": "primary TWOSIDES (version-pinned)"},
+    "twosides.csv": {"path": "data/twosides.csv", "size": "1.5MB", "role": "legacy; rejected by phase0 gate"},
+    "se_name_map": {"path": "data/twosides_se_name_map.json", "role": "MedDRA code->name"},
+    "drugbank.tab": {"path": "data/drugbank.tab", "role": "Layer-1 / GINE pretraining"}
+  },
+  "pipeline_inferred": [
+    {"stage": "ingest", "script": "scripts/fetch_twosides.py", "consumes": ["data/raw"], "produces": ["data/twosides_clean.csv", "data/twosides_se_name_map.json"]},
+    {"stage": "phase0_gate", "script": "scripts/run_research_phase0.py", "module": "research/phase0_data_gate.py", "consumes": ["data/twosides_clean.csv"], "produces": ["phase0_data_card.json"]},
+    {"stage": "drug_resolution", "script": "scripts/resolve_drug_structures.py + qc_smiles.py", "module": "research/drug_resolver.py, research/smiles_qc.py", "produces": ["data/drug_smiles_map_validated.csv", "data/drug_inventory.csv", "data/drug_encodability.csv"]},
+    {"stage": "rq5_dataset", "script": "scripts/prep_rq5_fulldata.py, build_rq5_dataset.py, prep_rq5_modeling.py", "module": "research/label_layers.py, research/severity.py", "produces": ["artifacts/research/rq5/rq5_full_pairs_dataset.csv", "rq5_drug_representation_map.csv", "rq5_full_label_band_index.csv", "label_layer_summary.json"]},
+    {"stage": "materialize", "script": "scripts/materialize_rq5_asl_fulldata.py", "module": "research/multimodal.py, research/losses.py", "produces": ["artifacts/checkpoints/rq5_asl_fulldata.pt"]},
+    {"stage": "fulldata_arms_A_H", "script": "scripts/run_rq5_fulldata_experiments.py", "produces": ["artifacts/research/rq5/rq5_full_metrics.json", "rq5_full_metrics_random.json"]},
+    {"stage": "stage3_stratified", "script": "scripts/run_rq5_stage3{a,b,c}.py + finalize_rq5_stage3{a,b,c}.py", "module": "research/multimodal.py (Stratified/Layered)", "produces": ["rq5_stage3a_metrics.json", "rq5_stage3b_metrics.json", "rq5_stage3c_metrics.json"]},
+    {"stage": "multiseed", "script": "scripts/run_rq5_multiseed.py OR run_multi_seed.py (candidate dup)", "finalize": "scripts/finalize_rq5_multiseed.py", "produces": ["rq5_multiseed_summary.csv", "rq5_multiseed_pairwise.csv", "rq5_multiseed_stability.csv", "rq5_multiseed_serious_rare.csv", "rq5_multiseed_raw.json"]},
+    {"stage": "layered_framework", "script": "scripts/run_layered_experiment.py", "config": "configs/layered_ddi.yaml", "preflight": ["scripts/preflight_layered.py", "scripts/overfit_layered.py"], "module": "research/layered_eval.py, research/multimodal.py", "produces": ["artifacts/research/layered/*", "layered_results.md"]},
+    {"stage": "encoder_finetune", "script": "scripts/run_gine_finetune.py", "produces": ["gine_finetune_finding.md"]},
+    {"stage": "benchmark", "script": "scripts/run_benchmark_protocol.py + approach_sota.py", "produces": ["benchmark_protocol_result.md", "approach_sota_result.{json,md}"]},
+    {"stage": "stage4_recovery", "script": "scripts/stage4_recovery.py -> stage4_build_recovered_features.py -> stage4_run_experiment.py -> stage4_recovery_report.py", "produces": ["artifacts/research/stage4/*"]},
+    {"stage": "calibration_triage", "script": "scripts/phase4_calibration_triage_eval.py, phase4_report.py, phase4b_serious_rare_triage.py, analyze_calibration.py", "produces": ["artifacts/research/product_eval/*", "artifacts/metrics/calibration_{cold,warm}.json"]},
+    {"stage": "external_evidence_gold", "script": "scripts/build_serious_rare_candidate_pool_v0.py -> fetch_external_evidence_v0.py -> build_evidence_packets_v0.py -> build_adjudication_package_v0_1.py -> ingest_adjudication_reviews_v0_1.py", "produces": ["artifacts/research/gold_standard/*"]},
+    {"stage": "disproportionality", "script": "scripts/run_research_rq6.py", "module": "research/disproportionality.py", "produces": ["artifacts/research/tables/* PRR/ROR/IC"]},
+    {"stage": "rq2_rq3", "script": "scripts/run_research_rq2_rq3.py, sweep_twosides_thresholds.py", "produces": ["artifacts/research/tables/rq3_severity_by_band.csv", "artifacts/metrics/twosides_sweep.json"]},
+    {"stage": "verify", "script": "scripts/verify_project.py", "role": "46 empirical checks across the above artifacts"},
+    {"stage": "paper_long_tail", "script": "scripts/render_paper_figures.py, render_paper_diagrams.py, build_ieee_html.py, build_ieee_tex.py, build_thesis_report.py, build_rq5_synthesis.py", "consumes": ["rq5_full_metrics.json", "rq5_multiseed_pairwise.csv", "label_layer_summary.json"], "produces": ["artifacts/research/reports/paper_ieee.{md,tex,html,pdf}", "figures/fig_paper_*.png"]},
+    {"stage": "paper_published_gnn", "script": "paper/build_docx.py", "source": "paper/ddi_gnn_paper.tex", "role": "FROZEN published IEEE 11428029; out of scope"}
+  ],
+  "candidate_duplicate_or_stale": {
+    "_caveat": "Suspicions only — NONE confirmed dead. Confirm by reading code/timestamps in Cartography follow-up before any removal.",
+    "multiseed": ["scripts/run_multi_seed.py", "scripts/run_rq5_multiseed.py"],
+    "legacy_train": ["scripts/train_model.py", "scripts/train_twosides.py", "scripts/train_twosides_curated.py"],
+    "legacy_eval": ["scripts/evaluate_model.py", "scripts/evaluate_twosides.py"],
+    "paper_long_tail_dual": ["paper/ddi_tail_paper.tex (2026-06-22)", "artifacts/research/reports/paper_ieee_dont_drop_the_tail.md (2026-06-25)"]
+  },
+  "open_findings": {
+    "layer_scheme_conflict": "research/config.py FREQUENCY_BANDS (5-band: common/mid/rare 10-50/extreme/absent) vs research/label_layers.py (4-stratum: common/mid/rare 0-49/serious_rare). See repo_map.md section 5.",
+    "denominators_mixed_in_shipped_paper": ["12725 reachable", "10773 full-arm evaluable", "1195 serious_rare total", "771 serious_rare cold-test-evaluable"],
+    "paper_figures_mix_schemes": "paper_ieee Fig.2 uses 4-stratum counts; Fig.7 plots 5 bands; section III text uses 5-band + 771."
+  }
+}
