@@ -1,0 +1,70 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "commit": "1616634",
+    "script": "scripts/phase2_5_771_decagon.py"
+  },
+  "FREQ_THR": 500,
+  "counts": {
+    "raw_label_universe": 12725,
+    "trainable": 12268,
+    "test_evaluable": 10773,
+    "threshold_200_frequent": 4684,
+    "common_band": 4684,
+    "canonical_serious_rare_total_1098": 1098,
+    "canonical_serious_rare_test_evaluable_771": 771,
+    "old_4stratum_serious_rare_1195": 1195,
+    "decagon_matched_top964": 964,
+    "decagon_style_freq_ge_500_3472": 3472
+  },
+  "key_overlaps": {
+    "771_vs_decagon964": {
+      "A": 771,
+      "B": 964,
+      "intersection": 0,
+      "A_only": 771,
+      "B_only": 964,
+      "jaccard": 0.0
+    },
+    "771_vs_decagon3472": {
+      "A": 771,
+      "B": 3472,
+      "intersection": 0,
+      "A_only": 771,
+      "B_only": 3472,
+      "jaccard": 0.0
+    },
+    "771_vs_threshold200": {
+      "A": 771,
+      "B": 4684,
+      "intersection": 0,
+      "A_only": 771,
+      "B_only": 4684,
+      "jaccard": 0.0
+    },
+    "decagon964_vs_threshold200": {
+      "A": 964,
+      "B": 4684,
+      "intersection": 964,
+      "A_only": 0,
+      "B_only": 3720,
+      "jaccard": 0.205807
+    },
+    "decagon964_vs_common": {
+      "A": 964,
+      "B": 4684,
+      "intersection": 964,
+      "A_only": 0,
+      "B_only": 3720,
+      "jaccard": 0.205807
+    }
+  },
+  "occurrence_terms_by_reference": {
+    "decagon/benchmark": 214,
+    "other": 5,
+    "serious_rare": 1027
+  },
+  "occurrences_of_771_referring_to_decagon_or_benchmark": 0,
+  "verdict": "771 == serious_rare_test_evaluable (rare/extreme AND serious/severe/fatal AND test_freq>0, COLD split, natural imbalance). The Decagon benchmark label count is 964 (top train-frequency, WARM/transductive, balanced 1:1) or 3,472 (freq>=500). 771 and 964 are DISJOINT (intersection 0)."
+}
