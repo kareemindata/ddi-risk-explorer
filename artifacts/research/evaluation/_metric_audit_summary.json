@@ -1,0 +1,11 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "commit": "44fe9cd",
+    "script": "scripts/phase4_metric_audit.py"
+  },
+  "n_artifacts_audited": 10,
+  "n_legacy": 10,
+  "n_schema_v1": 0,
+  "rule": "legacy metrics are FLAGGED, never deleted; old semi-cold metrics MUST NOT be relabeled strict cold"
+}

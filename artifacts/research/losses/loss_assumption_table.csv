@@ -1,0 +1,11 @@
+loss,observed_positive_treatment,unobserved_zero_treatment,assumes_confirmed_negatives,compatible_with_observed_vs_unobserved,serious_rare_sparsity_ok,expected_failure_mode,compute_cost,status
+bce,positive,full_negative,yes,weak (0=neg),poor,positives drowned by 98.4% zeros,1x,implemented
+weighted_bce,positive (pos_weight=neg/pos),full_negative_downweighted_vs_pos,yes,weak,unstable,micro-AP collapse (seen in RQ5 arm F),1x,implemented
+focal,positive (down-weight easy),full_negative_focused,yes,weak,poor,alpha=0.25 cannot learn rare positives,1x,implemented
+asl,positive (gamma_pos=1),full_negative_asymmetric_clipped,yes,partial (down-weights easy neg),best-of-full-negative,still treats unobserved as negative,1x,implemented (current default)
+db,positive (rebalanced),full_negative_distribution_balanced,yes,partial,ok,heavier; modest rare gain,1.5-2x,implemented
+downweighted_unobserved,positive,negative_downweighted_w<1,no,yes,tests assumption,w too small -> all-positive collapse,1x per w,phase5_config
+sampled_unobserved,positive,sampled_negative,no,yes,variance,biased if missingness~frequency,cheaper/step,phase5_config
+ranking_pos_vs_sampled_unobserved,ranked above sampled unobserved,sampled_unlabelled_lower_rank,no,yes,needs enough positives,degenerate on serious-rare (too few pos),1x,phase5_config
+label_prior_corrected_ranking,prior-shifted ranking,sampled_unlabelled_prior_shifted,no,yes,rare pi unreliable,pi misestimate,1x,phase5_config
+pu_nnpu,positive,unlabelled_pu,no,yes (PU),unreliable (pi~0),pi misestimate on serious-rare,1x,phase5_risky

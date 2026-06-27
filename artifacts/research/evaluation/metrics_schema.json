@@ -1,0 +1,83 @@
+{
+  "_provenance": {
+    "date": "2026-06-26",
+    "branch": "refactor/risk-stratified-progressive-transfer",
+    "author": "hand-authored this session (Phase 4A)",
+    "purpose": "canonical metric-row schema; EVERY future metric artifact (Phase 4+) must conform"
+  },
+  "version": "1.0",
+  "required_non_null": [
+    "split_id", "evaluated_split", "target_semantics",
+    "denominator_label_count", "denominator_pair_count"
+  ],
+  "fields": {
+    "run_id": "string unique per (experiment, split, subset, metric)",
+    "experiment_id": "string",
+    "model_name": "string (deep model or baseline name)",
+    "arm_name": "string (ablation arm: full / no_id / oov_id / baseline / ...)",
+    "split_family": "string",
+    "split_id": "string (e.g. A_70_15_15|label_blind_random|s123)",
+    "split_mode": "label_blind_random | product_degree_stratified | semicold | warm | benchmark",
+    "split_seed": "int (-1 if fixed/legacy)",
+    "evaluated_split": "ENUM evaluated_split",
+    "subset": "overall | common | mid | rare | extreme | serious_rare | frequent_964 | ...",
+    "label_universe_name": "string (Phase-2 denominator name, e.g. full_no_drop_12725)",
+    "frequency_band": "all | common | mid | rare | extreme | absent_untrainable",
+    "severity_view": "string",
+    "evidence_view_if_available": "none | disproportionality_supported | ...",
+    "target_semantics": "ENUM target_semantics",
+    "positive_definition": "string (e.g. O_ij_l==1 observed co-report)",
+    "zero_definition": "string (e.g. O_ij_l==0 UNOBSERVED, not negative)",
+    "denominator_label_count": "int (#labels the metric is averaged/pooled over)",
+    "denominator_pair_count": "int (#pairs evaluated)",
+    "n_observed_positives": "int",
+    "n_unobserved_entries": "int",
+    "product_scope": "full_no_drop | graph_only_ablation | ...",
+    "graph_scope": "all_modalities | graph_only | ...",
+    "cold_status": "ENUM cold_status",
+    "metric_name": "string (macro_ap / micro_ap / recall_at_15 / ece / ...)",
+    "metric_value": "float",
+    "seed": "int",
+    "ci_low": "float or empty",
+    "ci_high": "float or empty",
+    "notes": "string"
+  },
+  "enums": {
+    "evaluated_split": [
+      "strict_drug_disjoint_cold",
+      "strict_drug_disjoint_cold_product_stratified",
+      "strict_drug_disjoint_cold_random",
+      "strict_drug_disjoint_cold_reference",
+      "semi_cold_at_least_one_unseen_pair_disjoint",
+      "semi_cold_one_unseen_only",
+      "old_semicold_both_unseen_subset",
+      "warm_transductive",
+      "frequent_balanced_benchmark",
+      "graph_only_ablation",
+      "legacy_unknown"
+    ],
+    "target_semantics": [
+      "observed_signal_vs_unobserved",
+      "balanced_observed_signal_vs_sampled_unobserved",
+      "legacy_unknown"
+    ],
+    "cold_status": [
+      "strict_both_drugs_unseen",
+      "semi_cold_at_least_one_unseen",
+      "warm_seen_drugs",
+      "benchmark_frequent_balanced",
+      "legacy_unknown"
+    ]
+  },
+  "rules": {
+    "no_metric_without_split_id": true,
+    "no_metric_without_evaluated_split": true,
+    "no_metric_without_target_semantics": true,
+    "no_metric_without_denominator_label_count": true,
+    "no_metric_without_denominator_pair_count": true,
+    "legacy_metrics_flagged_not_deleted": true,
+    "old_semicold_never_labeled_strict_cold": true,
+    "zeros_never_called_true_negative": true,
+    "scores_never_called_probability_outside_calibration": true
+  }
+}

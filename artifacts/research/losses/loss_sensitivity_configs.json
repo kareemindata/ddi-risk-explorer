@@ -1,0 +1,42 @@
+{
+  "_provenance": {"date": "2026-06-26", "branch": "refactor/risk-stratified-progressive-transfer",
+                  "author": "hand-authored (Phase 4D)", "status": "configs only; NOT executed (no deep training in Phase 4)"},
+  "target_semantics": {"positive": "O==1 observed co-report", "zero": "O==0 UNOBSERVED (never true negative)",
+                       "score": "ranking/triage, not probability"},
+  "losses": {
+    "bce": {"observed_positive": "positive", "unobserved_treatment": "FULL_NEGATIVE",
+            "assumes_confirmed_negatives": true, "compatible_with_observed_vs_unobserved": "weakly (treats 0 as neg)",
+            "serious_rare_ok": "poor (positives drowned)", "code": "losses.py BCELoss"},
+    "weighted_bce": {"observed_positive": "positive (pos_weight=neg/pos)", "unobserved_treatment": "FULL_NEGATIVE_DOWNWEIGHTED_VS_POS",
+                     "assumes_confirmed_negatives": true, "serious_rare_ok": "unstable (micro collapse seen)", "code": "losses.py WeightedBCELoss"},
+    "focal": {"observed_positive": "positive (down-weight easy)", "unobserved_treatment": "FULL_NEGATIVE_FOCUSED",
+              "assumes_confirmed_negatives": true, "serious_rare_ok": "alpha=0.25 harmful to rare positives", "code": "losses.py FocalLoss"},
+    "asl": {"observed_positive": "positive (gamma_pos=1)", "unobserved_treatment": "FULL_NEGATIVE_ASYMMETRIC_CLIPPED",
+            "assumes_confirmed_negatives": true, "serious_rare_ok": "best of the full-negative family", "code": "losses.py AsymmetricLoss",
+            "params": {"gamma_neg": 4, "gamma_pos": 1, "clip": 0.05}},
+    "db": {"observed_positive": "positive (rebalanced)", "unobserved_treatment": "FULL_NEGATIVE_DISTRIBUTION_BALANCED",
+           "assumes_confirmed_negatives": true, "serious_rare_ok": "ok on rare; heavier", "code": "losses.py DistributionBalancedLoss"},
+    "downweighted_unobserved": {"observed_positive": "positive", "unobserved_treatment": "NEGATIVE_DOWNWEIGHTED_w<1",
+                                "assumes_confirmed_negatives": false, "serious_rare_ok": "tests the 0=negative assumption",
+                                "params": {"w_grid": [1.0, 0.5, 0.25, 0.1]}, "status": "phase5"},
+    "sampled_unobserved": {"observed_positive": "positive", "unobserved_treatment": "SAMPLED_NEGATIVE",
+                           "assumes_confirmed_negatives": false, "params": {"neg_per_pos": [1, 5, 25]}, "status": "phase5"},
+    "ranking_pos_vs_sampled_unobserved": {"observed_positive": "ranked above sampled unobserved",
+                                          "unobserved_treatment": "SAMPLED_UNLABELLED_LOWER_RANK",
+                                          "assumes_confirmed_negatives": false, "serious_rare_ok": "aligns with triage; needs enough pos",
+                                          "params": {"objective": "bpr", "neg_per_pos": 5}, "status": "phase5"},
+    "label_prior_corrected_ranking": {"unobserved_treatment": "SAMPLED_UNLABELLED_PRIOR_SHIFTED",
+                                      "assumes_confirmed_negatives": false, "status": "phase5"},
+    "pu_nnpu": {"observed_positive": "positive", "unobserved_treatment": "UNLABELLED_PU",
+                "assumes_confirmed_negatives": false, "serious_rare_ok": "pi~0 -> unstable; exploratory only",
+                "params": {"prior_pi": "per_label_train_prevalence"}, "status": "phase5_risky"}
+  },
+  "phase5_minimum_experiments": [
+    "ASL_full_negative_baseline", "downweighted_unobserved", "sampled_unobserved_or_ranking",
+    "no_rxnorm_id_ablation", "oov_id_ablation_heldout", "strict_reference_smoke_run",
+    "repeated_strict_cold_over_12_splits", "product_stratified_strict_subset",
+    "serious_rare_restricted_metrics", "common_frequent_metrics_sanity"
+  ],
+  "guardrails": ["no loss is clinically correct", "every loss states unobserved treatment",
+                 "unobserved never called true negative", "all configurable for Phase 5"]
+}
