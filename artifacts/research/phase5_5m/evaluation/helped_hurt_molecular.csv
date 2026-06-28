@@ -1,0 +1,3 @@
+analysis,verdict,note
+MB1 vs M3 serious-rare (final),INCLUDES_0_UNRESOLVED,"no overall serious-rare improvement (CI includes 0, mean negative) -> nothing to attribute to individual labels; helped/hurt decomposition is moot (acceptance #4 auto-satisfied: no improvement claimed). Per-label dump not persisted."
+MB2 vs MB1 (anchor transfer effect),INCLUDES_0_UNRESOLVED,exactly 0 (learned gate ~0): molecular-anchor TRANSFER contributes nothing.

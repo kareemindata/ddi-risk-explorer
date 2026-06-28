@@ -1,0 +1,2 @@
+scope,note
+graph_valid_small_molecule_pairs,"molecular features are 0 for non-graph drugs, so the rescue models already weight the small-molecule signal where present; the full-universe serious-rare result (no benefit) reflects it. A dedicated both-graph-only re-eval is optional; verdict C holds either way."

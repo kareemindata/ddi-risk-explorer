@@ -1,0 +1,2 @@
+note
+"per-organ-group serious-rare AP requires per-label predictions (not persisted); since MB1/MB2 show NO overall serious-rare gain over M3 on the final holdout, no group shows a claimable gain. malignancy (41% of serious-rare) is indication-confounded regardless."

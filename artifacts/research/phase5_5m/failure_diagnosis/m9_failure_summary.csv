@@ -1,0 +1,13 @@
+comparison,subset,metric,n_splits,mean_delta,ci_low,ci_high,verdict
+M9_progressive_transfer - M3_asl,serious_rare,macro_ap,12,0.000228,-0.000585,0.001041,includes_0_UNRESOLVED
+M9_progressive_transfer - M8_transfer_stratified,serious_rare,macro_ap,12,0.000515,9.2e-05,0.000939,excludes_0_positive
+M8_transfer_stratified - M3_asl,serious_rare,macro_ap,12,-0.000287,-0.000988,0.000413,includes_0_UNRESOLVED
+M9_progressive_transfer - M3_asl,serious_rare,micro_ap,12,1.4e-05,-6.7e-05,9.5e-05,includes_0_UNRESOLVED
+M9_progressive_transfer - M3_asl,common,macro_ap,12,0.001989,-0.002127,0.006106,includes_0_UNRESOLVED
+M9_progressive_transfer - M8_transfer_stratified,common,macro_ap,12,0.000308,-0.000556,0.001172,includes_0_UNRESOLVED
+M8_transfer_stratified - M3_asl,common,macro_ap,12,0.001682,-0.002062,0.005425,includes_0_UNRESOLVED
+M9_progressive_transfer - M3_asl,common,micro_ap,12,-0.063393,-0.071897,-0.05489,excludes_0_negative
+M9_progressive_transfer - M3_asl,overall,macro_ap,12,0.001137,-0.001665,0.003939,includes_0_UNRESOLVED
+M9_progressive_transfer - M8_transfer_stratified,overall,macro_ap,12,0.000383,-0.000281,0.001047,includes_0_UNRESOLVED
+M8_transfer_stratified - M3_asl,overall,macro_ap,12,0.000754,-0.00179,0.003298,includes_0_UNRESOLVED
+M9_progressive_transfer - M3_asl,overall,micro_ap,12,-0.063151,-0.071592,-0.054711,excludes_0_negative

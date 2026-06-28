@@ -1,0 +1,7 @@
+split_id,role,seed,train_pairs,test_pairs,drug_overlap_train_test,serious_rare_test_evaluable,gate_pass
+A_70_15_15|label_blind_random|s7,dev,7,108240,3555,0,86,True
+A_70_15_15|label_blind_random|s77,dev,77,99162,5299,0,614,True
+A_70_15_15|label_blind_random|s777,dev,777,99209,5291,0,315,True
+A_70_15_15|label_blind_random|s2024,final,2024,96052,7309,0,488,True
+A_70_15_15|label_blind_random|s4096,final,4096,101877,5468,0,308,True
+A_70_15_15|label_blind_random|s8192,final,8192,103930,5187,0,385,True

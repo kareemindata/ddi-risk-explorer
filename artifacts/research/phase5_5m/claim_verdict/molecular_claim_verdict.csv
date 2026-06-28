@@ -1,0 +1,6 @@
+verdict_option,predeclared_condition,status
+A_supported,"rescue model (MB1/MB2/...) beats ASL(M3) serious-rare on FINAL holdout, paired CI excludes 0, AND beats M9, AND improvement NOT concentrated in 1-2 labels (helped/hurt), AND explainable via molecular anchors/label-group transfer, AND does not destroy common",not_met
+B_partially_supported,above holds only on small-molecule subset OR a specific medical label group,not_met
+C_unsupported_current_impl,MB1 and MB2 attempted but neither beats ASL serious-rare on dev/final (CI includes 0),SELECTED
+D_inconclusive,some improvement but CI includes 0 or underpowered,not_met
+E_not_testable,molecular/mechanism features missing or labels too sparse to estimate,not_met

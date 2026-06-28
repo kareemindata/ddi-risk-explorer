@@ -1,0 +1,25 @@
+{
+  "_provenance": {"date": "2026-06-28", "harness": "scripts/phase5_5m_rescue.py",
+                  "note": "every model uses molecular/bond knowledge or molecularly-justified anchors; none is a renamed M9; all compared to ASL(M3) and failed M9 on the SAME splits"},
+  "models": {
+    "M3_asl": {"role": "conservative deep baseline (already GINE-aware)", "molecular": "frozen GINE input only"},
+    "MB1_molecular_feature_augmented": {
+      "type": "rescue", "molecular": "GINE encoder pair-rep + EXPLICIT molecular pair features",
+      "pair_features": "Tanimoto(Morgan A,B); |descriptor diff|; descriptor product; functional-group co-occurrence; has-molecule flag",
+      "purpose": "test whether explicit chemistry ON TOP of GINE beats ASL (advisor: ~= what ASL already does)",
+      "result": "no held-out benefit over ASL (MB1-M3 serious-rare CI includes 0, mean negative)"},
+    "MB2_chemical_anchor_transfer": {
+      "type": "rescue (the real test)", "molecular": "MB1 base + serious-rare ANCHOR transfer",
+      "mechanism": "each serious-rare label's logit refined by base-model logits of its top-3 molecularly-similar SAME-organ-group common/mid source labels (serious_rare_molecular_anchor_map), via a per-label learned gate",
+      "anti_M9": "transfer is LABEL-SPECIFIC and molecule+mechanism-gated, NOT global frequency-band trunk copy",
+      "bias_leak_safe": "gate initialized 0; no common bias copied into serious-rare classifier",
+      "result": "adds EXACTLY nothing over MB1 (MB2-MB1 ~ 0; gate learned ~0) -> molecular TRANSFER unsupported"},
+    "MB6_small_molecule_subset_scope": {"role": "primary scope for the molecular claim = small-molecule pair subset; full universe reported separately", "status": "evaluation scope, not a separate model"}
+  },
+  "deferred_with_reason": {
+    "MB3_label_group_prototype": "NOT built: MB2 showed no life on dev/final (advisor: no fishing through MB3-MB6)",
+    "MB4_molecular_cross_attention": "compute cost; lightweight descriptor-interaction is MB1",
+    "MB5_gnn_fingerprint_hybrid": "MB1 already combines GINE + Morgan/MACCS/descriptor features"
+  },
+  "baselines_compared": ["M0_random", "M1_prevalence", "M2_train_only_popularity", "M3_asl", "M9_progressive_transfer (Phase-5, failed)"]
+}
