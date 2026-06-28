@@ -1,0 +1,13 @@
+split_id,in_results,all_models_completed,failed_models,status
+A_70_15_15|label_blind_random|s42,True,True,,completed
+A_70_15_15|label_blind_random|s123,True,True,,completed
+A_70_15_15|label_blind_random|s456,True,True,,completed
+A_70_15_15|product_degree_stratified|s42,True,True,,completed
+A_70_15_15|product_degree_stratified|s123,True,True,,completed
+A_70_15_15|product_degree_stratified|s456,True,True,,completed
+C_75_10_15|label_blind_random|s42,True,True,,completed
+C_75_10_15|label_blind_random|s123,True,True,,completed
+C_75_10_15|label_blind_random|s456,True,True,,completed
+C_75_10_15|product_degree_stratified|s42,True,True,,completed
+C_75_10_15|product_degree_stratified|s123,True,True,,completed
+C_75_10_15|product_degree_stratified|s456,True,True,,completed

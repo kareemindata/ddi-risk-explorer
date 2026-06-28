@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 import torch
+import torch.nn.functional as F
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -225,6 +226,8 @@ def evaluate_rows(ctx, eid, model_name, arm, es, sid, mode, seed, P, prep):
             brs = np.array([sub[:, j].mean() for j in range(len(cols)) if sub[:, j].any()])
             add(view, "median_ap", float(np.median(aps)), len(cols), npos)
             add(view, "frac_labels_beat_own_floor", float((aps > brs).mean()), len(cols), npos)
+            for thr in (0.05, 0.1, 0.2):
+                add(view, f"sr_labels_ap_gt_{thr}", int((aps > thr).sum()), len(cols), npos)
     p15, r15 = topk_pr(P, Yte, 15)
     ev = np.where(prep["views"]["overall"])[0]
     add("overall", "precision_at_15", p15, len(ev), int(Yte[:, ev].sum()))
@@ -282,8 +285,31 @@ def baseline_rows(ctx, eid, es, sid, mode, seed, prep):
     return rows
 
 
+def downweighted_loss(logits, y, w=0.1):
+    """Unobserved (O=0) treated as NEGATIVE but DOWN-WEIGHTED by w (not full negative)."""
+    bce = F.binary_cross_entropy_with_logits(logits, y, reduction="none")
+    return (bce * (y + (1 - y) * w)).mean()
+
+
+def sampled_loss(logits, y, k=5):
+    """Unobserved as SAMPLED negatives: keep ~k negatives per positive per batch."""
+    bce = F.binary_cross_entropy_with_logits(logits, y, reduction="none")
+    with torch.no_grad():
+        npos = y.sum(); nneg = y.numel() - npos
+        p = min(1.0, float(k * npos / max(float(nneg), 1.0)))
+        mask = y + (1 - y) * (torch.rand_like(y) < p).float()
+    return (bce * mask).sum() / mask.sum().clamp(min=1.0)
+
+
+def loss_for(name, device):
+    return {"asl": AsymmetricLoss().to(device),
+            "downweighted": downweighted_loss, "sampled": sampled_loss}[name]
+
+
 MODELS = {  # name -> (kind, use_id, oov, loss, two_phase)
     "M3_asl": ("single", True, False, "asl", False),
+    "M4_asl_downweighted": ("single", True, False, "downweighted", False),
+    "M5_asl_sampled": ("single", True, False, "sampled", False),
     "M6_asl_no_id": ("single", False, False, "asl", False),
     "M7_asl_oov_id": ("single", True, True, "asl", False),
     "M8_transfer_stratified": ("stratified", True, False, "asl", True),
@@ -304,7 +330,7 @@ def run_deep(ctx, model_name, spec, es, sid, epochs, seed):
     torch.manual_seed(seed); np.random.seed(seed)
     model = make_model(kind, use_id, n_drugs, prep["layer_cols"], ctx)
     bias_guard = None
-    model = train(ctx, model, feats, tr, va, ctx.Y, AsymmetricLoss().to(ctx.device),
+    model = train(ctx, model, feats, tr, va, ctx.Y, loss_for(loss, ctx.device),
                   kind, prep["layer_cols"], epochs, patience=5)
     if kind in ("stratified", "layered"):
         bias_guard = bias_leak_check(model, prep["layer_cols"])
@@ -449,6 +475,22 @@ def main():
                 except Exception as e:
                     status[sid]["baselines"] = f"failed: {e}"; flush()
         print(f"wrote {len(all_rows)} rows")
+        return 0
+
+    if a.mode == "weaklabel":
+        d = OUT / "weak_label_sensitivity"; d.mkdir(parents=True, exist_ok=True)
+        es = "strict_drug_disjoint_cold_reference"
+        rows = []; prep0 = None
+        for mn in ["M3_asl", "M4_asl_downweighted", "M5_asl_sampled"]:
+            r, prep0, _ = run_deep(ctx, mn, REF, es, "REFERENCE|ref|s123", a.epochs, 123)
+            rows += r
+            print(f"  {mn} done ({time.time()-t0:.0f}s) sr_macro="
+                  f"{[x['metric_value'] for x in r if x['subset']=='serious_rare' and x['metric_name']=='macro_ap']}",
+                  flush=True)
+        rows += baseline_rows(ctx, "phase5", es, "REFERENCE|ref|s123", "ref", 123, prep0)
+        df = pd.DataFrame(rows); df["smoke_only_not_for_claims"] = False
+        validate(df).to_csv(d / "weak_label_results.csv", index=False)
+        print(f"wrote {len(df)} weak-label rows")
         return 0
 
     raise SystemExit(f"unknown mode {a.mode}")

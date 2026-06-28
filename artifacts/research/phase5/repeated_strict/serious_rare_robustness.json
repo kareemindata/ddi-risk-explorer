@@ -1,0 +1,62 @@
+{
+  "M3_asl": {
+    "mean_ap": 0.00294,
+    "ci": [
+      0.002163,
+      0.003718
+    ],
+    "median_ap": 0.00069,
+    "mean_n_labels": 277,
+    "mean_n_pos": 521,
+    "vs_floor": "excludes_0_positive",
+    "vs_popularity": "excludes_0_positive"
+  },
+  "M6_asl_no_id": {
+    "mean_ap": 0.00428,
+    "ci": [
+      0.000919,
+      0.00764
+    ],
+    "median_ap": 0.000687,
+    "mean_n_labels": 277,
+    "mean_n_pos": 521,
+    "vs_floor": "excludes_0_positive",
+    "vs_popularity": "excludes_0_positive"
+  },
+  "M7_asl_oov_id": {
+    "mean_ap": 0.003123,
+    "ci": [
+      0.001471,
+      0.004775
+    ],
+    "median_ap": 0.000694,
+    "mean_n_labels": 277,
+    "mean_n_pos": 521,
+    "vs_floor": "excludes_0_positive",
+    "vs_popularity": "excludes_0_positive"
+  },
+  "M8_transfer_stratified": {
+    "mean_ap": 0.002653,
+    "ci": [
+      0.002197,
+      0.003109
+    ],
+    "median_ap": 0.000715,
+    "mean_n_labels": 277,
+    "mean_n_pos": 521,
+    "vs_floor": "excludes_0_positive",
+    "vs_popularity": "excludes_0_positive"
+  },
+  "M9_progressive_transfer": {
+    "mean_ap": 0.003168,
+    "ci": [
+      0.00237,
+      0.003966
+    ],
+    "median_ap": 0.000781,
+    "mean_n_labels": 277,
+    "mean_n_pos": 521,
+    "vs_floor": "excludes_0_positive",
+    "vs_popularity": "excludes_0_positive"
+  }
+}

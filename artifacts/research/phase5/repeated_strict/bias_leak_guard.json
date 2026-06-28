@@ -1,0 +1,362 @@
+{
+  "A_70_15_15|label_blind_random|s42|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.018155964091420174,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01886020414531231,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01898755505681038,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|label_blind_random|s42|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.018187882378697395,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.018872682005167007,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01913454197347164,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|label_blind_random|s123|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.018059803172945976,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.021040521562099457,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.020527362823486328,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|label_blind_random|s123|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.01828206516802311,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.020907554775476456,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.020381798967719078,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|label_blind_random|s456|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.016782501712441444,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01703762263059616,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.017166614532470703,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|label_blind_random|s456|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.01870778016746044,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01927717588841915,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01983654871582985,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s42|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.0175019558519125,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.016755983233451843,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01754962094128132,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s42|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.017541786655783653,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.016776157543063164,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01759398728609085,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s123|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.018231190741062164,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019129905849695206,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.020191069692373276,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s123|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.0168352909386158,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01719347946345806,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01801079884171486,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s456|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.016510121524333954,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.016471784561872482,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.017433352768421173,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "A_70_15_15|product_degree_stratified|s456|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.016512807458639145,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.016451407223939896,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.017459385097026825,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s42|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.018799368292093277,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019620796665549278,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019415274262428284,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s42|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.018774306401610374,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019589053466916084,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019508609548211098,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s123|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.01844494231045246,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01997331529855728,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019092954695224762,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s123|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.018278850242495537,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019979173317551613,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019175898283720016,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s456|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.019861679524183273,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019131053239107132,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019512584432959557,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|label_blind_random|s456|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.02018878050148487,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019139301031827927,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019550949335098267,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s42|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.019455935806035995,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.018474852666258812,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.020091578364372253,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s42|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.019508887082338333,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01854272186756134,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.02012747712433338,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s123|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.0176052525639534,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.018186500295996666,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.017789974808692932,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s123|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.01764860562980175,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.018219012767076492,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.0177928376942873,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s456|M8_transfer_stratified": {
+    "mid": {
+      "max_abs_bias": 0.017574569210410118,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.01801096275448799,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.01810465380549431,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  },
+  "C_75_10_15|product_degree_stratified|s456|M9_progressive_transfer": {
+    "mid": {
+      "max_abs_bias": 0.018860427662730217,
+      "equals_common_slice": false
+    },
+    "rare": {
+      "max_abs_bias": 0.019528275355696678,
+      "equals_common_slice": false
+    },
+    "extreme": {
+      "max_abs_bias": 0.019777284935116768,
+      "equals_common_slice": false
+    },
+    "PASS": true
+  }
+}
