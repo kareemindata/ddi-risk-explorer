@@ -1,0 +1,84 @@
+{
+  "_provenance": {
+    "date": "2026-06-28",
+    "checkpoint": "rq5_asl_fulldata.pt",
+    "regime": "full-data / SEEN-drug / semi-cold (NOT strict-cold failure models)"
+  },
+  "atlas": {
+    "drug_reps": [
+      1916,
+      128
+    ],
+    "id_emb": [
+      1916,
+      64
+    ],
+    "rep_dim": 128,
+    "pair_rep_dim": 512
+  },
+  "chemistry_positive_control": {
+    "note": "NON-input chemistry; success = methodology works, NOT mechanism evidence (chemistry!=mechanism, Phase 5.5M)",
+    "functional_groups_mean_bal_acc": 0.72,
+    "functional_groups_mean_ap_over_prevalence": 8.3,
+    "n_fg_tested": 19,
+    "per_fg": {
+      "fg_carboxylic_acid": 0.753,
+      "fg_ester": 0.694,
+      "fg_amide": 0.743,
+      "fg_amine": 0.74,
+      "fg_hydroxyl": 0.75,
+      "fg_phenol": 0.699,
+      "fg_ketone": 0.725,
+      "fg_ether": 0.703,
+      "fg_halogen": 0.627,
+      "fg_sulfonamide": 0.72,
+      "fg_sulfonyl": 0.714,
+      "fg_nitrile": 0.595,
+      "fg_guanidine": 0.769,
+      "fg_phosphate": 0.823,
+      "fg_imidazole": 0.735,
+      "fg_aromatic_N_heterocycle": 0.714,
+      "fg_thiophene": 0.698,
+      "fg_michael_acceptor": 0.787,
+      "fg_epoxide": 0.694
+    },
+    "scaffold_1nn_purity": 0.637,
+    "scaffold_chance": 0.181,
+    "n_scaffold_drugs": 491
+  },
+  "product_type_TRIVIAL_control": {
+    "note": "product_type IS a model input (use_cat) -> high purity is trivial, NOT evidence of encoding",
+    "1nn_purity": 0.956
+  },
+  "serious_rare_discriminability_TRANSDUCTIVE": {
+    "caveat": "drugs SEEN in training -> optimistic; cannot adjudicate strict-cold failure cause; compares fresh probe on the rep vs the model's OWN head on the same labels/pairs",
+    "serious_rare": {
+      "n_labels": 120,
+      "fresh_probe_macro_ap": 0.01792,
+      "model_head_macro_ap": 0.01454,
+      "floor_macro_ap": 0.00024
+    },
+    "common_control": {
+      "n_labels": 120,
+      "fresh_probe_macro_ap": 0.14868,
+      "model_head_macro_ap": 0.11712,
+      "floor_macro_ap": 0.05316
+    }
+  },
+  "pair_vs_drug": {
+    "note": "pair rep = [r1,r2,|r1-r2|,r1*r2] vs drug-only [r1,r2]",
+    "pair_rep_macro_ap": 0.15406,
+    "drug_only_macro_ap": 0.13509,
+    "n_labels": 60
+  },
+  "ablation_cka_vs_full": {
+    "method": "inference-time modality masking on rq5_asl_fulldata.pt (NO retraining); cross-checkpoint CKA BLOCKED (cold/warm/ablation arms are a DIFFERENT original architecture; no rq5-family ablation checkpoints saved)",
+    "modality_masked_cka_vs_full": {
+      "graph": 0.319,
+      "id": 0.916,
+      "name": 0.937,
+      "cat": 0.972
+    },
+    "interpretation": "lower CKA = that modality more strongly shapes the final drug embedding"
+  }
+}
