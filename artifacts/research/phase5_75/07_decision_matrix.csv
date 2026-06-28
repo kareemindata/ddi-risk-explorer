@@ -1,0 +1,11 @@
+paradigm,scientific_object,scientific_novelty,medical_plausibility,compatibility_with_DDI_biology,likelihood_improve_rare_severe,interpretability,reproducibility,risk,data_requirements,implementation_difficulty,reviewer_resistance,overall_recommendation
+1_latent_structure_prototype,O1,low,low,low (structure!=mechanism),very_low (~5.5M refuted),medium,high,low,available_only,low,high (already-failed look-alike),REJECT (proven inert)
+2_external_KG_mechanism_experts,O2,high,high (PK/PD shared enzyme/target),high,low-medium (bounded by sparsity ceiling),high,medium,medium,external drug-intrinsic enzyme/target/pathway,medium-high,medium,RECOMMEND (primary, gated on probe)
+3_graph_retrieval_heterogeneous_KG,O2,high,high,high,low-medium,very_high,medium,medium,external + retrieval index,medium,low-medium,RECOMMEND (interpretability-first variant)
+4_subgraph_hypergraph_routing,O2,medium-high,high,high,low-medium,very_high,medium,medium-high,external + graph eng,high,medium,SECONDARY (if 2/3 show life)
+5_cross_attention_pair_mechanism,O2,low (impl of 2),high,high,low-medium,medium,medium,medium,external,medium,medium,FOLD INTO 2 (not distinct)
+6_dynamic_sparse_topk_gating,O2,low (impl detail),medium,medium,low,high (selective),high,low,external,low-medium,low,FOLD INTO 2 (efficiency/interp knob)
+7_mixture_of_mechanism_experts,O2,low (=2 if mechanism-defined),high,high,low-medium,medium,medium,medium,external,medium,medium,FOLD INTO 2
+8_memory_exemplar_routing,O2,low (=3),medium,medium,low,high,medium,medium (cold: no exemplars unless mech-keyed),external,medium,medium,FOLD INTO 3
+9_causal_routing,O3,very_high,high,high (de-confounds indication),unknown (identification hard),high,low-medium,high,external + causal assumptions,very_high,low (most rigorous),HIGH-RISK/HIGH-VALUE (research bet)
+10_hybrid_external_mechanism_plus_causal,O3,very_high,very_high,very_high,unknown,high,low,very_high,external + causal,very_high,low,ASPIRATIONAL (only if 2 and 9 both show life)
