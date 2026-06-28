@@ -1,0 +1,25 @@
+{
+  "_provenance": {
+    "date": "2026-06-28",
+    "commit": "2b93e44"
+  },
+  "n_serious_rare_labels": 1098,
+  "with_non_default_group": 899,
+  "with_group_source": 899,
+  "with_molecular_anchor_sim_gt_0.3": 874,
+  "group_distribution": {
+    "malignancy": 452,
+    "other": 199,
+    "respiratory": 96,
+    "hepatic": 94,
+    "renal": 85,
+    "thrombosis_embolism": 60,
+    "bleeding_coagulation": 46,
+    "immune_infection_sepsis": 29,
+    "cns_seizure_neuro": 19,
+    "cardiac_arrhythmia_qt": 9,
+    "metabolic_endocrine": 6,
+    "hypersensitivity_anaphylaxis": 2,
+    "dermatologic_severe": 1
+  }
+}

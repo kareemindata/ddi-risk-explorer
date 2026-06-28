@@ -1,0 +1,44 @@
+{
+  "_provenance": {
+    "date": "2026-06-28",
+    "commit": "2b93e44",
+    "script": "scripts/phase5_5m_molecular_features.py"
+  },
+  "source": "data/drug_smiles_map_validated.csv (canonical SMILES) + RDKit",
+  "n_drugs_total": 1916,
+  "n_molecular": 1499,
+  "n_smiles_parse_fail": 0,
+  "n_descriptors": 37,
+  "fingerprints": {
+    "morgan_ecfp4_bits": 1024,
+    "maccs_bits": 167
+  },
+  "functional_groups": [
+    "carboxylic_acid",
+    "ester",
+    "amide",
+    "amine",
+    "hydroxyl",
+    "phenol",
+    "ketone",
+    "ether",
+    "halogen",
+    "nitro",
+    "sulfonamide",
+    "sulfonyl",
+    "nitrile",
+    "guanidine",
+    "phosphate",
+    "imidazole",
+    "aromatic_N_heterocycle",
+    "thiophene",
+    "michael_acceptor",
+    "epoxide"
+  ],
+  "scope": "molecular features ONLY for graph-valid small molecules; non-graph products (biologics/vaccines/electrolytes/unresolved) have NONE (no fake graphs)",
+  "outputs": [
+    "molecular_knowledge/drug_molecular_descriptors.csv",
+    "molecular_features/molecular_fingerprints.npz",
+    "molecular_features/molecular_coverage_report.csv"
+  ]
+}

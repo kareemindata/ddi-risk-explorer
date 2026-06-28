@@ -1,0 +1,1099 @@
+meddra_id,name,col,frequency_band,group,n_group_sources,has_group,has_source
+10000533,Acquired cardiac septal defect,68,rare,other,0,False,False
+10000583,Acral lentiginous melanoma,74,extreme,malignancy,302,True,True
+10000628,Actinomycotic pulmonary infection,83,extreme,immune_infection_sepsis,264,True,True
+10000860,Acute megakaryocytic leukaemia,96,rare,malignancy,302,True,True
+10001027,Acute pulmonary histoplasmosis,104,rare,respiratory,172,True,True
+10001197,Adenocarcinoma of the cervix,116,rare,malignancy,302,True,True
+10001244,Adenosquamous carcinoma of the cervix,120,extreme,malignancy,302,True,True
+10001245,Adenosquamous cell lung cancer,121,extreme,malignancy,302,True,True
+10001260,Adenoviral upper respiratory infection,124,extreme,immune_infection_sepsis,264,True,True
+10001324,Adrenal atrophy,132,rare,renal,128,True,True
+10001326,Adrenal carcinoma,133,rare,renal,128,True,True
+10001331,Adrenal cortex dysplasia,135,extreme,renal,128,True,True
+10001337,Adrenal cortex necrosis,136,extreme,renal,128,True,True
+10001344,Adrenal cortical insufficiency,137,extreme,renal,128,True,True
+10001356,Adrenal gland injury,139,extreme,renal,128,True,True
+10001388,Adrenocortical carcinoma,145,extreme,malignancy,302,True,True
+10001632,Alcoholic psychosis,186,extreme,other,0,False,False
+10001715,Allergic myocarditis,193,rare,hypersensitivity_anaphylaxis,49,True,True
+10001882,Alveolar soft part sarcoma,214,extreme,malignancy,302,True,True
+10002043,Anaemia folate deficiency,241,rare,other,0,False,False
+10002100,Anaesthetic complication cardiac,249,rare,other,0,False,False
+10002108,Anaesthetic complication pulmonary,251,extreme,respiratory,172,True,True
+10002134,Anal cancer stage 0,253,extreme,malignancy,302,True,True
+10002136,Anal cancer stage II,254,extreme,malignancy,302,True,True
+10002224,Anaplastic astrocytoma,271,rare,other,0,False,False
+10002229,Anaplastic large cell lymphoma T- and null-cell types recurrent,273,extreme,malignancy,302,True,True
+10002244,Anastomotic ulcer haemorrhage,276,rare,bleeding_coagulation,170,True,True
+10002248,Anastomotic ulcer perforation,277,extreme,other,0,False,False
+10002449,Angioimmunoblastic T-cell lymphoma,290,rare,malignancy,302,True,True
+10002477,Angiosarcoma metastatic,295,extreme,malignancy,302,True,True
+10002897,Aortic embolus,346,rare,thrombosis_embolism,153,True,True
+10002963,Aplasia cutis congenita,366,extreme,other,0,False,False
+10003048,Application site necrosis,381,extreme,other,0,False,False
+10003124,Arrhythmia neonatal,398,rare,cardiac_arrhythmia_qt,42,True,True
+10003523,Aspiration pleural cavity abnormal,456,rare,respiratory,172,True,True
+10003890,B precursor type acute leukaemia,511,rare,malignancy,302,True,True
+10003902,B-cell lymphoma recurrent,513,rare,malignancy,302,True,True
+10003903,B-cell lymphoma refractory,514,extreme,malignancy,302,True,True
+10003904,B-cell lymphoma stage I,515,rare,malignancy,302,True,True
+10003905,B-cell lymphoma stage II,516,extreme,malignancy,302,True,True
+10003906,B-cell lymphoma stage III,517,extreme,malignancy,302,True,True
+10003907,B-cell lymphoma stage IV,518,rare,malignancy,302,True,True
+10003916,B-cell small lymphocytic lymphoma stage IV,520,extreme,malignancy,302,True,True
+10003917,B-cell type acute leukaemia,521,rare,malignancy,302,True,True
+10003922,B-cell unclassifiable lymphoma high grade,522,extreme,malignancy,302,True,True
+10004178,Basosquamous carcinoma,554,rare,malignancy,302,True,True
+10004179,Basosquamous carcinoma of skin,555,extreme,malignancy,302,True,True
+10004245,Benign cardiac neoplasm,562,extreme,malignancy,302,True,True
+10004251,Benign duodenal neoplasm,564,extreme,malignancy,302,True,True
+10004278,Benign laryngeal neoplasm,569,rare,malignancy,302,True,True
+10004300,Benign neoplasm of adrenal gland,571,rare,renal,128,True,True
+10004312,Benign neoplasm of cervix uteri,573,extreme,malignancy,302,True,True
+10004315,Benign neoplasm of conjunctiva,574,extreme,malignancy,302,True,True
+10004325,Benign neoplasm of eye,575,extreme,malignancy,302,True,True
+10004385,Benign neoplasm of prostate,576,extreme,malignancy,302,True,True
+10004406,Benign neoplasm of spinal cord,578,rare,malignancy,302,True,True
+10004428,Benign oesophageal neoplasm,580,extreme,malignancy,302,True,True
+10004472,Benign vaginal neoplasm,584,extreme,malignancy,302,True,True
+10004564,Bilateral hydronephrosis,594,extreme,renal,128,True,True
+10004585,Bile duct adenocarcinoma,595,extreme,malignancy,302,True,True
+10004596,Bile duct cancer recurrent,597,extreme,malignancy,302,True,True
+10004992,Bladder adenocarcinoma stage unspecified,654,rare,malignancy,302,True,True
+10005006,"Bladder cancer stage 0, with cancer in situ",658,rare,malignancy,302,True,True
+10005008,"Bladder cancer stage I, with cancer in situ",659,extreme,malignancy,302,True,True
+10005009,"Bladder cancer stage I, without cancer in situ",660,extreme,malignancy,302,True,True
+10005010,Bladder cancer stage II,661,extreme,malignancy,302,True,True
+10005011,Bladder cancer stage III,662,extreme,malignancy,302,True,True
+10005012,Bladder cancer stage IV,663,extreme,malignancy,302,True,True
+10005081,Bladder squamous cell carcinoma stage unspecified,679,extreme,malignancy,302,True,True
+10005826,Blood thromboplastin decreased,894,extreme,thrombosis_embolism,153,True,True
+10006143,Brain stem glioma,953,rare,other,0,False,False
+10006346,Breech delivery,999,extreme,hepatic,111,True,True
+10006598,Burkitt's lymphoma recurrent,1039,extreme,malignancy,302,True,True
+10006602,Burkitt's lymphoma stage III,1041,extreme,malignancy,302,True,True
+10006603,Burkitt's lymphoma stage IV,1042,extreme,malignancy,302,True,True
+10006936,Calcification metastatic,1059,rare,malignancy,302,True,True
+10007277,Carcinoid tumour of the appendix,1090,rare,malignancy,302,True,True
+10007279,Carcinoid tumour of the gastrointestinal tract,1091,rare,malignancy,302,True,True
+10007390,Carcinoma in situ of skin,1096,rare,malignancy,302,True,True
+10007516,Cardiac arrest neonatal,1100,extreme,cardiac_arrhythmia_qt,42,True,True
+10007547,Cardiac enzymes,1102,extreme,other,0,False,False
+10007567,Cardiac function disturbance postoperative,1109,rare,other,0,False,False
+10007577,Cardiac index decreased,1111,rare,other,0,False,False
+10007578,Cardiac index increased,1112,extreme,other,0,False,False
+10007587,Cardiac murmur functional,1115,rare,other,0,False,False
+10007596,Cardiac output increased,1117,rare,other,0,False,False
+10007601,Cardiac pacemaker removal,1121,extreme,other,0,False,False
+10007604,Cardiac sarcoidosis,1122,extreme,other,0,False,False
+10007618,Cardio-respiratory arrest neonatal,1125,extreme,respiratory,172,True,True
+10007684,Carotid arterial embolus,1139,rare,thrombosis_embolism,153,True,True
+10008023,Cerebellar artery thrombosis,1191,extreme,thrombosis_embolism,153,True,True
+10008097,Cerebral circulatory failure,1205,extreme,other,0,False,False
+10008112,Cerebral haemorrhage neonatal,1207,rare,bleeding_coagulation,170,True,True
+10008113,Cerebral haemorrhage traumatic,1208,rare,bleeding_coagulation,170,True,True
+10008119,Cerebral infarction foetal,1210,extreme,thrombosis_embolism,153,True,True
+10008344,Cervix carcinoma recurrent,1236,rare,malignancy,302,True,True
+10008345,Cervix carcinoma stage I,1237,extreme,malignancy,302,True,True
+10008346,Cervix carcinoma stage II,1238,extreme,malignancy,302,True,True
+10008347,Cervix carcinoma stage III,1239,extreme,malignancy,302,True,True
+10008354,Cervix neoplasm,1242,rare,malignancy,302,True,True
+10008734,Chondrosarcoma,1292,rare,malignancy,302,True,True
+10008757,Choriocarcinoma,1299,extreme,malignancy,302,True,True
+10008773,Choroid melanoma,1304,extreme,malignancy,302,True,True
+10008786,Choroidal haemorrhage,1308,rare,bleeding_coagulation,170,True,True
+10008910,Chronic hepatitis B,1319,rare,hepatic,111,True,True
+10008912,Chronic hepatitis C,1320,rare,hepatic,111,True,True
+10008943,Chronic leukaemia,1321,rare,malignancy,302,True,True
+10008962,Chronic lymphocytic leukaemia refractory,1324,extreme,malignancy,302,True,True
+10008963,Chronic lymphocytic leukaemia stage 0,1325,rare,malignancy,302,True,True
+10009251,Clear cell carcinoma of the kidney,1342,rare,renal,128,True,True
+10009868,Cold type haemolytic anaemia,1384,rare,other,0,False,False
+10010002,Colonic perforation postoperative,1408,extreme,other,0,False,False
+10010030,Colorectal cancer recurrent,1414,extreme,malignancy,302,True,True
+10010032,Colorectal cancer stage I,1415,extreme,malignancy,302,True,True
+10010033,Colorectal cancer stage II,1416,extreme,malignancy,302,True,True
+10010034,Colorectal cancer stage III,1417,extreme,malignancy,302,True,True
+10010035,Colorectal cancer stage IV,1418,extreme,malignancy,302,True,True
+10010329,Congenital anaemia,1458,rare,other,0,False,False
+10010594,Congenital pneumonia,1488,rare,respiratory,172,True,True
+10010607,Congenital renal cyst,1489,extreme,renal,128,True,True
+10010736,Conjunctival ulcer,1508,rare,other,0,False,False
+10011371,Creatinine renal clearance,1580,rare,renal,128,True,True
+10011801,Cystitis ulcerative,1649,extreme,other,0,False,False
+10011813,Cystosarcoma phyllodes,1651,extreme,malignancy,302,True,True
+10011918,Death of child,1673,extreme,other,0,False,False
+10011919,Death of companion,1674,extreme,other,0,False,False
+10011929,Death of parent,1676,extreme,other,0,False,False
+10011932,Death of sibling,1679,extreme,other,0,False,False
+10011935,Death of spouse,1680,rare,other,0,False,False
+10012186,Delayed delivery,1689,extreme,hepatic,111,True,True
+10012660,Diabetic end stage renal disease,1767,rare,renal,128,True,True
+10012667,Diabetic glaucoma,1771,extreme,metabolic_endocrine,72,True,True
+10012672,Diabetic ketoacidotic hyperglycaemic coma,1775,rare,cns_seizure_neuro,94,True,True
+10012679,Diabetic neuropathic ulcer,1776,extreme,cns_seizure_neuro,94,True,True
+10012711,Diaphragmatic aplasia,1781,extreme,other,0,False,False
+10012758,Diastolic hypertension,1788,rare,other,0,False,False
+10012821,Diffuse large B-cell lymphoma recurrent,1793,rare,malignancy,302,True,True
+10012822,Diffuse large B-cell lymphoma refractory,1794,extreme,malignancy,302,True,True
+10012823,Diffuse large B-cell lymphoma stage I,1795,rare,malignancy,302,True,True
+10012824,Diffuse large B-cell lymphoma stage II,1796,extreme,malignancy,302,True,True
+10012825,Diffuse large B-cell lymphoma stage III,1797,rare,malignancy,302,True,True
+10013003,Dilatation intrahepatic duct congenital,1802,extreme,hepatic,111,True,True
+10014734,Endometrial cancer metastatic,2039,rare,malignancy,302,True,True
+10014736,Endometrial cancer recurrent,2040,extreme,malignancy,302,True,True
+10014739,Endometrial cancer stage II,2042,rare,malignancy,302,True,True
+10014740,Endometrial cancer stage III,2043,rare,malignancy,302,True,True
+10014741,Endometrial cancer stage IV,2044,extreme,malignancy,302,True,True
+10014759,Endometrial neoplasm,2049,rare,malignancy,302,True,True
+10014968,Ependymoma malignant,2089,extreme,malignancy,302,True,True
+10015099,Epithelioid sarcoma,2110,extreme,malignancy,302,True,True
+10015281,Erythroleukaemia,2128,rare,malignancy,302,True,True
+10015560,Ewing's sarcoma,2143,rare,malignancy,302,True,True
+10015562,Ewing's sarcoma metastatic,2144,extreme,malignancy,302,True,True
+10015564,Ewing's sarcoma recurrent,2145,extreme,malignancy,302,True,True
+10015759,Extra-osseous Ewing's sarcoma,2169,extreme,malignancy,302,True,True
+10016164,Failure to anastomose,2234,rare,other,0,False,False
+10016180,Fallopian tube cancer,2237,extreme,malignancy,302,True,True
+10016262,Fatty liver alcoholic,2256,rare,hepatic,111,True,True
+10016632,Fibrosarcoma,2299,rare,malignancy,302,True,True
+10016905,"Follicle centre lymphoma, follicular grade I, II, III recurrent",2334,extreme,malignancy,302,True,True
+10016907,"Follicle centre lymphoma, follicular grade I, II, III stage I",2336,extreme,malignancy,302,True,True
+10016910,"Follicle centre lymphoma, follicular grade I, II, III stage IV",2338,extreme,malignancy,302,True,True
+10016935,Follicular thyroid cancer,2339,rare,metabolic_endocrine,72,True,True
+10016991,Forceps delivery,2350,rare,hepatic,111,True,True
+10017762,Gastric cancer stage 0,2417,extreme,malignancy,302,True,True
+10017764,Gastric cancer stage II,2418,extreme,malignancy,302,True,True
+10017765,Gastric cancer stage III,2419,extreme,malignancy,302,True,True
+10017954,Gastrointestinal gangrene,2467,extreme,other,0,False,False
+10017980,Gastrointestinal mucosal necrosis,2470,rare,other,0,False,False
+10018160,Genital neoplasm malignant female,2487,rare,malignancy,302,True,True
+10018296,Gingivitis ulcerative,2514,rare,other,0,False,False
+10018395,Glottis carcinoma,2539,extreme,malignancy,302,True,True
+10019001,Haemorrhage subepidermal,2624,extreme,bleeding_coagulation,170,True,True
+10019023,Haemorrhoids thrombosed,2630,extreme,thrombosis_embolism,153,True,True
+10019053,Hairy cell leukaemia,2640,rare,malignancy,302,True,True
+10019071,"Hallucination, gustatory",2644,extreme,other,0,False,False
+10019340,Heat oedema,2678,extreme,other,0,False,False
+10019622,Hepaplastin decreased,2691,extreme,other,0,False,False
+10019633,Hepatic arteriovenous malformation,2693,extreme,hepatic,111,True,True
+10019634,Hepatic artery aneurysm,2694,rare,hepatic,111,True,True
+10019635,Hepatic artery embolism,2695,extreme,thrombosis_embolism,153,True,True
+10019659,Hepatic echinococciasis,2701,extreme,hepatic,111,True,True
+10019698,Hepatic neoplasm malignant non-resectable,2712,extreme,hepatic,111,True,True
+10019701,Hepatic neoplasm malignant resectable,2714,extreme,hepatic,111,True,True
+10019733,Hepatitis B antibody abnormal,2727,extreme,hepatic,111,True,True
+10019738,Hepatitis B positive,2729,rare,hepatic,111,True,True
+10019748,Hepatitis C RNA,2733,extreme,hepatic,111,True,True
+10019750,Hepatitis C RNA positive,2734,rare,hepatic,111,True,True
+10019762,Hepatitis D,2738,rare,hepatic,111,True,True
+10019774,Hepatitis granulomatous,2741,rare,hepatic,111,True,True
+10019780,Hepatitis infectious,2742,rare,hepatic,111,True,True
+10019786,Hepatitis non-A non-B,2744,extreme,hepatic,111,True,True
+10019791,Hepatitis post transfusion,2745,extreme,hepatic,111,True,True
+10019819,Hepato-lenticular degeneration,2748,extreme,hepatic,111,True,True
+10020067,High grade B-cell lymphoma Burkitt-like lymphoma,2784,extreme,malignancy,302,True,True
+10020605,Hyperchromic anaemia,2851,rare,other,0,False,False
+10020801,Hypertensive cardiomegaly,2890,extreme,other,0,False,False
+10020927,Hypnagogic hallucination,2915,rare,other,0,False,False
+10020928,Hypnopompic hallucination,2916,rare,other,0,False,False
+10021042,Hypopharyngeal cancer,2949,rare,malignancy,302,True,True
+10021074,Hypoplastic anaemia,2952,rare,other,0,False,False
+10021310,Ileal ulcer perforation,2994,extreme,other,0,False,False
+10021338,Iliac artery embolism,2999,rare,thrombosis_embolism,153,True,True
+10021412,Immature respiratory system,3005,extreme,respiratory,172,True,True
+10021979,Inflammatory carcinoma of breast stage IV,3060,extreme,malignancy,302,True,True
+10022703,Intestinal T-cell lymphoma,3151,extreme,malignancy,302,True,True
+10023136,Jaundice hepatocellular,3194,rare,hepatic,111,True,True
+10023177,Jejunal ulcer,3202,rare,other,0,False,False
+10023178,Jejunal ulcer perforation,3203,extreme,other,0,False,False
+10023249,Juvenile chronic myelomonocytic leukaemia,3220,extreme,malignancy,302,True,True
+10023256,Juvenile melanoma benign,3221,rare,malignancy,302,True,True
+10023286,Kaposi's sarcoma AIDS related,3225,extreme,malignancy,302,True,True
+10023395,Kidney anastomosis,3240,extreme,renal,128,True,True
+10023413,Kidney contusion,3241,extreme,renal,128,True,True
+10023416,Kidney duplex,3242,rare,renal,128,True,True
+10023434,Kidney rupture,3246,rare,renal,128,True,True
+10023724,Large cell carcinoma of the respiratory tract stage unspecified,3274,rare,respiratory,172,True,True
+10023780,Large cell lung cancer stage IV,3275,extreme,malignancy,302,True,True
+10023828,Laryngeal cancer recurrent,3283,extreme,malignancy,302,True,True
+10023833,Laryngeal cancer stage IV,3284,extreme,malignancy,302,True,True
+10023841,Laryngeal neoplasm,3285,rare,malignancy,302,True,True
+10023856,Laryngeal squamous cell carcinoma,3290,extreme,malignancy,302,True,True
+10023893,Laryngotracheal oedema,3301,extreme,other,0,False,False
+10024191,Leiomyosarcoma metastatic,3310,rare,malignancy,302,True,True
+10024299,Leukaemia granulocytic,3327,extreme,malignancy,302,True,True
+10024305,Leukaemia monocytic,3328,extreme,malignancy,302,True,True
+10024536,Lip and/or oral cavity cancer stage 0,3356,extreme,malignancy,302,True,True
+10024539,Lip and/or oral cavity cancer stage III,3357,extreme,malignancy,302,True,True
+10024629,Liposarcoma metastatic,3377,extreme,malignancy,302,True,True
+10024931,Low tension glaucoma,3418,extreme,other,0,False,False
+10025035,Lung adenocarcinoma stage I,3431,rare,malignancy,302,True,True
+10025036,Lung adenocarcinoma stage II,3432,rare,malignancy,302,True,True
+10025037,Lung adenocarcinoma stage III,3433,rare,malignancy,302,True,True
+10025066,Lung carcinoma cell type unspecified stage 0,3436,extreme,malignancy,302,True,True
+10025067,Lung carcinoma cell type unspecified stage I,3437,rare,malignancy,302,True,True
+10025068,Lung carcinoma cell type unspecified stage II,3438,extreme,malignancy,302,True,True
+10025069,Lung carcinoma cell type unspecified stage III,3439,rare,malignancy,302,True,True
+10025120,Lung squamous cell carcinoma recurrent,3444,extreme,malignancy,302,True,True
+10025122,Lung squamous cell carcinoma stage I,3445,rare,malignancy,302,True,True
+10025123,Lung squamous cell carcinoma stage II,3446,extreme,malignancy,302,True,True
+10025125,Lung squamous cell carcinoma stage IV,3448,rare,malignancy,302,True,True
+10025342,Lymphoplasmacytoid lymphoma/immunocytoma,3475,rare,malignancy,302,True,True
+10025552,Malignant fibrous histiocytoma,3497,rare,malignancy,302,True,True
+10025581,Malignant histiocytosis,3498,extreme,malignancy,302,True,True
+10025603,Malignant hypertensive heart disease,3500,extreme,malignancy,302,True,True
+10025654,Malignant melanoma of sites other than skin,3503,extreme,malignancy,302,True,True
+10025668,Malignant melanoma stage I,3504,rare,malignancy,302,True,True
+10025669,Malignant melanoma stage II,3505,rare,malignancy,302,True,True
+10025670,Malignant melanoma stage III,3506,extreme,malignancy,302,True,True
+10025671,Malignant melanoma stage IV,3507,rare,malignancy,302,True,True
+10025697,Malignant neoplasm of ampulla of Vater,3508,rare,malignancy,302,True,True
+10025910,Malignant neoplasm of eye,3509,rare,malignancy,302,True,True
+10025997,Malignant neoplasm of islets of Langerhans,3510,rare,malignancy,302,True,True
+10026030,Malignant neoplasm of lacrimal duct,3511,extreme,malignancy,302,True,True
+10026183,Malignant neoplasm of orbit,3512,extreme,malignancy,302,True,True
+10026351,Malignant neoplasm of pleura,3513,rare,malignancy,302,True,True
+10026426,Malignant neoplasm of renal pelvis,3514,rare,renal,128,True,True
+10026472,Malignant neoplasm of spinal cord,3515,rare,malignancy,302,True,True
+10026532,Malignant neoplasm of thorax,3516,rare,malignancy,302,True,True
+10026616,Malignant neoplasm of uterine adnexa,3517,extreme,malignancy,302,True,True
+10026663,Malignant palate neoplasm,3519,extreme,malignancy,302,True,True
+10026672,Malignant pituitary tumour,3520,extreme,malignancy,302,True,True
+10026702,Malignant splenic neoplasm,3522,extreme,malignancy,302,True,True
+10026800,Mantle cell lymphoma recurrent,3529,rare,malignancy,302,True,True
+10026801,Mantle cell lymphoma refractory,3530,extreme,malignancy,302,True,True
+10026805,Mantle cell lymphoma stage IV,3531,extreme,malignancy,302,True,True
+10026912,Maternal death affecting foetus,3546,extreme,other,0,False,False
+10027107,Medulloblastoma,3575,rare,malignancy,302,True,True
+10027193,Meningioma malignant,3593,rare,malignancy,302,True,True
+10027280,Meningococcal sepsis,3615,rare,immune_infection_sepsis,264,True,True
+10027466,Metastases to small intestine,3659,rare,malignancy,302,True,True
+10027761,Mixed hepatocellular cholangiocarcinoma,3700,extreme,hepatic,111,True,True
+10028084,Mucocutaneous ulceration,3737,extreme,other,0,False,False
+10028178,Multiple cardiac defects,3750,extreme,other,0,False,False
+10028561,Myeloid metaplasia,3802,extreme,other,0,False,False
+10028602,Myocardial necrosis,3808,rare,other,0,False,False
+10028615,Myocarditis septic,3811,extreme,immune_infection_sepsis,264,True,True
+10028747,Nasal necrosis,3848,rare,other,0,False,False
+10028766,Nasal septum ulceration,3857,rare,other,0,False,False
+10028872,Necrosis of artery,3869,extreme,other,0,False,False
+10028966,Neonatal respiratory acidosis,3883,extreme,respiratory,172,True,True
+10028968,Neonatal respiratory arrest,3884,extreme,respiratory,172,True,True
+10028970,Neonatal respiratory depression,3885,rare,respiratory,172,True,True
+10028975,Neonatal respiratory failure,3887,rare,respiratory,172,True,True
+10028994,Neoplasm growth accelerated,3889,extreme,malignancy,302,True,True
+10029145,Nephroblastoma,3898,extreme,renal,128,True,True
+10029158,Nephroptosis,3904,extreme,renal,128,True,True
+10029236,Neurilemmoma malignant,3920,extreme,malignancy,302,True,True
+10029358,Neutropenia neonatal,3944,rare,immune_infection_sepsis,264,True,True
+10029460,Nodal marginal zone B-cell lymphoma,3967,extreme,malignancy,302,True,True
+10029488,Nodular melanoma,3970,extreme,malignancy,302,True,True
+10029517,Non-small cell lung cancer stage I,3973,rare,malignancy,302,True,True
+10029518,Non-small cell lung cancer stage II,3974,extreme,malignancy,302,True,True
+10029519,Non-small cell lung cancer stage III,3975,extreme,malignancy,302,True,True
+10029520,Non-small cell lung cancer stage IIIA,3976,extreme,malignancy,302,True,True
+10029602,Non-Hodgkin's lymphoma stage I,3984,extreme,malignancy,302,True,True
+10029603,Non-Hodgkin's lymphoma stage II,3985,extreme,malignancy,302,True,True
+10029604,Non-Hodgkin's lymphoma stage III,3986,rare,malignancy,302,True,True
+10029605,Non-Hodgkin's lymphoma stage IV,3987,rare,malignancy,302,True,True
+10029759,Normal delivery,3992,rare,hepatic,111,True,True
+10029925,Obstetrical pulmonary embolism,4009,extreme,thrombosis_embolism,153,True,True
+10030159,Oesophageal carcinoma recurrent,4033,extreme,malignancy,302,True,True
+10030286,Oligodendroglioma,4057,rare,other,0,False,False
+10030919,Optic disc haemorrhage,4081,rare,bleeding_coagulation,170,True,True
+10030941,Optic nerve sheath haemorrhage,4087,rare,bleeding_coagulation,170,True,True
+10031000,Oral neoplasm benign,4100,extreme,malignancy,302,True,True
+10031096,Oropharyngeal cancer,4108,rare,malignancy,302,True,True
+10031110,Oropharyngeal neoplasm benign,4110,extreme,malignancy,302,True,True
+10031112,Oropharyngeal squamous cell carcinoma,4112,extreme,malignancy,302,True,True
+10031291,Osteosarcoma,4139,rare,malignancy,302,True,True
+10031294,Osteosarcoma metastatic,4140,rare,malignancy,302,True,True
+10031296,Osteosarcoma recurrent,4141,extreme,malignancy,302,True,True
+10033158,Ovarian epithelial cancer metastatic,4161,extreme,malignancy,302,True,True
+10033163,Ovarian epithelial cancer stage III,4162,extreme,malignancy,302,True,True
+10033164,Ovarian epithelial cancer stage IV,4163,extreme,malignancy,302,True,True
+10033268,Ovarian low malignant potential tumour,4169,extreme,malignancy,302,True,True
+10033611,Pancreatic carcinoma non-resectable,4202,extreme,malignancy,302,True,True
+10033613,Pancreatic carcinoma recurrent,4203,rare,malignancy,302,True,True
+10033700,Papillary serous endometrial carcinoma,4229,extreme,malignancy,302,True,True
+10033965,Parathyroid tumour malignant,4254,extreme,metabolic_endocrine,72,True,True
+10034229,Peliosis hepatis,4284,rare,hepatic,111,True,True
+10034259,Pelvic kidney,4291,extreme,renal,128,True,True
+10034299,Penile cancer,4301,extreme,malignancy,302,True,True
+10034359,Peptic ulcer reactivated,4312,extreme,other,0,False,False
+10034405,Perforation bile duct,4313,rare,other,0,False,False
+10034491,Pericarditis malignant,4325,extreme,malignancy,302,True,True
+10034590,Peripheral nerve sheath tumour malignant,4345,extreme,malignancy,302,True,True
+10034625,Peripheral T-cell lymphoma unspecified recurrent,4348,extreme,malignancy,302,True,True
+10034811,Pharyngeal cancer,4382,extreme,malignancy,302,True,True
+10034813,Pharyngeal cancer recurrent,4383,extreme,malignancy,302,True,True
+10034819,Pharyngeal cancer stage unspecified,4384,rare,malignancy,302,True,True
+10034828,Pharyngeal neoplasm benign,4388,extreme,malignancy,302,True,True
+10035015,Pigmentary glaucoma,4419,extreme,other,0,False,False
+10035092,Pituitary infarction,4427,rare,thrombosis_embolism,153,True,True
+10035121,Placenta praevia haemorrhage,4436,rare,bleeding_coagulation,170,True,True
+10035139,Placental necrosis,4439,extreme,other,0,False,False
+10035603,Pleural mesothelioma,4474,rare,respiratory,172,True,True
+10035605,Pleural mesothelioma malignant advanced,4475,extreme,respiratory,172,True,True
+10035615,Pleural rub,4476,extreme,respiratory,172,True,True
+10035665,Pneumonia adenoviral,4488,extreme,respiratory,172,True,True
+10035671,Pneumonia blastomyces,4490,extreme,respiratory,172,True,True
+10035720,Pneumonia lipoid,4499,extreme,respiratory,172,True,True
+10035723,Pneumonia moraxella,4501,extreme,respiratory,172,True,True
+10035727,Pneumonia parainfluenzae viral,4503,rare,respiratory,172,True,True
+10035746,Pneumonitis cryptococcal,4513,rare,respiratory,172,True,True
+10036115,Polyneuropathy in malignant disease,4546,extreme,cns_seizure_neuro,94,True,True
+10036246,Post abortion haemorrhage,4564,extreme,bleeding_coagulation,170,True,True
+10036300,Postpartum venous thrombosis,4566,extreme,thrombosis_embolism,153,True,True
+10036390,Postmastectomy lymphoedema syndrome,4575,extreme,other,0,False,False
+10036523,Precursor B-lymphoblastic lymphoma,4594,extreme,malignancy,302,True,True
+10036543,Precursor T-lymphoblastic lymphoma/leukaemia,4595,extreme,malignancy,302,True,True
+10036546,Precursor T-lymphoblastic lymphoma/leukaemia recurrent,4596,extreme,malignancy,302,True,True
+10036710,Primary mediastinal large B-cell lymphoma,4623,extreme,malignancy,302,True,True
+10036713,Primary mediastinal large B-cell lymphoma recurrent,4624,extreme,malignancy,302,True,True
+10036714,Primary mediastinal large B-cell lymphoma refractory,4625,extreme,malignancy,302,True,True
+10036912,Prostate cancer stage 0,4650,extreme,malignancy,302,True,True
+10036917,Prostate cancer stage I,4651,rare,malignancy,302,True,True
+10036919,Prostate cancer stage III,4653,extreme,malignancy,302,True,True
+10036920,Prostate cancer stage IV,4654,rare,malignancy,302,True,True
+10037108,Pseudo lymphoma,4688,rare,malignancy,302,True,True
+10037141,Pseudopapilloedema,4698,extreme,other,0,False,False
+10037214,Psychomotor seizures,4709,extreme,cns_seizure_neuro,94,True,True
+10037222,Psychosexual disorder,4711,rare,other,0,False,False
+10037327,Pulmonary arterial wedge pressure decreased,4719,extreme,respiratory,172,True,True
+10037332,Pulmonary arteriovenous fistula,4721,extreme,respiratory,172,True,True
+10037336,Pulmonary artery aneurysm,4722,extreme,respiratory,172,True,True
+10037337,Pulmonary artery atresia,4723,rare,respiratory,172,True,True
+10037357,Pulmonary coccidioides,4727,extreme,respiratory,172,True,True
+10037370,Pulmonary contusion,4729,rare,respiratory,172,True,True
+10037396,Pulmonary haemosiderosis,4735,extreme,respiratory,172,True,True
+10037415,Pulmonary interstitial emphysema syndrome,4739,rare,respiratory,172,True,True
+10037421,Pulmonary microemboli,4741,rare,thrombosis_embolism,153,True,True
+10037449,Pulmonary valve replacement,4748,extreme,respiratory,172,True,True
+10037451,Pulmonary valve stenosis congenital,4750,rare,respiratory,172,True,True
+10037456,Pulmonary vascular resistance abnormality,4751,extreme,respiratory,172,True,True
+10037459,Pulmonary venous thrombosis,4754,rare,thrombosis_embolism,153,True,True
+10037653,Pyonephrosis,4784,extreme,renal,128,True,True
+10038002,Rebound hypertension,4838,extreme,other,0,False,False
+10038046,Rectal cancer recurrent,4841,rare,malignancy,302,True,True
+10038047,Rectal cancer stage 0,4842,extreme,malignancy,302,True,True
+10038049,Rectal cancer stage II,4844,extreme,malignancy,302,True,True
+10038050,Rectal cancer stage III,4845,rare,malignancy,302,True,True
+10038098,Rectosigmoid cancer stage III,4856,extreme,malignancy,302,True,True
+10038272,Refractory anaemia with ringed sideroblasts,4876,rare,other,0,False,False
+10038345,Removal of renal transplant,4885,rare,renal,128,True,True
+10038373,Renal arteritis,4891,extreme,renal,128,True,True
+10038377,Renal artery hyperplasia,4892,extreme,renal,128,True,True
+10038390,Renal cancer recurrent,4897,extreme,renal,128,True,True
+10038391,Renal cancer stage I,4898,extreme,renal,128,True,True
+10038393,Renal cancer stage III,4899,extreme,renal,128,True,True
+10038394,Renal cancer stage IV,4900,rare,renal,128,True,True
+10038410,Renal cell carcinoma recurrent,4901,rare,renal,128,True,True
+10038411,Renal cell carcinoma stage I,4902,extreme,renal,128,True,True
+10038412,Renal cell carcinoma stage II,4903,extreme,renal,128,True,True
+10038413,Renal cell carcinoma stage III,4904,extreme,renal,128,True,True
+10038414,Renal cell carcinoma stage IV,4905,rare,renal,128,True,True
+10038447,Renal failure neonatal,4915,rare,renal,128,True,True
+10038457,Renal glycosuria,4916,extreme,renal,128,True,True
+10038475,Renal interstitial fibrosis,4922,rare,renal,128,True,True
+10038534,Renal tuberculosis,4929,extreme,renal,128,True,True
+10038542,Renal tumour excision,4934,extreme,renal,128,True,True
+10038562,Renovascular hypertension,4941,rare,other,0,False,False
+10038681,Respiratory depth decreased,4952,rare,respiratory,172,True,True
+10038682,Respiratory depth increased,4953,extreme,respiratory,172,True,True
+10038708,Respiratory paralysis,4958,rare,respiratory,172,True,True
+10038709,Respiratory rate,4959,extreme,respiratory,172,True,True
+10038733,Respiratory tract malformation,4966,extreme,respiratory,172,True,True
+10038916,Retinoblastoma,5011,extreme,malignancy,302,True,True
+10038919,Retinoblastoma unilateral,5012,extreme,malignancy,302,True,True
+10038977,Retroperitoneal cancer,5022,rare,malignancy,302,True,True
+10039022,Rhabdomyosarcoma,5030,rare,malignancy,302,True,True
+10039027,Rhabdomyosarcoma recurrent,5031,extreme,malignancy,302,True,True
+10039495,Sarcoma of skin,5081,extreme,malignancy,302,True,True
+10039497,Sarcoma uterus,5082,rare,malignancy,302,True,True
+10039744,Scrotal cancer,5116,extreme,malignancy,302,True,True
+10039748,Scrotal gangrene,5117,extreme,other,0,False,False
+10039760,Scrotal ulcer,5123,rare,other,0,False,False
+10039907,Seizure anoxic,5137,rare,cns_seizure_neuro,94,True,True
+10040051,Sepsis pasteurella,5163,extreme,immune_infection_sepsis,264,True,True
+10040661,Sideroblastic anaemia,5195,rare,other,0,False,False
+10040748,Sinus perforation,5211,rare,other,0,False,False
+10041068,Small cell lung cancer extensive stage,5265,rare,malignancy,302,True,True
+10041126,Small intestine gangrene,5272,rare,other,0,False,False
+10041509,Spherocytic anaemia,5310,extreme,other,0,False,False
+10041661,Splenorenal shunt,5346,extreme,renal,128,True,True
+10041663,Splinter haemorrhages,5348,rare,bleeding_coagulation,170,True,True
+10041848,Squamous cell carcinoma of the cervix,5361,rare,malignancy,302,True,True
+10041857,Squamous cell carcinoma of the oral cavity,5363,rare,malignancy,302,True,True
+10041866,Squamous cell carcinoma of the vagina,5365,extreme,malignancy,302,True,True
+10041875,Squamous cell carcinoma of the vulva,5366,extreme,malignancy,302,True,True
+10042248,Stroke volume increased,5407,extreme,other,0,False,False
+10042332,Subclavian artery embolism,5415,extreme,thrombosis_embolism,153,True,True
+10042334,Subclavian artery thrombosis,5416,rare,thrombosis_embolism,153,True,True
+10042440,Sudden infant death syndrome,5430,rare,other,0,False,False
+10042549,Superficial spreading melanoma stage I,5438,extreme,malignancy,302,True,True
+10042550,Superficial spreading melanoma stage II,5439,extreme,malignancy,302,True,True
+10042551,Superficial spreading melanoma stage III,5440,extreme,malignancy,302,True,True
+10042552,Superficial spreading melanoma stage IV,5441,extreme,malignancy,302,True,True
+10042553,Superficial spreading melanoma stage unspecified,5442,rare,malignancy,302,True,True
+10042863,Synovial sarcoma,5476,extreme,malignancy,302,True,True
+10042864,Synovial sarcoma metastatic,5477,extreme,malignancy,302,True,True
+10042970,T-cell chronic lymphocytic leukaemia,5486,extreme,malignancy,302,True,True
+10042979,T-cell lymphoma recurrent,5488,extreme,malignancy,302,True,True
+10042984,T-cell lymphoma stage IV,5490,rare,malignancy,302,True,True
+10042985,T-cell prolymphocytic leukaemia,5491,extreme,malignancy,302,True,True
+10042987,T-cell type acute leukaemia,5492,rare,malignancy,302,True,True
+10043074,Tachycardia foetal,5494,rare,cardiac_arrhythmia_qt,42,True,True
+10043337,Testicular infarction,5533,extreme,thrombosis_embolism,153,True,True
+10043540,Thromboangiitis obliterans,5562,rare,thrombosis_embolism,153,True,True
+10043581,Thrombophlebitis migrans,5570,extreme,thrombosis_embolism,153,True,True
+10043605,Thrombosed varicose vein,5573,rare,thrombosis_embolism,153,True,True
+10043634,Thrombosis prophylaxis,5576,rare,thrombosis_embolism,153,True,True
+10043965,Tongue neoplasm benign,5621,extreme,malignancy,302,True,True
+10044285,Tracheal cancer,5666,extreme,malignancy,302,True,True
+10044299,Tracheal ulcer,5670,extreme,other,0,False,False
+10044407,Transitional cell cancer of the renal pelvis and ureter,5686,extreme,renal,128,True,True
+10044426,Transitional cell carcinoma urethra,5688,extreme,malignancy,302,True,True
+10044520,Traumatic delivery,5697,extreme,hepatic,111,True,True
+10044546,Traumatic ulcer,5700,rare,other,0,False,False
+10045168,Tumour embolism,5737,rare,thrombosis_embolism,153,True,True
+10045455,Umbilical haemorrhage,5768,rare,bleeding_coagulation,170,True,True
+10046337,Urate nephropathy,5785,rare,renal,128,True,True
+10046394,Ureteric cancer metastatic,5789,extreme,malignancy,302,True,True
+10046433,Urethral cancer metastatic,5798,extreme,malignancy,302,True,True
+10046770,Uterine carcinoma in situ,5854,extreme,malignancy,302,True,True
+10046799,Uterine leiomyosarcoma,5863,extreme,malignancy,302,True,True
+10046862,Vaccination failure,5876,extreme,other,0,False,False
+10046868,Vacuum extractor delivery,5877,extreme,hepatic,111,True,True
+10047458,Viral hepatitis carrier,5974,extreme,hepatic,111,True,True
+10047745,Vulval cancer stage 0,6042,extreme,malignancy,302,True,True
+10047746,Vulval cancer stage I,6043,extreme,malignancy,302,True,True
+10047763,Vulval oedema,6046,rare,other,0,False,False
+10047822,Warm type haemolytic anaemia,6058,rare,other,0,False,False
+10048007,Withdrawal hypertension,6090,rare,other,0,False,False
+10048385,Pneumonia aspergillus,6127,rare,respiratory,172,True,True
+10048492,Corneal ulcer,6145,rare,other,0,False,False
+10048664,Agonal death struggle,6195,rare,other,0,False,False
+10048831,Chest wall necrosis,6259,extreme,other,0,False,False
+10048834,Polycystic liver disease,6261,rare,hepatic,111,True,True
+10048849,Myocardial haemorrhage,6266,rare,bleeding_coagulation,170,True,True
+10048974,Cardiac pseudoaneurysm,6323,rare,other,0,False,False
+10049037,Coma acidotic,6352,extreme,cns_seizure_neuro,94,True,True
+10049057,Congenital adrenal gland hypoplasia,6362,extreme,renal,128,True,True
+10049067,Spindle cell sarcoma,6366,rare,malignancy,302,True,True
+10049102,Renal hypoplasia,6384,rare,renal,128,True,True
+10049171,Pulmonary vein stenosis,6406,extreme,respiratory,172,True,True
+10049236,Spinal epidural haemorrhage,6433,rare,bleeding_coagulation,170,True,True
+10049448,Urethral ulcer,6474,extreme,other,0,False,False
+10049478,Liver graft loss,6486,extreme,hepatic,111,True,True
+10049557,Bone marrow leukaemic cell infiltration,6517,extreme,malignancy,302,True,True
+10049572,Testicular necrosis,6522,extreme,other,0,False,False
+10049630,Oedema due to renal disease,6531,rare,renal,128,True,True
+10049631,Oedema due to hepatic disease,6532,rare,hepatic,111,True,True
+10049632,Oedema due to cardiac disease,6533,rare,other,0,False,False
+10049653,Hepatic candidiasis,6539,extreme,hepatic,111,True,True
+10049671,Negative cardiac inotropic effect,6550,extreme,other,0,False,False
+10049723,Metastases to thyroid,6570,rare,metabolic_endocrine,72,True,True
+10049724,Metastases to eye,6571,rare,malignancy,302,True,True
+10049726,Metastases to uterus,6572,rare,malignancy,302,True,True
+10049728,Metastases to pituitary gland,6573,extreme,malignancy,302,True,True
+10049730,Metastases to muscle,6574,rare,malignancy,302,True,True
+10049739,Renal artery fibromuscular dysplasia,6580,rare,renal,128,True,True
+10049775,Neonatal tachycardia,6597,extreme,cardiac_arrhythmia_qt,42,True,True
+10049776,Renal impairment neonatal,6598,extreme,renal,128,True,True
+10049780,Neonatal cardiac failure,6600,extreme,other,0,False,False
+10049781,Hypertension neonatal,6601,extreme,other,0,False,False
+10049814,Renal cyst ruptured,6617,rare,renal,128,True,True
+10049942,Renal artery dissection,6646,extreme,renal,128,True,True
+10049995,Neonatal hepatomegaly,6661,extreme,hepatic,111,True,True
+10050022,Cervix haemorrhage uterine,6673,rare,bleeding_coagulation,170,True,True
+10050056,Gastrostomy failure,6681,extreme,other,0,False,False
+10050081,Neonatal hypoxia,6686,rare,respiratory,172,True,True
+10050106,Paroxysmal arrhythmia,6703,extreme,cardiac_arrhythmia_qt,42,True,True
+10050110,Carcinoid tumour of the duodenum,6704,extreme,malignancy,302,True,True
+10050157,Cerebral haemorrhage foetal,6712,extreme,bleeding_coagulation,170,True,True
+10050176,Renal oncocytoma,6723,rare,renal,128,True,True
+10050210,Epiglottis ulcer,6740,extreme,other,0,False,False
+10050211,Tonsillar ulcer,6741,rare,other,0,False,False
+10050266,Ureteral necrosis,6753,rare,other,0,False,False
+10050283,Tumour ulceration,6759,rare,malignancy,302,True,True
+10050459,Pulmonary oedema neonatal,6811,extreme,respiratory,172,True,True
+10050487,Pinealoblastoma,6818,extreme,malignancy,302,True,True
+10050502,Neuropathic ulcer,6822,rare,cns_seizure_neuro,94,True,True
+10050504,Leukopenia neonatal,6823,extreme,other,0,False,False
+10050701,Congenital pulmonary hypertension,6867,rare,respiratory,172,True,True
+10050842,Liver carcinoma ruptured,6914,rare,hepatic,111,True,True
+10051130,Congenital hepatomegaly,6998,extreme,hepatic,111,True,True
+10051166,Parotid gland haemorrhage,7011,extreme,bleeding_coagulation,170,True,True
+10051186,Respiratory sighs,7019,extreme,respiratory,172,True,True
+10051199,Hepatic artery stenosis,7023,rare,hepatic,111,True,True
+10051348,Gastric ulcer helicobacter,7079,rare,other,0,False,False
+10051455,Malignant myopia,7111,extreme,malignancy,302,True,True
+10051547,Bronchial ulceration,7137,extreme,respiratory,172,True,True
+10051565,Hepatic displacement,7145,extreme,hepatic,111,True,True
+10051590,Hepatosplenic candidiasis,7151,rare,hepatic,111,True,True
+10051610,Renal and pancreas transplant rejection,7160,extreme,renal,128,True,True
+10051624,Myocardial reperfusion injury,7163,extreme,other,0,False,False
+10051644,Atrioventricular extrasystoles,7171,extreme,other,0,False,False
+10051659,Hepatic siderosis,7180,rare,hepatic,111,True,True
+10051664,Metastases to abdominal wall,7184,rare,malignancy,302,True,True
+10051665,Metastases to diaphragm,7185,extreme,malignancy,302,True,True
+10051667,Metastases to gallbladder,7186,extreme,malignancy,302,True,True
+10051669,Metastases to mouth,7187,rare,malignancy,302,True,True
+10051670,Metastases to nasal sinuses,7188,extreme,malignancy,302,True,True
+10051671,Metastases to oesophagus,7189,extreme,malignancy,302,True,True
+10051677,Metastases to pharynx,7191,extreme,malignancy,302,True,True
+10051678,Metastases to prostate,7192,extreme,malignancy,302,True,True
+10051679,Metastases to rectum,7193,extreme,malignancy,302,True,True
+10051680,Metastases to retroperitoneum,7194,rare,malignancy,302,True,True
+10051681,Metastases to salivary gland,7195,extreme,malignancy,302,True,True
+10051685,Metastases to trachea,7199,extreme,malignancy,302,True,True
+10051705,Hepatic cyst infection,7206,extreme,hepatic,111,True,True
+10051708,Lymphoma cutis,7208,rare,malignancy,302,True,True
+10051709,Gastrinoma malignant,7209,extreme,malignancy,302,True,True
+10051711,Nasal neoplasm benign,7210,extreme,malignancy,302,True,True
+10051715,Nephrostomy tube placement,7213,rare,renal,128,True,True
+10051877,Testicular haemorrhage,7264,rare,bleeding_coagulation,170,True,True
+10051899,Anaemic hypoxia,7272,extreme,respiratory,172,True,True
+10051922,Hereditary non-polyposis colorectal cancer syndrome,7283,extreme,malignancy,302,True,True
+10051932,Diaphragm neoplasm,7285,extreme,malignancy,302,True,True
+10051945,Pleura carcinoma,7291,extreme,malignancy,302,True,True
+10051948,Renal adenoma,7293,extreme,renal,128,True,True
+10051990,Cortical laminar necrosis,7301,extreme,other,0,False,False
+10051991,Hepatic artery occlusion,7302,rare,thrombosis_embolism,153,True,True
+10052178,Lymphocytic lymphoma,7366,rare,malignancy,302,True,True
+10052233,Mycobacterium kansasii pneumonia,7380,extreme,respiratory,172,True,True
+10052245,Bronchial neoplasm,7387,rare,respiratory,172,True,True
+10052274,Hepatopulmonary syndrome,7402,extreme,hepatic,111,True,True
+10052328,Hepatitis B core antigen positive,7423,rare,hepatic,111,True,True
+10052329,Hepatitis B e antigen positive,7424,extreme,hepatic,111,True,True
+10052360,Colorectal adenocarcinoma,7439,rare,malignancy,302,True,True
+10052367,Meningeal leukaemia,7443,extreme,malignancy,302,True,True
+10052368,Leukaemic infiltration pulmonary,7444,extreme,respiratory,172,True,True
+10052471,Iliac vein thrombosis,7483,rare,thrombosis_embolism,153,True,True
+10052475,Age indeterminate myocardial infarction,7485,rare,thrombosis_embolism,153,True,True
+10052488,Oesophageal ulcer perforation,7487,extreme,other,0,False,False
+10052550,Liver induration,7501,extreme,hepatic,111,True,True
+10052552,Hepatitis B virus,7502,rare,hepatic,111,True,True
+10052554,Foetor hepaticus,7503,extreme,hepatic,111,True,True
+10052644,Congenital pulmonary valve atresia,7521,rare,respiratory,172,True,True
+10052648,Cancer gene carrier,7523,extreme,malignancy,302,True,True
+10052681,Valvuloplasty cardiac,7531,extreme,other,0,False,False
+10052746,Uterine adenocarcinoma,7541,extreme,malignancy,302,True,True
+10052762,Septic necrosis,7548,extreme,immune_infection_sepsis,264,True,True
+10052819,Carcinoid tumour of the small bowel,7565,extreme,malignancy,302,True,True
+10052833,Eosinophilic pneumonia chronic,7568,rare,respiratory,172,True,True
+10052909,Cardiac rehabilitation therapy,7585,rare,other,0,False,False
+10052910,Cardiac septal defect repair,7586,extreme,other,0,False,False
+10053000,Hepaticojejunostomy,7617,extreme,hepatic,111,True,True
+10053138,Congenital aplastic anaemia,7635,extreme,other,0,False,False
+10053176,Cyclic neutropenia,7649,rare,immune_infection_sepsis,264,True,True
+10053180,Leukaemia cutis,7652,rare,malignancy,302,True,True
+10053182,Arteriovenous graft thrombosis,7654,extreme,thrombosis_embolism,153,True,True
+10053190,Splenic neoplasm malignancy unspecified,7659,rare,malignancy,302,True,True
+10053199,Leukoerythroblastic anaemia,7665,rare,other,0,False,False
+10053231,Adenoid cystic carcinoma,7678,rare,malignancy,302,True,True
+10053271,Cardiac pacemaker revision,7692,extreme,other,0,False,False
+10053420,Bronchopulmonary disease,7738,rare,respiratory,172,True,True
+10053438,Cardiac monitoring,7745,rare,other,0,False,False
+10053440,Cardiac monitoring abnormal,7746,extreme,other,0,False,False
+10053453,Cardiac imaging procedure abnormal,7747,extreme,other,0,False,False
+10053486,Pacemaker generated arrhythmia,7762,extreme,cardiac_arrhythmia_qt,42,True,True
+10053497,Cardiac ventriculogram left,7767,rare,other,0,False,False
+10053499,Cardiac ventriculogram left abnormal,7768,rare,other,0,False,False
+10053584,Neonatal pneumonia,7791,rare,respiratory,172,True,True
+10053624,Solitary kidney,7798,rare,renal,128,True,True
+10053632,Reactive psychosis,7802,rare,other,0,False,False
+10053645,Optic nerve neoplasm,7809,rare,malignancy,302,True,True
+10053768,Gastroduodenal haemorrhage,7847,rare,bleeding_coagulation,170,True,True
+10053973,Hepatic cyst ruptured,7912,extreme,hepatic,111,True,True
+10053995,Implant site haemorrhage,7919,rare,bleeding_coagulation,170,True,True
+10054082,Scan myocardial perfusion,7944,extreme,other,0,False,False
+10054096,Haemorrhagic tumour necrosis,7951,extreme,malignancy,302,True,True
+10054125,Perihepatic discomfort,7962,extreme,hepatic,111,True,True
+10054213,Citrobacter sepsis,7987,extreme,immune_infection_sepsis,264,True,True
+10054264,Helicobacter sepsis,8000,extreme,immune_infection_sepsis,264,True,True
+10054784,Contralateral breast cancer,8016,rare,malignancy,302,True,True
+10054936,Cardiac cirrhosis,8064,rare,hepatic,111,True,True
+10054943,Omentum neoplasm,8070,extreme,malignancy,302,True,True
+10054951,Disseminated large cell lymphoma,8074,extreme,malignancy,302,True,True
+10054978,Melanaemia,8082,extreme,other,0,False,False
+10054991,Pulmonary haematoma,8085,rare,bleeding_coagulation,170,True,True
+10054995,Infusion site ulcer,8088,extreme,other,0,False,False
+10055007,Carcinoid tumour of the pancreas,8096,extreme,malignancy,302,True,True
+10055017,Ear neoplasm malignant,8099,rare,malignancy,302,True,True
+10055031,Vascular neoplasm,8110,rare,malignancy,302,True,True
+10055046,Lichen myxoedematosus,8119,extreme,other,0,False,False
+10055047,Splenic necrosis,8120,rare,other,0,False,False
+10055094,Cervix cancer metastatic,8132,rare,malignancy,302,True,True
+10055095,Adrenal gland cancer metastatic,8133,extreme,renal,128,True,True
+10055096,Anal cancer metastatic,8134,extreme,malignancy,302,True,True
+10055103,Testicular cancer metastatic,8138,extreme,malignancy,302,True,True
+10055105,Sinus cancer metastatic,8139,extreme,malignancy,302,True,True
+10055108,Thymic cancer metastatic,8141,extreme,malignancy,302,True,True
+10055109,Tongue cancer metastatic,8142,extreme,malignancy,302,True,True
+10055111,Biliary cancer metastatic,8144,rare,malignancy,302,True,True
+10055112,Lymph node cancer metastatic,8145,rare,malignancy,302,True,True
+10055115,Skin cancer metastatic,8148,rare,malignancy,302,True,True
+10055126,Arteriovenous graft site haemorrhage,8154,rare,bleeding_coagulation,170,True,True
+10055128,Autoimmune neutropenia,8156,rare,immune_infection_sepsis,264,True,True
+10055670,Necrotising ulcerative gingivostomatitis,8173,extreme,other,0,False,False
+10055803,Haemorrhage coronary artery,8179,rare,bleeding_coagulation,170,True,True
+10055909,Catheter site oedema,8182,rare,other,0,False,False
+10055953,Scleroedema,8183,rare,other,0,False,False
+10056203,Hepatic embolisation,8189,rare,thrombosis_embolism,153,True,True
+10056251,Metastases to urinary tract,8198,extreme,malignancy,302,True,True
+10056293,Renal vein occlusion,8216,extreme,thrombosis_embolism,153,True,True
+10056295,Catheter site necrosis,8218,extreme,other,0,False,False
+10056296,Neoplasm of thymus,8219,extreme,malignancy,302,True,True
+10056302,Hepatic dysplasia,8221,extreme,hepatic,111,True,True
+10056305,Hypopharyngeal neoplasm,8224,extreme,malignancy,302,True,True
+10056326,Transient psychosis,8228,rare,other,0,False,False
+10056339,Autonomic failure syndrome,8234,rare,other,0,False,False
+10056347,Alcoholic seizure,8240,extreme,cns_seizure_neuro,94,True,True
+10056424,Korsakoff's psychosis alcoholic,8271,extreme,other,0,False,False
+10056518,Septic phlebitis,8302,extreme,immune_infection_sepsis,264,True,True
+10056558,Peritoneal mesothelioma malignant,8315,extreme,malignancy,302,True,True
+10056664,Retroperitoneal neoplasm,8336,rare,malignancy,302,True,True
+10056670,Lymphomatoid papulosis,8340,rare,malignancy,302,True,True
+10056672,Neuroectodermal neoplasm,8342,extreme,malignancy,302,True,True
+10056885,Adenoviral hepatitis,8385,rare,hepatic,111,True,True
+10056956,Subacute hepatic failure,8391,rare,hepatic,111,True,True
+10057038,Vocal cord neoplasm,8426,rare,malignancy,302,True,True
+10057043,Dermatofibrosarcoma,8429,extreme,malignancy,302,True,True
+10057070,Dermatofibrosarcoma protuberans,8431,extreme,malignancy,302,True,True
+10057266,Signet-ring cell carcinoma,8474,extreme,malignancy,302,True,True
+10057269,Mucoepidermoid carcinoma,8477,rare,malignancy,302,True,True
+10057345,Renal lipomatosis,8499,extreme,renal,128,True,True
+10057348,Gastric ulcer surgery,8502,extreme,other,0,False,False
+10057398,Hepatitis A positive,8519,rare,hepatic,111,True,True
+10057403,Choroidal infarction,8521,extreme,thrombosis_embolism,153,True,True
+10057405,Choroid neoplasm,8522,extreme,malignancy,302,True,True
+10057406,Conjunctival neoplasm,8523,extreme,malignancy,302,True,True
+10057407,Retinal neoplasm,8524,extreme,malignancy,302,True,True
+10057412,Iris neoplasm,8528,extreme,malignancy,302,True,True
+10057418,Iris haemorrhage,8531,extreme,bleeding_coagulation,170,True,True
+10057431,Scleral oedema,8537,extreme,other,0,False,False
+10057438,Epiglottic carcinoma,8543,extreme,malignancy,302,True,True
+10057444,Oropharyngeal neoplasm,8548,extreme,malignancy,302,True,True
+10057447,Paranasal sinus benign neoplasm,8550,extreme,malignancy,302,True,True
+10057448,Paranasal sinus neoplasm,8551,extreme,malignancy,302,True,True
+10057450,Tonsillar haemorrhage,8553,extreme,bleeding_coagulation,170,True,True
+10057465,Pulmonary valve sclerosis,8563,extreme,respiratory,172,True,True
+10057478,Respiratory fremitus,8570,rare,respiratory,172,True,True
+10057481,Lupus pneumonitis,8572,rare,respiratory,172,True,True
+10057570,Respiratory dyskinesia,8590,extreme,respiratory,172,True,True
+10057571,Ocular retrobulbar haemorrhage,8591,rare,bleeding_coagulation,170,True,True
+10057613,Thromboembolic stroke,8613,rare,thrombosis_embolism,153,True,True
+10057739,Purpura non-thrombocytopenic,8645,rare,bleeding_coagulation,170,True,True
+10057767,Corynebacterium sepsis,8650,rare,immune_infection_sepsis,264,True,True
+10057777,Vertebral artery thrombosis,8652,extreme,thrombosis_embolism,153,True,True
+10057868,Upper respiratory tract infection bacterial,8671,rare,immune_infection_sepsis,264,True,True
+10057935,Glaucomatous optic disc atrophy,8689,rare,other,0,False,False
+10058014,Infected neoplasm,8711,rare,malignancy,302,True,True
+10058016,Infective thrombosis,8713,rare,thrombosis_embolism,153,True,True
+10058041,Wound sepsis,8726,rare,immune_infection_sepsis,264,True,True
+10058079,Anomalous pulmonary venous connection,8736,rare,respiratory,172,True,True
+10058093,Arrhythmogenic right ventricular dysplasia,8741,extreme,cardiac_arrhythmia_qt,42,True,True
+10058120,Tuberculosis liver,8755,rare,hepatic,111,True,True
+10058156,Reperfusion arrhythmia,8768,rare,cardiac_arrhythmia_qt,42,True,True
+10058307,Metastases to peripheral vascular system,8785,extreme,malignancy,302,True,True
+10058432,Tongue carcinoma stage III,8809,extreme,malignancy,302,True,True
+10058433,Tongue carcinoma stage IV,8810,extreme,malignancy,302,True,True
+10058440,Myocardiac abscess,8811,rare,immune_infection_sepsis,264,True,True
+10058526,Oesophageal adenocarcinoma metastatic,8839,extreme,malignancy,302,True,True
+10058527,Oesophageal squamous cell carcinoma metastatic,8840,extreme,malignancy,302,True,True
+10058596,Renal cyst infection,8858,rare,renal,128,True,True
+10058671,Leukaemic infiltration hepatic,8874,extreme,hepatic,111,True,True
+10058729,Embolia cutis medicamentosa,8893,extreme,thrombosis_embolism,153,True,True
+10058875,Haemophilus sepsis,8941,extreme,immune_infection_sepsis,264,True,True
+10058876,Herpes sepsis,8942,extreme,immune_infection_sepsis,264,True,True
+10058941,Bile duct necrosis,8969,rare,other,0,False,False
+10058955,Extradural neoplasm,8975,rare,malignancy,302,True,True
+10058991,Hepatic vein occlusion,8989,rare,thrombosis_embolism,153,True,True
+10059012,Nipple oedema,8999,extreme,other,0,False,False
+10059025,Coronary bypass thrombosis,9003,rare,thrombosis_embolism,153,True,True
+10059031,Blood stem cell harvest failure,9006,rare,other,0,False,False
+10059032,Blood stem cell transplant failure,9007,rare,other,0,False,False
+10059051,Parathyroid haemorrhage,9015,extreme,bleeding_coagulation,170,True,True
+10059054,Shunt thrombosis,9017,rare,thrombosis_embolism,153,True,True
+10059070,Pelvic sepsis,9023,extreme,immune_infection_sepsis,264,True,True
+10059160,Pulmonary sequestration,9049,extreme,respiratory,172,True,True
+10059163,Cardiac massage,9051,rare,other,0,False,False
+10059193,Acute hepatitis B,9063,rare,hepatic,111,True,True
+10059232,Epileptic psychosis,9073,extreme,cns_seizure_neuro,94,True,True
+10059267,Delirium febrile,9082,extreme,cns_seizure_neuro,94,True,True
+10059323,Pancreatic carcinoma stage III,9089,extreme,malignancy,302,True,True
+10059325,Hepatic cancer stage IV,9090,rare,hepatic,111,True,True
+10059376,Bile duct cancer stage IV,9100,extreme,malignancy,302,True,True
+10059518,Pleural mesothelioma malignant,9148,rare,respiratory,172,True,True
+10059613,Stroke in evolution,9174,rare,other,0,False,False
+10059640,Ureaplasma infection,9180,extreme,immune_infection_sepsis,264,True,True
+10059668,Renal lymphocele,9188,rare,renal,128,True,True
+10059862,Cardiac resynchronisation therapy,9214,extreme,other,0,False,False
+10059943,Pulmonary function test increased,9236,extreme,respiratory,172,True,True
+10059982,Alpha tumour necrosis factor increased,9243,extreme,malignancy,302,True,True
+10060047,Hepatitis B DNA assay positive,9253,rare,hepatic,111,True,True
+10060105,Liver function test,9264,rare,hepatic,111,True,True
+10060106,Liver function test normal,9265,extreme,hepatic,111,True,True
+10060121,Squamous cell carcinoma of head and neck,9266,rare,malignancy,302,True,True
+10060196,Pulmonary arterial pressure,9274,extreme,respiratory,172,True,True
+10060231,Pulmonary arterial pressure decreased,9276,rare,respiratory,172,True,True
+10060233,Pulmonary arterial pressure abnormal,9277,rare,respiratory,172,True,True
+10060712,Skin neoplasm bleeding,9299,extreme,bleeding_coagulation,170,True,True
+10060717,Mesenteric haemorrhage,9301,extreme,bleeding_coagulation,170,True,True
+10060737,Congenital nephrotic syndrome,9304,extreme,renal,128,True,True
+10060794,Hepatic enzyme decreased,9324,rare,hepatic,111,True,True
+10060971,Astrocytoma malignant,9405,extreme,malignancy,302,True,True
+10060992,Benign anorectal neoplasm,9414,extreme,malignancy,302,True,True
+10060994,Benign endocrine neoplasm,9416,extreme,malignancy,302,True,True
+10060997,Benign lymph node neoplasm,9419,rare,malignancy,302,True,True
+10061003,Benign small intestinal neoplasm,9423,extreme,malignancy,302,True,True
+10061004,Benign soft tissue neoplasm,9424,rare,malignancy,302,True,True
+10061007,Benign uterine neoplasm,9426,rare,malignancy,302,True,True
+10061025,Cardiac neoplasm malignant,9442,extreme,malignancy,302,True,True
+10061031,Thymoma malignant,9446,rare,malignancy,302,True,True
+10061065,Congenital hepatobiliary anomaly,9469,extreme,hepatic,111,True,True
+10061074,Congenital pulmonary artery anomaly,9477,extreme,respiratory,172,True,True
+10061075,Congenital pulmonary valve disorder,9478,extreme,respiratory,172,True,True
+10061082,Cardiac valve sclerosis,9485,rare,other,0,False,False
+10061088,Connective tissue neoplasm,9487,extreme,malignancy,302,True,True
+10061121,Endocrine neoplasm,9511,extreme,malignancy,302,True,True
+10061122,Endocrine neoplasm malignant,9512,extreme,malignancy,302,True,True
+10061153,Female reproductive neoplasm,9531,extreme,malignancy,302,True,True
+10061170,"Follicle centre lymphoma, follicular grade I, II, III",9543,rare,malignancy,302,True,True
+10061183,Genitourinary tract neoplasm,9554,rare,malignancy,302,True,True
+10061184,Germ cell cancer,9555,rare,malignancy,302,True,True
+10061187,Haematopoietic neoplasm,9557,extreme,malignancy,302,True,True
+10061237,Malignant anorectal neoplasm,9592,extreme,malignancy,302,True,True
+10061239,Malignant hepatobiliary neoplasm,9593,extreme,hepatic,111,True,True
+10061240,Malignant lymphoid neoplasm,9594,rare,malignancy,302,True,True
+10061241,Malignant mediastinal neoplasm,9595,rare,malignancy,302,True,True
+10061248,Intestinal ulcer perforation,9600,rare,other,0,False,False
+10061252,Intraocular melanoma,9604,rare,malignancy,302,True,True
+10061268,Malignant nervous system neoplasm,9618,extreme,malignancy,302,True,True
+10061270,Malignant respiratory tract neoplasm,9620,rare,respiratory,172,True,True
+10061271,Malignant soft tissue neoplasm,9621,extreme,malignancy,302,True,True
+10061272,Malignant urinary tract neoplasm,9622,rare,malignancy,302,True,True
+10061282,Meningeal neoplasm,9629,rare,malignancy,302,True,True
+10061288,Metastases to reproductive organ,9635,extreme,malignancy,302,True,True
+10061317,Oedema neonatal,9660,extreme,other,0,False,False
+10061332,Paraganglion neoplasm,9674,extreme,malignancy,302,True,True
+10061344,Peritoneal neoplasm,9684,rare,malignancy,302,True,True
+10061348,Pineal neoplasm,9686,extreme,malignancy,302,True,True
+10061377,Tendon neoplasm,9708,extreme,malignancy,302,True,True
+10061378,Testicular germ cell cancer,9709,extreme,malignancy,302,True,True
+10061379,Testicular neoplasm,9710,rare,malignancy,302,True,True
+10061398,Urinary tract neoplasm,9723,rare,malignancy,302,True,True
+10061473,Pulmonary radiation injury,9771,rare,respiratory,172,True,True
+10061490,Renal function test,9782,extreme,renal,128,True,True
+10061541,Pulmonary valve disease,9813,rare,respiratory,172,True,True
+10061550,Small intestinal ulcer haemorrhage,9818,rare,bleeding_coagulation,170,True,True
+10061610,Abdominal wall neoplasm,9852,extreme,malignancy,302,True,True
+10061622,Adrenalectomy,9861,extreme,renal,128,True,True
+10061629,Anal neoplasm,9867,extreme,malignancy,302,True,True
+10061691,Benign mesothelioma,9901,extreme,other,0,False,False
+10061692,Benign muscle neoplasm,9902,rare,malignancy,302,True,True
+10061746,Cartilage neoplasm,9928,extreme,malignancy,302,True,True
+10061781,Complication of delivery,9946,rare,hepatic,111,True,True
+10061825,Duodenal neoplasm,9971,rare,malignancy,302,True,True
+10061895,Ovarian germ cell cancer stage II,10008,extreme,malignancy,302,True,True
+10061938,Scan adrenal gland abnormal,10036,extreme,renal,128,True,True
+10061953,Renal scan abnormal,10041,rare,renal,128,True,True
+10061967,Gastric cancer stage IV,10049,rare,malignancy,302,True,True
+10061975,Gastrointestinal ulcer perforation,10057,rare,other,0,False,False
+10061982,Severe acute respiratory syndrome,10064,rare,respiratory,172,True,True
+10061993,Haemorrhage neonatal,10071,extreme,bleeding_coagulation,170,True,True
+10061997,Hepatectomy,10075,rare,hepatic,111,True,True
+10062001,Hepatoblastoma,10078,rare,hepatic,111,True,True
+10062038,Lip neoplasm,10102,extreme,malignancy,302,True,True
+10062041,Lung infiltration malignant,10105,extreme,malignancy,302,True,True
+10062064,Penis carcinoma,10117,rare,malignancy,302,True,True
+10062113,Splenic marginal zone lymphoma,10147,extreme,malignancy,302,True,True
+10062131,Tonsillar neoplasm,10160,extreme,malignancy,302,True,True
+10062165,Vaginal neoplasm,10172,rare,malignancy,302,True,True
+10062219,Upper respiratory fungal infection,10212,rare,immune_infection_sepsis,264,True,True
+10062221,Ureteral neoplasm,10214,extreme,malignancy,302,True,True
+10062223,Urethral neoplasm,10216,extreme,malignancy,302,True,True
+10062269,Adrenalitis,10244,rare,renal,128,True,True
+10062341,Congenital anomaly of adrenal gland,10273,extreme,renal,128,True,True
+10062363,Truncus coeliacus thrombosis,10285,extreme,thrombosis_embolism,153,True,True
+10062550,Renal salt-wasting syndrome,10305,rare,renal,128,True,True
+10062573,Brain stem thrombosis,10312,rare,thrombosis_embolism,153,True,True
+10062622,Pigment nephropathy,10324,extreme,renal,128,True,True
+10062657,Septic rash,10335,extreme,immune_infection_sepsis,264,True,True
+10062684,Somatic hallucination,10344,extreme,other,0,False,False
+10062824,"Hallucination, synaesthetic",10370,extreme,other,0,False,False
+10062878,Gastrooesophageal cancer,10373,rare,malignancy,302,True,True
+10062904,Hormone-refractory prostate cancer,10383,extreme,malignancy,302,True,True
+10062955,Naevus haemorrhage,10395,extreme,bleeding_coagulation,170,True,True
+10063044,Ectopic kidney,10417,rare,renal,128,True,True
+10063082,Acute right ventricular failure,10430,rare,other,0,False,False
+10063083,Chronic left ventricular failure,10431,extreme,other,0,False,False
+10063084,Chronic right ventricular failure,10432,extreme,other,0,False,False
+10063093,Basilar artery thrombosis,10437,rare,thrombosis_embolism,153,True,True
+10063411,Hepatitis B antigen positive,10513,extreme,hepatic,111,True,True
+10063523,Colon cancer stage 0,10529,rare,malignancy,302,True,True
+10063532,Allergic respiratory disease,10532,rare,respiratory,172,True,True
+10063561,Pulmonary artery wall hypertrophy,10544,extreme,respiratory,172,True,True
+10063577,Graft haemorrhage,10551,rare,bleeding_coagulation,170,True,True
+10063609,Porocarcinoma,10564,extreme,malignancy,302,True,True
+10063611,Lung neoplasm surgery,10566,extreme,malignancy,302,True,True
+10063693,Malignant neoplasm of eyelid,10591,extreme,malignancy,302,True,True
+10063707,Benign neoplasm of eyelid,10593,extreme,malignancy,302,True,True
+10063710,Kidney ablation,10595,extreme,renal,128,True,True
+10063741,Hepatic amoebiasis,10601,extreme,hepatic,111,True,True
+10063749,Pulmonary pneumatocele,10606,extreme,respiratory,172,True,True
+10063776,Implant site oedema,10613,rare,other,0,False,False
+10063817,Cervix oedema,10626,extreme,other,0,False,False
+10063818,Vaginal oedema,10627,extreme,other,0,False,False
+10063863,Implant site necrosis,10645,extreme,other,0,False,False
+10063868,Implant site thrombosis,10647,rare,thrombosis_embolism,153,True,True
+10063908,Non-Hodgkin's lymphoma unspecified histology aggressive,10662,extreme,malignancy,302,True,True
+10063945,Pulmonary amyloidosis,10675,rare,respiratory,172,True,True
+10063955,Lipoedema,10678,extreme,other,0,False,False
+10064055,Lip squamous cell carcinoma,10697,rare,malignancy,302,True,True
+10064224,Thyroid haemorrhage,10739,extreme,bleeding_coagulation,170,True,True
+10064255,Endometrial metaplasia,10748,extreme,other,0,False,False
+10064269,Bone marrow oedema syndrome,10755,extreme,other,0,False,False
+10064344,Lymphoma transformation,10769,rare,malignancy,302,True,True
+10064550,Myocarditis post infection,10811,extreme,immune_infection_sepsis,264,True,True
+10064598,Penile necrosis,10827,rare,other,0,False,False
+10064620,Placental infarction,10830,rare,thrombosis_embolism,153,True,True
+10064666,Peritoneal perforation,10839,rare,other,0,False,False
+10064668,Hepatic infiltration eosinophilic,10840,rare,hepatic,111,True,True
+10064912,Malignant transformation,10905,extreme,malignancy,302,True,True
+10064938,Tumour perforation,10917,rare,malignancy,302,True,True
+10064946,Tooth socket haemorrhage,10919,rare,bleeding_coagulation,170,True,True
+10064952,Nocardia sepsis,10923,extreme,immune_infection_sepsis,264,True,True
+10064987,Leukaemic infiltration brain,10936,rare,malignancy,302,True,True
+10065036,Cytomegalovirus mucocutaneous ulcer,10949,extreme,other,0,False,False
+10065039,Plasmablastic lymphoma,10951,rare,malignancy,302,True,True
+10065046,Herpes simplex pneumonia,10956,extreme,respiratory,172,True,True
+10065051,Acute hepatitis C,10958,rare,hepatic,111,True,True
+10065215,Hepatic infection bacterial,10999,extreme,hepatic,111,True,True
+10065217,Hepatic infection fungal,11000,rare,hepatic,111,True,True
+10065218,Myocarditis bacterial,11001,extreme,other,0,False,False
+10065291,Pulmonary hilar enlargement,11018,rare,respiratory,172,True,True
+10065427,Reflux nephropathy,11051,extreme,renal,128,True,True
+10065430,HER-2 positive breast cancer,11052,extreme,malignancy,302,True,True
+10065443,Malignant glioma,11055,rare,malignancy,302,True,True
+10065489,Infusion site thrombosis,11068,rare,thrombosis_embolism,153,True,True
+10065617,Psychosis postoperative,11105,extreme,other,0,False,False
+10065704,Peritoneal necrosis,11126,extreme,other,0,False,False
+10065706,Pharyngeal necrosis,11127,extreme,other,0,False,False
+10065712,Gastrointestinal stoma necrosis,11129,rare,other,0,False,False
+10065740,Laryngeal haemorrhage,11138,rare,bleeding_coagulation,170,True,True
+10065741,Ovarian haemorrhage,11139,rare,bleeding_coagulation,170,True,True
+10065743,Ureteric haemorrhage,11140,extreme,bleeding_coagulation,170,True,True
+10065768,Visceral oedema,11146,rare,other,0,False,False
+10065790,Fallopian tube perforation,11153,extreme,other,0,False,False
+10065792,Kidney perforation,11154,extreme,renal,128,True,True
+10065809,Ureteric perforation,11155,rare,other,0,False,False
+10065810,Urethral perforation,11156,extreme,other,0,False,False
+10065818,Vaginal perforation,11161,extreme,other,0,False,False
+10065839,Pleural fistula,11165,extreme,respiratory,172,True,True
+10065854,Chronic eosinophilic leukaemia,11167,extreme,malignancy,302,True,True
+10065855,"Extranodal NK/T-cell lymphoma, nasal type",11168,extreme,malignancy,302,True,True
+10065856,Non-Hodgkin's lymphoma unspecified histology indolent,11169,extreme,malignancy,302,True,True
+10065857,Primary effusion lymphoma,11170,extreme,malignancy,302,True,True
+10065873,Pulmonary fistula,11172,rare,respiratory,172,True,True
+10065918,Prehypertension,11179,rare,other,0,False,False
+10065927,Acute promyelocytic leukaemia differentiation syndrome,11181,extreme,malignancy,302,True,True
+10066001,Cardiac autonomic neuropathy,11193,extreme,cns_seizure_neuro,94,True,True
+10066059,Paradoxical embolism,11205,rare,thrombosis_embolism,153,True,True
+10066075,Sialometaplasia,11209,extreme,other,0,False,False
+10066077,Diastolic hypotension,11210,extreme,other,0,False,False
+10066123,Cardiopulmonary bypass,11220,extreme,respiratory,172,True,True
+10066127,Ischaemic pancreatitis,11222,extreme,thrombosis_embolism,153,True,True
+10066136,Huerthle cell carcinoma,11224,rare,malignancy,302,True,True
+10066231,Central nervous system leukaemia,11252,rare,malignancy,302,True,True
+10066322,Pleural decortication,11271,extreme,respiratory,172,True,True
+10066391,Lupus myocarditis,11287,extreme,other,0,False,False
+10066468,Anaemia of pregnancy,11306,rare,other,0,False,False
+10066471,Squamous cell carcinoma of pharynx,11308,extreme,malignancy,302,True,True
+10066591,Post procedural stroke,11315,rare,other,0,False,False
+10066594,Medulloblastoma recurrent,11318,rare,malignancy,302,True,True
+10066595,Neuroblastoma recurrent,11319,extreme,malignancy,302,True,True
+10066750,Bladder transitional cell carcinoma recurrent,11325,rare,malignancy,302,True,True
+10066751,Bladder transitional cell carcinoma stage I,11326,rare,malignancy,302,True,True
+10066753,Bladder transitional cell carcinoma stage II,11328,extreme,malignancy,302,True,True
+10066754,Bladder transitional cell carcinoma stage III,11329,rare,malignancy,302,True,True
+10066756,Mixed hepatocellular-cholestatic injury,11330,rare,hepatic,111,True,True
+10066769,Testicular oedema,11333,rare,other,0,False,False
+10066857,Myocarditis infectious,11355,extreme,other,0,False,False
+10066875,Congenital renal disorder,11360,rare,renal,128,True,True
+10066879,Gallbladder cancer metastatic,11363,rare,malignancy,302,True,True
+10066954,Myocardial strain,11386,rare,other,0,False,False
+10066993,Umbilical hernia perforation,11402,rare,other,0,False,False
+10067117,Leukaemic infiltration extramedullary,11428,extreme,malignancy,302,True,True
+10067155,Reactive perforating collagenosis,11437,extreme,other,0,False,False
+10067167,Cerebellar embolism,11441,extreme,thrombosis_embolism,153,True,True
+10067184,Burkitt's leukaemia,11445,extreme,malignancy,302,True,True
+10067207,Rebound tachycardia,11450,extreme,cardiac_arrhythmia_qt,42,True,True
+10067276,Cytotoxic oedema,11465,rare,other,0,False,False
+10067277,Cerebral microhaemorrhage,11466,extreme,bleeding_coagulation,170,True,True
+10067281,Portopulmonary hypertension,11467,rare,respiratory,172,True,True
+10067284,Pulmonary arteriopathy,11470,rare,respiratory,172,True,True
+10067285,Vascular resistance pulmonary increased,11471,rare,respiratory,172,True,True
+10067323,Septic arthritis streptococcal,11478,rare,immune_infection_sepsis,264,True,True
+10067334,Pleural infection bacterial,11481,rare,immune_infection_sepsis,264,True,True
+10067362,Radiation necrosis,11489,rare,other,0,False,False
+10067369,Malignant mesenteric neoplasm,11493,extreme,malignancy,302,True,True
+10067389,Herpes simplex hepatitis,11500,rare,hepatic,111,True,True
+10067399,Acute biphenotypic leukaemia,11503,extreme,malignancy,302,True,True
+10067554,Perihepatic abscess,11544,rare,hepatic,111,True,True
+10067566,Pneumonia toxoplasmal,11546,extreme,respiratory,172,True,True
+10067690,Peritoneal membrane failure,11578,extreme,other,0,False,False
+10067737,Lupus hepatitis,11591,extreme,hepatic,111,True,True
+10067774,Tumour necrosis factor receptor-associated periodic syndrome,11605,extreme,malignancy,302,True,True
+10067807,Gingival cancer,11620,rare,malignancy,302,True,True
+10067826,Pulmonary air leakage,11625,extreme,respiratory,172,True,True
+10067877,Kidney malrotation,11631,extreme,renal,128,True,True
+10067993,Mucosal necrosis,11656,rare,other,0,False,False
+10068033,Renal fusion anomaly,11666,extreme,renal,128,True,True
+10068067,Tumour thrombosis,11674,rare,thrombosis_embolism,153,True,True
+10068115,Metastatic carcinoid tumour,11685,extreme,malignancy,302,True,True
+10068116,Metastatic uterine cancer,11686,rare,malignancy,302,True,True
+10068117,Metastatic ocular melanoma,11687,extreme,malignancy,302,True,True
+10068165,Cardiac valve rupture,11696,rare,other,0,False,False
+10068367,Precancerous mucosal lesion,11735,rare,malignancy,302,True,True
+10068378,Hepatitis C RNA decreased,11739,extreme,hepatic,111,True,True
+10068415,Hepatitis B virus test,11747,extreme,hepatic,111,True,True
+10068416,Hepatitis C virus test,11748,extreme,hepatic,111,True,True
+10068513,Pulmonary renal syndrome,11757,rare,renal,128,True,True
+10068535,Stent embolisation,11763,extreme,thrombosis_embolism,153,True,True
+10068582,Breast sarcoma,11771,extreme,malignancy,302,True,True
+10068664,Liver sarcoidosis,11790,extreme,hepatic,111,True,True
+10068677,Splenic embolism,11792,rare,thrombosis_embolism,153,True,True
+10068690,Pulmonary vein occlusion,11795,extreme,thrombosis_embolism,153,True,True
+10068726,Pulmonary hypertensive crisis,11801,rare,respiratory,172,True,True
+10068727,Hepatitis C RNA fluctuation,11802,extreme,hepatic,111,True,True
+10068733,Respiratory fatigue,11803,rare,respiratory,172,True,True
+10068771,Soft tissue neoplasm,11807,rare,malignancy,302,True,True
+10068774,Skin flap necrosis,11809,extreme,other,0,False,False
+10068776,Post embolisation syndrome,11810,rare,thrombosis_embolism,153,True,True
+10068784,Sebaceous carcinoma,11812,extreme,malignancy,302,True,True
+10068821,Periportal oedema,11825,rare,other,0,False,False
+10068909,Pancreatic neuroendocrine tumour metastatic,11842,rare,malignancy,302,True,True
+10068925,Anorectal varices haemorrhage,11845,extreme,bleeding_coagulation,170,True,True
+10068971,Germ cell cancer metastatic,11853,extreme,malignancy,302,True,True
+10068974,Peritoneal carcinoma metastatic,11854,extreme,malignancy,302,True,True
+10069051,Benign ear neoplasm,11866,extreme,malignancy,302,True,True
+10069112,Hepatic vein dilatation,11875,rare,hepatic,111,True,True
+10069140,Myocardial depression,11881,extreme,other,0,False,False
+10069141,Septic encephalopathy,11882,rare,cns_seizure_neuro,94,True,True
+10069152,Granulomatous pneumonitis,11884,extreme,respiratory,172,True,True
+10069360,Leukaemic infiltration,11947,rare,malignancy,302,True,True
+10069384,Ischaemic nephropathy,11954,rare,thrombosis_embolism,153,True,True
+10069388,Pulmonary oil microembolism,11957,extreme,thrombosis_embolism,153,True,True
+10069550,Intrapericardial thrombosis,11974,extreme,thrombosis_embolism,153,True,True
+10069650,Tendon necrosis,11990,extreme,other,0,False,False
+10069679,Perineal ulceration,11997,rare,other,0,False,False
+10069684,Burkholderia cepacia complex sepsis,11998,extreme,immune_infection_sepsis,264,True,True
+10069730,Large cell lung cancer metastatic,12016,extreme,malignancy,302,True,True
+10069807,Duodenal ulcer repair,12025,extreme,other,0,False,False
+10069811,Respiratory syncytial virus bronchitis,12027,extreme,respiratory,172,True,True
+10069827,Coma blister,12029,extreme,cns_seizure_neuro,94,True,True
+10069908,Renal haemangioma,12054,extreme,renal,128,True,True
+10069922,Vascular graft thrombosis,12057,rare,thrombosis_embolism,153,True,True
+10069930,Lacrimal haemorrhage,12059,extreme,bleeding_coagulation,170,True,True
+10070156,Ureaplasma test positive,12099,extreme,other,0,False,False
+10070216,Hepatitis A virus test positive,12112,extreme,hepatic,111,True,True
+10070217,Hepatitis B virus test positive,12113,rare,hepatic,111,True,True
+10070308,Refractory cancer,12130,extreme,malignancy,302,True,True
+10070577,Oestrogen receptor positive breast cancer,12179,extreme,malignancy,302,True,True
+10070664,Heparin-induced thrombocytopenia test positive,12196,rare,bleeding_coagulation,170,True,True
+10070665,Mesoblastic nephroma,12197,extreme,renal,128,True,True
+10070669,Postictal psychosis,12200,extreme,other,0,False,False
+10070737,HIV associated nephropathy,12212,extreme,renal,128,True,True
+10070775,Chemical burn of respiratory tract,12220,extreme,respiratory,172,True,True
+10070833,Respiratory muscle weakness,12226,rare,respiratory,172,True,True
+10070841,Upper respiratory tract irritation,12230,rare,respiratory,172,True,True
+10070867,Uterine leiomyoma embolisation,12233,extreme,thrombosis_embolism,153,True,True
+10070869,Acquired cystic kidney disease,12234,extreme,renal,128,True,True
+10070902,Laryngeal cancer metastatic,12242,extreme,malignancy,302,True,True
+10070905,Ovarian cancer stage I,12243,extreme,malignancy,302,True,True
+10070906,Ovarian cancer stage II,12244,extreme,malignancy,302,True,True
+10070907,Ovarian cancer stage III,12245,extreme,malignancy,302,True,True
+10070908,Ovarian cancer stage IV,12246,extreme,malignancy,302,True,True
+10070936,Pulmonary physical examination abnormal,12253,extreme,respiratory,172,True,True
+10071010,Subchorionic haemorrhage,12264,extreme,bleeding_coagulation,170,True,True
+10071030,Thyroid cancer stage IV,12268,extreme,metabolic_endocrine,72,True,True
+10071038,Human anaplasmosis,12270,extreme,other,0,False,False
+10071043,Basal ganglia stroke,12272,rare,other,0,False,False
+10071075,Atypical mycobacterial pneumonia,12283,extreme,respiratory,172,True,True
+10071198,Allergic hepatitis,12302,extreme,hepatic,111,True,True
+10071251,Tongue cancer recurrent,12310,extreme,malignancy,302,True,True
+10071316,Spinal artery thrombosis,12324,extreme,thrombosis_embolism,153,True,True
+10071344,Hepatitis B core antibody positive,12330,rare,hepatic,111,True,True
+10071346,Hepatitis B surface antibody positive,12331,rare,hepatic,111,True,True
+10071350,Seizure cluster,12332,rare,cns_seizure_neuro,94,True,True
+10071362,Viral sepsis,12334,extreme,immune_infection_sepsis,264,True,True
+10071394,Hyperglycaemic seizure,12342,extreme,cns_seizure_neuro,94,True,True
+10071407,Maternal exposure during delivery,12349,extreme,hepatic,111,True,True
+10071441,Epstein-Barr virus associated lymphoma,12358,rare,malignancy,302,True,True
+10071503,Crystal nephropathy,12362,rare,renal,128,True,True
+10071533,Lung squamous cell carcinoma metastatic,12367,rare,malignancy,302,True,True
+10071542,Neuroendocrine carcinoma metastatic,12370,rare,malignancy,302,True,True
+10071653,Gastrointestinal stromal cancer,12382,extreme,malignancy,302,True,True
+10071664,Bladder transitional cell carcinoma metastatic,12385,extreme,malignancy,302,True,True
+10071697,Periorbital haemorrhage,12388,rare,bleeding_coagulation,170,True,True
+10072024,Benign mesenteric neoplasm,12403,extreme,malignancy,302,True,True
+10072025,Mesenteric neoplasm,12404,extreme,malignancy,302,True,True
+10072059,Ovarian vein thrombosis,12409,rare,thrombosis_embolism,153,True,True
+10072109,Renal venous congestion,12415,extreme,renal,128,True,True
+10072119,Digital ulcer,12416,extreme,other,0,False,False
+10072160,Chronic graft versus host disease in liver,12428,extreme,hepatic,111,True,True
+10072162,Thyroid cancer recurrent,12429,extreme,metabolic_endocrine,72,True,True
+10072186,Myocardial stunning,12432,extreme,other,0,False,False
+10072226,Renal vascular thrombosis,12436,extreme,thrombosis_embolism,153,True,True
+10072240,Foetal placental thrombosis,12440,extreme,thrombosis_embolism,153,True,True
+10072449,Desmoplastic melanoma,12468,extreme,malignancy,302,True,True
+10072456,Hypocalcaemic seizure,12469,extreme,cns_seizure_neuro,94,True,True
+10072597,Hypercapnic coma,12483,extreme,cns_seizure_neuro,94,True,True
+10072608,Inadequate aseptic technique in use of product,12485,extreme,immune_infection_sepsis,264,True,True
+10072629,Intrahepatic portal hepatic venous fistula,12489,extreme,hepatic,111,True,True
+10072651,Postoperative respiratory failure,12493,extreme,respiratory,172,True,True
+10072748,Hepatitis viral test positive,12504,extreme,hepatic,111,True,True
+10072792,Tonsil cancer metastatic,12511,extreme,malignancy,302,True,True
+10072796,Immune reconstitution inflammatory syndrome associated Kaposi's sarcoma,12513,extreme,malignancy,302,True,True
+10072851,Post-injection delirium sedation syndrome,12517,extreme,cns_seizure_neuro,94,True,True
+10072893,Pulmonary endarterectomy,12523,extreme,respiratory,172,True,True
+10073070,Hepatic cancer recurrent,12536,rare,hepatic,111,True,True
+10073072,Gallbladder neoplasm,12538,extreme,malignancy,302,True,True
+10073096,Invasive lobular breast carcinoma,12542,rare,malignancy,302,True,True
+10073099,Lobular breast carcinoma in situ,12543,extreme,malignancy,302,True,True
+10073104,Tubular breast carcinoma,12544,extreme,malignancy,302,True,True
+10073132,Plasma cell myeloma in remission,12545,rare,malignancy,302,True,True
+10073145,Soft tissue cancer,12547,rare,malignancy,302,True,True
+10073152,Adrenal gland cancer,12548,rare,renal,128,True,True
+10073183,Hyponatraemic seizure,12552,extreme,cns_seizure_neuro,94,True,True
+10073257,Idiopathic angioedema,12560,extreme,hypersensitivity_anaphylaxis,49,True,True
+10073324,Keratinising squamous cell carcinoma of nasopharynx,12570,extreme,malignancy,302,True,True
+10073338,Optic glioma,12572,extreme,other,0,False,False
+10073356,Cardiac contusion,12577,extreme,other,0,False,False
+10073358,Anal squamous cell carcinoma,12578,rare,malignancy,302,True,True
+10073360,Appendix cancer,12579,extreme,malignancy,302,True,True
+10073364,Ductal adenocarcinoma of pancreas,12581,extreme,malignancy,302,True,True
+10073365,Intraductal papillary-mucinous carcinoma of pancreas,12582,extreme,malignancy,302,True,True
+10073373,Small intestine adenocarcinoma,12584,extreme,malignancy,302,True,True
+10073381,Oedematous kidney,12585,rare,renal,128,True,True
+10073419,Breast ulceration,12591,extreme,other,0,False,False
+10073423,Eye ulcer,12593,extreme,other,0,False,False
+10073478,Anaplastic large-cell lymphoma,12596,extreme,malignancy,302,True,True
+10073599,Myeloma cast nephropathy,12606,extreme,renal,128,True,True
+10073734,Microembolism,12607,extreme,thrombosis_embolism,153,True,True
+10074026,Exfoliation glaucoma,12629,extreme,dermatologic_severe,12,True,True
+10074052,Hypothalamic pituitary adrenal axis suppression,12630,extreme,renal,128,True,True
+10074065,Procedural intestinal perforation,12632,extreme,other,0,False,False
+10074442,Abdominal hernia perforation,12654,extreme,other,0,False,False
+10074508,Stoma site haemorrhage,12662,rare,bleeding_coagulation,170,True,True
+10074516,Stoma site ulcer,12664,extreme,other,0,False,False
+10074557,Spontaneous haemorrhage,12672,extreme,bleeding_coagulation,170,True,True
+10074601,Splenic thrombosis,12678,extreme,thrombosis_embolism,153,True,True
+10074693,Pulmonary pain,12686,rare,respiratory,172,True,True
+10074746,Renal replacement therapy,12690,extreme,renal,128,True,True
+10075084,Aspirin-exacerbated respiratory disease,12707,extreme,respiratory,172,True,True

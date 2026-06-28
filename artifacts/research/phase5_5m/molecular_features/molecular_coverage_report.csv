@@ -1,0 +1,7 @@
+product_type,n_drugs,has_graph,molecular_features_computed,scope
+biologic_or_macromolecule,99,0,0,non_graph_no_molecular_features
+fixed_dose_combination,62,0,0,non_graph_no_molecular_features
+inorganic_or_electrolyte,58,0,0,non_graph_no_molecular_features
+small_molecule_graph_valid,1499,1499,1499,graph_valid_small_molecule
+unresolved_small_molecule,178,0,0,non_graph_no_molecular_features
+vaccine,20,0,0,non_graph_no_molecular_features

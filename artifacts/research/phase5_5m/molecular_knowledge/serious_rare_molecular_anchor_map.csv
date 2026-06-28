@@ -1,0 +1,1099 @@
+sr_meddra_id,sr_name,group,n_candidate_sources,top_source_cols,top_source_sim,best_molecular_sim,has_molecular_anchor
+10000533,Acquired cardiac septal defect,other,0,,,,False
+10000583,Acral lentiginous melanoma,malignancy,302,565;9957;2895,0.637;0.616;0.613,0.6368480324745178,True
+10000628,Actinomycotic pulmonary infection,immune_infection_sepsis,264,9011;9292;10711,0.881;0.879;0.875,0.8806431293487549,True
+10000860,Acute megakaryocytic leukaemia,malignancy,302,99;9437;10034,0.924;0.914;0.912,0.9240374565124512,True
+10001027,Acute pulmonary histoplasmosis,respiratory,172,4493;8784;4498,0.948;0.947;0.945,0.9477587938308716,True
+10001197,Adenocarcinoma of the cervix,malignancy,302,3361;4649;3331,0.952;0.941;0.939,0.9523354768753052,True
+10001244,Adenosquamous carcinoma of the cervix,malignancy,302,9009;1038;272,0.572;0.570;0.568,0.5719393491744995,True
+10001245,Adenosquamous cell lung cancer,malignancy,302,10125;9808;3923,0.808;0.807;0.801,0.8080295324325562,True
+10001260,Adenoviral upper respiratory infection,immune_infection_sepsis,264,2192;9785;10989,0.859;0.858;0.855,0.8591122031211853,True
+10001324,Adrenal atrophy,renal,128,4888;1579;4926,0.936;0.935;0.935,0.93576979637146,True
+10001326,Adrenal carcinoma,renal,128,131;4937;6672,0.977;0.976;0.975,0.9774338006973267,True
+10001331,Adrenal cortex dysplasia,renal,128,143;11082;6879,0.666;0.633;0.606,0.6662247180938721,True
+10001337,Adrenal cortex necrosis,renal,128,11039;10306;143,0.893;0.880;0.877,0.8927867412567139,True
+10001344,Adrenal cortical insufficiency,renal,128,6941;4920;3245,0.771;0.760;0.754,0.7706211805343628,True
+10001356,Adrenal gland injury,renal,128,5761;8345;4919,0.934;0.930;0.924,0.9336355924606323,True
+10001388,Adrenocortical carcinoma,malignancy,302,7087;6178;7139,0.735;0.715;0.707,0.7347270250320435,True
+10001632,Alcoholic psychosis,other,0,,,,False
+10001715,Allergic myocarditis,hypersensitivity_anaphylaxis,49,7095;10775;5848,0.939;0.914;0.912,0.9388895034790039,True
+10001882,Alveolar soft part sarcoma,malignancy,302,5364;11023;3435,0.638;0.637;0.634,0.6379716992378235,True
+10002043,Anaemia folate deficiency,other,0,,,,False
+10002100,Anaesthetic complication cardiac,other,0,,,,False
+10002108,Anaesthetic complication pulmonary,respiratory,172,8348;8010;9921,0.906;0.903;0.902,0.9062995910644531,True
+10002134,Anal cancer stage 0,malignancy,302,9091;3929;4428,0.767;0.758;0.752,0.767178475856781,True
+10002136,Anal cancer stage II,malignancy,302,10756;11310;9634,0.667;0.661;0.657,0.6670101881027222,True
+10002224,Anaplastic astrocytoma,other,0,,,,False
+10002229,Anaplastic large cell lymphoma T- and null-cell types recurrent,malignancy,302,2845;7813;12248,0.777;0.763;0.763,0.7771316170692444,True
+10002244,Anastomotic ulcer haemorrhage,bleeding_coagulation,170,9075;12301;10301,0.937;0.934;0.931,0.9370173811912537,True
+10002248,Anastomotic ulcer perforation,other,0,,,,False
+10002449,Angioimmunoblastic T-cell lymphoma,malignancy,302,5487;149;294,0.975;0.972;0.972,0.9747850298881531,True
+10002477,Angiosarcoma metastatic,malignancy,302,12261;5797;9421,0.892;0.888;0.887,0.8915053606033325,True
+10002897,Aortic embolus,thrombosis_embolism,153,1202;4894;409,0.968;0.968;0.968,0.9683221578598022,True
+10002963,Aplasia cutis congenita,other,0,,,,False
+10003048,Application site necrosis,other,0,,,,False
+10003124,Arrhythmia neonatal,cardiac_arrhythmia_qt,42,5495;10605;10428,0.891;0.886;0.883,0.8908795118331909,True
+10003523,Aspiration pleural cavity abnormal,respiratory,172,9780;8833;6432,0.969;0.967;0.963,0.9692278504371643,True
+10003890,B precursor type acute leukaemia,malignancy,302,6579;272;1183,0.964;0.955;0.950,0.9640931487083435,True
+10003902,B-cell lymphoma recurrent,malignancy,302,10567;1183;149,0.979;0.978;0.975,0.9785811901092529,True
+10003903,B-cell lymphoma refractory,malignancy,302,99;6579;272,0.714;0.705;0.691,0.7136555314064026,True
+10003904,B-cell lymphoma stage I,malignancy,302,7139;3800;3376,0.904;0.903;0.902,0.9038283228874207,True
+10003905,B-cell lymphoma stage II,malignancy,302,1798;9671;10125,0.835;0.808;0.805,0.834758460521698,True
+10003906,B-cell lymphoma stage III,malignancy,302,572;4855;5878,0.863;0.863;0.861,0.8626093864440918,True
+10003907,B-cell lymphoma stage IV,malignancy,302,149;3800;272,0.966;0.966;0.965,0.9664136171340942,True
+10003916,B-cell small lymphocytic lymphoma stage IV,malignancy,302,9808;7087;6178,0.773;0.761;0.761,0.7733097076416016,True
+10003917,B-cell type acute leukaemia,malignancy,302,8891;10111;97,0.941;0.939;0.939,0.9406433701515198,True
+10003922,B-cell unclassifiable lymphoma high grade,malignancy,302,,,,False
+10004178,Basosquamous carcinoma,malignancy,302,12588;6459;7974,0.959;0.947;0.945,0.9592106938362122,True
+10004179,Basosquamous carcinoma of skin,malignancy,302,7087;9650;5738,0.916;0.914;0.912,0.9158571362495422,True
+10004245,Benign cardiac neoplasm,malignancy,302,9634;3447;12534,0.885;0.879;0.877,0.8847739696502686,True
+10004251,Benign duodenal neoplasm,malignancy,302,6178;8584;3495,0.884;0.880;0.878,0.8837443590164185,True
+10004278,Benign laryngeal neoplasm,malignancy,302,11322;7196;3655,0.938;0.938;0.938,0.9380573630332947,True
+10004300,Benign neoplasm of adrenal gland,renal,128,10798;131;12000,0.955;0.953;0.952,0.95539790391922,True
+10004312,Benign neoplasm of cervix uteri,malignancy,302,8489;1092;3570,0.708;0.677;0.674,0.7079297304153442,True
+10004315,Benign neoplasm of conjunctiva,malignancy,302,1798;10125;9671,0.643;0.628;0.606,0.6428912878036499,True
+10004325,Benign neoplasm of eye,malignancy,302,572;2041;3469,0.771;0.751;0.734,0.7707521915435791,True
+10004385,Benign neoplasm of prostate,malignancy,302,604;12188;8478,0.733;0.727;0.723,0.7326712608337402,True
+10004406,Benign neoplasm of spinal cord,malignancy,302,4029;10011;604,0.978;0.978;0.977,0.9782396554946899,True
+10004428,Benign oesophageal neoplasm,malignancy,302,604;1400;3499,0.886;0.884;0.883,0.8859851360321045,True
+10004472,Benign vaginal neoplasm,malignancy,302,9957;565;11513,0.638;0.636;0.630,0.6380570530891418,True
+10004564,Bilateral hydronephrosis,renal,128,5761;4919;6537,0.896;0.893;0.887,0.8957225680351257,True
+10004585,Bile duct adenocarcinoma,malignancy,302,8489;572;1398,0.884;0.871;0.870,0.8841572403907776,True
+10004596,Bile duct cancer recurrent,malignancy,302,8619;3657;9756,0.877;0.877;0.876,0.8772790431976318,True
+10004992,Bladder adenocarcinoma stage unspecified,malignancy,302,11538;1398;682,0.917;0.916;0.914,0.9165350198745728,True
+10005006,"Bladder cancer stage 0, with cancer in situ",malignancy,302,7456;5622;115,0.963;0.961;0.961,0.962972104549408,True
+10005008,"Bladder cancer stage I, with cancer in situ",malignancy,302,3843;9421;11772,0.785;0.764;0.752,0.7845728397369385,True
+10005009,"Bladder cancer stage I, without cancer in situ",malignancy,302,8214;9421;604,0.805;0.781;0.781,0.8050644993782043,True
+10005010,Bladder cancer stage II,malignancy,302,3843;12588;12534,0.866;0.858;0.857,0.866190493106842,True
+10005011,Bladder cancer stage III,malignancy,302,9755;12261;604,0.729;0.725;0.725,0.7286155223846436,True
+10005012,Bladder cancer stage IV,malignancy,302,951;8624;4428,0.607;0.606;0.605,0.606994092464447,True
+10005081,Bladder squamous cell carcinoma stage unspecified,malignancy,302,1798;5878;572,0.795;0.793;0.784,0.7948993444442749,True
+10005826,Blood thromboplastin decreased,thrombosis_embolism,153,11075;11316;8770,0.880;0.875;0.867,0.8799668550491333,True
+10006143,Brain stem glioma,other,0,,,,False
+10006346,Breech delivery,hepatic,111,5931;11260;4606,0.882;0.880;0.879,0.8821946382522583,True
+10006598,Burkitt's lymphoma recurrent,malignancy,302,6579;1798;285,0.872;0.845;0.832,0.8720237016677856,True
+10006602,Burkitt's lymphoma stage III,malignancy,302,6579;1798;272,0.864;0.829;0.826,0.8636391162872314,True
+10006603,Burkitt's lymphoma stage IV,malignancy,302,6579;285;272,0.869;0.847;0.839,0.8687723875045776,True
+10006936,Calcification metastatic,malignancy,302,3663;7139;6385,0.968;0.967;0.967,0.96790611743927,True
+10007277,Carcinoid tumour of the appendix,malignancy,302,1798;7364;4855,0.944;0.940;0.937,0.9442230463027954,True
+10007279,Carcinoid tumour of the gastrointestinal tract,malignancy,302,5271;4029;10756,0.958;0.956;0.954,0.9580829739570618,True
+10007390,Carcinoma in situ of skin,malignancy,302,1094;5487;1798,0.967;0.967;0.967,0.9672362804412842,True
+10007516,Cardiac arrest neonatal,cardiac_arrhythmia_qt,42,2324;5495;8286,0.872;0.854;0.850,0.8718991279602051,True
+10007547,Cardiac enzymes,other,0,,,,False
+10007567,Cardiac function disturbance postoperative,other,0,,,,False
+10007577,Cardiac index decreased,other,0,,,,False
+10007578,Cardiac index increased,other,0,,,,False
+10007587,Cardiac murmur functional,other,0,,,,False
+10007596,Cardiac output increased,other,0,,,,False
+10007601,Cardiac pacemaker removal,other,0,,,,False
+10007604,Cardiac sarcoidosis,other,0,,,,False
+10007618,Cardio-respiratory arrest neonatal,respiratory,172,4737;9779;1016,0.802;0.800;0.798,0.801824152469635,True
+10007684,Carotid arterial embolus,thrombosis_embolism,153,86;6329;5007,0.949;0.949;0.947,0.9493094086647034,True
+10008023,Cerebellar artery thrombosis,thrombosis_embolism,153,11365;10536;9005,0.898;0.883;0.883,0.8984781503677368,True
+10008097,Cerebral circulatory failure,other,0,,,,False
+10008112,Cerebral haemorrhage neonatal,bleeding_coagulation,170,5566;9644;5579,0.964;0.964;0.961,0.9641999006271362,True
+10008113,Cerebral haemorrhage traumatic,bleeding_coagulation,170,11175;12653;6987,0.960;0.956;0.954,0.9600679874420166,True
+10008119,Cerebral infarction foetal,thrombosis_embolism,153,2627;10925;6622,0.616;0.613;0.613,0.6160703897476196,True
+10008344,Cervix carcinoma recurrent,malignancy,302,7183;6566;9756,0.956;0.952;0.949,0.9555608630180359,True
+10008345,Cervix carcinoma stage I,malignancy,302,5263;9313;1396,0.916;0.913;0.910,0.9159371256828308,True
+10008346,Cervix carcinoma stage II,malignancy,302,3843;9421;12534,0.901;0.895;0.889,0.9011751413345337,True
+10008347,Cervix carcinoma stage III,malignancy,302,1798;3800;11023,0.886;0.881;0.877,0.8860705494880676,True
+10008354,Cervix neoplasm,malignancy,302,7364;3649;9808,0.929;0.926;0.924,0.9286699295043945,True
+10008734,Chondrosarcoma,malignancy,302,9994;5266;7182,0.966;0.965;0.965,0.9663645029067993,True
+10008757,Choriocarcinoma,malignancy,302,99;6579;272,0.832;0.832;0.814,0.8324165940284729,True
+10008773,Choroid melanoma,malignancy,302,682;8503;10111,0.887;0.885;0.885,0.8871371150016785,True
+10008786,Choroidal haemorrhage,bleeding_coagulation,170,9075;8079;9716,0.954;0.952;0.950,0.953963041305542,True
+10008910,Chronic hepatitis B,hepatic,111,11260;11740;6361,0.899;0.892;0.889,0.8990988731384277,True
+10008912,Chronic hepatitis C,hepatic,111,2746;8443;10039,0.970;0.970;0.969,0.969788670539856,True
+10008943,Chronic leukaemia,malignancy,302,604;8489;10011,0.962;0.962;0.961,0.962378978729248,True
+10008962,Chronic lymphocytic leukaemia refractory,malignancy,302,1323;9678;294,0.888;0.885;0.883,0.8882114291191101,True
+10008963,Chronic lymphocytic leukaemia stage 0,malignancy,302,3843;4652;8214,0.928;0.916;0.915,0.9279313683509827,True
+10009251,Clear cell carcinoma of the kidney,renal,128,4923;7773;629,0.922;0.922;0.922,0.9220690131187439,True
+10009868,Cold type haemolytic anaemia,other,0,,,,False
+10010002,Colonic perforation postoperative,other,0,,,,False
+10010030,Colorectal cancer recurrent,malignancy,302,9091;3891;3929,0.869;0.850;0.845,0.8691640496253967,True
+10010032,Colorectal cancer stage I,malignancy,302,1092;7778;8098,0.807;0.789;0.784,0.8068913817405701,True
+10010033,Colorectal cancer stage II,malignancy,302,10125;8503;1400,0.677;0.674;0.674,0.6773906350135803,True
+10010034,Colorectal cancer stage III,malignancy,302,5364;11320;6567,0.850;0.847;0.841,0.8495503664016724,True
+10010035,Colorectal cancer stage IV,malignancy,302,10108;4444;3656,0.863;0.861;0.858,0.8631234765052795,True
+10010329,Congenital anaemia,other,0,,,,False
+10010594,Congenital pneumonia,respiratory,172,1014;7642;11289,0.939;0.939;0.938,0.9394518136978149,True
+10010607,Congenital renal cyst,renal,128,11039;2533;10461,0.859;0.858;0.855,0.8588364720344543,True
+10010736,Conjunctival ulcer,other,0,,,,False
+10011371,Creatinine renal clearance,renal,128,7775;774;7385,0.965;0.957;0.956,0.965093731880188,True
+10011801,Cystitis ulcerative,other,0,,,,False
+10011813,Cystosarcoma phyllodes,malignancy,302,9678;11711;9313,0.863;0.861;0.856,0.8628348112106323,True
+10011918,Death of child,other,0,,,,False
+10011919,Death of companion,other,0,,,,False
+10011929,Death of parent,other,0,,,,False
+10011932,Death of sibling,other,0,,,,False
+10011935,Death of spouse,other,0,,,,False
+10012186,Delayed delivery,hepatic,111,2716;2843;3195,0.833;0.829;0.819,0.8334534168243408,True
+10012660,Diabetic end stage renal disease,renal,128,5761;2528;628,0.923;0.915;0.915,0.923014760017395,True
+10012667,Diabetic glaucoma,metabolic_endocrine,72,10155;8140;5583,0.783;0.773;0.754,0.783183753490448,True
+10012672,Diabetic ketoacidotic hyperglycaemic coma,cns_seizure_neuro,94,6073;10608;3336,0.905;0.903;0.903,0.905001163482666,True
+10012679,Diabetic neuropathic ulcer,cns_seizure_neuro,94,10579;6312;9333,0.880;0.870;0.866,0.8795905113220215,True
+10012711,Diaphragmatic aplasia,other,0,,,,False
+10012758,Diastolic hypertension,other,0,,,,False
+10012821,Diffuse large B-cell lymphoma recurrent,malignancy,302,6579;4347;10567,0.979;0.958;0.956,0.9788655638694763,True
+10012822,Diffuse large B-cell lymphoma refractory,malignancy,302,6579;10567;99,0.905;0.888;0.888,0.9049680829048157,True
+10012823,Diffuse large B-cell lymphoma stage I,malignancy,302,572;1092;5878,0.911;0.883;0.882,0.911239504814148,True
+10012824,Diffuse large B-cell lymphoma stage II,malignancy,302,1798;3800;1323,0.940;0.932;0.932,0.940182089805603,True
+10012825,Diffuse large B-cell lymphoma stage III,malignancy,302,285;6579;272,0.940;0.937;0.936,0.9403220415115356,True
+10013003,Dilatation intrahepatic duct congenital,hepatic,111,,,,False
+10014734,Endometrial cancer metastatic,malignancy,302,10136;9671;1094,0.968;0.967;0.967,0.967621386051178,True
+10014736,Endometrial cancer recurrent,malignancy,302,4652;8214;1400,0.884;0.874;0.868,0.8839258551597595,True
+10014739,Endometrial cancer stage II,malignancy,302,5878;12261;572,0.908;0.904;0.896,0.9084681272506714,True
+10014740,Endometrial cancer stage III,malignancy,302,7139;10158;581,0.945;0.940;0.938,0.9453262090682983,True
+10014741,Endometrial cancer stage IV,malignancy,302,10034;8619;932,0.642;0.641;0.640,0.6415107250213623,True
+10014759,Endometrial neoplasm,malignancy,302,6459;1092;2391,0.912;0.910;0.909,0.9115754961967468,True
+10014968,Ependymoma malignant,malignancy,302,285;6579;1323,0.665;0.649;0.645,0.66472989320755,True
+10015099,Epithelioid sarcoma,malignancy,302,,,,False
+10015281,Erythroleukaemia,malignancy,302,6579;149;99,0.961;0.952;0.949,0.9608274698257446,True
+10015560,Ewing's sarcoma,malignancy,302,6579;4347;10567,0.963;0.963;0.962,0.9628027677536011,True
+10015562,Ewing's sarcoma metastatic,malignancy,302,6579;272;99,0.785;0.764;0.760,0.7853230237960815,True
+10015564,Ewing's sarcoma recurrent,malignancy,302,99;6579;1038,0.559;0.540;0.520,0.5587166547775269,True
+10015759,Extra-osseous Ewing's sarcoma,malignancy,302,,,,False
+10016164,Failure to anastomose,other,0,,,,False
+10016180,Fallopian tube cancer,malignancy,302,1798;285;3649,0.864;0.844;0.827,0.8638527989387512,True
+10016262,Fatty liver alcoholic,hepatic,111,2747;11564;630,0.916;0.915;0.908,0.9160370826721191,True
+10016632,Fibrosarcoma,malignancy,302,3440;10694;6568,0.940;0.937;0.936,0.9404348731040955,True
+10016905,"Follicle centre lymphoma, follicular grade I, II, III recurrent",malignancy,302,1038;9009;99,0.568;0.567;0.564,0.5679750442504883,True
+10016907,"Follicle centre lymphoma, follicular grade I, II, III stage I",malignancy,302,,,,False
+10016910,"Follicle centre lymphoma, follicular grade I, II, III stage IV",malignancy,302,3983;10034;8891,0.888;0.883;0.877,0.8881709575653076,True
+10016935,Follicular thyroid cancer,metabolic_endocrine,72,4253;4230;5583,0.955;0.955;0.954,0.9552504420280457,True
+10016991,Forceps delivery,hepatic,111,4606;3195;3381,0.951;0.949;0.948,0.9507533311843872,True
+10017762,Gastric cancer stage 0,malignancy,302,3447;10756;11320,0.744;0.743;0.729,0.7438437938690186,True
+10017764,Gastric cancer stage II,malignancy,302,7469;4855;9755,0.827;0.824;0.821,0.8269340991973877,True
+10017765,Gastric cancer stage III,malignancy,302,9678;3224;9437,0.734;0.730;0.727,0.734014093875885,True
+10017954,Gastrointestinal gangrene,other,0,,,,False
+10017980,Gastrointestinal mucosal necrosis,other,0,,,,False
+10018160,Genital neoplasm malignant female,malignancy,302,5487;3800;1798,0.950;0.949;0.948,0.9496831893920898,True
+10018296,Gingivitis ulcerative,other,0,,,,False
+10018395,Glottis carcinoma,malignancy,302,3843;583;3858,0.814;0.804;0.802,0.8140091896057129,True
+10019001,Haemorrhage subepidermal,bleeding_coagulation,170,5339;10617;5619,0.910;0.908;0.906,0.9095791578292847,True
+10019023,Haemorrhoids thrombosed,thrombosis_embolism,153,11734;11780;11075,0.853;0.840;0.840,0.8530870676040649,True
+10019053,Hairy cell leukaemia,malignancy,302,1792;512;9994,0.977;0.976;0.976,0.9770097732543945,True
+10019071,"Hallucination, gustatory",other,0,,,,False
+10019340,Heat oedema,other,0,,,,False
+10019622,Hepaplastin decreased,other,0,,,,False
+10019633,Hepatic arteriovenous malformation,hepatic,111,7108;3384;2713,0.679;0.679;0.676,0.6791762113571167,True
+10019634,Hepatic artery aneurysm,hepatic,111,2713;2728;3387,0.938;0.938;0.936,0.9384344220161438,True
+10019635,Hepatic artery embolism,thrombosis_embolism,153,7918;10536;5575,0.765;0.762;0.752,0.7645198106765747,True
+10019659,Hepatic echinococciasis,hepatic,111,11740;6361;2843,0.873;0.867;0.867,0.8734138011932373,True
+10019698,Hepatic neoplasm malignant non-resectable,hepatic,111,8518;4606;2710,0.917;0.908;0.907,0.9171611070632935,True
+10019701,Hepatic neoplasm malignant resectable,hepatic,111,11740;2843;2697,0.412;0.403;0.396,0.4116149842739105,True
+10019733,Hepatitis B antibody abnormal,hepatic,111,3384;599;2713,0.830;0.828;0.828,0.8296321630477905,True
+10019738,Hepatitis B positive,hepatic,111,7108;8518;5762,0.963;0.963;0.963,0.9632030725479126,True
+10019748,Hepatitis C RNA,hepatic,111,5762;630;566,0.782;0.776;0.768,0.782041072845459,True
+10019750,Hepatitis C RNA positive,hepatic,111,4606;3386;2725,0.972;0.971;0.971,0.9719662666320801,True
+10019762,Hepatitis D,hepatic,111,2730;2737;10077,0.915;0.906;0.903,0.9153227806091309,True
+10019774,Hepatitis granulomatous,hepatic,111,3384;10426;7677,0.938;0.938;0.932,0.938092052936554,True
+10019780,Hepatitis infectious,hepatic,111,2730;11710;1428,0.975;0.973;0.973,0.9749932885169983,True
+10019786,Hepatitis non-A non-B,hepatic,111,10039;2737;566,0.736;0.736;0.736,0.7364219427108765,True
+10019791,Hepatitis post transfusion,hepatic,111,11740;11260;5931,0.496;0.491;0.487,0.49640947580337524,True
+10019819,Hepato-lenticular degeneration,hepatic,111,8593;2747;599,0.913;0.911;0.911,0.9128218293190002,True
+10020067,High grade B-cell lymphoma Burkitt-like lymphoma,malignancy,302,1183;9755;3224,0.806;0.800;0.797,0.8058371543884277,True
+10020605,Hyperchromic anaemia,other,0,,,,False
+10020801,Hypertensive cardiomegaly,other,0,,,,False
+10020927,Hypnagogic hallucination,other,0,,,,False
+10020928,Hypnopompic hallucination,other,0,,,,False
+10021042,Hypopharyngeal cancer,malignancy,302,1094;5622;5878,0.958;0.953;0.948,0.9583094120025635,True
+10021074,Hypoplastic anaemia,other,0,,,,False
+10021310,Ileal ulcer perforation,other,0,,,,False
+10021338,Iliac artery embolism,thrombosis_embolism,153,3633;2251;8788,0.978;0.970;0.968,0.9778170585632324,True
+10021412,Immature respiratory system,respiratory,172,4800;7226;3886,0.919;0.918;0.917,0.9188189506530762,True
+10021979,Inflammatory carcinoma of breast stage IV,malignancy,302,,,,False
+10022703,Intestinal T-cell lymphoma,malignancy,302,3361;3570;519,0.879;0.876;0.873,0.8794752955436707,True
+10023136,Jaundice hepatocellular,hepatic,111,2722;7108;7677,0.961;0.960;0.960,0.9612200260162354,True
+10023177,Jejunal ulcer,other,0,,,,False
+10023178,Jejunal ulcer perforation,other,0,,,,False
+10023249,Juvenile chronic myelomonocytic leukaemia,malignancy,302,9009;10567;1038,0.659;0.657;0.653,0.6592042446136475,True
+10023256,Juvenile melanoma benign,malignancy,302,4652;8098;12588,0.919;0.905;0.904,0.9190526008605957,True
+10023286,Kaposi's sarcoma AIDS related,malignancy,302,1038;99;10567,0.589;0.570;0.560,0.588744044303894,True
+10023395,Kidney anastomosis,renal,128,11039;6230;10461,0.773;0.765;0.761,0.7731960415840149,True
+10023413,Kidney contusion,renal,128,3903;11751;143,0.452;0.452;0.451,0.452136754989624,True
+10023416,Kidney duplex,renal,128,3452;4932;3895,0.963;0.963;0.962,0.96261066198349,True
+10023434,Kidney rupture,renal,128,7385;3896;1579,0.973;0.968;0.966,0.9729496240615845,True
+10023724,Large cell carcinoma of the respiratory tract stage unspecified,respiratory,172,4493;4485;1596,0.961;0.956;0.953,0.9609004259109497,True
+10023780,Large cell lung cancer stage IV,malignancy,302,1798;285;10136,0.852;0.825;0.819,0.8518571853637695,True
+10023828,Laryngeal cancer recurrent,malignancy,302,99;9009;98,0.463;0.457;0.451,0.46272432804107666,True
+10023833,Laryngeal cancer stage IV,malignancy,302,572;5797;1399,0.761;0.713;0.708,0.7611798048019409,True
+10023841,Laryngeal neoplasm,malignancy,302,9755;5878;3331,0.956;0.956;0.952,0.9564899802207947,True
+10023856,Laryngeal squamous cell carcinoma,malignancy,302,3843;12588;8214,0.834;0.810;0.808,0.8344744443893433,True
+10023893,Laryngotracheal oedema,other,0,,,,False
+10024191,Leiomyosarcoma metastatic,malignancy,302,6459;5622;6040,0.949;0.948;0.947,0.949143648147583,True
+10024299,Leukaemia granulocytic,malignancy,302,3843;5788;4649,0.658;0.653;0.653,0.6579810976982117,True
+10024305,Leukaemia monocytic,malignancy,302,99;102;4347,0.829;0.821;0.819,0.8285732269287109,True
+10024536,Lip and/or oral cavity cancer stage 0,malignancy,302,11622;7139;7198,0.826;0.825;0.824,0.8259291648864746,True
+10024539,Lip and/or oral cavity cancer stage III,malignancy,302,3843;9421;11772,0.785;0.764;0.752,0.7845728397369385,True
+10024629,Liposarcoma metastatic,malignancy,302,11711;5263;2416,0.732;0.729;0.720,0.7323029041290283,True
+10024931,Low tension glaucoma,other,0,,,,False
+10025035,Lung adenocarcinoma stage I,malignancy,302,3435;3376;10158,0.953;0.952;0.951,0.9533379077911377,True
+10025036,Lung adenocarcinoma stage II,malignancy,302,1094;5878;10136,0.939;0.938;0.934,0.9393077492713928,True
+10025037,Lung adenocarcinoma stage III,malignancy,302,7364;3978;9808,0.966;0.960;0.959,0.9655729532241821,True
+10025066,Lung carcinoma cell type unspecified stage 0,malignancy,302,3929;2895;3972,0.881;0.880;0.879,0.8810499906539917,True
+10025067,Lung carcinoma cell type unspecified stage I,malignancy,302,3331;2041;3843,0.947;0.945;0.945,0.9470696449279785,True
+10025068,Lung carcinoma cell type unspecified stage II,malignancy,302,3977;3972;3929,0.612;0.608;0.603,0.6123311519622803,True
+10025069,Lung carcinoma cell type unspecified stage III,malignancy,302,9720;10694;673,0.970;0.969;0.967,0.970022439956665,True
+10025120,Lung squamous cell carcinoma recurrent,malignancy,302,9678;12248;11513,0.713;0.703;0.700,0.7127754092216492,True
+10025122,Lung squamous cell carcinoma stage I,malignancy,302,9634;3447;7456,0.944;0.934;0.931,0.9444797039031982,True
+10025123,Lung squamous cell carcinoma stage II,malignancy,302,285;1798;3649,0.922;0.907;0.895,0.9217699766159058,True
+10025125,Lung squamous cell carcinoma stage IV,malignancy,302,9678;7364;4347,0.930;0.930;0.929,0.9300873279571533,True
+10025342,Lymphoplasmacytoid lymphoma/immunocytoma,malignancy,302,11023;3800;5878,0.940;0.933;0.930,0.939839243888855,True
+10025552,Malignant fibrous histiocytoma,malignancy,302,9678;4347;7196,0.962;0.958;0.957,0.9620636701583862,True
+10025581,Malignant histiocytosis,malignancy,302,1798;10136;3923,0.910;0.901;0.901,0.9104028940200806,True
+10025603,Malignant hypertensive heart disease,malignancy,302,604;12188;1399,0.847;0.831;0.826,0.8471577167510986,True
+10025654,Malignant melanoma of sites other than skin,malignancy,302,272;6579;1183,0.831;0.814;0.809,0.8310134410858154,True
+10025668,Malignant melanoma stage I,malignancy,302,3502;12534;9619,0.954;0.954;0.951,0.9544864296913147,True
+10025669,Malignant melanoma stage II,malignancy,302,10034;8098;8214,0.884;0.884;0.883,0.8838650584220886,True
+10025670,Malignant melanoma stage III,malignancy,302,1184;4347;285,0.578;0.575;0.573,0.5782012343406677,True
+10025671,Malignant melanoma stage IV,malignancy,302,10694;7778;1396,0.968;0.967;0.965,0.9679080843925476,True
+10025697,Malignant neoplasm of ampulla of Vater,malignancy,302,9421;657;682,0.968;0.968;0.968,0.9682703018188477,True
+10025910,Malignant neoplasm of eye,malignancy,302,1400;5878;6459,0.939;0.936;0.935,0.939349889755249,True
+10025997,Malignant neoplasm of islets of Langerhans,malignancy,302,1397;12588;3843,0.941;0.937;0.933,0.9406783580780029,True
+10026030,Malignant neoplasm of lacrimal duct,malignancy,302,1398;2041;3977,0.741;0.733;0.723,0.7405405640602112,True
+10026183,Malignant neoplasm of orbit,malignancy,302,9437;5797;9421,0.812;0.806;0.801,0.8116689920425415,True
+10026351,Malignant neoplasm of pleura,malignancy,302,11320;9437;8891,0.938;0.935;0.929,0.9382471442222595,True
+10026426,Malignant neoplasm of renal pelvis,renal,128,629;6672;1468,0.961;0.961;0.959,0.9605970978736877,True
+10026472,Malignant neoplasm of spinal cord,malignancy,302,3663;952;5740,0.975;0.973;0.972,0.975018322467804,True
+10026532,Malignant neoplasm of thorax,malignancy,302,3800;4347;5487,0.936;0.932;0.931,0.9355611801147461,True
+10026616,Malignant neoplasm of uterine adnexa,malignancy,302,2895;7778;3972,0.891;0.888;0.888,0.8913627862930298,True
+10026663,Malignant palate neoplasm,malignancy,302,9671;1235;930,0.894;0.892;0.888,0.8937877416610718,True
+10026672,Malignant pituitary tumour,malignancy,302,2041;572;3843,0.697;0.697;0.681,0.6972480416297913,True
+10026702,Malignant splenic neoplasm,malignancy,302,3449;10547;5359,0.928;0.926;0.923,0.9281634092330933,True
+10026800,Mantle cell lymphoma recurrent,malignancy,302,10567;1184;9994,0.953;0.951;0.951,0.9525765180587769,True
+10026801,Mantle cell lymphoma refractory,malignancy,302,3641;294;149,0.807;0.805;0.802,0.8071807622909546,True
+10026805,Mantle cell lymphoma stage IV,malignancy,302,8214;4652;3651,0.905;0.886;0.883,0.9053168296813965,True
+10026912,Maternal death affecting foetus,other,0,,,,False
+10027107,Medulloblastoma,malignancy,302,3923;6579;99,0.930;0.922;0.919,0.9298282861709595,True
+10027193,Meningioma malignant,malignancy,302,3502;1792;7196,0.953;0.949;0.948,0.9532005786895752,True
+10027280,Meningococcal sepsis,immune_infection_sepsis,264,2074;12612;3198,0.954;0.953;0.946,0.9538040161132812,True
+10027466,Metastases to small intestine,malignancy,302,7949;3646;11310,0.967;0.967;0.966,0.9669039249420166,True
+10027761,Mixed hepatocellular cholangiocarcinoma,hepatic,111,,,,False
+10028084,Mucocutaneous ulceration,other,0,,,,False
+10028178,Multiple cardiac defects,other,0,,,,False
+10028561,Myeloid metaplasia,other,0,,,,False
+10028602,Myocardial necrosis,other,0,,,,False
+10028615,Myocarditis septic,immune_infection_sepsis,264,9011;8507;7981,0.817;0.812;0.808,0.8172800540924072,True
+10028747,Nasal necrosis,other,0,,,,False
+10028766,Nasal septum ulceration,other,0,,,,False
+10028872,Necrosis of artery,other,0,,,,False
+10028966,Neonatal respiratory acidosis,respiratory,172,9779;370;3886,0.929;0.923;0.921,0.9288276433944702,True
+10028968,Neonatal respiratory arrest,respiratory,172,9779;3886;4725,0.900;0.892;0.891,0.9004380106925964,True
+10028970,Neonatal respiratory depression,respiratory,172,9779;3886;4951,0.968;0.967;0.964,0.9677237868309021,True
+10028975,Neonatal respiratory failure,respiratory,172,3886;7392;4489,0.978;0.973;0.972,0.9777766466140747,True
+10028994,Neoplasm growth accelerated,malignancy,302,9756;10666;4648,0.757;0.756;0.753,0.7569122910499573,True
+10029145,Nephroblastoma,renal,128,143;11039;3903,0.856;0.855;0.855,0.8556886911392212,True
+10029158,Nephroptosis,renal,128,2836;3647;6672,0.916;0.914;0.914,0.915607213973999,True
+10029236,Neurilemmoma malignant,malignancy,302,5878;9743;9809,0.843;0.836;0.832,0.8427170515060425,True
+10029358,Neutropenia neonatal,immune_infection_sepsis,264,5162;1656;8911,0.956;0.946;0.945,0.9558258652687073,True
+10029460,Nodal marginal zone B-cell lymphoma,malignancy,302,3331;1327;3800,0.919;0.917;0.916,0.9190595746040344,True
+10029488,Nodular melanoma,malignancy,302,3843;12534;4652,0.866;0.865;0.857,0.865917444229126,True
+10029517,Non-small cell lung cancer stage I,malignancy,302,2517;5622;5487,0.954;0.950;0.949,0.9538132548332214,True
+10029518,Non-small cell lung cancer stage II,malignancy,302,5797;572;12261,0.643;0.635;0.632,0.6426349878311157,True
+10029519,Non-small cell lung cancer stage III,malignancy,302,6567;9415;8135,0.866;0.865;0.857,0.866134762763977,True
+10029520,Non-small cell lung cancer stage IIIA,malignancy,302,6178;12651;9415,0.798;0.796;0.785,0.7977805137634277,True
+10029602,Non-Hodgkin's lymphoma stage I,malignancy,302,3929;9091;4428,0.893;0.885;0.885,0.8931641578674316,True
+10029603,Non-Hodgkin's lymphoma stage II,malignancy,302,1398;4855;9755,0.874;0.874;0.874,0.8742082118988037,True
+10029604,Non-Hodgkin's lymphoma stage III,malignancy,302,1798;1183;1327,0.951;0.948;0.948,0.9509384632110596,True
+10029605,Non-Hodgkin's lymphoma stage IV,malignancy,302,6579;285;272,0.971;0.959;0.959,0.9713268280029297,True
+10029759,Normal delivery,hepatic,111,2735;2724;12114,0.922;0.920;0.919,0.922362208366394,True
+10029925,Obstetrical pulmonary embolism,thrombosis_embolism,153,4994;5563;6155,0.714;0.713;0.711,0.7137318849563599,True
+10030159,Oesophageal carcinoma recurrent,malignancy,302,6567;1184;5740,0.812;0.808;0.807,0.8124793767929077,True
+10030286,Oligodendroglioma,other,0,,,,False
+10030919,Optic disc haemorrhage,bleeding_coagulation,170,8359;954;4035,0.976;0.976;0.976,0.9764955639839172,True
+10030941,Optic nerve sheath haemorrhage,bleeding_coagulation,170,6716;4853;6785,0.947;0.946;0.946,0.9472925662994385,True
+10031000,Oral neoplasm benign,malignancy,302,9437;10195;11310,0.887;0.869;0.867,0.8874871730804443,True
+10031096,Oropharyngeal cancer,malignancy,302,9421;3447;3641,0.949;0.947;0.943,0.9492453932762146,True
+10031110,Oropharyngeal neoplasm benign,malignancy,302,12651;4652;10756,0.828;0.826;0.824,0.8281998634338379,True
+10031112,Oropharyngeal squamous cell carcinoma,malignancy,302,4652;3641;3361,0.833;0.811;0.809,0.8329951167106628,True
+10031291,Osteosarcoma,malignancy,302,3331;10050;3435,0.945;0.944;0.942,0.9452738165855408,True
+10031294,Osteosarcoma metastatic,malignancy,302,3661;10239;9800,0.945;0.945;0.944,0.9452940821647644,True
+10031296,Osteosarcoma recurrent,malignancy,302,6579;3649;99,0.847;0.831;0.830,0.846526026725769,True
+10033158,Ovarian epithelial cancer metastatic,malignancy,302,3649;7364;6579,0.697;0.681;0.672,0.6966361999511719,True
+10033163,Ovarian epithelial cancer stage III,malignancy,302,7364;966;285,0.568;0.559;0.556,0.5675421357154846,True
+10033164,Ovarian epithelial cancer stage IV,malignancy,302,11023;1092;12261,0.821;0.815;0.812,0.8208792805671692,True
+10033268,Ovarian low malignant potential tumour,malignancy,302,7364;966;285,0.568;0.559;0.556,0.5675421357154846,True
+10033611,Pancreatic carcinoma non-resectable,malignancy,302,6178;3376;10158,0.722;0.701;0.701,0.7220981121063232,True
+10033613,Pancreatic carcinoma recurrent,malignancy,302,7542;682;5797,0.952;0.946;0.946,0.9519577026367188,True
+10033700,Papillary serous endometrial carcinoma,malignancy,302,7198;6567;9124,0.907;0.902;0.901,0.906904399394989,True
+10033965,Parathyroid tumour malignant,metabolic_endocrine,72,851;1769;2948,0.846;0.839;0.839,0.8464456796646118,True
+10034229,Peliosis hepatis,hepatic,111,1655;2843;2739,0.945;0.935;0.928,0.9447413682937622,True
+10034259,Pelvic kidney,renal,128,11039;143;4935,0.825;0.791;0.786,0.8248808979988098,True
+10034299,Penile cancer,malignancy,302,9808;3376;9421,0.815;0.815;0.813,0.8153089284896851,True
+10034359,Peptic ulcer reactivated,other,0,,,,False
+10034405,Perforation bile duct,other,0,,,,False
+10034491,Pericarditis malignant,malignancy,302,7778;1397;3843,0.805;0.795;0.795,0.8045282363891602,True
+10034590,Peripheral nerve sheath tumour malignant,malignancy,302,1396;9313;11513,0.787;0.784;0.784,0.7869903445243835,True
+10034625,Peripheral T-cell lymphoma unspecified recurrent,malignancy,302,272;6579;1798,0.806;0.805;0.803,0.8059033155441284,True
+10034811,Pharyngeal cancer,malignancy,302,572;4855;5797,0.594;0.571;0.570,0.5942371487617493,True
+10034813,Pharyngeal cancer recurrent,malignancy,302,,,,False
+10034819,Pharyngeal cancer stage unspecified,malignancy,302,5878;1400;9743,0.950;0.946;0.946,0.9501928091049194,True
+10034828,Pharyngeal neoplasm benign,malignancy,302,,,,False
+10035015,Pigmentary glaucoma,other,0,,,,False
+10035092,Pituitary infarction,thrombosis_embolism,153,7918;11075;8764,0.931;0.931;0.928,0.9312833547592163,True
+10035121,Placenta praevia haemorrhage,bleeding_coagulation,170,1897;5698;4035,0.919;0.913;0.913,0.9187797904014587,True
+10035139,Placental necrosis,other,0,,,,False
+10035603,Pleural mesothelioma,respiratory,172,7990;4469;9772,0.968;0.966;0.964,0.9682190418243408,True
+10035605,Pleural mesothelioma malignant advanced,respiratory,172,4724;12219;7990,0.704;0.701;0.694,0.7040309906005859,True
+10035615,Pleural rub,respiratory,172,3886;7020;4507,0.756;0.748;0.747,0.7557989358901978,True
+10035665,Pneumonia adenoviral,respiratory,172,7642;4495;10597,0.872;0.870;0.858,0.8724536895751953,True
+10035671,Pneumonia blastomyces,respiratory,172,,,,False
+10035720,Pneumonia lipoid,respiratory,172,4495;11545;4491,0.886;0.882;0.881,0.8856690526008606,True
+10035723,Pneumonia moraxella,respiratory,172,4753;1016;1596,0.681;0.665;0.660,0.6805970072746277,True
+10035727,Pneumonia parainfluenzae viral,respiratory,172,7642;4495;4485,0.947;0.945;0.937,0.9473922848701477,True
+10035746,Pneumonitis cryptococcal,respiratory,172,11545;4485;7226,0.943;0.943;0.937,0.9428524374961853,True
+10036115,Polyneuropathy in malignant disease,cns_seizure_neuro,94,1763;5784;10579,0.785;0.773;0.772,0.7852805852890015,True
+10036246,Post abortion haemorrhage,bleeding_coagulation,170,9550;5885;5857,0.711;0.710;0.708,0.7108463644981384,True
+10036300,Postpartum venous thrombosis,thrombosis_embolism,153,10924;12476;7918,0.699;0.687;0.685,0.6994630098342896,True
+10036390,Postmastectomy lymphoedema syndrome,other,0,,,,False
+10036523,Precursor B-lymphoblastic lymphoma,malignancy,302,98;5739;99,0.773;0.770;0.768,0.7726575136184692,True
+10036543,Precursor T-lymphoblastic lymphoma/leukaemia,malignancy,302,6579;99;272,0.934;0.902;0.894,0.9340834617614746,True
+10036546,Precursor T-lymphoblastic lymphoma/leukaemia recurrent,malignancy,302,99;6579;1038,0.909;0.899;0.893,0.9085906744003296,True
+10036710,Primary mediastinal large B-cell lymphoma,malignancy,302,6579;285;272,0.922;0.916;0.911,0.9221072196960449,True
+10036713,Primary mediastinal large B-cell lymphoma recurrent,malignancy,302,6579;1798;272,0.777;0.762;0.755,0.7767441868782043,True
+10036714,Primary mediastinal large B-cell lymphoma refractory,malignancy,302,99;6579;1038,0.789;0.772;0.737,0.7888542413711548,True
+10036912,Prostate cancer stage 0,malignancy,302,,,,False
+10036917,Prostate cancer stage I,malignancy,302,3843;3977;12534,0.935;0.928;0.927,0.9348641037940979,True
+10036919,Prostate cancer stage III,malignancy,302,3641;285;10111,0.818;0.805;0.804,0.8179904818534851,True
+10036920,Prostate cancer stage IV,malignancy,302,3502;7633;10195,0.972;0.972;0.971,0.9722984433174133,True
+10037108,Pseudo lymphoma,malignancy,302,1400;9421;3843,0.958;0.949;0.946,0.9580289125442505,True
+10037141,Pseudopapilloedema,other,0,,,,False
+10037214,Psychomotor seizures,cns_seizure_neuro,94,90;5512;10608,0.839;0.835;0.834,0.8394871950149536,True
+10037222,Psychosexual disorder,other,0,,,,False
+10037327,Pulmonary arterial wedge pressure decreased,respiratory,172,11443;7990;1018,0.900;0.899;0.892,0.8999022245407104,True
+10037332,Pulmonary arteriovenous fistula,respiratory,172,4492;10597;4485,0.838;0.837;0.835,0.838140070438385,True
+10037336,Pulmonary artery aneurysm,respiratory,172,1020;4749;11769,0.885;0.885;0.879,0.8854531645774841,True
+10037337,Pulmonary artery atresia,respiratory,172,4725;4749;8470,0.951;0.942;0.939,0.9508763551712036,True
+10037357,Pulmonary coccidioides,respiratory,172,4493;12389;8175,0.914;0.908;0.905,0.9136685132980347,True
+10037370,Pulmonary contusion,respiratory,172,8348;6432;1915,0.968;0.968;0.966,0.9681171178817749,True
+10037396,Pulmonary haemosiderosis,respiratory,172,4485;4725;7226,0.808;0.806;0.805,0.8076881170272827,True
+10037415,Pulmonary interstitial emphysema syndrome,respiratory,172,4493;4957;4498,0.971;0.968;0.968,0.9712191224098206,True
+10037421,Pulmonary microemboli,thrombosis_embolism,153,5571;8764;2251,0.961;0.959;0.958,0.9606509804725647,True
+10037449,Pulmonary valve replacement,respiratory,172,4753;4731;4720,0.754;0.747;0.746,0.7535555958747864,True
+10037451,Pulmonary valve stenosis congenital,respiratory,172,4737;9779;4725,0.963;0.960;0.954,0.9629561901092529,True
+10037456,Pulmonary vascular resistance abnormality,respiratory,172,4753;4957;11314,0.910;0.905;0.903,0.9099633693695068,True
+10037459,Pulmonary venous thrombosis,thrombosis_embolism,153,3637;9026;2251,0.963;0.961;0.958,0.9626116752624512,True
+10037653,Pyonephrosis,renal,128,2532;4935;11751,0.903;0.900;0.896,0.9029677510261536,True
+10038002,Rebound hypertension,other,0,,,,False
+10038046,Rectal cancer recurrent,malignancy,302,102;7437;8147,0.891;0.891;0.890,0.8910662531852722,True
+10038047,Rectal cancer stage 0,malignancy,302,,,,False
+10038049,Rectal cancer stage II,malignancy,302,10136;5878;9743,0.761;0.756;0.756,0.7613871097564697,True
+10038050,Rectal cancer stage III,malignancy,302,9421;3447;12261,0.884;0.882;0.882,0.8840397596359253,True
+10038098,Rectosigmoid cancer stage III,malignancy,302,3843;1397;12534,0.745;0.734;0.731,0.7453435659408569,True
+10038272,Refractory anaemia with ringed sideroblasts,other,0,,,,False
+10038345,Removal of renal transplant,renal,128,10306;7281;9147,0.956;0.943;0.943,0.9560932517051697,True
+10038373,Renal arteritis,renal,128,6664;4935;6230,0.579;0.565;0.559,0.579072117805481,True
+10038377,Renal artery hyperplasia,renal,128,6664;11751;12659,0.753;0.735;0.729,0.7525533437728882,True
+10038390,Renal cancer recurrent,renal,128,4888;10461;12559,0.882;0.854;0.853,0.8816362023353577,True
+10038391,Renal cancer stage I,renal,128,12659;4908;10461,0.912;0.895;0.892,0.9118980169296265,True
+10038393,Renal cancer stage III,renal,128,5761;8345;7385,0.846;0.840;0.839,0.8459858894348145,True
+10038394,Renal cancer stage IV,renal,128,12164;10798;9147,0.932;0.929;0.922,0.9322619438171387,True
+10038410,Renal cell carcinoma recurrent,renal,128,10306;7385;774,0.953;0.952;0.950,0.9534487128257751,True
+10038411,Renal cell carcinoma stage I,renal,128,7775;5761;628,0.885;0.877;0.875,0.8846721649169922,True
+10038412,Renal cell carcinoma stage II,renal,128,3900;9833;12000,0.591;0.585;0.585,0.5906130075454712,True
+10038413,Renal cell carcinoma stage III,renal,128,6537;774;10856,0.639;0.633;0.621,0.6391122937202454,True
+10038414,Renal cell carcinoma stage IV,renal,128,4890;6672;4906,0.969;0.966;0.965,0.9690947532653809,True
+10038447,Renal failure neonatal,renal,128,8752;3897;9775,0.954;0.954;0.953,0.9543316960334778,True
+10038457,Renal glycosuria,renal,128,3903;4932;4886,0.879;0.878;0.877,0.8787165880203247,True
+10038475,Renal interstitial fibrosis,renal,128,11751;4931;10461,0.970;0.970;0.969,0.9700717926025391,True
+10038534,Renal tuberculosis,renal,128,2532;4886;4935,0.764;0.757;0.755,0.7642349600791931,True
+10038542,Renal tumour excision,renal,128,9980;4925;3902,0.872;0.872;0.871,0.8720343112945557,True
+10038562,Renovascular hypertension,other,0,,,,False
+10038681,Respiratory depth decreased,respiratory,172,4496;8833;4494,0.956;0.955;0.955,0.9555332660675049,True
+10038682,Respiratory depth increased,respiratory,172,1018;9205;8029,0.773;0.758;0.745,0.7731431722640991,True
+10038708,Respiratory paralysis,respiratory,172,7226;11545;12611,0.961;0.960;0.960,0.9613978266716003,True
+10038709,Respiratory rate,respiratory,172,6895;9941;4744,0.877;0.875;0.872,0.877244234085083,True
+10038733,Respiratory tract malformation,respiratory,172,4724;1093;6895,0.885;0.879;0.875,0.884912371635437,True
+10038916,Retinoblastoma,malignancy,302,1038;99;6579,0.782;0.770;0.767,0.7820286750793457,True
+10038919,Retinoblastoma unilateral,malignancy,302,1038;99;3224,0.626;0.595;0.582,0.6256577968597412,True
+10038977,Retroperitoneal cancer,malignancy,302,7542;6385;3892,0.964;0.964;0.963,0.9642313718795776,True
+10039022,Rhabdomyosarcoma,malignancy,302,932;7949;8715,0.981;0.972;0.972,0.9805765748023987,True
+10039027,Rhabdomyosarcoma recurrent,malignancy,302,99;6579;3923,0.830;0.828;0.806,0.8296511769294739,True
+10039495,Sarcoma of skin,malignancy,302,7633;4652;12188,0.839;0.839;0.837,0.838901937007904,True
+10039497,Sarcoma uterus,malignancy,302,6178;5740;3646,0.937;0.935;0.932,0.9368619322776794,True
+10039744,Scrotal cancer,malignancy,302,12588;10756;9437,0.714;0.707;0.704,0.7135004997253418,True
+10039748,Scrotal gangrene,other,0,,,,False
+10039760,Scrotal ulcer,other,0,,,,False
+10039907,Seizure anoxic,cns_seizure_neuro,94,1696;1763;8276,0.961;0.961;0.955,0.9611178636550903,True
+10040051,Sepsis pasteurella,immune_infection_sepsis,264,12612;5162;8910,0.739;0.721;0.716,0.7386680841445923,True
+10040661,Sideroblastic anaemia,other,0,,,,False
+10040748,Sinus perforation,other,0,,,,False
+10041068,Small cell lung cancer extensive stage,malignancy,302,3440;4649;5264,0.977;0.975;0.974,0.9773415327072144,True
+10041126,Small intestine gangrene,other,0,,,,False
+10041509,Spherocytic anaemia,other,0,,,,False
+10041661,Splenorenal shunt,renal,128,7775;4919;11751,0.767;0.746;0.741,0.7672414183616638,True
+10041663,Splinter haemorrhages,bleeding_coagulation,170,4310;10301;7144,0.971;0.970;0.970,0.9706155061721802,True
+10041848,Squamous cell carcinoma of the cervix,malignancy,302,1094;9678;1183,0.955;0.954;0.951,0.9545497298240662,True
+10041857,Squamous cell carcinoma of the oral cavity,malignancy,302,5558;596;11538,0.962;0.962;0.961,0.9620298147201538,True
+10041866,Squamous cell carcinoma of the vagina,malignancy,302,3858;4109;9985,0.930;0.930;0.928,0.9304192662239075,True
+10041875,Squamous cell carcinoma of the vulva,malignancy,302,11513;966;10108,0.665;0.655;0.650,0.664897084236145,True
+10042248,Stroke volume increased,other,0,,,,False
+10042332,Subclavian artery embolism,thrombosis_embolism,153,11485;8230;9577,0.824;0.818;0.818,0.824188232421875,True
+10042334,Subclavian artery thrombosis,thrombosis_embolism,153,5344;1202;88,0.980;0.978;0.977,0.9796223044395447,True
+10042440,Sudden infant death syndrome,other,0,,,,False
+10042549,Superficial spreading melanoma stage I,malignancy,302,951;9415;6040,0.793;0.792;0.788,0.7933413982391357,True
+10042550,Superficial spreading melanoma stage II,malignancy,302,10567;99;6579,0.690;0.689;0.685,0.6897614002227783,True
+10042551,Superficial spreading melanoma stage III,malignancy,302,572;5797;8214,0.680;0.626;0.612,0.6799670457839966,True
+10042552,Superficial spreading melanoma stage IV,malignancy,302,1798;10125;10136,0.702;0.700;0.689,0.7024674415588379,True
+10042553,Superficial spreading melanoma stage unspecified,malignancy,302,5271;7284;114,0.965;0.964;0.964,0.9654366970062256,True
+10042863,Synovial sarcoma,malignancy,302,99;3800;7087,0.726;0.701;0.700,0.7261306047439575,True
+10042864,Synovial sarcoma metastatic,malignancy,302,6579;4347;7183,0.684;0.676;0.675,0.6844838261604309,True
+10042970,T-cell chronic lymphocytic leukaemia,malignancy,302,1092;8489;11023,0.874;0.858;0.853,0.8739344477653503,True
+10042979,T-cell lymphoma recurrent,malignancy,302,6579;4347;272,0.943;0.934;0.931,0.9426013231277466,True
+10042984,T-cell lymphoma stage IV,malignancy,302,4652;3447;8214,0.940;0.937;0.933,0.9402003288269043,True
+10042985,T-cell prolymphocytic leukaemia,malignancy,302,1323;7087;1184,0.902;0.901;0.898,0.9018415212631226,True
+10042987,T-cell type acute leukaemia,malignancy,302,285;6579;1798,0.961;0.956;0.955,0.9607620239257812,True
+10043074,Tachycardia foetal,cardiac_arrhythmia_qt,42,5451;5945;6473,0.953;0.952;0.952,0.952710747718811,True
+10043337,Testicular infarction,thrombosis_embolism,153,5187;4979;7229,0.868;0.866;0.866,0.8681578636169434,True
+10043540,Thromboangiitis obliterans,thrombosis_embolism,153,5006;2625;5007,0.967;0.967;0.967,0.9672766327857971,True
+10043581,Thrombophlebitis migrans,thrombosis_embolism,153,86;11365;4085,0.680;0.673;0.669,0.6797621250152588,True
+10043605,Thrombosed varicose vein,thrombosis_embolism,153,3639;6155;9339,0.952;0.950;0.948,0.9517064094543457,True
+10043634,Thrombosis prophylaxis,thrombosis_embolism,153,9026;6929;1559,0.957;0.954;0.953,0.9569254517555237,True
+10043965,Tongue neoplasm benign,malignancy,302,1798;3649;3800,0.912;0.895;0.891,0.9119086265563965,True
+10044285,Tracheal cancer,malignancy,302,285;1798;6567,0.788;0.786;0.778,0.788387656211853,True
+10044299,Tracheal ulcer,other,0,,,,False
+10044407,Transitional cell cancer of the renal pelvis and ureter,renal,128,4888;12559;4890,0.875;0.859;0.828,0.8746494054794312,True
+10044426,Transitional cell carcinoma urethra,malignancy,302,1092;11023;12261,0.798;0.777;0.773,0.7977051138877869,True
+10044520,Traumatic delivery,hepatic,111,7677;3384;599,0.787;0.780;0.775,0.7874513268470764,True
+10044546,Traumatic ulcer,other,0,,,,False
+10045168,Tumour embolism,thrombosis_embolism,153,5577;4726;4936,0.921;0.916;0.915,0.921353816986084,True
+10045455,Umbilical haemorrhage,bleeding_coagulation,170,12407;8968;6562,0.931;0.928;0.926,0.9309573173522949,True
+10046337,Urate nephropathy,renal,128,774;1579;2531,0.966;0.966;0.963,0.965850830078125,True
+10046394,Ureteric cancer metastatic,malignancy,302,1092;11023;7198,0.752;0.738;0.737,0.7518045902252197,True
+10046433,Urethral cancer metastatic,malignancy,302,1092;8489;12261,0.792;0.788;0.764,0.7919549345970154,True
+10046770,Uterine carcinoma in situ,malignancy,302,10136;9042;3376,0.700;0.699;0.698,0.6996919512748718,True
+10046799,Uterine leiomyosarcoma,malignancy,302,9743;572;10289,0.787;0.786;0.784,0.7872250080108643,True
+10046862,Vaccination failure,other,0,,,,False
+10046868,Vacuum extractor delivery,hepatic,111,2735;8058;2842,0.920;0.900;0.899,0.919974684715271,True
+10047458,Viral hepatitis carrier,hepatic,111,11740;11260;1655,0.894;0.878;0.875,0.8942111134529114,True
+10047745,Vulval cancer stage 0,malignancy,302,4652;604;3843,0.863;0.861;0.857,0.8631465435028076,True
+10047746,Vulval cancer stage I,malignancy,302,9808;9743;1798,0.822;0.811;0.808,0.821669340133667,True
+10047763,Vulval oedema,other,0,,,,False
+10047822,Warm type haemolytic anaemia,other,0,,,,False
+10048007,Withdrawal hypertension,other,0,,,,False
+10048385,Pneumonia aspergillus,respiratory,172,7642;4495;7226,0.966;0.964;0.947,0.9662058353424072,True
+10048492,Corneal ulcer,other,0,,,,False
+10048664,Agonal death struggle,other,0,,,,False
+10048831,Chest wall necrosis,other,0,,,,False
+10048834,Polycystic liver disease,hepatic,111,2722;599;11649,0.946;0.945;0.945,0.9455938339233398,True
+10048849,Myocardial haemorrhage,bleeding_coagulation,170,9644;4473;4717,0.964;0.963;0.962,0.9635794758796692,True
+10048974,Cardiac pseudoaneurysm,other,0,,,,False
+10049037,Coma acidotic,cns_seizure_neuro,94,90;6073;10608,0.823;0.821;0.818,0.8225569128990173,True
+10049057,Congenital adrenal gland hypoplasia,renal,128,143;11082;6879,0.749;0.713;0.703,0.7490687370300293,True
+10049067,Spindle cell sarcoma,malignancy,302,1798;1327;5487,0.970;0.968;0.968,0.9704641103744507,True
+10049102,Renal hypoplasia,renal,128,4920;6941;4932,0.949;0.948;0.943,0.9488697052001953,True
+10049171,Pulmonary vein stenosis,respiratory,172,4753;7020;1596,0.920;0.914;0.912,0.919689416885376,True
+10049236,Spinal epidural haemorrhage,bleeding_coagulation,170,6716;12711;10617,0.967;0.962;0.961,0.9673445224761963,True
+10049448,Urethral ulcer,other,0,,,,False
+10049478,Liver graft loss,hepatic,111,11260;1655;1442,0.929;0.928;0.923,0.9292808771133423,True
+10049557,Bone marrow leukaemic cell infiltration,malignancy,302,6579;99;272,0.927;0.907;0.895,0.9272735118865967,True
+10049572,Testicular necrosis,other,0,,,,False
+10049630,Oedema due to renal disease,renal,128,7775;8345;12000,0.930;0.928;0.925,0.9301464557647705,True
+10049631,Oedema due to hepatic disease,hepatic,111,566;630;11649,0.941;0.938;0.938,0.9407098889350891,True
+10049632,Oedema due to cardiac disease,other,0,,,,False
+10049653,Hepatic candidiasis,hepatic,111,5931;2725;3195,0.881;0.878;0.877,0.8808743357658386,True
+10049671,Negative cardiac inotropic effect,other,0,,,,False
+10049723,Metastases to thyroid,metabolic_endocrine,72,3643;1759;5590,0.936;0.933;0.932,0.9358018040657043,True
+10049724,Metastases to eye,malignancy,302,12546;7949;9994,0.964;0.964;0.963,0.9636724591255188,True
+10049726,Metastases to uterus,malignancy,302,9421;572;8214,0.894;0.891;0.889,0.8941944241523743,True
+10049728,Metastases to pituitary gland,malignancy,302,12261;8489;964,0.865;0.865;0.856,0.865307092666626,True
+10049730,Metastases to muscle,malignancy,302,10694;3663;10239,0.982;0.979;0.979,0.9818110466003418,True
+10049739,Renal artery fibromuscular dysplasia,renal,128,10798;10856;1579,0.925;0.924;0.923,0.9249264001846313,True
+10049775,Neonatal tachycardia,cardiac_arrhythmia_qt,42,8286;1978;5648,0.916;0.909;0.908,0.9160387516021729,True
+10049776,Renal impairment neonatal,renal,128,6537;5761;4919,0.768;0.752;0.738,0.7677305340766907,True
+10049780,Neonatal cardiac failure,other,0,,,,False
+10049781,Hypertension neonatal,other,0,,,,False
+10049814,Renal cyst ruptured,renal,128,7385;7775;774,0.945;0.940;0.938,0.9450823664665222,True
+10049942,Renal artery dissection,renal,128,4919;5761;6537,0.892;0.891;0.891,0.8922348022460938,True
+10049995,Neonatal hepatomegaly,hepatic,111,10843;11260;11740,0.718;0.711;0.707,0.7182787656784058,True
+10050022,Cervix haemorrhage uterine,bleeding_coagulation,170,11720;6987;11415,0.947;0.945;0.944,0.9470407962799072,True
+10050056,Gastrostomy failure,other,0,,,,False
+10050081,Neonatal hypoxia,respiratory,172,3886;105;4951,0.949;0.945;0.945,0.9492846131324768,True
+10050106,Paroxysmal arrhythmia,cardiac_arrhythmia_qt,42,3966;6591;3402,0.940;0.939;0.938,0.9398274421691895,True
+10050110,Carcinoid tumour of the duodenum,malignancy,302,9437;4652;8214,0.754;0.743;0.742,0.7535152435302734,True
+10050157,Cerebral haemorrhage foetal,bleeding_coagulation,170,2621;9212;11022,0.872;0.867;0.864,0.8722870349884033,True
+10050176,Renal oncocytoma,renal,128,4886;2534;10531,0.934;0.929;0.929,0.9338112473487854,True
+10050210,Epiglottis ulcer,other,0,,,,False
+10050211,Tonsillar ulcer,other,0,,,,False
+10050266,Ureteral necrosis,other,0,,,,False
+10050283,Tumour ulceration,malignancy,302,9678;9668;10195,0.966;0.966;0.960,0.9661391973495483,True
+10050459,Pulmonary oedema neonatal,respiratory,172,12219;10904;9780,0.721;0.718;0.718,0.7206671833992004,True
+10050487,Pinealoblastoma,malignancy,302,3658;1038;9994,0.754;0.750;0.750,0.7536685466766357,True
+10050502,Neuropathic ulcer,cns_seizure_neuro,94,7950;9959;8343,0.967;0.965;0.965,0.9668676853179932,True
+10050504,Leukopenia neonatal,other,0,,,,False
+10050701,Congenital pulmonary hypertension,respiratory,172,1016;4740;4737,0.937;0.930;0.928,0.9372374415397644,True
+10050842,Liver carcinoma ruptured,hepatic,111,12537;2697;11649,0.933;0.927;0.924,0.9326164722442627,True
+10051130,Congenital hepatomegaly,hepatic,111,566;2724;12537,0.694;0.688;0.687,0.693519115447998,True
+10051166,Parotid gland haemorrhage,bleeding_coagulation,170,6716;12711;5619,0.785;0.758;0.756,0.7850593328475952,True
+10051186,Respiratory sighs,respiratory,172,4957;7226;4962,0.813;0.810;0.809,0.8131442666053772,True
+10051199,Hepatic artery stenosis,hepatic,111,1442;2713;3387,0.963;0.959;0.948,0.9626049399375916,True
+10051348,Gastric ulcer helicobacter,other,0,,,,False
+10051455,Malignant myopia,malignancy,302,12588;3843;12534,0.869;0.867;0.867,0.8685168027877808,True
+10051547,Bronchial ulceration,respiratory,172,7642;4495;4485,0.828;0.828;0.805,0.8281633257865906,True
+10051565,Hepatic displacement,hepatic,111,11740;2735;5931,0.651;0.636;0.622,0.6506422758102417,True
+10051590,Hepatosplenic candidiasis,hepatic,111,11740;1655;11260,0.929;0.923;0.918,0.9288764595985413,True
+10051610,Renal and pancreas transplant rejection,renal,128,4935;11039;6230,0.712;0.707;0.699,0.7118266224861145,True
+10051624,Myocardial reperfusion injury,other,0,,,,False
+10051644,Atrioventricular extrasystoles,other,0,,,,False
+10051659,Hepatic siderosis,hepatic,111,2737;1442;2728,0.968;0.963;0.963,0.9681996703147888,True
+10051664,Metastases to abdominal wall,malignancy,302,12546;7633;7974,0.958;0.958;0.957,0.958304762840271,True
+10051665,Metastases to diaphragm,malignancy,302,9678;10194;2845,0.911;0.894;0.891,0.910717785358429,True
+10051667,Metastases to gallbladder,malignancy,302,10050;673;3499,0.933;0.927;0.926,0.9330109357833862,True
+10051669,Metastases to mouth,malignancy,302,8131;7182;10694,0.978;0.973;0.972,0.9780250787734985,True
+10051670,Metastases to nasal sinuses,malignancy,302,10756;11711;5263,0.874;0.868;0.866,0.8742479085922241,True
+10051671,Metastases to oesophagus,malignancy,302,6579;99;4347,0.917;0.917;0.901,0.9171596765518188,True
+10051677,Metastases to pharynx,malignancy,302,3224;3981;3472,0.721;0.718;0.718,0.7209635376930237,True
+10051678,Metastases to prostate,malignancy,302,3843;12534;11023,0.896;0.890;0.889,0.8960017561912537,True
+10051679,Metastases to rectum,malignancy,302,519;3570;7386,0.718;0.710;0.701,0.7182663679122925,True
+10051680,Metastases to retroperitoneum,malignancy,302,6566;7183;3972,0.965;0.964;0.958,0.9652489423751831,True
+10051681,Metastases to salivary gland,malignancy,302,6579;272;1798,0.888;0.853;0.845,0.887964129447937,True
+10051685,Metastases to trachea,malignancy,302,4652;3843;563,0.903;0.902;0.902,0.902585506439209,True
+10051705,Hepatic cyst infection,hepatic,111,2713;3387;2739,0.802;0.786;0.785,0.8016539812088013,True
+10051708,Lymphoma cutis,malignancy,302,3843;9720;11772,0.939;0.929;0.926,0.9389891028404236,True
+10051709,Gastrinoma malignant,malignancy,302,8489;9634;11320,0.707;0.680;0.679,0.7071077823638916,True
+10051711,Nasal neoplasm benign,malignancy,302,9678;10125;7364,0.771;0.766;0.766,0.7707751989364624,True
+10051715,Nephrostomy tube placement,renal,128,4890;629;8345,0.943;0.942;0.942,0.9427358508110046,True
+10051877,Testicular haemorrhage,bleeding_coagulation,170,12711;4659;5619,0.943;0.932;0.929,0.9432611465454102,True
+10051899,Anaemic hypoxia,respiratory,172,8029;8348;7789,0.657;0.651;0.651,0.6565523743629456,True
+10051922,Hereditary non-polyposis colorectal cancer syndrome,malignancy,302,12261;572;8489,0.663;0.651;0.637,0.6625376343727112,True
+10051932,Diaphragm neoplasm,malignancy,302,8489;5865;10158,0.779;0.761;0.760,0.779020369052887,True
+10051945,Pleura carcinoma,malignancy,302,6567;11320;5364,0.716;0.697;0.695,0.7162795066833496,True
+10051948,Renal adenoma,renal,128,4911;9147;10798,0.892;0.882;0.882,0.8922582864761353,True
+10051990,Cortical laminar necrosis,other,0,,,,False
+10051991,Hepatic artery occlusion,thrombosis_embolism,153,2696;5577;4894,0.958;0.957;0.957,0.9581964612007141,True
+10052178,Lymphocytic lymphoma,malignancy,302,7364;9808;1094,0.946;0.942;0.941,0.9458703398704529,True
+10052233,Mycobacterium kansasii pneumonia,respiratory,172,4495;10597;7567,0.561;0.546;0.535,0.5609053373336792,True
+10052245,Bronchial neoplasm,respiratory,172,8796;3979;12389,0.921;0.916;0.914,0.9208698868751526,True
+10052274,Hepatopulmonary syndrome,hepatic,111,1442;11260;3387,0.857;0.854;0.846,0.8566547632217407,True
+10052328,Hepatitis B core antigen positive,hepatic,111,631;2737;8305,0.946;0.945;0.945,0.9455667734146118,True
+10052329,Hepatitis B e antigen positive,hepatic,111,1655;11260;11388,0.829;0.823;0.802,0.8292703628540039,True
+10052360,Colorectal adenocarcinoma,malignancy,302,3331;10050;12588,0.955;0.944;0.943,0.9548608064651489,True
+10052367,Meningeal leukaemia,malignancy,302,6579;285;4347,0.835;0.797;0.794,0.8347459435462952,True
+10052368,Leukaemic infiltration pulmonary,respiratory,172,4485;4753;4492,0.906;0.902;0.901,0.9061805009841919,True
+10052471,Iliac vein thrombosis,thrombosis_embolism,153,1215;1167;4936,0.898;0.894;0.894,0.898413896560669,True
+10052475,Age indeterminate myocardial infarction,thrombosis_embolism,153,3635;2003;12476,0.973;0.973;0.971,0.9734267592430115,True
+10052488,Oesophageal ulcer perforation,other,0,,,,False
+10052550,Liver induration,hepatic,111,3384;599;11649,0.759;0.752;0.748,0.7588437795639038,True
+10052552,Hepatitis B virus,hepatic,111,11260;5931;11740,0.965;0.961;0.959,0.9651648998260498,True
+10052554,Foetor hepaticus,hepatic,111,3384;630;7677,0.852;0.836;0.836,0.8518969416618347,True
+10052644,Congenital pulmonary valve atresia,respiratory,172,4725;10785;10427,0.913;0.911;0.908,0.9131591320037842,True
+10052648,Cancer gene carrier,malignancy,302,8489;1092;9313,0.697;0.684;0.666,0.6970155239105225,True
+10052681,Valvuloplasty cardiac,other,0,,,,False
+10052746,Uterine adenocarcinoma,malignancy,302,1798;10125;9671,0.643;0.628;0.606,0.6428912878036499,True
+10052762,Septic necrosis,immune_infection_sepsis,264,6270;7041;10753,0.846;0.820;0.815,0.8464680910110474,True
+10052819,Carcinoid tumour of the small bowel,malignancy,302,11023;6178;7139,0.899;0.899;0.899,0.8991113305091858,True
+10052833,Eosinophilic pneumonia chronic,respiratory,172,4731;9772;9921,0.970;0.966;0.965,0.969770073890686,True
+10052909,Cardiac rehabilitation therapy,other,0,,,,False
+10052910,Cardiac septal defect repair,other,0,,,,False
+10053000,Hepaticojejunostomy,hepatic,111,2713;11738;1442,0.619;0.602;0.599,0.6190416812896729,True
+10053138,Congenital aplastic anaemia,other,0,,,,False
+10053176,Cyclic neutropenia,immune_infection_sepsis,264,5386;10854;11009,0.886;0.883;0.881,0.8863582611083984,True
+10053180,Leukaemia cutis,malignancy,302,1183;149;3800,0.960;0.955;0.954,0.9604015350341797,True
+10053182,Arteriovenous graft thrombosis,thrombosis_embolism,153,3633;6329;5004,0.893;0.884;0.883,0.8933179974555969,True
+10053190,Splenic neoplasm malignancy unspecified,malignancy,302,5878;5797;9144,0.957;0.956;0.956,0.9569442272186279,True
+10053199,Leukoerythroblastic anaemia,other,0,,,,False
+10053231,Adenoid cystic carcinoma,malignancy,302,8214;10136;3858,0.938;0.928;0.927,0.9375529289245605,True
+10053271,Cardiac pacemaker revision,other,0,,,,False
+10053420,Bronchopulmonary disease,respiratory,172,4494;10140;4731,0.969;0.969;0.968,0.9687963724136353,True
+10053438,Cardiac monitoring,other,0,,,,False
+10053440,Cardiac monitoring abnormal,other,0,,,,False
+10053453,Cardiac imaging procedure abnormal,other,0,,,,False
+10053486,Pacemaker generated arrhythmia,cardiac_arrhythmia_qt,42,11031;11114;3909,0.871;0.869;0.867,0.871204137802124,True
+10053497,Cardiac ventriculogram left,other,0,,,,False
+10053499,Cardiac ventriculogram left abnormal,other,0,,,,False
+10053584,Neonatal pneumonia,respiratory,172,7642;10712;4492,0.942;0.940;0.940,0.9416248798370361,True
+10053624,Solitary kidney,renal,128,7773;1579;2528,0.956;0.956;0.955,0.9558379650115967,True
+10053632,Reactive psychosis,other,0,,,,False
+10053645,Optic nerve neoplasm,malignancy,302,12248;9678;10108,0.954;0.947;0.946,0.9536654949188232,True
+10053768,Gastroduodenal haemorrhage,bleeding_coagulation,170,4659;6910;12711,0.938;0.932;0.927,0.9378166794776917,True
+10053973,Hepatic cyst ruptured,hepatic,111,11260;3386;1428,0.448;0.445;0.444,0.4481508135795593,True
+10053995,Implant site haemorrhage,bleeding_coagulation,170,5566;9056;6446,0.973;0.973;0.972,0.9727679491043091,True
+10054082,Scan myocardial perfusion,other,0,,,,False
+10054096,Haemorrhagic tumour necrosis,malignancy,302,99;6579;1184,0.440;0.435;0.406,0.44037312269210815,True
+10054125,Perihepatic discomfort,hepatic,111,5762;7108;10346,0.851;0.837;0.836,0.8507299423217773,True
+10054213,Citrobacter sepsis,immune_infection_sepsis,264,12612;10015;2074,0.880;0.863;0.863,0.8801169991493225,True
+10054264,Helicobacter sepsis,immune_infection_sepsis,264,5386;6487;6328,0.694;0.646;0.641,0.693820595741272,True
+10054784,Contralateral breast cancer,malignancy,302,965;962;8584,0.887;0.885;0.884,0.886685848236084,True
+10054936,Cardiac cirrhosis,hepatic,111,10039;3385;10426,0.954;0.952;0.950,0.9537208080291748,True
+10054943,Omentum neoplasm,malignancy,302,3646;1327;3925,0.901;0.900;0.899,0.9008384346961975,True
+10054951,Disseminated large cell lymphoma,malignancy,302,6579;1798;99,0.827;0.812;0.807,0.8271873593330383,True
+10054978,Melanaemia,other,0,,,,False
+10054991,Pulmonary haematoma,bleeding_coagulation,170,10617;6910;9075,0.955;0.955;0.947,0.9552318453788757,True
+10054995,Infusion site ulcer,other,0,,,,False
+10055007,Carcinoid tumour of the pancreas,malignancy,302,8214;3843;4652,0.788;0.786;0.777,0.7882411479949951,True
+10055017,Ear neoplasm malignant,malignancy,302,3858;3502;9144,0.911;0.911;0.911,0.9114300012588501,True
+10055031,Vascular neoplasm,malignancy,302,6566;10195;10194,0.952;0.952;0.952,0.9523311853408813,True
+10055046,Lichen myxoedematosus,other,0,,,,False
+10055047,Splenic necrosis,other,0,,,,False
+10055094,Cervix cancer metastatic,malignancy,302,3658;7633;7182,0.975;0.972;0.971,0.9751651287078857,True
+10055095,Adrenal gland cancer metastatic,renal,128,628;774;7385,0.810;0.806;0.792,0.810116171836853,True
+10055096,Anal cancer metastatic,malignancy,302,9743;3224;9042,0.696;0.690;0.684,0.6955717206001282,True
+10055103,Testicular cancer metastatic,malignancy,302,3972;3440;6551,0.906;0.887;0.887,0.9059704542160034,True
+10055105,Sinus cancer metastatic,malignancy,302,3649;99;6579,0.590;0.560;0.558,0.5897433757781982,True
+10055108,Thymic cancer metastatic,malignancy,302,99;5364;9418,0.781;0.779;0.774,0.7813272476196289,True
+10055109,Tongue cancer metastatic,malignancy,302,3641;3447;4649,0.806;0.806;0.800,0.8056497573852539,True
+10055111,Biliary cancer metastatic,malignancy,302,3061;3651;6385,0.959;0.953;0.950,0.9592756032943726,True
+10055112,Lymph node cancer metastatic,malignancy,302,964;561;988,0.956;0.953;0.952,0.9561842679977417,True
+10055115,Skin cancer metastatic,malignancy,302,12369;4029;3843,0.968;0.965;0.963,0.9679880738258362,True
+10055126,Arteriovenous graft site haemorrhage,bleeding_coagulation,170,12711;6716;4659,0.918;0.918;0.912,0.9180550575256348,True
+10055128,Autoimmune neutropenia,immune_infection_sepsis,264,3198;12612;7964,0.953;0.951;0.950,0.9533917903900146,True
+10055670,Necrotising ulcerative gingivostomatitis,other,0,,,,False
+10055803,Haemorrhage coronary artery,bleeding_coagulation,170,1405;8968;6331,0.940;0.939;0.939,0.9400067925453186,True
+10055909,Catheter site oedema,other,0,,,,False
+10055953,Scleroedema,other,0,,,,False
+10056203,Hepatic embolisation,thrombosis_embolism,153,3000;5571;3637,0.952;0.951;0.951,0.9518418312072754,True
+10056251,Metastases to urinary tract,malignancy,302,9091;9957;3929,0.736;0.716;0.713,0.7364835739135742,True
+10056293,Renal vein occlusion,thrombosis_embolism,153,10659;5004;8788,0.938;0.937;0.936,0.9378896951675415,True
+10056295,Catheter site necrosis,other,0,,,,False
+10056296,Neoplasm of thymus,malignancy,302,4648;9084;7092,0.579;0.577;0.576,0.5785359144210815,True
+10056302,Hepatic dysplasia,hepatic,111,,,,False
+10056305,Hypopharyngeal neoplasm,malignancy,302,,,,False
+10056326,Transient psychosis,other,0,,,,False
+10056339,Autonomic failure syndrome,other,0,,,,False
+10056347,Alcoholic seizure,cns_seizure_neuro,94,5627;10191;4346,0.839;0.836;0.836,0.8386671543121338,True
+10056424,Korsakoff's psychosis alcoholic,other,0,,,,False
+10056518,Septic phlebitis,immune_infection_sepsis,264,7994;8155;6354,0.901;0.890;0.888,0.9010372161865234,True
+10056558,Peritoneal mesothelioma malignant,malignancy,302,1184;10194;3923,0.723;0.717;0.714,0.7228389978408813,True
+10056664,Retroperitoneal neoplasm,malignancy,302,12546;7196;3502,0.970;0.969;0.969,0.9697276949882507,True
+10056670,Lymphomatoid papulosis,malignancy,302,519;5264;4649,0.964;0.963;0.963,0.9640193581581116,True
+10056672,Neuroectodermal neoplasm,malignancy,302,11711;8098;3361,0.752;0.733;0.732,0.7524954676628113,True
+10056885,Adenoviral hepatitis,hepatic,111,11740;11260;1655,0.947;0.945;0.939,0.9472141265869141,True
+10056956,Subacute hepatic failure,hepatic,111,11649;2722;11710,0.980;0.978;0.977,0.979992151260376,True
+10057038,Vocal cord neoplasm,malignancy,302,581;11023;10011,0.946;0.939;0.935,0.9460664987564087,True
+10057043,Dermatofibrosarcoma,malignancy,302,6579;272;1798,0.828;0.821;0.818,0.8277578353881836,True
+10057070,Dermatofibrosarcoma protuberans,malignancy,302,8098;8478;9668,0.810;0.798;0.797,0.8097876310348511,True
+10057266,Signet-ring cell carcinoma,malignancy,302,2516;3983;3495,0.930;0.928;0.927,0.9304211139678955,True
+10057269,Mucoepidermoid carcinoma,malignancy,302,1183;3800;102,0.948;0.946;0.938,0.9477158784866333,True
+10057345,Renal lipomatosis,renal,128,12659;1579;2533,0.934;0.934;0.934,0.934155285358429,True
+10057348,Gastric ulcer surgery,other,0,,,,False
+10057398,Hepatitis A positive,hepatic,111,7108;8518;2722,0.945;0.945;0.943,0.9452919960021973,True
+10057403,Choroidal infarction,thrombosis_embolism,153,9026;956;6819,0.866;0.857;0.852,0.8658228516578674,True
+10057405,Choroid neoplasm,malignancy,302,3756;7092;961,0.561;0.558;0.556,0.5611358880996704,True
+10057406,Conjunctival neoplasm,malignancy,302,5797;572;5878,0.806;0.797;0.794,0.8058642148971558,True
+10057407,Retinal neoplasm,malignancy,302,10108;7087;6567,0.668;0.658;0.655,0.6680721640586853,True
+10057412,Iris neoplasm,malignancy,302,272;149;1183,0.781;0.765;0.762,0.7806171178817749,True
+10057418,Iris haemorrhage,bleeding_coagulation,170,6796;12496;11720,0.829;0.828;0.827,0.8292486071586609,True
+10057431,Scleral oedema,other,0,,,,False
+10057438,Epiglottic carcinoma,malignancy,302,272;149;1183,0.781;0.765;0.762,0.7806171178817749,True
+10057444,Oropharyngeal neoplasm,malignancy,302,8098;8214;7778,0.900;0.897;0.896,0.9003555774688721,True
+10057447,Paranasal sinus benign neoplasm,malignancy,302,99;6579;272,0.714;0.705;0.691,0.7136555314064026,True
+10057448,Paranasal sinus neoplasm,malignancy,302,285;6567;1323,0.724;0.715;0.709,0.7242045402526855,True
+10057450,Tonsillar haemorrhage,bleeding_coagulation,170,3159;6631;4387,0.826;0.821;0.821,0.8258249759674072,True
+10057465,Pulmonary valve sclerosis,respiratory,172,11545;4485;11314,0.750;0.746;0.744,0.7501974105834961,True
+10057478,Respiratory fremitus,respiratory,172,12219;9772;1018,0.904;0.901;0.897,0.9036452770233154,True
+10057481,Lupus pneumonitis,respiratory,172,9921;8852;1596,0.955;0.950;0.949,0.9548537731170654,True
+10057570,Respiratory dyskinesia,respiratory,172,4744;3886;4951,0.816;0.807;0.805,0.8158894777297974,True
+10057571,Ocular retrobulbar haemorrhage,bleeding_coagulation,170,7948;10617;6475,0.964;0.963;0.963,0.9642748832702637,True
+10057613,Thromboembolic stroke,thrombosis_embolism,153,6322;10829;3637,0.972;0.971;0.971,0.9715744256973267,True
+10057739,Purpura non-thrombocytopenic,bleeding_coagulation,170,7060;11137;9613,0.932;0.929;0.928,0.9318681955337524,True
+10057767,Corynebacterium sepsis,immune_infection_sepsis,264,9376;7646;2822,0.964;0.960;0.958,0.9635383486747742,True
+10057777,Vertebral artery thrombosis,thrombosis_embolism,153,6329;2251;3637,0.928;0.925;0.923,0.927716851234436,True
+10057868,Upper respiratory tract infection bacterial,immune_infection_sepsis,264,8471;10898;11009,0.964;0.963;0.962,0.9636386632919312,True
+10057935,Glaucomatous optic disc atrophy,other,0,,,,False
+10058014,Infected neoplasm,malignancy,302,8147;9756;4201,0.926;0.923;0.921,0.9255483150482178,True
+10058016,Infective thrombosis,thrombosis_embolism,153,5577;4726;6622,0.933;0.929;0.928,0.9325274229049683,True
+10058041,Wound sepsis,immune_infection_sepsis,264,4316;11009;6908,0.967;0.967;0.966,0.9674814343452454,True
+10058079,Anomalous pulmonary venous connection,respiratory,172,4749;4718;9921,0.962;0.961;0.960,0.9618892669677734,True
+10058093,Arrhythmogenic right ventricular dysplasia,cardiac_arrhythmia_qt,42,3909;11114;9837,0.910;0.879;0.877,0.9097645282745361,True
+10058120,Tuberculosis liver,hepatic,111,2739;11741;11649,0.912;0.905;0.904,0.9124886989593506,True
+10058156,Reperfusion arrhythmia,cardiac_arrhythmia_qt,42,8352;11031;1686,0.914;0.904;0.903,0.9136837720870972,True
+10058307,Metastases to peripheral vascular system,malignancy,302,11320;5364;7139,0.872;0.868;0.865,0.872385561466217,True
+10058432,Tongue carcinoma stage III,malignancy,302,10125;10136;1798,0.666;0.652;0.649,0.66563880443573,True
+10058433,Tongue carcinoma stage IV,malignancy,302,11023;3435;3843,0.755;0.727;0.719,0.7546192407608032,True
+10058440,Myocardiac abscess,immune_infection_sepsis,264,6417;10200;947,0.959;0.958;0.958,0.9590091109275818,True
+10058526,Oesophageal adenocarcinoma metastatic,malignancy,302,1798;1183;285,0.867;0.863;0.863,0.8669061064720154,True
+10058527,Oesophageal squamous cell carcinoma metastatic,malignancy,302,8137;5263;10158,0.773;0.771;0.771,0.7727669477462769,True
+10058596,Renal cyst infection,renal,128,12659;10461;629,0.979;0.977;0.976,0.9787898063659668,True
+10058671,Leukaemic infiltration hepatic,hepatic,111,11740;11260;5931,0.895;0.893;0.885,0.894526481628418,True
+10058729,Embolia cutis medicamentosa,thrombosis_embolism,153,11425;4296;6155,0.786;0.782;0.782,0.7862509489059448,True
+10058875,Haemophilus sepsis,immune_infection_sepsis,264,12604;10656;9690,0.784;0.783;0.782,0.783836305141449,True
+10058876,Herpes sepsis,immune_infection_sepsis,264,31;10433;9292,0.891;0.882;0.882,0.890609860420227,True
+10058941,Bile duct necrosis,other,0,,,,False
+10058955,Extradural neoplasm,malignancy,302,3661;10239;6385,0.967;0.967;0.965,0.9673796892166138,True
+10058991,Hepatic vein occlusion,thrombosis_embolism,153,5577;5165;1167,0.955;0.946;0.945,0.9550423622131348,True
+10059012,Nipple oedema,other,0,,,,False
+10059025,Coronary bypass thrombosis,thrombosis_embolism,153,11734;11316;9026,0.946;0.935;0.932,0.9464479088783264,True
+10059031,Blood stem cell harvest failure,other,0,,,,False
+10059032,Blood stem cell transplant failure,other,0,,,,False
+10059051,Parathyroid haemorrhage,bleeding_coagulation,170,12030;10617;6796,0.835;0.791;0.789,0.8352618217468262,True
+10059054,Shunt thrombosis,thrombosis_embolism,153,8764;11075;9026,0.976;0.974;0.973,0.9756243824958801,True
+10059070,Pelvic sepsis,immune_infection_sepsis,264,9647;11609;10398,0.614;0.598;0.597,0.6140856742858887,True
+10059160,Pulmonary sequestration,respiratory,172,1016;3979;10530,0.812;0.801;0.801,0.8116241097450256,True
+10059163,Cardiac massage,other,0,,,,False
+10059193,Acute hepatitis B,hepatic,111,2730;11741;7677,0.962;0.961;0.959,0.9615496397018433,True
+10059232,Epileptic psychosis,cns_seizure_neuro,94,,,,False
+10059267,Delirium febrile,cns_seizure_neuro,94,1763;8948;6312,0.829;0.826;0.824,0.8286703824996948,True
+10059323,Pancreatic carcinoma stage III,malignancy,302,11538;7542;604,0.872;0.872;0.871,0.872118353843689,True
+10059325,Hepatic cancer stage IV,hepatic,111,2737;2730;1428,0.955;0.951;0.948,0.9547487497329712,True
+10059376,Bile duct cancer stage IV,malignancy,302,1092;8489;5865,0.685;0.679;0.664,0.684683620929718,True
+10059518,Pleural mesothelioma malignant,respiratory,172,1002;4468;6895,0.967;0.964;0.964,0.9665430188179016,True
+10059613,Stroke in evolution,other,0,,,,False
+10059640,Ureaplasma infection,immune_infection_sepsis,264,12612;2074;1598,0.911;0.889;0.882,0.910537600517273,True
+10059668,Renal lymphocele,renal,128,11039;9147;10461,0.948;0.946;0.945,0.9479336142539978,True
+10059862,Cardiac resynchronisation therapy,other,0,,,,False
+10059943,Pulmonary function test increased,respiratory,172,4746;4956;4492,0.423;0.408;0.407,0.4226958155632019,True
+10059982,Alpha tumour necrosis factor increased,malignancy,302,1183;10567;149,0.875;0.863;0.863,0.8750537633895874,True
+10060047,Hepatitis B DNA assay positive,hepatic,111,11740;11260;1655,0.921;0.907;0.903,0.921210765838623,True
+10060105,Liver function test,hepatic,111,7450;2747;600,0.957;0.956;0.956,0.9567579030990601,True
+10060106,Liver function test normal,hepatic,111,2697;566;2732,0.834;0.833;0.832,0.8338996171951294,True
+10060121,Squamous cell carcinoma of head and neck,malignancy,302,11513;3656;12248,0.867;0.862;0.861,0.8667557239532471,True
+10060196,Pulmonary arterial pressure,respiratory,172,1020;1015;12184,0.884;0.879;0.855,0.8840819597244263,True
+10060231,Pulmonary arterial pressure decreased,respiratory,172,4720;8833;8029,0.945;0.945;0.942,0.9452030062675476,True
+10060233,Pulmonary arterial pressure abnormal,respiratory,172,9941;8348;7990,0.950;0.949;0.946,0.9499742984771729,True
+10060712,Skin neoplasm bleeding,bleeding_coagulation,170,4659;1405;6331,0.907;0.904;0.903,0.9074692726135254,True
+10060717,Mesenteric haemorrhage,bleeding_coagulation,170,12407;8239;12682,0.722;0.717;0.711,0.7215726375579834,True
+10060737,Congenital nephrotic syndrome,renal,128,,,,False
+10060794,Hepatic enzyme decreased,hepatic,111,7108;10426;5762,0.976;0.973;0.973,0.9760235548019409,True
+10060971,Astrocytoma malignant,malignancy,302,10125;9671;9009,0.881;0.875;0.873,0.8805357217788696,True
+10060992,Benign anorectal neoplasm,malignancy,302,6567;3331;3435,0.905;0.901;0.899,0.9047113656997681,True
+10060994,Benign endocrine neoplasm,malignancy,302,99;9009;98,0.463;0.457;0.451,0.46272432804107666,True
+10060997,Benign lymph node neoplasm,malignancy,302,9668;8098;604,0.962;0.960;0.957,0.9616562724113464,True
+10061003,Benign small intestinal neoplasm,malignancy,302,12651;519;9437,0.780;0.772;0.759,0.779527485370636,True
+10061004,Benign soft tissue neoplasm,malignancy,302,12261;2037;3447,0.938;0.938;0.936,0.937820553779602,True
+10061007,Benign uterine neoplasm,malignancy,302,10158;5865;581,0.956;0.951;0.950,0.9559295177459717,True
+10061025,Cardiac neoplasm malignant,malignancy,302,519;12188;964,0.577;0.573;0.572,0.5772839784622192,True
+10061031,Thymoma malignant,malignancy,302,5878;11023;1267,0.950;0.946;0.946,0.9500075578689575,True
+10061065,Congenital hepatobiliary anomaly,hepatic,111,6361;2735;2732,0.856;0.789;0.775,0.8559682369232178,True
+10061074,Congenital pulmonary artery anomaly,respiratory,172,7990;8348;11976,0.866;0.863;0.860,0.8662879467010498,True
+10061075,Congenital pulmonary valve disorder,respiratory,172,9779;4725;4740,0.906;0.905;0.902,0.9062960147857666,True
+10061082,Cardiac valve sclerosis,other,0,,,,False
+10061088,Connective tissue neoplasm,malignancy,302,,,,False
+10061121,Endocrine neoplasm,malignancy,302,11310;1038;10567,0.765;0.762;0.761,0.7645381689071655,True
+10061122,Endocrine neoplasm malignant,malignancy,302,1183;272;1798,0.701;0.699;0.694,0.7006149291992188,True
+10061153,Female reproductive neoplasm,malignancy,302,8489;3570;1092,0.737;0.725;0.720,0.7365337610244751,True
+10061170,"Follicle centre lymphoma, follicular grade I, II, III",malignancy,302,3376;966;1094,0.953;0.951;0.950,0.9525355100631714,True
+10061183,Genitourinary tract neoplasm,malignancy,302,9811;10782;2895,0.949;0.948;0.948,0.9492812156677246,True
+10061184,Germ cell cancer,malignancy,302,3658;9994;9678,0.957;0.953;0.952,0.9565345048904419,True
+10061187,Haematopoietic neoplasm,malignancy,302,6566;2416;7139,0.936;0.934;0.934,0.9359413385391235,True
+10061237,Malignant anorectal neoplasm,malignancy,302,5878;572;12261,0.885;0.879;0.877,0.8851162195205688,True
+10061239,Malignant hepatobiliary neoplasm,hepatic,111,10039;2737;8518,0.792;0.784;0.779,0.7924333810806274,True
+10061240,Malignant lymphoid neoplasm,malignancy,302,12248;9678;2845,0.953;0.947;0.945,0.9527130126953125,True
+10061241,Malignant mediastinal neoplasm,malignancy,302,7778;4652;3977,0.952;0.941;0.937,0.9521713256835938,True
+10061248,Intestinal ulcer perforation,other,0,,,,False
+10061252,Intraocular melanoma,malignancy,302,4649;1399;12534,0.970;0.965;0.963,0.9695128202438354,True
+10061268,Malignant nervous system neoplasm,malignancy,302,1398;9418;1397,0.914;0.913;0.913,0.9143456816673279,True
+10061270,Malignant respiratory tract neoplasm,respiratory,172,8784;10785;8796,0.878;0.877;0.860,0.8775656819343567,True
+10061271,Malignant soft tissue neoplasm,malignancy,302,,,,False
+10061272,Malignant urinary tract neoplasm,malignancy,302,5865;3440;6551,0.910;0.909;0.906,0.9103790521621704,True
+10061282,Meningeal neoplasm,malignancy,302,7633;3658;7182,0.976;0.976;0.975,0.9760380983352661,True
+10061288,Metastases to reproductive organ,malignancy,302,7364;966;285,0.568;0.559;0.556,0.5675421357154846,True
+10061317,Oedema neonatal,other,0,,,,False
+10061332,Paraganglion neoplasm,malignancy,302,9678;272;932,0.920;0.920;0.920,0.9197144508361816,True
+10061344,Peritoneal neoplasm,malignancy,302,149;10567;3983,0.966;0.960;0.959,0.9659867286682129,True
+10061348,Pineal neoplasm,malignancy,302,8131;656;1322,0.889;0.888;0.888,0.8889286518096924,True
+10061377,Tendon neoplasm,malignancy,302,3843;3977;4652,0.808;0.807;0.806,0.8075149059295654,True
+10061378,Testicular germ cell cancer,malignancy,302,7949;10194;3649,0.849;0.845;0.842,0.8487387299537659,True
+10061379,Testicular neoplasm,malignancy,302,10136;1400;9042,0.927;0.924;0.922,0.926840603351593,True
+10061398,Urinary tract neoplasm,malignancy,302,10136;3858;294,0.946;0.944;0.941,0.9457427263259888,True
+10061473,Pulmonary radiation injury,respiratory,172,11976;7990;9772,0.978;0.975;0.975,0.9776426553726196,True
+10061490,Renal function test,renal,128,4923;10798;9147,0.924;0.921;0.921,0.923624575138092,True
+10061541,Pulmonary valve disease,respiratory,172,4749;4718;1332,0.968;0.967;0.966,0.9675732851028442,True
+10061550,Small intestinal ulcer haemorrhage,bleeding_coagulation,170,9400;8359;7144,0.938;0.933;0.932,0.9383141398429871,True
+10061610,Abdominal wall neoplasm,malignancy,302,6567;114;7386,0.848;0.842;0.840,0.8478485345840454,True
+10061622,Adrenalectomy,renal,128,774;2836;7385,0.797;0.788;0.784,0.7971686720848083,True
+10061629,Anal neoplasm,malignancy,302,1094;988;3282,0.941;0.937;0.932,0.940636396408081,True
+10061691,Benign mesothelioma,other,0,,,,False
+10061692,Benign muscle neoplasm,malignancy,302,2041;1397;12588,0.938;0.928;0.925,0.9377802610397339,True
+10061746,Cartilage neoplasm,malignancy,302,,,,False
+10061781,Complication of delivery,hepatic,111,1655;11239;4606,0.938;0.938;0.937,0.938258171081543,True
+10061825,Duodenal neoplasm,malignancy,302,2041;7284;9421,0.966;0.958;0.957,0.9660263061523438,True
+10061895,Ovarian germ cell cancer stage II,malignancy,302,6567;10108;7198,0.650;0.648;0.643,0.6501346826553345,True
+10061938,Scan adrenal gland abnormal,renal,128,4919;5761;6537,0.849;0.845;0.838,0.8489227294921875,True
+10061953,Renal scan abnormal,renal,128,4937;12000;3247,0.955;0.953;0.953,0.9551833271980286,True
+10061967,Gastric cancer stage IV,malignancy,302,10136;5622;3331,0.971;0.967;0.965,0.9709394574165344,True
+10061975,Gastrointestinal ulcer perforation,other,0,,,,False
+10061982,Severe acute respiratory syndrome,respiratory,172,950;10427;4498,0.933;0.929;0.928,0.9327046871185303,True
+10061993,Haemorrhage neonatal,bleeding_coagulation,170,11054;8152;4917,0.838;0.831;0.822,0.8384407758712769,True
+10061997,Hepatectomy,hepatic,111,11331;2716;11649,0.964;0.964;0.964,0.9642879962921143,True
+10062001,Hepatoblastoma,hepatic,111,600;11710;11649,0.951;0.949;0.947,0.9505133628845215,True
+10062038,Lip neoplasm,malignancy,302,4428;9124;10782,0.885;0.884;0.883,0.8846540451049805,True
+10062041,Lung infiltration malignant,malignancy,302,,,,False
+10062064,Penis carcinoma,malignancy,302,3800;1798;3923,0.918;0.911;0.907,0.9175377488136292,True
+10062113,Splenic marginal zone lymphoma,malignancy,302,9787;10158;4347,0.914;0.913;0.910,0.9144352674484253,True
+10062131,Tonsillar neoplasm,malignancy,302,6579;272;285,0.825;0.820;0.788,0.8247830867767334,True
+10062165,Vaginal neoplasm,malignancy,302,3331;6459;3435,0.933;0.930;0.928,0.9327317476272583,True
+10062219,Upper respiratory fungal infection,immune_infection_sepsis,264,8090;10250;6906,0.972;0.971;0.971,0.9721084237098694,True
+10062221,Ureteral neoplasm,malignancy,302,10194;9678;9755,0.852;0.845;0.831,0.8521193265914917,True
+10062223,Urethral neoplasm,malignancy,302,9957;3929;2895,0.653;0.595;0.587,0.6532093286514282,True
+10062269,Adrenalitis,renal,128,6941;10225;777,0.863;0.852;0.851,0.8632104396820068,True
+10062341,Congenital anomaly of adrenal gland,renal,128,11039;6664;6230,0.594;0.588;0.587,0.593571126461029,True
+10062363,Truncus coeliacus thrombosis,thrombosis_embolism,153,1167;10663;5575,0.896;0.895;0.887,0.8955819010734558,True
+10062550,Renal salt-wasting syndrome,renal,128,4886;11039;143,0.955;0.954;0.949,0.9547107219696045,True
+10062573,Brain stem thrombosis,thrombosis_embolism,153,7918;10536;6929,0.952;0.950;0.948,0.9515592455863953,True
+10062622,Pigment nephropathy,renal,128,4888;12559;6664,0.875;0.840;0.840,0.8748829364776611,True
+10062657,Septic rash,immune_infection_sepsis,264,9647;9976;3048,0.613;0.593;0.592,0.6127179861068726,True
+10062684,Somatic hallucination,other,0,,,,False
+10062824,"Hallucination, synaesthetic",other,0,,,,False
+10062878,Gastrooesophageal cancer,malignancy,302,8137;3449;5628,0.970;0.965;0.964,0.970055341720581,True
+10062904,Hormone-refractory prostate cancer,malignancy,302,3843;604;1400,0.909;0.878;0.871,0.9094289541244507,True
+10062955,Naevus haemorrhage,bleeding_coagulation,170,12030;12407;980,0.509;0.490;0.477,0.5091092586517334,True
+10063044,Ectopic kidney,renal,128,143;141;4927,0.868;0.856;0.855,0.8684179782867432,True
+10063082,Acute right ventricular failure,other,0,,,,False
+10063083,Chronic left ventricular failure,other,0,,,,False
+10063084,Chronic right ventricular failure,other,0,,,,False
+10063093,Basilar artery thrombosis,thrombosis_embolism,153,4980;1142;9733,0.939;0.937;0.936,0.9389005303382874,True
+10063411,Hepatitis B antigen positive,hepatic,111,2730;10843;11710,0.835;0.832;0.828,0.8349882364273071,True
+10063523,Colon cancer stage 0,malignancy,302,9124;3495;7974,0.962;0.961;0.960,0.9621315598487854,True
+10063532,Allergic respiratory disease,respiratory,172,4965;1020;10028,0.959;0.956;0.954,0.9592887759208679,True
+10063561,Pulmonary artery wall hypertrophy,respiratory,172,10785;10530;8784,0.624;0.616;0.615,0.6240463256835938,True
+10063577,Graft haemorrhage,bleeding_coagulation,170,6796;9212;7144,0.964;0.962;0.960,0.9642391204833984,True
+10063609,Porocarcinoma,malignancy,302,6567;9415;7198,0.802;0.799;0.797,0.802199125289917,True
+10063611,Lung neoplasm surgery,malignancy,302,2516;7386;3658,0.784;0.784;0.783,0.7838420271873474,True
+10063693,Malignant neoplasm of eyelid,malignancy,302,7778;4652;4029,0.928;0.915;0.901,0.9277278780937195,True
+10063707,Benign neoplasm of eyelid,malignancy,302,519;10195;12188,0.734;0.734;0.730,0.7343758940696716,True
+10063710,Kidney ablation,renal,128,5761;4926;4924,0.738;0.731;0.729,0.7381206750869751,True
+10063741,Hepatic amoebiasis,hepatic,111,11740;11738;11260,0.858;0.835;0.831,0.8579401969909668,True
+10063749,Pulmonary pneumatocele,respiratory,172,7201;7226;4507,0.867;0.861;0.852,0.867384672164917,True
+10063776,Implant site oedema,other,0,,,,False
+10063817,Cervix oedema,other,0,,,,False
+10063818,Vaginal oedema,other,0,,,,False
+10063863,Implant site necrosis,other,0,,,,False
+10063868,Implant site thrombosis,thrombosis_embolism,153,9603;4296;3219,0.951;0.950;0.950,0.9512383341789246,True
+10063908,Non-Hodgkin's lymphoma unspecified histology aggressive,malignancy,302,99;1038;6579,0.839;0.815;0.812,0.8392711877822876,True
+10063945,Pulmonary amyloidosis,respiratory,172,4494;4506;7990,0.923;0.920;0.916,0.9230372905731201,True
+10063955,Lipoedema,other,0,,,,False
+10064055,Lip squamous cell carcinoma,malignancy,302,3570;10756;5263,0.960;0.958;0.951,0.9603925943374634,True
+10064224,Thyroid haemorrhage,bleeding_coagulation,170,1405;4659;6910,0.872;0.869;0.859,0.8719460368156433,True
+10064255,Endometrial metaplasia,other,0,,,,False
+10064269,Bone marrow oedema syndrome,other,0,,,,False
+10064344,Lymphoma transformation,malignancy,302,10289;1038;1184,0.900;0.896;0.894,0.8996349573135376,True
+10064550,Myocarditis post infection,immune_infection_sepsis,264,8153;8040;4353,0.696;0.678;0.667,0.6959632635116577,True
+10064598,Penile necrosis,other,0,,,,False
+10064620,Placental infarction,thrombosis_embolism,153,5563;1201;6622,0.949;0.945;0.945,0.9493080377578735,True
+10064666,Peritoneal perforation,other,0,,,,False
+10064668,Hepatic infiltration eosinophilic,hepatic,111,7677;566;10346,0.874;0.874;0.869,0.8744956851005554,True
+10064912,Malignant transformation,malignancy,302,9091;3929;2895,0.835;0.835;0.830,0.8354297876358032,True
+10064938,Tumour perforation,malignancy,302,7949;7437;5740,0.958;0.957;0.955,0.9575616121292114,True
+10064946,Tooth socket haemorrhage,bleeding_coagulation,170,12682;140;4035,0.943;0.943;0.941,0.9432692527770996,True
+10064952,Nocardia sepsis,immune_infection_sepsis,264,12612;7981;31,0.839;0.827;0.824,0.8393470048904419,True
+10064987,Leukaemic infiltration brain,malignancy,302,10567;1183;10289,0.972;0.968;0.964,0.971599280834198,True
+10065036,Cytomegalovirus mucocutaneous ulcer,other,0,,,,False
+10065039,Plasmablastic lymphoma,malignancy,302,1038;1183;10567,0.980;0.976;0.975,0.9795665740966797,True
+10065046,Herpes simplex pneumonia,respiratory,172,1020;1015;1016,0.841;0.839;0.825,0.8414398431777954,True
+10065051,Acute hepatitis C,hepatic,111,10426;11649;2575,0.921;0.918;0.917,0.9213639497756958,True
+10065215,Hepatic infection bacterial,hepatic,111,2843;1339;11741,0.898;0.895;0.893,0.8983538150787354,True
+10065217,Hepatic infection fungal,hepatic,111,11740;1655;2843,0.925;0.920;0.917,0.9251012206077576,True
+10065218,Myocarditis bacterial,other,0,,,,False
+10065291,Pulmonary hilar enlargement,respiratory,172,4469;9772;7990,0.949;0.948;0.948,0.949177622795105,True
+10065427,Reflux nephropathy,renal,128,4935;2532;10306,0.790;0.776;0.773,0.7895854711532593,True
+10065430,HER-2 positive breast cancer,malignancy,302,10195;3658;7386,0.862;0.861;0.861,0.8622768521308899,True
+10065443,Malignant glioma,malignancy,302,3800;1183;1798,0.945;0.944;0.938,0.945110023021698,True
+10065489,Infusion site thrombosis,thrombosis_embolism,153,12476;6155;12237,0.971;0.970;0.969,0.9706763029098511,True
+10065617,Psychosis postoperative,other,0,,,,False
+10065704,Peritoneal necrosis,other,0,,,,False
+10065706,Pharyngeal necrosis,other,0,,,,False
+10065712,Gastrointestinal stoma necrosis,other,0,,,,False
+10065740,Laryngeal haemorrhage,bleeding_coagulation,170,10617;7948;11415,0.957;0.955;0.954,0.9573942422866821,True
+10065741,Ovarian haemorrhage,bleeding_coagulation,170,1406;8359;5619,0.953;0.950;0.949,0.9525582194328308,True
+10065743,Ureteric haemorrhage,bleeding_coagulation,170,9212;7144;11022,0.759;0.758;0.756,0.758726954460144,True
+10065768,Visceral oedema,other,0,,,,False
+10065790,Fallopian tube perforation,other,0,,,,False
+10065792,Kidney perforation,renal,128,4888;12164;4911,0.750;0.748;0.747,0.7496224641799927,True
+10065809,Ureteric perforation,other,0,,,,False
+10065810,Urethral perforation,other,0,,,,False
+10065818,Vaginal perforation,other,0,,,,False
+10065839,Pleural fistula,respiratory,172,11324;9941;6895,0.743;0.742;0.739,0.7434630393981934,True
+10065854,Chronic eosinophilic leukaemia,malignancy,302,10136;10034;1400,0.758;0.754;0.754,0.7576889395713806,True
+10065855,"Extranodal NK/T-cell lymphoma, nasal type",malignancy,302,6579;285;1798,0.845;0.837;0.830,0.8448811769485474,True
+10065856,Non-Hodgkin's lymphoma unspecified histology indolent,malignancy,302,6579;1798;99,0.867;0.858;0.856,0.8672016859054565,True
+10065857,Primary effusion lymphoma,malignancy,302,2416;9808;6566,0.903;0.889;0.888,0.9030952453613281,True
+10065873,Pulmonary fistula,respiratory,172,4496;11850;4800,0.945;0.943;0.941,0.9454296827316284,True
+10065918,Prehypertension,other,0,,,,False
+10065927,Acute promyelocytic leukaemia differentiation syndrome,malignancy,302,99;6579;102,0.897;0.893;0.890,0.8969757556915283,True
+10066001,Cardiac autonomic neuropathy,cns_seizure_neuro,94,2935;2934;6701,0.693;0.683;0.677,0.693257212638855,True
+10066059,Paradoxical embolism,thrombosis_embolism,153,7049;6365;10829,0.962;0.962;0.961,0.96233731508255,True
+10066075,Sialometaplasia,other,0,,,,False
+10066077,Diastolic hypotension,other,0,,,,False
+10066123,Cardiopulmonary bypass,respiratory,172,10140;4494;4512,0.868;0.863;0.859,0.8681449294090271,True
+10066127,Ischaemic pancreatitis,thrombosis_embolism,153,11316;11734;11075,0.791;0.764;0.762,0.7910220623016357,True
+10066136,Huerthle cell carcinoma,malignancy,302,3434;5487;285,0.949;0.947;0.946,0.9494121670722961,True
+10066231,Central nervous system leukaemia,malignancy,302,3923;7364;102,0.951;0.940;0.937,0.9511213302612305,True
+10066322,Pleural decortication,respiratory,172,4744;6432;950,0.821;0.816;0.815,0.821490466594696,True
+10066391,Lupus myocarditis,other,0,,,,False
+10066468,Anaemia of pregnancy,other,0,,,,False
+10066471,Squamous cell carcinoma of pharynx,malignancy,302,3843;1397;12534,0.936;0.897;0.896,0.9363414645195007,True
+10066591,Post procedural stroke,other,0,,,,False
+10066594,Medulloblastoma recurrent,malignancy,302,10567;9009;1792,0.917;0.917;0.916,0.9174206256866455,True
+10066595,Neuroblastoma recurrent,malignancy,302,99;6579;1038,0.813;0.798;0.787,0.8126355409622192,True
+10066750,Bladder transitional cell carcinoma recurrent,malignancy,302,12534;3843;1397,0.960;0.958;0.956,0.9599604606628418,True
+10066751,Bladder transitional cell carcinoma stage I,malignancy,302,9421;12261;5797,0.952;0.939;0.938,0.9516638517379761,True
+10066753,Bladder transitional cell carcinoma stage II,malignancy,302,11320;7284;11772,0.911;0.908;0.908,0.9105071425437927,True
+10066754,Bladder transitional cell carcinoma stage III,malignancy,302,9421;12261;3447,0.964;0.954;0.950,0.9635500907897949,True
+10066756,Mixed hepatocellular-cholestatic injury,hepatic,111,7108;2722;11331,0.956;0.954;0.954,0.9555391073226929,True
+10066769,Testicular oedema,other,0,,,,False
+10066857,Myocarditis infectious,other,0,,,,False
+10066875,Congenital renal disorder,renal,128,4923;2533;2530,0.947;0.945;0.943,0.9473949670791626,True
+10066879,Gallbladder cancer metastatic,malignancy,302,8489;604;1399,0.955;0.954;0.953,0.9550213813781738,True
+10066954,Myocardial strain,other,0,,,,False
+10066993,Umbilical hernia perforation,other,0,,,,False
+10067117,Leukaemic infiltration extramedullary,malignancy,302,98;5739;6758,0.889;0.884;0.884,0.8887408971786499,True
+10067155,Reactive perforating collagenosis,other,0,,,,False
+10067167,Cerebellar embolism,thrombosis_embolism,153,1167;10663;9005,0.873;0.872;0.869,0.8726522922515869,True
+10067184,Burkitt's leukaemia,malignancy,302,6579;1798;99,0.851;0.831;0.825,0.8511079549789429,True
+10067207,Rebound tachycardia,cardiac_arrhythmia_qt,42,11114;11031;8352,0.787;0.785;0.778,0.7867863178253174,True
+10067276,Cytotoxic oedema,other,0,,,,False
+10067277,Cerebral microhaemorrhage,bleeding_coagulation,170,5885;5857;8181,0.928;0.928;0.926,0.9275738000869751,True
+10067281,Portopulmonary hypertension,respiratory,172,10140;4720;4731,0.928;0.927;0.916,0.927756667137146,True
+10067284,Pulmonary arteriopathy,respiratory,172,4720;1018;10140,0.883;0.882;0.879,0.8833587765693665,True
+10067285,Vascular resistance pulmonary increased,respiratory,172,4753;7642;4495,0.945;0.939;0.938,0.9449220895767212,True
+10067323,Septic arthritis streptococcal,immune_infection_sepsis,264,6816;10200;10097,0.951;0.950;0.947,0.9507477283477783,True
+10067334,Pleural infection bacterial,immune_infection_sepsis,264,6487;7029;10200,0.927;0.925;0.924,0.9271471500396729,True
+10067362,Radiation necrosis,other,0,,,,False
+10067369,Malignant mesenteric neoplasm,malignancy,302,6579;4347;1183,0.916;0.897;0.890,0.9155725240707397,True
+10067389,Herpes simplex hepatitis,hepatic,111,1655;2728;11260,0.936;0.932;0.920,0.9360623955726624,True
+10067399,Acute biphenotypic leukaemia,malignancy,302,9009;6567;10289,0.818;0.815;0.809,0.817620038986206,True
+10067554,Perihepatic abscess,hepatic,111,2739;11710;8305,0.890;0.884;0.883,0.8903313875198364,True
+10067566,Pneumonia toxoplasmal,respiratory,172,4495;4507;4493,0.865;0.859;0.857,0.8647788763046265,True
+10067690,Peritoneal membrane failure,other,0,,,,False
+10067737,Lupus hepatitis,hepatic,111,2843;11260;5931,0.834;0.832;0.824,0.8336237668991089,True
+10067774,Tumour necrosis factor receptor-associated periodic syndrome,malignancy,302,9678;1798;3649,0.861;0.851;0.844,0.8609908819198608,True
+10067807,Gingival cancer,malignancy,302,4649;10050;9144,0.972;0.969;0.968,0.9716579914093018,True
+10067826,Pulmonary air leakage,respiratory,172,12184;11409;1021,0.908;0.892;0.890,0.9082808494567871,True
+10067877,Kidney malrotation,renal,128,9833;10531;3650,0.934;0.932;0.932,0.9335231781005859,True
+10067993,Mucosal necrosis,other,0,,,,False
+10068033,Renal fusion anomaly,renal,128,10835;4911;4926,0.883;0.872;0.858,0.8834984302520752,True
+10068067,Tumour thrombosis,thrombosis_embolism,153,407;7315;2003,0.967;0.966;0.966,0.9667778015136719,True
+10068115,Metastatic carcinoid tumour,malignancy,302,10136;12261;6459,0.900;0.891;0.887,0.8996158838272095,True
+10068116,Metastatic uterine cancer,malignancy,302,12261;3447;964,0.951;0.940;0.936,0.9514594078063965,True
+10068117,Metastatic ocular melanoma,malignancy,302,7778;5271;1397,0.838;0.827;0.822,0.8380955457687378,True
+10068165,Cardiac valve rupture,other,0,,,,False
+10068367,Precancerous mucosal lesion,malignancy,302,988;6385;5080,0.965;0.963;0.963,0.9646391272544861,True
+10068378,Hepatitis C RNA decreased,hepatic,111,,,,False
+10068415,Hepatitis B virus test,hepatic,111,,,,False
+10068416,Hepatitis C virus test,hepatic,111,11740;1655;11388,0.802;0.801;0.796,0.8017922043800354,True
+10068513,Pulmonary renal syndrome,renal,128,5761;8345;6537,0.943;0.934;0.931,0.943145751953125,True
+10068535,Stent embolisation,thrombosis_embolism,153,11316;11734;8763,0.900;0.890;0.887,0.8996879458427429,True
+10068582,Breast sarcoma,malignancy,302,2895;4649;10034,0.789;0.787;0.785,0.7886407375335693,True
+10068664,Liver sarcoidosis,hepatic,111,2842;3191;2703,0.680;0.678;0.676,0.6800533533096313,True
+10068677,Splenic embolism,thrombosis_embolism,153,2627;955;5578,0.966;0.964;0.963,0.9664778709411621,True
+10068690,Pulmonary vein occlusion,thrombosis_embolism,153,3806;6962;5574,0.649;0.649;0.648,0.6487869024276733,True
+10068726,Pulmonary hypertensive crisis,respiratory,172,4753;4718;1596,0.963;0.959;0.958,0.9628651142120361,True
+10068727,Hepatitis C RNA fluctuation,hepatic,111,2716;3195;2843,0.731;0.730;0.729,0.7306413650512695,True
+10068733,Respiratory fatigue,respiratory,172,9921;7990;8833,0.970;0.966;0.965,0.9704049229621887,True
+10068771,Soft tissue neoplasm,malignancy,302,9808;12546;3309,0.972;0.970;0.969,0.9722929000854492,True
+10068774,Skin flap necrosis,other,0,,,,False
+10068776,Post embolisation syndrome,thrombosis_embolism,153,4936;5344;88,0.942;0.939;0.938,0.9420759081840515,True
+10068784,Sebaceous carcinoma,malignancy,302,99;9437;272,0.915;0.903;0.901,0.9153388738632202,True
+10068821,Periportal oedema,other,0,,,,False
+10068909,Pancreatic neuroendocrine tumour metastatic,malignancy,302,12261;583;4029,0.961;0.953;0.953,0.9610520601272583,True
+10068925,Anorectal varices haemorrhage,bleeding_coagulation,170,5564;2468;5579,0.554;0.549;0.549,0.5541428923606873,True
+10068971,Germ cell cancer metastatic,malignancy,302,99;6579;1184,0.440;0.435;0.406,0.44037312269210815,True
+10068974,Peritoneal carcinoma metastatic,malignancy,302,8489;1092;9994,0.882;0.876;0.876,0.8823494911193848,True
+10069051,Benign ear neoplasm,malignancy,302,10108;951;6178,0.866;0.862;0.856,0.865626335144043,True
+10069112,Hepatic vein dilatation,hepatic,111,2737;2697;631,0.964;0.964;0.963,0.9643300175666809,True
+10069140,Myocardial depression,other,0,,,,False
+10069141,Septic encephalopathy,cns_seizure_neuro,94,6248;5784;3936,0.965;0.964;0.960,0.9645977020263672,True
+10069152,Granulomatous pneumonitis,respiratory,172,9205;12219;4737,0.743;0.734;0.730,0.7429670095443726,True
+10069360,Leukaemic infiltration,malignancy,302,3983;9619;2516,0.958;0.957;0.957,0.9582034349441528,True
+10069384,Ischaemic nephropathy,thrombosis_embolism,153,11075;7918;11734,0.957;0.956;0.956,0.9574699401855469,True
+10069388,Pulmonary oil microembolism,thrombosis_embolism,153,11734;11075;8764,0.868;0.859;0.849,0.8676204681396484,True
+10069550,Intrapericardial thrombosis,thrombosis_embolism,153,11316;11734;8763,0.919;0.911;0.907,0.9189987182617188,True
+10069650,Tendon necrosis,other,0,,,,False
+10069679,Perineal ulceration,other,0,,,,False
+10069684,Burkholderia cepacia complex sepsis,immune_infection_sepsis,264,12343;11609;8945,0.825;0.825;0.825,0.825452446937561,True
+10069730,Large cell lung cancer metastatic,malignancy,302,583;3649;10136,0.523;0.517;0.516,0.5227940082550049,True
+10069807,Duodenal ulcer repair,other,0,,,,False
+10069811,Respiratory syncytial virus bronchitis,respiratory,172,1016;4740;4957,0.556;0.547;0.547,0.5563974380493164,True
+10069827,Coma blister,cns_seizure_neuro,94,5657;6877;8620,0.798;0.798;0.792,0.7981493473052979,True
+10069908,Renal haemangioma,renal,128,12164;9147;10798,0.740;0.734;0.730,0.740222692489624,True
+10069922,Vascular graft thrombosis,thrombosis_embolism,153,11734;3000;11075,0.972;0.970;0.970,0.9721908569335938,True
+10069930,Lacrimal haemorrhage,bleeding_coagulation,170,1405;5619;12653,0.856;0.833;0.826,0.8556277751922607,True
+10070156,Ureaplasma test positive,other,0,,,,False
+10070216,Hepatitis A virus test positive,hepatic,111,10426;3385;6361,0.831;0.828;0.827,0.8307805061340332,True
+10070217,Hepatitis B virus test positive,hepatic,111,11331;11649;8143,0.945;0.939;0.939,0.9449582695960999,True
+10070308,Refractory cancer,malignancy,302,3923;6579;4347,0.886;0.877;0.872,0.8864349126815796,True
+10070577,Oestrogen receptor positive breast cancer,malignancy,302,11023;8489;964,0.774;0.771;0.756,0.7743819355964661,True
+10070664,Heparin-induced thrombocytopenia test positive,bleeding_coagulation,170,9302;10617;11137,0.859;0.851;0.844,0.8591227531433105,True
+10070665,Mesoblastic nephroma,renal,128,3906;3903;1441,0.568;0.567;0.566,0.5675859451293945,True
+10070669,Postictal psychosis,other,0,,,,False
+10070737,HIV associated nephropathy,renal,128,6941;4932;3903,0.826;0.814;0.814,0.8256959915161133,True
+10070775,Chemical burn of respiratory tract,respiratory,172,8348;11324;7990,0.861;0.835;0.832,0.8612880706787109,True
+10070833,Respiratory muscle weakness,respiratory,172,9847;1915;10140,0.946;0.944;0.943,0.9461196660995483,True
+10070841,Upper respiratory tract irritation,respiratory,172,4512;1596;4731,0.954;0.949;0.947,0.9540765881538391,True
+10070867,Uterine leiomyoma embolisation,thrombosis_embolism,153,11075;8764;3633,0.840;0.837;0.835,0.8402789831161499,True
+10070869,Acquired cystic kidney disease,renal,128,6664;2532;2527,0.696;0.695;0.694,0.6959187388420105,True
+10070902,Laryngeal cancer metastatic,malignancy,302,9678;11320;12369,0.640;0.638;0.637,0.639683187007904,True
+10070905,Ovarian cancer stage I,malignancy,302,572;9957;12261,0.558;0.544;0.534,0.5575662851333618,True
+10070906,Ovarian cancer stage II,malignancy,302,9957;3929;4428,0.755;0.728;0.727,0.7548173666000366,True
+10070907,Ovarian cancer stage III,malignancy,302,12588;10756;12534,0.923;0.920;0.918,0.9225273728370667,True
+10070908,Ovarian cancer stage IV,malignancy,302,3469;9650;9994,0.850;0.850;0.848,0.8504838943481445,True
+10070936,Pulmonary physical examination abnormal,respiratory,172,1020;1015;8029,0.846;0.840;0.808,0.8463922739028931,True
+10071010,Subchorionic haemorrhage,bleeding_coagulation,170,689;5565;2621,0.727;0.725;0.724,0.7274621725082397,True
+10071030,Thyroid cancer stage IV,metabolic_endocrine,72,851;1769;2872,0.752;0.703;0.699,0.7521061897277832,True
+10071038,Human anaplasmosis,other,0,,,,False
+10071043,Basal ganglia stroke,other,0,,,,False
+10071075,Atypical mycobacterial pneumonia,respiratory,172,11545;11289;4495,0.890;0.886;0.886,0.8904246091842651,True
+10071198,Allergic hepatitis,hepatic,111,11239;11016;2718,0.896;0.889;0.888,0.8957723379135132,True
+10071251,Tongue cancer recurrent,malignancy,302,,,,False
+10071316,Spinal artery thrombosis,thrombosis_embolism,153,11734;11075;7918,0.837;0.829;0.798,0.8370881080627441,True
+10071344,Hepatitis B core antibody positive,hepatic,111,7677;11649;1339,0.955;0.948;0.947,0.9548535346984863,True
+10071346,Hepatitis B surface antibody positive,hepatic,111,10426;7677;3384,0.957;0.956;0.953,0.9572685956954956,True
+10071350,Seizure cluster,cns_seizure_neuro,94,8666;8050;8665,0.960;0.958;0.958,0.9601866602897644,True
+10071362,Viral sepsis,immune_infection_sepsis,264,11717;2190;10854,0.891;0.878;0.875,0.8906569480895996,True
+10071394,Hyperglycaemic seizure,cns_seizure_neuro,94,2243;1867;5702,0.697;0.696;0.683,0.696951150894165,True
+10071407,Maternal exposure during delivery,hepatic,111,11653;2699;3652,0.872;0.865;0.864,0.8722532987594604,True
+10071441,Epstein-Barr virus associated lymphoma,malignancy,302,285;4347;6579,0.960;0.957;0.957,0.9596422910690308,True
+10071503,Crystal nephropathy,renal,128,8345;5761;1579,0.950;0.944;0.940,0.9503500461578369,True
+10071533,Lung squamous cell carcinoma metastatic,malignancy,302,10111;8098;4652,0.935;0.935;0.933,0.9351739883422852,True
+10071542,Neuroendocrine carcinoma metastatic,malignancy,302,3925;7542;3309,0.948;0.946;0.944,0.9479309320449829,True
+10071653,Gastrointestinal stromal cancer,malignancy,302,6178;12651;3331,0.729;0.709;0.699,0.7289108037948608,True
+10071664,Bladder transitional cell carcinoma metastatic,malignancy,302,8503;682;7542,0.611;0.610;0.608,0.6109448075294495,True
+10071697,Periorbital haemorrhage,bleeding_coagulation,170,12682;5817;2707,0.952;0.951;0.949,0.9517143368721008,True
+10072024,Benign mesenteric neoplasm,malignancy,302,3570;519;9437,0.832;0.825;0.824,0.8315913081169128,True
+10072025,Mesenteric neoplasm,malignancy,302,583;5364;12588,0.883;0.880;0.875,0.8829878568649292,True
+10072059,Ovarian vein thrombosis,thrombosis_embolism,153,4296;5444;9603,0.962;0.961;0.961,0.9618854522705078,True
+10072109,Renal venous congestion,renal,128,628;3896;11751,0.875;0.866;0.862,0.8754534125328064,True
+10072119,Digital ulcer,other,0,,,,False
+10072160,Chronic graft versus host disease in liver,hepatic,111,11260;10843;1655,0.840;0.837;0.830,0.840237021446228,True
+10072162,Thyroid cancer recurrent,metabolic_endocrine,72,4252;5596;852,0.841;0.820;0.819,0.8411461114883423,True
+10072186,Myocardial stunning,other,0,,,,False
+10072226,Renal vascular thrombosis,thrombosis_embolism,153,2696;4936;1215,0.716;0.714;0.712,0.7155765891075134,True
+10072240,Foetal placental thrombosis,thrombosis_embolism,153,1167;3868;10663,0.822;0.799;0.790,0.8220547437667847,True
+10072449,Desmoplastic melanoma,malignancy,302,3972;4652;5865,0.609;0.608;0.606,0.6091065406799316,True
+10072456,Hypocalcaemic seizure,cns_seizure_neuro,94,9333;10579;2935,0.842;0.839;0.831,0.8420816659927368,True
+10072597,Hypercapnic coma,cns_seizure_neuro,94,6701;1696;8620,0.827;0.824;0.824,0.8269930481910706,True
+10072608,Inadequate aseptic technique in use of product,immune_infection_sepsis,264,8717;7994;11519,0.901;0.877;0.876,0.900510311126709,True
+10072629,Intrahepatic portal hepatic venous fistula,hepatic,111,11016;2843;8443,0.768;0.768;0.764,0.7684838771820068,True
+10072651,Postoperative respiratory failure,respiratory,172,8348;7990;9780,0.890;0.879;0.878,0.8903009295463562,True
+10072748,Hepatitis viral test positive,hepatic,111,3384;2722;5762,0.809;0.808;0.806,0.809370756149292,True
+10072792,Tonsil cancer metastatic,malignancy,302,10136;2041;572,0.892;0.883;0.881,0.8917829394340515,True
+10072796,Immune reconstitution inflammatory syndrome associated Kaposi's sarcoma,malignancy,302,1038;99;3224,0.652;0.626;0.615,0.6517934799194336,True
+10072851,Post-injection delirium sedation syndrome,cns_seizure_neuro,94,5784;1763;3936,0.901;0.897;0.894,0.9014437794685364,True
+10072893,Pulmonary endarterectomy,respiratory,172,10904;4736;9779,0.619;0.606;0.606,0.6193609237670898,True
+10073070,Hepatic cancer recurrent,hepatic,111,2697;10077;2737,0.910;0.904;0.900,0.9097424745559692,True
+10073072,Gallbladder neoplasm,malignancy,302,572;2041;10050,0.661;0.650;0.649,0.6611915826797485,True
+10073096,Invasive lobular breast carcinoma,malignancy,302,114;7456;1267,0.963;0.959;0.959,0.962704062461853,True
+10073099,Lobular breast carcinoma in situ,malignancy,302,5865;5263;1094,0.923;0.913;0.913,0.9230422377586365,True
+10073104,Tubular breast carcinoma,malignancy,302,5364;9678;11711,0.770;0.760;0.747,0.7702722549438477,True
+10073132,Plasma cell myeloma in remission,malignancy,302,8098;9678;10034,0.945;0.941;0.940,0.9445964694023132,True
+10073145,Soft tissue cancer,malignancy,302,6178;4444;8584,0.956;0.929;0.928,0.9561283588409424,True
+10073152,Adrenal gland cancer,renal,128,6672;131;9833,0.972;0.971;0.970,0.9721876382827759,True
+10073183,Hyponatraemic seizure,cns_seizure_neuro,94,4545;3122;12339,0.680;0.667;0.666,0.6804558038711548,True
+10073257,Idiopathic angioedema,hypersensitivity_anaphylaxis,49,7339;8062;11296,0.706;0.697;0.696,0.7063983678817749,True
+10073324,Keratinising squamous cell carcinoma of nasopharynx,malignancy,302,,,,False
+10073338,Optic glioma,other,0,,,,False
+10073356,Cardiac contusion,other,0,,,,False
+10073358,Anal squamous cell carcinoma,malignancy,302,10111;7456;1094,0.961;0.961;0.960,0.960944652557373,True
+10073360,Appendix cancer,malignancy,302,,,,False
+10073364,Ductal adenocarcinoma of pancreas,malignancy,302,3843;9720;4029,0.933;0.926;0.921,0.933281421661377,True
+10073365,Intraductal papillary-mucinous carcinoma of pancreas,malignancy,302,7087;6567;967,0.791;0.771;0.770,0.7912918925285339,True
+10073373,Small intestine adenocarcinoma,malignancy,302,3641;7284;12534,0.895;0.889;0.883,0.8952035903930664,True
+10073381,Oedematous kidney,renal,128,1579;8345;629,0.957;0.956;0.955,0.9573562145233154,True
+10073419,Breast ulceration,other,0,,,,False
+10073423,Eye ulcer,other,0,,,,False
+10073478,Anaplastic large-cell lymphoma,malignancy,302,4444;3495;3923,0.927;0.924;0.921,0.9274982810020447,True
+10073599,Myeloma cast nephropathy,renal,128,4924;6537;12000,0.767;0.760;0.753,0.7667480707168579,True
+10073734,Microembolism,thrombosis_embolism,153,2134;3633;8764,0.713;0.705;0.703,0.7129400968551636,True
+10074026,Exfoliation glaucoma,dermatologic_severe,12,10794;5383;2123,0.844;0.840;0.839,0.8435764312744141,True
+10074052,Hypothalamic pituitary adrenal axis suppression,renal,128,143;3647;141,0.707;0.687;0.676,0.7073585987091064,True
+10074065,Procedural intestinal perforation,other,0,,,,False
+10074442,Abdominal hernia perforation,other,0,,,,False
+10074508,Stoma site haemorrhage,bleeding_coagulation,170,4853;140;2707,0.971;0.969;0.966,0.9714152812957764,True
+10074516,Stoma site ulcer,other,0,,,,False
+10074557,Spontaneous haemorrhage,bleeding_coagulation,170,11175;12711;6331,0.890;0.889;0.889,0.8897660374641418,True
+10074601,Splenic thrombosis,thrombosis_embolism,153,8763;7229;5004,0.711;0.707;0.694,0.711453378200531,True
+10074693,Pulmonary pain,respiratory,172,12184;1020;4965,0.971;0.969;0.968,0.9710254669189453,True
+10074746,Renal replacement therapy,renal,128,5761;4926;2836,0.727;0.725;0.724,0.7270795106887817,True
+10075084,Aspirin-exacerbated respiratory disease,respiratory,172,1020;1015;4965,0.877;0.860;0.852,0.8770681619644165,True
