@@ -1,0 +1,41 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "test": "shared-hERG -> QT co-reports, scaffold-disjoint both-unseen"
+  },
+  "n_herg_drugs": 378,
+  "n_pairs": 21795,
+  "qt_labels": 16,
+  "qt_positive_pairs": 8348,
+  "Z_base_rate": 0.383,
+  "both_hERG_enrichment_for_QT": 1.088,
+  "AUROC_structure": 0.515,
+  "AUROC_structure+mech": 0.515,
+  "AUROC_mech_only": 0.533,
+  "AUROC_structure+degree": 0.856,
+  "AUROC_structure+degree+mech": 0.856,
+  "mech_adds_over_structure": {
+    "delta": 0.0002,
+    "ci95": [
+      -0.0439,
+      0.0443
+    ],
+    "verdict": "INCLUDES_0"
+  },
+  "mech_adds_over_structure+degree": {
+    "delta": 0.0003,
+    "ci95": [
+      -0.0225,
+      0.0232
+    ],
+    "verdict": "INCLUDES_0"
+  },
+  "mech_vs_shuffled_control": {
+    "delta": 0.0013,
+    "ci95": [
+      -0.0429,
+      0.0455
+    ],
+    "verdict": "INCLUDES_0"
+  }
+}
