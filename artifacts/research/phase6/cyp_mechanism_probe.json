@@ -1,0 +1,137 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "checkpoint": "rq5_asl_fulldata.pt (frozen)",
+    "labels": "TDC CYP (Veith inhibition + Carbon-Mangels substrate), mapped by InChIKey",
+    "question": "does the learned rep R decode CYP BEYOND raw structure (ECFP4+desc)?"
+  },
+  "per_isoform": {
+    "CYP1A2_Veith": {
+      "matched_drugs": 359,
+      "n_positive": 65,
+      "prevalence": 0.181,
+      "R_auc": 0.771,
+      "ECFP_auc": 0.804,
+      "name_auc": 0.496,
+      "degree_auc": 0.612,
+      "delta_R_minus_ECFP": -0.033,
+      "delta_ci95": [
+        -0.119,
+        0.053
+      ],
+      "verdict": "R~ECFP (mechanism is structure-derivable & retained)"
+    },
+    "CYP2C19_Veith": {
+      "matched_drugs": 407,
+      "n_positive": 49,
+      "prevalence": 0.12,
+      "R_auc": 0.736,
+      "ECFP_auc": 0.738,
+      "name_auc": 0.506,
+      "degree_auc": 0.425,
+      "delta_R_minus_ECFP": -0.002,
+      "delta_ci95": [
+        -0.128,
+        0.125
+      ],
+      "verdict": "R~ECFP (mechanism is structure-derivable & retained)"
+    },
+    "CYP2C9_Substrate_CarbonMangels": {
+      "matched_drugs": 470,
+      "n_positive": 119,
+      "prevalence": 0.253,
+      "R_auc": 0.697,
+      "ECFP_auc": 0.623,
+      "name_auc": 0.5,
+      "degree_auc": 0.614,
+      "delta_R_minus_ECFP": 0.074,
+      "delta_ci95": [
+        0.011,
+        0.137
+      ],
+      "verdict": "R_EXCEEDS_structure"
+    },
+    "CYP2C9_Veith": {
+      "matched_drugs": 393,
+      "n_positive": 38,
+      "prevalence": 0.097,
+      "R_auc": 0.628,
+      "ECFP_auc": 0.815,
+      "name_auc": 0.507,
+      "degree_auc": 0.383,
+      "delta_R_minus_ECFP": -0.187,
+      "delta_ci95": [
+        -0.313,
+        -0.061
+      ],
+      "verdict": "R_BELOW_structure (rep discarded mechanism-relevant chemistry)"
+    },
+    "CYP2D6_Substrate_CarbonMangels": {
+      "matched_drugs": 468,
+      "n_positive": 148,
+      "prevalence": 0.316,
+      "R_auc": 0.74,
+      "ECFP_auc": 0.713,
+      "name_auc": 0.5,
+      "degree_auc": 0.561,
+      "delta_R_minus_ECFP": 0.027,
+      "delta_ci95": [
+        -0.021,
+        0.075
+      ],
+      "verdict": "R~ECFP (mechanism is structure-derivable & retained)"
+    },
+    "CYP2D6_Veith": {
+      "matched_drugs": 397,
+      "n_positive": 72,
+      "prevalence": 0.181,
+      "R_auc": 0.828,
+      "ECFP_auc": 0.894,
+      "name_auc": 0.509,
+      "degree_auc": 0.544,
+      "delta_R_minus_ECFP": -0.066,
+      "delta_ci95": [
+        -0.142,
+        0.01
+      ],
+      "verdict": "R~ECFP (mechanism is structure-derivable & retained)"
+    },
+    "CYP3A4_Substrate_CarbonMangels": {
+      "matched_drugs": 471,
+      "n_positive": 280,
+      "prevalence": 0.594,
+      "R_auc": 0.569,
+      "ECFP_auc": 0.643,
+      "name_auc": 0.5,
+      "degree_auc": 0.608,
+      "delta_R_minus_ECFP": -0.074,
+      "delta_ci95": [
+        -0.142,
+        -0.006
+      ],
+      "verdict": "R_BELOW_structure (rep discarded mechanism-relevant chemistry)"
+    },
+    "CYP3A4_Veith": {
+      "matched_drugs": 373,
+      "n_positive": 55,
+      "prevalence": 0.147,
+      "R_auc": 0.67,
+      "ECFP_auc": 0.755,
+      "name_auc": 0.508,
+      "degree_auc": 0.534,
+      "delta_R_minus_ECFP": -0.084,
+      "delta_ci95": [
+        -0.258,
+        0.089
+      ],
+      "verdict": "R~ECFP (mechanism is structure-derivable & retained)"
+    }
+  },
+  "summary": {
+    "n_isoforms_tested": 8,
+    "mean_ECFP_auc (structure->CYP, QSAR baseline)": 0.748,
+    "mean_R_auc (learned rep->CYP)": 0.705,
+    "mean_delta_R_minus_ECFP": -0.043,
+    "n_isoforms_R_exceeds_structure": 1
+  }
+}
