@@ -1,0 +1,33 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "labels": "TDC CYP (inhibition+substrate), InChIKey-mapped",
+    "target": "pooled serious-rare co-report (>=1) per pair",
+    "regime": "scaffold-disjoint both-unseen"
+  },
+  "n_annotated_drugs": 206,
+  "n_pairs": 3609,
+  "pooled_serious_rare_positive_pairs": 161,
+  "Z_base_rate": 0.0446,
+  "shared_cyp_mechanism_enrichment_for_serious_rare": 1.272,
+  "AUROC_structure_plus_degree": {
+    "auc": 0.873,
+    "ci": 0.062
+  },
+  "AUROC_mechanism_only": {
+    "auc": 0.497,
+    "ci": 0.0
+  },
+  "AUROC_structure_plus_mechanism": {
+    "auc": 0.87,
+    "ci": 0.066
+  },
+  "delta_mechanism_adds_over_structure": {
+    "delta_auc": -0.0035,
+    "ci95": [
+      -0.0941,
+      0.087
+    ],
+    "verdict": "UNRESOLVED (CI includes 0)"
+  }
+}
