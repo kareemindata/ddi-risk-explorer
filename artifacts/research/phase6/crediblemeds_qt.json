@@ -1,0 +1,17 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "outcome": "CredibleMeds TdP risk (KR/PR vs not-listed), clinically curated"
+  },
+  "n_drugs": 1414,
+  "n_qt_risk (KR/PR)": 138,
+  "prevalence": 0.098,
+  "AUROC_structure_ECFP_to_QTrisk": 0.758,
+  "AUROC_rep_R_to_QTrisk (TWOSIDES-trained)": 0.768,
+  "AUROC_hERG_to_QTrisk (lab mechanism->clinical)": 0.671,
+  "AUROC_degree_to_QTrisk (popularity control)": 0.628,
+  "CONTRAST_dirty_TWOSIDES_QT_coreport": {
+    "mechanism_AUROC": 0.533,
+    "degree_AUROC": 0.856
+  }
+}
