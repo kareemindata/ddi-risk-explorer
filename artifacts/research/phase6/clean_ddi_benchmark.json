@@ -1,0 +1,17 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "regime": "small-molecule pairs, scaffold-disjoint both-unseen"
+  },
+  "n_pairs": 60000,
+  "Z_clean_positive (both KR/PR dangerous QT-DDI)": 840,
+  "Z_dirty_positive (TWOSIDES QT co-report)": 17949,
+  "CLEAN_QT_DDI_outcome (CredibleMeds both KR/PR)": {
+    "structure_AUROC": 0.642,
+    "degree_AUROC": 0.474
+  },
+  "DIRTY_outcome (TWOSIDES QT co-report)": {
+    "structure_AUROC": 0.533,
+    "degree_AUROC": 0.83
+  }
+}
