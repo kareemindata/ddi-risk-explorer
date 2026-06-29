@@ -1,0 +1,14 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "outcome": "hERG blockade (CLEAN lab outcome, TDC)"
+  },
+  "n_drugs": 378,
+  "n_blockers": 174,
+  "prevalence": 0.46,
+  "AUROC_rep_R_to_hERG (side-effect-trained rep -> clean mechanism)": 0.717,
+  "AUROC_structure_ECFP_to_hERG": 0.791,
+  "AUROC_degree_to_hERG (control)": 0.54,
+  "CONTRAST_dirty_TWOSIDES_QT_coreport_AUROC": 0.533,
+  "interpretation": "If R->hERG (clean) >> hERG->TWOSIDES-QT (0.533 dirty), the model DID learn QT mechanism; the reporting-biased outcome hides it -> the OUTCOME is the blocker."
+}
