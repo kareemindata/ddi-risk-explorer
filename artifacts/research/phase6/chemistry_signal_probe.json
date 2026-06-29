@@ -1,0 +1,27 @@
+{
+  "_provenance": {
+    "date": "2026-06-29",
+    "test": "strict drug-disjoint cold reference, BOTH-graph small-molecule pairs",
+    "n_train_pairs": 30000,
+    "n_test_pairs": 3390,
+    "features": "RAW chemistry: |GINE1-GINE2| + GINE1*GINE2 + ECFP4 Tanimoto + |descriptor diff|"
+  },
+  "serious_rare": {
+    "n_labels": 70,
+    "n_test_pairs": 3390,
+    "raw_chem_macro_ap": 0.00488,
+    "floor_macro_ap": 0.00067,
+    "train_only_popularity_macro_ap": 0.00067,
+    "chem_minus_floor": 0.00421,
+    "chem_minus_popularity": 0.00421
+  },
+  "common_POSITIVE_CONTROL": {
+    "n_labels": 70,
+    "n_test_pairs": 3390,
+    "raw_chem_macro_ap": 0.07085,
+    "floor_macro_ap": 0.06244,
+    "train_only_popularity_macro_ap": 0.06244,
+    "chem_minus_floor": 0.00841,
+    "chem_minus_popularity": 0.00841
+  }
+}
