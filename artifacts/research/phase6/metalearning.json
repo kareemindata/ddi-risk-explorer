@@ -1,0 +1,35 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "test": "prototypical meta-learning few-shot transfer, 10 seeds"
+  },
+  "rare_AP": {
+    "meta_proto": {
+      "mean": 0.00133,
+      "ci": [
+        0.00079,
+        0.0021
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "rare_direct": {
+      "mean": 0.10811,
+      "ci": [
+        0.09224,
+        0.12552
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_meta_minus_direct": {
+    "mean": -0.10678,
+    "ci": [
+      -0.1244,
+      -0.09083
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  }
+}
