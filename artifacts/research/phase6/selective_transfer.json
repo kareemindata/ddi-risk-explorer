@@ -1,0 +1,67 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "outcome": "DrugBank clean; SELECTIVE related-transfer",
+    "topk": 3
+  },
+  "rare_AP": {
+    "rare_only": {
+      "mean": 0.10411,
+      "ci": [
+        0.07592,
+        0.13525
+      ],
+      "verdict": "excludes_0"
+    },
+    "naive_all": {
+      "mean": 0.08872,
+      "ci": [
+        0.06887,
+        0.10857
+      ],
+      "verdict": "excludes_0"
+    },
+    "selective_related": {
+      "mean": 0.10598,
+      "ci": [
+        0.08179,
+        0.13304
+      ],
+      "verdict": "excludes_0"
+    },
+    "cooccur_aux": {
+      "mean": 0.11497,
+      "ci": [
+        0.09147,
+        0.13847
+      ],
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_vs_rare_only": {
+    "naive_all": {
+      "mean": -0.01539,
+      "ci": [
+        -0.03175,
+        -0.0031
+      ],
+      "verdict": "excludes_0"
+    },
+    "selective_related": {
+      "mean": 0.00186,
+      "ci": [
+        -0.00632,
+        0.01052
+      ],
+      "verdict": "includes_0"
+    },
+    "cooccur_aux": {
+      "mean": 0.01086,
+      "ci": [
+        0.00133,
+        0.02062
+      ],
+      "verdict": "excludes_0"
+    }
+  }
+}
