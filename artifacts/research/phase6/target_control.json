@@ -1,0 +1,33 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "test": "target-mechanism specificity (real vs shuffled), 10 seeds"
+  },
+  "DELTA_real_target_over_structure": {
+    "mean": -0.00472,
+    "ci": [
+      -0.01176,
+      0.00214
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  },
+  "DELTA_shuffled_target_over_structure": {
+    "mean": -0.00987,
+    "ci": [
+      -0.01624,
+      -0.00441
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  },
+  "DELTA_real_vs_shuffled (specificity)": {
+    "mean": 0.00515,
+    "ci": [
+      -0.00276,
+      0.01353
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  }
+}
