@@ -1,0 +1,40 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "outcome": "DrugBank clean; target-mechanism (DGIdb) features"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.14315,
+      "ci": [
+        0.10607,
+        0.18023
+      ],
+      "verdict": "excludes_0"
+    },
+    "target": {
+      "mean": 0.01013,
+      "ci": [
+        0.00354,
+        0.01805
+      ],
+      "verdict": "excludes_0"
+    },
+    "structure_target": {
+      "mean": 0.15929,
+      "ci": [
+        0.12987,
+        0.18871
+      ],
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_target_adds_over_structure": {
+    "mean": 0.01614,
+    "ci": [
+      0.00608,
+      0.0262
+    ],
+    "verdict": "excludes_0"
+  }
+}
