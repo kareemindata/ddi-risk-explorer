@@ -1,0 +1,44 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "test": "robustness of cooccur_aux selective transfer, 10 seeds"
+  },
+  "DELTA_vs_rare_only": {
+    "topk3_w0.3": {
+      "mean": 0.00699,
+      "ci": [
+        -0.00715,
+        0.02147
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    },
+    "topk5_w0.3": {
+      "mean": -0.00404,
+      "ci": [
+        -0.01441,
+        0.00679
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    },
+    "topk5_w0.5": {
+      "mean": -0.00421,
+      "ci": [
+        -0.01564,
+        0.00536
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    },
+    "topk8_w0.2": {
+      "mean": -0.01025,
+      "ci": [
+        -0.01888,
+        -0.00182
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  }
+}
