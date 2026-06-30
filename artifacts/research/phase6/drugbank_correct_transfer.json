@@ -1,0 +1,50 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "outcome": "DrugBank adjudicated DDI (clean); steelman transfer recipes"
+  },
+  "rare_AP": {
+    "rare_only": {
+      "mean": 0.10551,
+      "ci": [
+        0.09369,
+        0.12318
+      ],
+      "verdict": "excludes_0"
+    },
+    "pretrain_finetune": {
+      "mean": 0.10216,
+      "ci": [
+        0.08636,
+        0.12791
+      ],
+      "verdict": "excludes_0"
+    },
+    "joint_rareweighted": {
+      "mean": 0.08699,
+      "ci": [
+        0.06807,
+        0.11087
+      ],
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_vs_rare_only": {
+    "pretrain_finetune": {
+      "mean": -0.00336,
+      "ci": [
+        -0.01174,
+        0.00541
+      ],
+      "verdict": "includes_0"
+    },
+    "joint_rareweighted": {
+      "mean": -0.01852,
+      "ci": [
+        -0.03254,
+        -0.00594
+      ],
+      "verdict": "excludes_0"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "outcome": "DrugBank adjudicated DDI (clean), 86 typed relations",
+    "rare_types": 38,
+    "common_types": 12
+  },
+  "rare_AP": {
+    "all_rare_ap": {
+      "mean": 0.09018,
+      "ci": [
+        0.06939,
+        0.10911
+      ],
+      "verdict": "excludes_0"
+    },
+    "rareonly_rare_ap": {
+      "mean": 0.11278,
+      "ci": [
+        0.08241,
+        0.14722
+      ],
+      "verdict": "excludes_0"
+    },
+    "common_rare_ap": {
+      "mean": 0.03797,
+      "ci": [
+        0.02506,
+        0.05052
+      ],
+      "verdict": "excludes_0"
+    }
+  },
+  "TRANSFER_DELTA_all_minus_rareonly": {
+    "mean": -0.02261,
+    "ci": [
+      -0.04398,
+      -0.00412
+    ],
+    "verdict": "excludes_0"
+  }
+}
