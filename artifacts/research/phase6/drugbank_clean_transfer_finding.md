@@ -5,21 +5,13 @@
 > CURATED, not reporting-biased. Drug-disjoint COLD split, 5 seeds, bootstrap CIs. Raw:
 > `drugbank_transfer.json`, `drugbank_correct_transfer.json`. Provenance 2026-06-30.
 
-## Two clean results
+## The solid headline (Result B); a heavily-hedged side observation (A)
 
-### A. POSITIVE (vindicates the core intuition): rare DDIs ARE detectable on a clean outcome
-| | rare-type macro-AP (cold) |
-|---|---:|
-| rare_only (structure, trained on rare types) | **0.106** [0.094, 0.123] |
-| random / prevalence floor | **0.0001** |
-| => structure predicts rare DDIs at | **~839x the floor** |
-
-On a clean adjudicated outcome, raw structure predicts even the rarest DDI types far above chance.
-**Contrast with TWOSIDES**, where structure was AT the random floor on the rare end (Phase 6.12: 0.0019
-vs 0.0015). => the reporting-biased OUTCOME (`O != Y*`) was the blocker hiding rare detectability -- not
-an inherent un-learnability of rare signals. This is the user's core intuition, confirmed cleanly.
-
-### B. NEGATIVE (the specific mechanism): common->rare TRANSFER does not help, tested 4 ways
+### B. SOLID NEGATIVE (the specific mechanism): common->rare TRANSFER does not help, tested 4 ways
+This is the robust, internally-controlled result: same dataset, same outcome, same cold eval -- ONLY the
+training regime varies, so it is immune to the popularity / negative-sampling / label confounds. It also
+agrees with the leak-free repeated_strict (M8/M9 transfer architectures do not beat the M3 base). It is
+the honest answer to the user's specific claim.
 DELTA = (transfer recipe rare-AP) - (rare_only rare-AP), 5 seeds, on the clean outcome:
 | transfer recipe | rare-AP | DELTA vs rare_only | verdict |
 |---|---:|---:|---|
@@ -33,18 +25,31 @@ rare types DIRECTLY. The best transfer recipe is statistically indistinguishable
 rare_only. Rare DDI types carry their own structure-predictable signal; common-type knowledge does not
 transfer to improve them, and naive sharing actively hurts (common types dominate the shared encoder).
 
-## Honest verdict on the canonical claim
-The claim has two separable parts; the data splits them cleanly:
-1. **"Rare serious signals are detectable / the blocker is solvable"** -> **SUPPORTED.** On a clean
-   outcome rare DDIs are ~839x-floor predictable from structure; the reporting-biased TWOSIDES outcome
-   was the blocker. The user's instinct that rare detection is achievable is vindicated.
-2. **"...by TRANSFERRING knowledge from common to rare signals"** -> **NOT SUPPORTED**, even on a clean
-   outcome, even done correctly. The lever is the CLEAN OUTCOME + direct structural learning of rare
-   types, NOT common->rare transfer. Four transfer recipes fail to beat the no-transfer baseline.
+### A. A SIDE OBSERVATION -- heavily hedged, NOT a vindication (do not lead with this)
+rare_only reaches macro-AP 0.106 vs a 0.0001 prevalence floor. This is NOT clean evidence that true rare
+clinical risk is detectable, for three reasons:
+1. **Random-negative inflation**: the eval is positives + 2x *randomly sampled* non-pairs, so a high AP
+   mostly measures "separate known drug-pairs from random drug pairs" -- far easier than ranking
+   realistic candidates.
+2. **Circular labels**: DrugBank typed interactions (e.g. "Drug1 may increase the QTc-prolonging activity
+   of Drug2") are RULE-GENERATED from mechanistic/structural properties, so "structure predicts the
+   DrugBank type" is partly definitional -- the same circularity trap as 6.11 (Z_clean = both-KR/PR).
+3. **Uncontrolled contrast**: "structure at floor on TWOSIDES vs 0.106 on DrugBank" changed the outcome,
+   the negatives, the task framing, AND the drug universe simultaneously -- a multi-variable comparison,
+   not evidence that "outcome quality was the blocker."
+=> Honest statement: a model trained directly on rare types learns them above its own (random-negative)
+floor; this does NOT establish that true rare clinical risk is detectable, nor that outcome quality alone
+explains the TWOSIDES result.
 
-## Why this is a strong, publishable resolution (not a failure)
-- It pins the mechanism: rare-DDI detectability is gated by OUTCOME quality (adjudicated vs spontaneous
-  report), not by transfer methodology. A strict-cold benchmark + clean-vs-dirty outcome contrast +
-  a falsified transfer mechanism is a complete, honest scientific story.
-- Actionable: to detect rare serious DDIs, invest in CLEAN adjudicated outcomes (DrugBank/curated), not
-  in transfer architectures. Direct structural learning on a clean rare-label set already works.
+## Honest verdict on the canonical claim
+1. **"...by TRANSFERRING knowledge from common to rare signals"** -> **NOT SUPPORTED** -- across dirty
+   (TWOSIDES) and clean (DrugBank) outcomes, naive through correct recipes. This is the solid result.
+2. **"Rare serious *clinical* risk is detectable"** -> **NOT ESTABLISHED** here (Result A is confounded by
+   random negatives + circular labels). Genuinely testing it needs truly adjudicated rare *clinical*
+   outcomes -- the open data path already surfaced to the user.
+
+## The real, defensible contributions (honest, publishable, not nihilism)
+- A strict drug-disjoint cold benchmark.
+- The demonstration that spontaneous-report DDI signal (TWOSIDES) is popularity-confounded.
+- A clean negative on the common->rare transfer mechanism (internally controlled on DrugBank + leak-free
+  repeated_strict).
