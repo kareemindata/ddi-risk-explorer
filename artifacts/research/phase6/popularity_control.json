@@ -1,0 +1,80 @@
+{
+  "_provenance": {
+    "date": "2026-06-30",
+    "test": "(rep+degree) - (structure+degree); train-only degree"
+  },
+  "bands": {
+    "rare": {
+      "means": {
+        "structure_plus_degree": 0.002168,
+        "rep_plus_degree": 0.009087,
+        "degree_trainonly": 0.000377
+      },
+      "DELTA_rep_vs_struct_given_degree": {
+        "stratified_anchor": {
+          "mean": 0.005197,
+          "ci": [
+            0.002767,
+            0.007169
+          ],
+          "verdict": "excludes_0",
+          "n": 6
+        },
+        "random": {
+          "mean": 0.008641,
+          "ci": [
+            0.006175,
+            0.011846
+          ],
+          "verdict": "excludes_0",
+          "n": 6
+        },
+        "all": {
+          "mean": 0.006919,
+          "ci": [
+            0.004942,
+            0.009033
+          ],
+          "verdict": "excludes_0",
+          "n": 12
+        }
+      }
+    },
+    "serious_rare": {
+      "means": {
+        "structure_plus_degree": 0.003006,
+        "rep_plus_degree": 0.009236,
+        "degree_trainonly": 0.000351
+      },
+      "DELTA_rep_vs_struct_given_degree": {
+        "stratified_anchor": {
+          "mean": 0.00599,
+          "ci": [
+            0.000875,
+            0.011375
+          ],
+          "verdict": "excludes_0",
+          "n": 6
+        },
+        "random": {
+          "mean": 0.00647,
+          "ci": [
+            0.004178,
+            0.009373
+          ],
+          "verdict": "excludes_0",
+          "n": 6
+        },
+        "all": {
+          "mean": 0.00623,
+          "ci": [
+            0.003381,
+            0.009456
+          ],
+          "verdict": "excludes_0",
+          "n": 12
+        }
+      }
+    }
+  }
+}
