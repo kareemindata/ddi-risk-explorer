@@ -1,0 +1,35 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "HistGradientBoosting fused vs structure, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.0846,
+      "ci": [
+        0.05849,
+        0.11829
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "full": {
+      "mean": 0.09085,
+      "ci": [
+        0.06776,
+        0.11642
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_full_minus_structure": {
+    "mean": 0.00625,
+    "ci": [
+      -0.02181,
+      0.03306
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  }
+}
