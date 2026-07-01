@@ -1,0 +1,53 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "STRING PPI network proximity, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.09488,
+      "ci": [
+        0.06589,
+        0.12287
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "ppi": {
+      "mean": 0.10396,
+      "ci": [
+        0.07227,
+        0.13615
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "shuffled": {
+      "mean": 0.10428,
+      "ci": [
+        0.07166,
+        0.13871
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_ppi_over_structure": {
+    "mean": 0.00908,
+    "ci": [
+      0.0009,
+      0.01873
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  },
+  "DELTA_ppi_vs_shuffled (specificity)": {
+    "mean": -0.00032,
+    "ci": [
+      -0.01731,
+      0.01603
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  }
+}
