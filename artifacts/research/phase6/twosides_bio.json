@@ -1,0 +1,53 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "biology on TWOSIDES serious-rare, 12 splits"
+  },
+  "serious_rare_AP": {
+    "structure": {
+      "mean": 0.002991,
+      "ci": [
+        0.002115,
+        0.004077
+      ],
+      "n": 12,
+      "verdict": "excludes_0"
+    },
+    "bio": {
+      "mean": 0.003224,
+      "ci": [
+        0.002239,
+        0.004327
+      ],
+      "n": 12,
+      "verdict": "excludes_0"
+    },
+    "shuffled": {
+      "mean": 0.00255,
+      "ci": [
+        0.001951,
+        0.003264
+      ],
+      "n": 12,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_bio_over_structure": {
+    "mean": 0.000233,
+    "ci": [
+      -0.000563,
+      0.001101
+    ],
+    "n": 12,
+    "verdict": "includes_0"
+  },
+  "DELTA_bio_vs_shuffled": {
+    "mean": 0.000674,
+    "ci": [
+      -0.00039,
+      0.001745
+    ],
+    "n": 12,
+    "verdict": "includes_0"
+  }
+}
