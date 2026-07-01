@@ -25,7 +25,8 @@ RDLogger.DisableLog("rdApp.*")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts" / "research" / "phase6"
 DB = ROOT / "data" / "drugbank.tab"
-SEEDS = [42, 123, 456, 789, 1000, 7, 11, 2024, 99, 314]
+SEEDS = [42, 123, 456, 789, 1000, 7, 11, 2024, 99, 314,
+         17, 271, 828, 555, 909, 333, 646, 121, 484, 737]
 RARE_MAX, NEG_RATIO, TOPK = 128, 2, 200
 DESCS = [Descriptors.MolWt, Descriptors.TPSA, Descriptors.MolLogP, Descriptors.NumHDonors,
          Descriptors.NumHAcceptors, Descriptors.NumRotatableBonds, Descriptors.RingCount,
@@ -170,7 +171,7 @@ def main():
         lo, hi = float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
         return {"mean": round(float(v.mean()), 5), "ci": [round(lo, 5), round(hi, 5)], "n": len(v),
                 "verdict": "excludes_0" if (lo > 0 or hi < 0) else "includes_0"}
-    out = {"_provenance": {"date": "2026-07-01", "test": "FULL integration (all layers), rare DrugBank, 10 seeds"},
+    out = {"_provenance": {"date": "2026-07-01", "test": "FULL integration (all layers), rare DrugBank, 20 seeds"},
            "rare_AP": {k: ci(res[k]) for k in ["structure", "full", "shuffled"]},
            "DELTA_full_over_structure": ci(res["d_full"]),
            "DELTA_full_vs_shuffled (specificity)": ci(res["d_vs_shuf"])}

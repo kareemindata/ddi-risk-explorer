@@ -1,0 +1,53 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "FULL integration (all layers), rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.09598,
+      "ci": [
+        0.07801,
+        0.11749
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "full": {
+      "mean": 0.11394,
+      "ci": [
+        0.09092,
+        0.13828
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "shuffled": {
+      "mean": 0.04518,
+      "ci": [
+        0.02537,
+        0.06753
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_full_over_structure": {
+    "mean": 0.01797,
+    "ci": [
+      0.00206,
+      0.0374
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  },
+  "DELTA_full_vs_shuffled (specificity)": {
+    "mean": 0.06877,
+    "ci": [
+      0.05577,
+      0.08189
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  }
+}
