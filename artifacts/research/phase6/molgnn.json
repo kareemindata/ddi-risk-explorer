@@ -1,0 +1,35 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "molecular GIN end-to-end vs fingerprint, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "fingerprint": {
+      "mean": 0.12687,
+      "ci": [
+        0.10618,
+        0.15133
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "molgnn": {
+      "mean": 0.01392,
+      "ci": [
+        0.00772,
+        0.02158
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_molgnn_minus_fingerprint": {
+    "mean": -0.11295,
+    "ci": [
+      -0.13719,
+      -0.09276
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  }
+}
