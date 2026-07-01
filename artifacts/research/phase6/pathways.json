@@ -1,0 +1,53 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "Reactome pathway mechanism, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.11054,
+      "ci": [
+        0.09236,
+        0.12704
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "path": {
+      "mean": 0.09266,
+      "ci": [
+        0.07706,
+        0.10973
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "shuffled": {
+      "mean": 0.05998,
+      "ci": [
+        0.04401,
+        0.07451
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_pathway_over_structure": {
+    "mean": -0.01788,
+    "ci": [
+      -0.02905,
+      -0.00667
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  },
+  "DELTA_pathway_vs_shuffled (specificity)": {
+    "mean": 0.03268,
+    "ci": [
+      0.01744,
+      0.05015
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  }
+}
