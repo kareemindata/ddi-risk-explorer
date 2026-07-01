@@ -1,0 +1,35 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "ChemBERTa vs ECFP, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "ecfp": {
+      "mean": 0.08792,
+      "ci": [
+        0.07483,
+        0.10473
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "chemberta": {
+      "mean": 0.07441,
+      "ci": [
+        0.06659,
+        0.08258
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_chemberta_minus_ecfp": {
+    "mean": -0.0135,
+    "ci": [
+      -0.02866,
+      0.00176
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  }
+}
