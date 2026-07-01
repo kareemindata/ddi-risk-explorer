@@ -1,0 +1,53 @@
+{
+  "_provenance": {
+    "date": "2026-07-01",
+    "test": "multi-view fusion of all drug knowledge, rare DrugBank, 10 seeds"
+  },
+  "rare_AP": {
+    "structure": {
+      "mean": 0.10452,
+      "ci": [
+        0.08667,
+        0.12508
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "fused": {
+      "mean": 0.11143,
+      "ci": [
+        0.09403,
+        0.13007
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    },
+    "fused_shuffled": {
+      "mean": 0.08773,
+      "ci": [
+        0.06841,
+        0.10588
+      ],
+      "n": 10,
+      "verdict": "excludes_0"
+    }
+  },
+  "DELTA_fused_over_structure": {
+    "mean": 0.00691,
+    "ci": [
+      -0.00261,
+      0.01618
+    ],
+    "n": 10,
+    "verdict": "includes_0"
+  },
+  "DELTA_fused_vs_shuffled (specificity)": {
+    "mean": 0.0237,
+    "ci": [
+      0.01775,
+      0.03028
+    ],
+    "n": 10,
+    "verdict": "excludes_0"
+  }
+}
