@@ -1,0 +1,94 @@
+{
+  "_provenance": {
+    "date": "2026-07-03",
+    "note": "mechanistic subgroup DDI risk; GTEx real liver TPM x documented sex multipliers; NOT trained on outcomes",
+    "gtex_liver_tpm": {
+      "CYP1A2": 124.4,
+      "CYP2C19": 31.3,
+      "CYP2C9": 461.6,
+      "CYP2D6": 232.6,
+      "CYP3A4": 595.2
+    },
+    "sex_female_male_multiplier": {
+      "CYP1A2": 0.62,
+      "CYP2C19": 1.0,
+      "CYP2C9": 0.9,
+      "CYP2D6": 1.0,
+      "CYP3A4": 1.5
+    }
+  },
+  "n_pairs_with_metabolic_mechanism": 11148,
+  "pairs_higher_risk_in_women (>15%)": 6072,
+  "pairs_higher_risk_in_men (>15%)": 0,
+  "mean_female_male_risk_ratio_by_driver_enzyme": {
+    "CYP2C9": 0.904,
+    "CYP2D6": 1.0,
+    "CYP3A4": 1.462
+  },
+  "sanity_check": "CYP3A4-driven pairs should have ratio>1 (worse in women); CYP1A2-driven <1 (worse in men)",
+  "example_pairs_worse_in_WOMEN": [
+    {
+      "drugs": "DB00589 + Bromocriptine",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    },
+    {
+      "drugs": "Cisapride + salmeterol",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    },
+    {
+      "drugs": "Isradipine + Mifepristone",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    },
+    {
+      "drugs": "Ketoconazole + Mifepristone",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    },
+    {
+      "drugs": "salmeterol + Mifepristone",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    },
+    {
+      "drugs": "Nicardipine + Cyclosporine",
+      "driver": "CYP3A4",
+      "F/M_risk": 1.5
+    }
+  ],
+  "example_pairs_worse_in_MEN": [
+    {
+      "drugs": "Acenocoumarol + Mefenamate",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    },
+    {
+      "drugs": "Acenocoumarol + Piroxicam",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    },
+    {
+      "drugs": "Acenocoumarol + glimepiride",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    },
+    {
+      "drugs": "Acenocoumarol + aceclofenac",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    },
+    {
+      "drugs": "Acenocoumarol + DB00266",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    },
+    {
+      "drugs": "Acenocoumarol + Flurbiprofen",
+      "driver": "CYP2C9",
+      "F/M_risk": 0.9
+    }
+  ],
+  "HONEST_LIMITATION": "No subgroup-stratified DDI OUTCOMES exist to validate accuracy quantitatively. This is a mechanistic model grounded in real enzyme expression; it demonstrates structure-invariant, subgroup-varying risk (which chemistry alone cannot produce) and is checked for mechanistic sensibility, not proven against outcomes."
+}
