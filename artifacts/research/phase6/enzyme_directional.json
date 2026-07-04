@@ -1,0 +1,104 @@
+{
+  "_provenance": {
+    "date": "2026-07-03",
+    "test": "directional enzyme (inhibitor->substrate) vs structure, DrugBank, 10 seeds"
+  },
+  "metabolic": {
+    "AP": {
+      "structure": {
+        "mean": 0.06486,
+        "ci": [
+          0.04934,
+          0.08143
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      },
+      "enzyme": {
+        "mean": 0.06486,
+        "ci": [
+          0.05137,
+          0.07913
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      },
+      "shuffled": {
+        "mean": 0.06468,
+        "ci": [
+          0.05099,
+          0.07994
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      }
+    },
+    "DELTA_enzyme_over_structure": {
+      "mean": 1e-05,
+      "ci": [
+        -0.00341,
+        0.00315
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    },
+    "DELTA_enzyme_vs_shuffled": {
+      "mean": 0.00019,
+      "ci": [
+        -0.00306,
+        0.0026
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    }
+  },
+  "rare": {
+    "AP": {
+      "structure": {
+        "mean": 0.09661,
+        "ci": [
+          0.07838,
+          0.11508
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      },
+      "enzyme": {
+        "mean": 0.09535,
+        "ci": [
+          0.07375,
+          0.11525
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      },
+      "shuffled": {
+        "mean": 0.09536,
+        "ci": [
+          0.07632,
+          0.11404
+        ],
+        "n": 10,
+        "verdict": "excludes_0"
+      }
+    },
+    "DELTA_enzyme_over_structure": {
+      "mean": -0.00126,
+      "ci": [
+        -0.00766,
+        0.00597
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    },
+    "DELTA_enzyme_vs_shuffled": {
+      "mean": -1e-05,
+      "ci": [
+        -0.00463,
+        0.00386
+      ],
+      "n": 10,
+      "verdict": "includes_0"
+    }
+  }
+}
