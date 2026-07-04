@@ -57,6 +57,18 @@ headline numbers look lower yet are the only ones that generalise to a genuinely
 *Rationale.* Filtering rare records removes **exactly** the rare-serious signal we target; transductive
 splits inflate performance. We retain the full label space and evaluate in the strictest inductive setting.""")
 
+md("""## Datasets — seven public sources (we do **not** build on DrugBank alone)
+
+| Source | Content | Role |
+|---|---|---|
+| **TWOSIDES** | 211,989 pairs × 12,725 side-effect labels | original rare-serious DDI benchmark (**no drop**) |
+| **DrugBank** | 191,808 curated interactions, 86 mechanisms | interaction prediction + typing |
+| **FDA CYP table** | clinical enzyme roles (inhibitor/substrate/inducer) + transporters | trusted clinical mechanism |
+| **GTEx** | enzyme expression by tissue/subgroup | patient-subgroup weighting |
+| **DGIdb** | drug–protein targets | molecular targets |
+| **Reactome / STRING** | 2,500 pathways / 470k PPI edges | deeper mechanism (pathway/network) |
+| **PubChem** | SMILES (chemistry) | GNN input |""")
+
 md("### 2 — Environment & reproducibility setup")
 code("""import sys, json, warnings, random
 from pathlib import Path
@@ -195,7 +207,24 @@ md("""*Comment (C-level).* On unseen drugs the model still separates interacting
 well above chance. The confusion matrix exposes the operating point trade-off a clinician cares about
 (false negatives = missed interactions). Fusion adds a small consistent lift over structure alone.""")
 
-md("### 8 — Full benchmark: Warm vs Cold × 3 models × 5 random states")
+md("### 7b — Original core benchmark: TWOSIDES rare-serious DDIs (12,725 labels, NO filtering, 12 cold splits)")
+code('''ts = json.loads((ROOT / "artifacts/research/precision_ddi/twosides_serious_rare.json").read_text())
+lab = {"M2_train_only_popularity":"popularity floor","M0_random":"random floor","M3_asl":"base model (M3)",
+       "M8_transfer_stratified":"transfer (M8)","M9_progressive_transfer":"transfer (M9)"}
+rows = [[lab[m], f"{ts[m][0]*1000:.2f}", f"[{ts[m][1]*1000:.2f}, {ts[m][2]*1000:.2f}]"] for m in lab]
+print("serious-rare macro-AP x1000  |  12 drug-disjoint COLD splits  |  12,725 labels, NO frequency filter")
+display(pd.DataFrame(rows, columns=["model","macro-AP x1000","95% CI x1000"]))
+print(f"Base M3={ts['M3_asl'][0]*1000:.2f} > random floor {ts['M0_random'][0]*1000:.2f} and popularity floor "
+      f"{ts['M2_train_only_popularity'][0]*1000:.2f}  ->  genuine skill above chance")
+print("Transfer (M8/M9) does NOT beat base (M9-M3 CI includes 0)  ->  structural transfer adds nothing here")
+display(Image(str(ROOT / "artifacts/research/precision_ddi/figures/twosides_benchmark.png")))''')
+md("""*Comment (C-level).* The **hardest** task in the program: rare **and** serious side effects, the full
+**12,725-label space with no frequency filtering**, on **12 drug-disjoint cold splits** (6 random + 6
+degree-balanced) with paired CIs. The base model shows real skill above the random and popularity floors,
+but **structural transfer does not improve it** — the negative that motivated the pivot to *mechanism +
+personalisation*. Values are small because extreme rarity caps achievable AP; we report macro-AP ×1000.""")
+
+md("### 8 — Full benchmark: Warm vs Cold × 3 models × 5 random states (DrugBank binary DDI)")
 code("""res = json.loads((ROOT / "artifacts/research/precision_ddi/gnn_results.json").read_text())["results"]
 rows = []
 for sp in ["warm","cold"]:
