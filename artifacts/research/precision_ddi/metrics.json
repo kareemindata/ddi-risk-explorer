@@ -1,0 +1,95 @@
+{
+  "_provenance": {
+    "task": "metabolic DDI prediction, drug-disjoint cold, TDC enzyme data",
+    "seeds": 8
+  },
+  "n_positive_pairs": 7562,
+  "metrics": {
+    "structure": {
+      "AUROC": [
+        0.5218,
+        0.4929,
+        0.5508
+      ],
+      "AUPRC": [
+        0.3882,
+        0.3659,
+        0.4099
+      ]
+    },
+    "enzyme": {
+      "AUROC": [
+        0.6155,
+        0.5952,
+        0.6314
+      ],
+      "AUPRC": [
+        0.4619,
+        0.436,
+        0.4818
+      ]
+    },
+    "fused": {
+      "AUROC": [
+        0.5252,
+        0.4941,
+        0.5563
+      ],
+      "AUPRC": [
+        0.3927,
+        0.3683,
+        0.4162
+      ]
+    },
+    "random": {
+      "AUROC": [
+        0.5038,
+        0.4957,
+        0.5123
+      ],
+      "AUPRC": [
+        0.3378,
+        0.3309,
+        0.3458
+      ]
+    },
+    "popularity": {
+      "AUROC": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "AUPRC": [
+        0.3333,
+        0.3333,
+        0.3333
+      ]
+    }
+  },
+  "scaffold_generalization_AUROC": {
+    "similar": {
+      "structure": [
+        0.5725,
+        0.5433,
+        0.5966
+      ],
+      "enzyme": [
+        0.6061,
+        0.5733,
+        0.6355
+      ]
+    },
+    "novel": {
+      "structure": [
+        0.4871,
+        0.4374,
+        0.5359
+      ],
+      "enzyme": [
+        0.6229,
+        0.6101,
+        0.6346
+      ]
+    }
+  }
+}
