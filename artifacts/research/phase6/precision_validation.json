@@ -1,0 +1,107 @@
+{
+  "_provenance": {
+    "date": "2026-07-03"
+  },
+  "A_mechanism_enrichment": {
+    "flag_rate_METABOLIC_drugbank_pairs": 0.3322,
+    "flag_rate_NON_metabolic_drugbank_pairs": 0.142,
+    "flag_rate_RANDOM_noninteracting_pairs": 0.0757,
+    "enrichment_metabolic_vs_random": 4.39,
+    "n_metabolic": 7562,
+    "n_nonmetabolic": 16710,
+    "reading": "flag_rate(metabolic) >> flag_rate(random) validates the enzyme mechanism identifies real metabolic DDIs"
+  },
+  "B_enzyme_call_spotcheck": {
+    "n_evaluated": 12,
+    "n_matched": 1,
+    "accuracy": 0.08,
+    "details": [
+      {
+        "drug": "ketoconazole",
+        "expected_inhibitor_of": "CYP3A4",
+        "our_inhibitor_calls": [
+          "CYP2C19",
+          "CYP2C9",
+          "CYP3A4"
+        ],
+        "match": true
+      },
+      {
+        "drug": "itraconazole",
+        "expected_inhibitor_of": "CYP3A4",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "ritonavir",
+        "expected_inhibitor_of": "CYP3A4",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "clarithromycin",
+        "expected_inhibitor_of": "CYP3A4",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "fluconazole",
+        "expected_inhibitor_of": "CYP2C9",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "amiodarone",
+        "expected_inhibitor_of": "CYP2C9",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "fluvoxamine",
+        "expected_inhibitor_of": "CYP1A2",
+        "our_inhibitor_calls": [
+          "CYP2C9"
+        ],
+        "match": false
+      },
+      {
+        "drug": "ciprofloxacin",
+        "expected_inhibitor_of": "CYP1A2",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "quinidine",
+        "expected_inhibitor_of": "CYP2D6",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "paroxetine",
+        "expected_inhibitor_of": "CYP2D6",
+        "our_inhibitor_calls": [
+          "CYP1A2",
+          "CYP3A4"
+        ],
+        "match": false
+      },
+      {
+        "drug": "fluoxetine",
+        "expected_inhibitor_of": "CYP2D6",
+        "our_inhibitor_calls": [],
+        "match": false
+      },
+      {
+        "drug": "bupropion",
+        "expected_inhibitor_of": "CYP2D6",
+        "our_inhibitor_calls": [],
+        "match": false
+      }
+    ]
+  },
+  "C_sex_direction": {
+    "CYP2C9": 0.904,
+    "CYP2D6": 1.0,
+    "CYP3A4": 1.456
+  }
+}
