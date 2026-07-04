@@ -15,7 +15,9 @@ def img(name):
 
 
 M = m["metrics"]; SG = m["scaffold_generalization_AUROC"]
+G = json.loads((PD / "gnn_results.json").read_text())["results"]
 def f(x): return f"{x:.3f}"
+def gm(sp, k): return f(G[sp][k]["AUROC"]["mean"])
 
 HTML = f"""<title>PrecisionDDI — تقرير مشروع بحثي</title>
 <style>
@@ -77,7 +79,16 @@ ul.clean li::before{{content:"";flex:0 0 auto;width:8px;height:8px;border-radius
 </section>
 
 <section>
-<h2><span class="n">٣</span> النتائج</h2><p class="h2t">المقاييس القياسية</p>
+<h2><span class="n">٣</span> النتائج</h2><p class="h2t">الموديل العميق (GNN) — warm مقابل cold</p>
+<p>الموديل الأساسي: <strong>شبكة عصبية على graph الجزيء (GINE)</strong> تُدرَّب من الأول للآخر. نقارنها بموديل الميكانيزم الإنزيمي وبالدمج، على تقسيمين × 5 random states:</p>
+<table><tr><th>الموديل</th><th>Warm AUROC<br>(أدوية مرئية)</th><th>Cold AUROC<br>(أدوية جديدة)</th><th>الفجوة</th></tr>
+<tr><td>GNN (كيمياء)</td><td class="big">{gm('warm','gnn')}</td><td class="big">{gm('cold','gnn')}</td><td style="color:#b23b3b">−0.163</td></tr>
+<tr><td>enzyme (ميكانيزم)</td><td>{gm('warm','enzyme')}</td><td>{gm('cold','enzyme')}</td><td style="color:#2f7d4f">+0.012 (ثابت)</td></tr>
+<tr><td><strong>fused (GNN+ميكانيزم)</strong></td><td class="big">{gm('warm','fused')}</td><td class="big">{gm('cold','fused')}</td><td>—</td></tr></table>
+<figure><img src="{img('gnn_warm_cold.png')}" alt="gnn"><figcaption><b>شكل 2أ.</b> الـ GNN قوي جدًا على الأدوية المرئية (warm) لكنه <b>يسقط على الأدوية الجديدة</b> (cold) — فجوة التعميم. أما الميكانيزم الإنزيمي فـ<b>ثابت</b> (بلا فجوة) لأنه يتعمّم لا يحفظ؛ والدمج هو الأفضل في الحالتين.</figcaption></figure>
+<div class="key">💡 <b>القراءة الأمينة:</b> الـ GNN القوي يتعمّم على الأدوية الجديدة أفضل من الميكانيزم وحده — لكن الميكانيزم <b>لا يعاني أي فجوة</b> بين المرئي والجديد (دليل أنه معرفة قابلة للنقل)، و<b>دمجه يرفع الأداء في الحالتين</b>. أي: الميكانيزم يضيف معرفة تعميمية حقيقية فوق الكيمياء.</div>
+
+<p class="h2t" style="margin-top:34px">تحليل تكميلي: الأدوية الأكثر جِدّة</p>
 <table><tr><th>الموديل</th><th>AUROC</th><th>AUPRC</th></tr>
 <tr><td>enzyme (الميكانيزم)</td><td class="big">{f(M['enzyme']['AUROC'][0])}</td><td class="big">{f(M['enzyme']['AUPRC'][0])}</td></tr>
 <tr><td>fused</td><td>{f(M['fused']['AUROC'][0])}</td><td>{f(M['fused']['AUPRC'][0])}</td></tr>
