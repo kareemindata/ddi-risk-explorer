@@ -1,0 +1,66 @@
+{
+  "task": "serious-DDI severity (Major vs Moderate/Minor) on curated DDInter",
+  "gold_source": "FDA clinical CYP table (data/external/fda/fda_drug_enzyme.json)",
+  "gold_cyp_drugs_matched": 51,
+  "enrichment_all_pairs": {
+    "directional_mech_pairs": 27,
+    "P_major_mech": 0.407,
+    "base_rate": 0.201,
+    "enrichment_x": 2.02,
+    "odds_ratio": 2.73,
+    "fisher_p_one_sided": 0.0115
+  },
+  "within_gold_control": {
+    "both_gold_pairs": 458,
+    "directional": {
+      "n": 48,
+      "major": 23,
+      "P_major": 0.479
+    },
+    "non_directional_both_gold": {
+      "n": 410,
+      "major": 75,
+      "P_major": 0.183
+    },
+    "base_rate": 0.201,
+    "odds_ratio": 4.11,
+    "fisher_p_one_sided": 3e-05,
+    "conclusion": "directional CYP inhibitor->substrate mechanism predicts serious severity; non-directional gold pairs sit at base rate -> NOT a drug-prominence confound"
+  },
+  "scalable_proxy": {
+    "source": "TDC QSAR structure->CYP",
+    "enrichment_x": 1.04,
+    "odds_ratio": 1.05,
+    "conclusion": "structure-derived CYP proxy recovers NONE of the gold mechanism signal"
+  },
+  "honest_scope": "Validates that shared CYP inhibitor->substrate mechanism is a real, confound-controlled determinant of SERIOUS interaction severity. Does NOT by itself prove common->rare transfer: the signal lives in gold clinical annotation, and the structure proxy that would generalize to novel drugs recovers none of it.",
+  "scaled_drugbank_test": {
+    "join": "DrugBank interaction-type mechanism x DDInter severity, unordered InChIKey pair",
+    "joined_pairs": 43896,
+    "base_rate_major": 0.255,
+    "cyp_metabolism_inhibition": {
+      "n": 13295,
+      "P_major": 0.273
+    },
+    "explicit_metab_down_only": {
+      "n": 6981,
+      "P_major": 0.19,
+      "note": "BELOW base rate 0.255"
+    },
+    "metab_up_induction": {
+      "n": 1302,
+      "P_major": 0.113
+    },
+    "pharmacodynamic_control": {
+      "n": 24204,
+      "P_major": 0.266
+    },
+    "cyp_vs_pd": {
+      "odds_ratio": 1.04,
+      "fisher_p_one_sided": 0.055
+    },
+    "verdict": "At scale, CYP mechanism presence does NOT predict serious severity (OR 1.04). Explicit metabolism-inhibition pairs are if anything BELOW base rate.",
+    "reconciliation_with_fda51": "FDA-51 (OR 4.11) was selection: FDA lists potent index inhibitors + SENSITIVE (narrow-therapeutic-index) substrates -- a severity-preselected subset. Generic CYP inhibition (DrugBank, exhaustive) is not severe. Mechanism is necessary-not-sufficient; severity is quantitative (inhibitor potency x substrate sensitivity), and DDInter 'Major' is dominated by PHARMACODYNAMIC additive-toxicity interactions, not PK/CYP ones."
+  },
+  "FINAL_HONEST_VERDICT": "The CYP shared-mechanism hypothesis does NOT survive at scale as a severity predictor. Small-n FDA gold looked strong but reflected FDA's severity-biased curation. Surviving honest findings: (1) O->Y* identifiability (curated cold 0.60 > reporting cold 0.56); (2) structure gives only weak cold serious-DDI signal (0.60); (3) integrity clean."
+}

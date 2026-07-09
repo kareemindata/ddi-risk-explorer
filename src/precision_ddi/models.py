@@ -15,18 +15,20 @@ class GNNEncoder(nn.Module):
         super().__init__()
         self.atom_enc = nn.Linear(ATOM_DIM, hidden)
         self.convs = nn.ModuleList()
-        self.bns = nn.ModuleList()
+        self.norms = nn.ModuleList()
         for _ in range(layers):
             mlp = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, hidden))
             self.convs.append(GINEConv(mlp, edge_dim=BOND_DIM, train_eps=True))
-            self.bns.append(nn.BatchNorm1d(hidden))
+            # LayerNorm (per-node over features) -> NO batch statistics -> no transductive leak when the
+            # train+test graphs are encoded in one batch (unlike BatchNorm).
+            self.norms.append(nn.LayerNorm(hidden))
         self.dropout = nn.Dropout(dropout)
         self.out_dim = hidden
 
     def forward(self, batch) -> torch.Tensor:
         x = self.atom_enc(batch.x)
-        for conv, bn in zip(self.convs, self.bns):
-            x = self.dropout(torch.relu(bn(conv(x, batch.edge_index, batch.edge_attr)))) + x
+        for conv, norm in zip(self.convs, self.norms):
+            x = self.dropout(torch.relu(norm(conv(x, batch.edge_index, batch.edge_attr)))) + x
         return global_add_pool(x, batch.batch)               # (n_graphs, hidden)
 
 

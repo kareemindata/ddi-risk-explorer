@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "warm_auroc": 0.8571142325551713,
+    "cold_auroc": 0.4925087610400299,
+    "warm_best_epoch": 120,
+    "cold_best_epoch": 1,
+    "n_labels": 300,
+    "runtime_sec": 196.3
+  },
+  "substructure": {
+    "warm_auroc": 0.8545539169964835,
+    "cold_auroc": 0.5332610714675803,
+    "warm_best_epoch": 120,
+    "cold_best_epoch": 25,
+    "n_labels": 300,
+    "runtime_sec": 253.2
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "transfers": [
+    "none",
+    "common"
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    7,
+    17
+  ],
+  "splits": [
+    "warm",
+    "cold"
+  ],
+  "cold_type": "strict_both_unseen (label_blind_random A_70_15_15; cross-partition pairs withheld)",
+  "warm_type": "seen_drug random at matching sizes (ratio-comparable to cold)",
+  "layer_sizes": {
+    "common": 4684,
+    "mid": 1967,
+    "rare": 4879,
+    "serious_rare": 1195
+  },
+  "enzyme_coverage": {
+    "n_drugs": 1916,
+    "with_any_cyp": 463,
+    "from_tdc_qsar": 459,
+    "from_fda_clinical": 22,
+    "cyps": [
+      "CYP1A2",
+      "CYP2C19",
+      "CYP2C9",
+      "CYP2D6",
+      "CYP3A4"
+    ]
+  }
+}

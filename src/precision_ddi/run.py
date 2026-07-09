@@ -16,14 +16,14 @@ from .models import GNNDDI, EnzymeDDI, FusedDDI
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "artifacts" / "research" / "precision_ddi"
 SEEDS = [0, 1, 2, 3, 4]
-EPOCHS = 30
-BS = 1024
+EPOCHS = 200
+BS = 8192
 
 
 class Experiment:
-    def __init__(self, hidden=128, layers=3):
+    def __init__(self, require_enzyme=True, hidden=128, layers=3):
         self.dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.ds = DDIDataset(require_enzyme=True)
+        self.ds = DDIDataset(require_enzyme=require_enzyme)
         self.big = Batch.from_data_list([self.ds.graphs[d] for d in self.ds.drugs]).to(self.dev)
         self.hidden, self.layers = hidden, layers
         print(f"drugs={len(self.ds.drugs)} positives={len(self.ds.positives)} enz_dim={self.ds.enz_dim} device={self.dev}", flush=True)
@@ -39,8 +39,8 @@ class Experiment:
         opt = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-5)
         n = len(ytr); rng = np.random.default_rng(seed)
         model.train()
-        for _ in range(EPOCHS):
-            order = rng.permutation(n)
+        for ep in range(EPOCHS):
+            order = rng.permutation(n); tot = 0.0
             for s in range(0, n, BS):
                 bi = order[s:s + BS]; bt = torch.tensor(bi, device=self.dev)
                 opt.zero_grad()
@@ -49,7 +49,9 @@ class Experiment:
                 else:
                     emb = model.embed_all(self.big)
                     logit = model(emb, ia[bt], ib[bt]) if kind == "gnn" else model(emb, ia[bt], ib[bt], enz[bt])
-                loss = lossf(logit, y[bt]); loss.backward(); opt.step()
+                loss = lossf(logit, y[bt]); loss.backward(); opt.step(); tot += float(loss)
+            if (ep + 1) % 50 == 0:
+                print(f"      {kind} epoch {ep + 1}/{EPOCHS} loss={tot:.2f}", flush=True)
         return model
 
     @torch.no_grad()
@@ -74,12 +76,13 @@ class Experiment:
             return EnzymeDDI(self.ds.enz_dim, self.hidden).to(self.dev)
         return FusedDDI(self.ds.enz_dim, self.hidden, self.layers).to(self.dev)
 
-    def run(self):
-        res = {sp: {k: {"auroc": [], "auprc": []} for k in ["gnn", "enzyme", "fused"]} for sp in ["warm", "cold"]}
+    def run(self, models=("gnn", "enzyme", "fused")):
+        res = {sp: {k: {"auroc": [], "auprc": []} for k in models} for sp in ["warm", "cold"]}
         for sp in ["warm", "cold"]:
             for seed in SEEDS:
                 split = self.ds.warm_split(seed) if sp == "warm" else self.ds.cold_split(seed)
-                for kind in ["gnn", "enzyme", "fused"]:
+                print(f"  [{sp}] seed {seed}: train {len(split['train_y']):,} test {len(split['test_y']):,}", flush=True)
+                for kind in models:
                     m = self._make(kind)
                     self._train(m, split, kind, seed)
                     au, ap = self._eval(m, split, kind)
@@ -97,14 +100,26 @@ def summarize(res):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    exp = Experiment()
-    res = exp.run()
-    out = {"_provenance": {"task": "DrugBank DDI prediction", "seeds": SEEDS, "epochs": EPOCHS,
-                           "model": "GINE GNN vs enzyme-mechanism MLP vs fused", "n_drugs": len(exp.ds.drugs),
-                           "n_positive_pairs": len(exp.ds.positives)},
-           "results": summarize(res), "raw": res}
-    (OUT / "gnn_results.json").write_text(json.dumps(out, indent=2))
-    print(json.dumps(out["results"], indent=2))
+    # (A) FULL scale: ALL DrugBank drugs with a molecular graph, ALL interacting pairs, structure GNN.
+    print("===== (A) FULL-DATA GNN benchmark: all drugs, all pairs, 200 epochs, 5 seeds =====", flush=True)
+    full = Experiment(require_enzyme=False)
+    res_full = full.run(models=("gnn",))
+    (OUT / "gnn_results_full.json").write_text(json.dumps(
+        {"_provenance": {"scope": "ALL drugs with molecular graph; ALL interacting pairs; NO enzyme filter",
+                         "seeds": SEEDS, "epochs": EPOCHS, "n_drugs": len(full.ds.drugs),
+                         "n_positive_pairs": len(full.ds.positives)},
+         "results": summarize(res_full), "raw": res_full}, indent=2))
+    print("FULL:", json.dumps(summarize(res_full), indent=2), flush=True)
+    # (B) mechanism comparison on the enzyme-covered subset (mechanism data only exists there).
+    print("===== (B) MECHANISM comparison (enzyme-covered subset): GNN vs enzyme vs fused =====", flush=True)
+    sub = Experiment(require_enzyme=True)
+    res_sub = sub.run(models=("gnn", "enzyme", "fused"))
+    (OUT / "gnn_results.json").write_text(json.dumps(
+        {"_provenance": {"scope": "drugs with molecular graph AND CYP enzyme data (mechanism comparison)",
+                         "seeds": SEEDS, "epochs": EPOCHS, "n_drugs": len(sub.ds.drugs),
+                         "n_positive_pairs": len(sub.ds.positives)},
+         "results": summarize(res_sub), "raw": res_sub}, indent=2))
+    print("SUBSET:", json.dumps(summarize(res_sub), indent=2), flush=True)
     return 0
 
 

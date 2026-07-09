@@ -1,0 +1,119 @@
+{
+  "transfer": "none",
+  "split": "warm",
+  "seed": 123,
+  "quick": false,
+  "cold_type": "warm_seen_drug",
+  "n_train": 107246,
+  "n_valid": 4323,
+  "n_test": 4439,
+  "info": {
+    "epochs_p1": 12,
+    "epochs_p2": 8,
+    "transfer": "none",
+    "transfer_leak_check": null,
+    "runtime_sec": 77.9,
+    "enzyme_pos_weight": 21.97
+  },
+  "per_layer": {
+    "common": {
+      "n_labels": 4684,
+      "n_evaluable_labels": 4684,
+      "coverage": 1.0,
+      "n_positives": 873213,
+      "micro_ap": 0.3935865597927873,
+      "macro_ap": 0.14742959376681453,
+      "recall_at_k": 0.14435610849473504,
+      "precision_at_k": 0.6761282571149658,
+      "recall_at_precision_0.5": 0.3057306751044705,
+      "layer_success_score": 0.2112367264280642,
+      "micro_auroc": 0.9141896377406766,
+      "macro_auroc": 0.7988975387292873
+    },
+    "mid": {
+      "n_labels": 1967,
+      "n_evaluable_labels": 1849,
+      "coverage": 0.94,
+      "n_positives": 7118,
+      "micro_ap": 0.005014501991976008,
+      "macro_ap": 0.0144436632337111,
+      "recall_at_k": 0.02140404787495908,
+      "precision_at_k": 0.01248642779587405,
+      "recall_at_precision_0.5": 0.0,
+      "layer_success_score": 0.008125399860774717,
+      "micro_auroc": 0.7849542364138241,
+      "macro_auroc": 0.7710078866340814
+    },
+    "rare": {
+      "n_labels": 4879,
+      "n_evaluable_labels": 1388,
+      "coverage": 0.2845,
+      "n_positives": 2018,
+      "micro_ap": 0.0002931543197139205,
+      "macro_ap": 0.004971596304979601,
+      "recall_at_k": 0.012806568489633841,
+      "precision_at_k": 0.00634920634920635,
+      "recall_at_precision_0.5": 0.0,
+      "layer_success_score": 0.0005731878342905588,
+      "micro_auroc": 0.7703573842671364,
+      "macro_auroc": 0.5652072340010008
+    },
+    "serious_rare": {
+      "n_labels": 1195,
+      "n_evaluable_labels": 326,
+      "coverage": 0.2728,
+      "n_positives": 473,
+      "micro_ap": 0.00037659977148744167,
+      "macro_ap": 0.005795328455238762,
+      "recall_at_k": 0.043683394794505906,
+      "precision_at_k": 0.011358024691358024,
+      "recall_at_precision_0.5": 0.0,
+      "layer_success_score": 0.000746761621714046,
+      "micro_auroc": 0.7754844952670655,
+      "macro_auroc": 0.5595894443256435
+    },
+    "enzyme": {
+      "n_positives": 189,
+      "base_rate": 0.04257715865969658,
+      "micro_ap": 0.8612912423628069,
+      "auroc": 0.9950638032990975,
+      "lift": 20.2
+    },
+    "benchmark_964": {
+      "n_labels": 964,
+      "n_positives": 678098,
+      "base_rate": 0.15846388041973114,
+      "micro_auroc": 0.794624371983295,
+      "micro_ap": 0.45520850968329973,
+      "macro_ap": 0.319711631842778,
+      "macro_auroc": 0.70919397995555,
+      "ap_at_50": 0.5530083000319874,
+      "n_evaluable": 964,
+      "balanced": {
+        "n_labels": 964,
+        "protocol": "balanced_1to1_decagon",
+        "macro_auroc": 0.7092851801191994,
+        "macro_auroc_std": 0.00010336241351168826,
+        "macro_ap": 0.7115610631606921,
+        "macro_ap_std": 0.0002727867657239844,
+        "micro_auroc": 0.6084252943845472,
+        "micro_auroc_std": 7.75776341219706e-05,
+        "micro_ap": 0.5795177196155441,
+        "micro_ap_std": 7.372930900031935e-05
+      }
+    }
+  },
+  "enzyme_coverage": {
+    "n_drugs": 1916,
+    "with_any_cyp": 463,
+    "from_tdc_qsar": 459,
+    "from_fda_clinical": 22,
+    "cyps": [
+      "CYP1A2",
+      "CYP2C19",
+      "CYP2C9",
+      "CYP2D6",
+      "CYP3A4"
+    ]
+  }
+}

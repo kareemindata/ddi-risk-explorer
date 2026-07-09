@@ -65,7 +65,14 @@ class MultiModalDrugModel(nn.Module):
             g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]  # zero when absent
             parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
         if self.use_id:
-            parts.append(self.id_emb(feats["id_idx"]))
+            e = self.id_emb(feats["id_idx"])
+            idp = getattr(self, "id_dropout", 0.0)
+            msk = getattr(self, "id_seen_mask", None)
+            if self.training and idp > 0:
+                e = e * (torch.rand(e.shape[0], 1, device=e.device) >= idp).float()
+            elif (not self.training) and (msk is not None):
+                e = e * msk.to(e.device).unsqueeze(-1)
+            parts.append(e)
         if self.use_name:
             parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
         if self.use_cat:
@@ -165,6 +172,12 @@ class StratifiedMultiModalModel(nn.Module):
 
         self.total_labels = total_labels
         self.band_names = [b for b, c in band_cols.items() if len(c) > 0]
+        # cold-generalisation: an UNSEEN drug's id-embedding is never trained (random noise) and
+        # poisons the sensitive tail heads. id_dropout randomly zeros id during TRAIN so the model
+        # learns to lean on structure; id_seen_mask zeros id for drugs absent from training at EVAL,
+        # so a new drug relies on its structure, not on untrained id noise.
+        self.id_dropout = 0.0
+        self.id_seen_mask = None
         self.heads = nn.ModuleDict()
         for band, cols in band_cols.items():
             if len(cols) == 0:
@@ -182,7 +195,14 @@ class StratifiedMultiModalModel(nn.Module):
             g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]
             parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
         if self.use_id:
-            parts.append(self.id_emb(feats["id_idx"]))
+            e = self.id_emb(feats["id_idx"])
+            idp = getattr(self, "id_dropout", 0.0)
+            msk = getattr(self, "id_seen_mask", None)
+            if self.training and idp > 0:
+                e = e * (torch.rand(e.shape[0], 1, device=e.device) >= idp).float()
+            elif (not self.training) and (msk is not None):
+                e = e * msk.to(e.device).unsqueeze(-1)
+            parts.append(e)
         if self.use_name:
             parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
         if self.use_cat:
@@ -287,7 +307,14 @@ class SemanticStratifiedModel(nn.Module):
             g = self.graph_proj(feats["graph_emb"]) * feats["has_graph"]
             parts.append(torch.cat([g, feats["has_graph"]], dim=-1))
         if self.use_id:
-            parts.append(self.id_emb(feats["id_idx"]))
+            e = self.id_emb(feats["id_idx"])
+            idp = getattr(self, "id_dropout", 0.0)
+            msk = getattr(self, "id_seen_mask", None)
+            if self.training and idp > 0:
+                e = e * (torch.rand(e.shape[0], 1, device=e.device) >= idp).float()
+            elif (not self.training) and (msk is not None):
+                e = e * msk.to(e.device).unsqueeze(-1)
+            parts.append(e)
         if self.use_name:
             parts.append(self.name_emb(feats["name_input"], feats["name_offsets"]))
         if self.use_cat:
@@ -358,6 +385,100 @@ class LayeredMultiModalModel(StratifiedMultiModalModel):
                 post = self.heads[t][-1].weight.detach().clone()
                 check[t] = bool(torch.equal(pre, post))  # final NOT copied -> True
         return check
+
+
+class EnzymeAwareLayeredModel(LayeredMultiModalModel):
+    """LayeredMultiModalModel + a fifth ENZYME layer (mechanism-grounded head).
+
+    The frequency heads (common / mid / rare / serious_rare) are unchanged. In
+    addition there is one parallel `enzyme_head` that predicts a pair's
+    directional CYP inhibitor->substrate MECHANISM flag (a single logit). It
+    reads the SAME shared multi-modal pair representation (graph+id+name+category)
+    as every other head -- it is NOT given the raw CYP profile, so predicting the
+    mechanism is a genuine structure->mechanism task (no trivial read-out / no
+    leakage), and the trunk it learns is a mechanism-relevant representation.
+
+    That trunk is then a transfer SOURCE: `warm_start_from_enzyme` copies it into
+    the rare / serious_rare heads (final classifier left fresh + zero-bias). This
+    operationalises the core claim -- knowledge from the data-rich mechanism layer
+    transfers to help the data-poor serious-rare layer.
+    """
+
+    def __init__(self, n_drugs, n_tokens, n_categories, layer_cols: dict,
+                 total_labels: int, hidden: int = 512, rep_dim: int = 128,
+                 dropout: float = 0.2, **kw):
+        super().__init__(n_drugs, n_tokens, n_categories, layer_cols, total_labels,
+                         hidden=hidden, rep_dim=rep_dim, dropout=dropout, **kw)
+        # identical trunk to the frequency heads (so warm-start trunk-copy is shape-safe),
+        # final Linear -> 1 (mechanism logit).
+        self.enzyme_head = nn.Sequential(
+            nn.Linear(rep_dim * 4, hidden), nn.LayerNorm(hidden), nn.ELU(), nn.Dropout(dropout),
+            nn.Linear(hidden, hidden // 2), nn.LayerNorm(hidden // 2), nn.ELU(), nn.Dropout(dropout),
+            nn.Linear(hidden // 2, 1))
+
+    def enzyme_logit(self, feats, d1, d2) -> torch.Tensor:
+        """(B,) mechanism logit from the shared structural pair representation."""
+        return self.enzyme_head(self.pair_rep(feats, d1, d2)).squeeze(-1)
+
+    def forward_layers(self, feats, d1, d2) -> dict:
+        """All heads incl. enzyme, sharing ONE pair_rep pass. Frequency heads ->
+        (B, |layer|); enzyme -> (B,)."""
+        pr = self.pair_rep(feats, d1, d2)
+        out = {band: head(pr) for band, head in self.heads.items()}
+        out["enzyme"] = self.enzyme_head(pr).squeeze(-1)
+        return out
+
+    def warm_start_from_enzyme(self, targets=("rare", "serious_rare")) -> dict:
+        """Copy the enzyme-head TRUNK into rarer heads (final left fresh+zero-bias).
+        Returns per-target leak-check: final classifier unchanged (must be True)."""
+        check = {}
+        src = list(self.enzyme_head)
+        for t in targets:
+            if t not in self.heads:
+                continue
+            pre = self.heads[t][-1].weight.detach().clone()
+            tgt = list(self.heads[t])
+            for sl, tl in zip(src[:-1], tgt[:-1]):
+                if type(sl) is type(tl) and hasattr(sl, "state_dict"):
+                    try:
+                        tl.load_state_dict(sl.state_dict())
+                    except Exception:
+                        pass
+            if isinstance(tgt[-1], nn.Linear):
+                nn.init.zeros_(tgt[-1].bias)
+            post = self.heads[t][-1].weight.detach().clone()
+            check[t] = bool(torch.equal(pre, post))
+        return check
+
+
+class PerCYPEnzymeLayeredModel(LayeredMultiModalModel):
+    """LayeredMultiModalModel + one enzyme head PER CYP (e.g. CYP1A2 / CYP2C19 /
+    CYP2C9 / CYP2D6 / CYP3A4). Each head predicts that single CYP's directional
+    inhibitor->substrate mechanism flag from the shared structural representation.
+    Reveals which CYP mechanisms are learnable from structure and how each one
+    generalises to fully-unseen drugs (a mechanistic decomposition of the enzyme
+    layer). The frequency heads are unchanged, so the shared rep matches the main
+    model. CYP heads are reachable at model.cyp_heads[<cyp_name>]."""
+
+    def __init__(self, n_drugs, n_tokens, n_categories, layer_cols, total_labels,
+                 cyps, hidden=512, rep_dim=128, dropout=0.2, **kw):
+        super().__init__(n_drugs, n_tokens, n_categories, layer_cols, total_labels,
+                         hidden=hidden, rep_dim=rep_dim, dropout=dropout, **kw)
+        self.cyps = list(cyps)
+        self.cyp_heads = nn.ModuleDict()
+        for c in self.cyps:
+            self.cyp_heads[c] = nn.Sequential(
+                nn.Linear(rep_dim * 4, hidden), nn.LayerNorm(hidden), nn.ELU(), nn.Dropout(dropout),
+                nn.Linear(hidden, hidden // 2), nn.LayerNorm(hidden // 2), nn.ELU(), nn.Dropout(dropout),
+                nn.Linear(hidden // 2, 1))
+
+    def forward_layers_cyp(self, feats, d1, d2) -> dict:
+        """Frequency heads -> (B, |layer|); each CYP head -> (B,) keyed 'cyp::<name>'."""
+        pr = self.pair_rep(feats, d1, d2)
+        out = {band: head(pr) for band, head in self.heads.items()}
+        for c, head in self.cyp_heads.items():
+            out[f"cyp::{c}"] = head(pr).squeeze(-1)
+        return out
 
 
 # late import to keep module import cheap

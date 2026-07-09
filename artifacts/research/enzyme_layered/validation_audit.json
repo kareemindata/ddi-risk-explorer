@@ -1,0 +1,61 @@
+{
+  "pass": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "A. strict-cold both-unseen (all 9 seeds: 100% both-unseen, 0 drug/pair overlap)",
+      "pass": true,
+      "detail": "all seeds clean"
+    },
+    {
+      "name": "A. warm-full pair-disjoint (train/test row overlap = 0)",
+      "pass": true,
+      "detail": "overlap=0"
+    },
+    {
+      "name": "B. full label space present (Y has 12,725 labels \u2014 none filtered)",
+      "pass": true,
+      "detail": "Y.shape=(211989, 12725)"
+    },
+    {
+      "name": "B. layer partition disjoint (no label in two heads)",
+      "pass": true,
+      "detail": "{'common': 4684, 'mid': 1967, 'rare': 4879, 'serious_rare': 1195}"
+    },
+    {
+      "name": "C. agg CSV means == recomputed from raw JSONs (no hand-entered numbers)",
+      "pass": true,
+      "detail": "all match"
+    },
+    {
+      "name": "D. model >> chance (strict-cold common AUROC >> 0.5 random)",
+      "pass": true,
+      "detail": "common AUROC=0.879 over 27 runs (random=0.5)"
+    },
+    {
+      "name": "D. strict-cold common AP >> no-skill floor",
+      "pass": true,
+      "detail": "model AP=0.329 vs floor=0.042 (7.9x)"
+    },
+    {
+      "name": "E. enzyme transfer no-leak (final classifier unchanged in every transfer run)",
+      "pass": true,
+      "detail": "all clean"
+    },
+    {
+      "name": "F. benchmark = the real 964 Decagon-labelset columns (not arbitrary)",
+      "pass": true,
+      "detail": "964 cols, matches labelset file"
+    },
+    {
+      "name": "G. published baselines are cited as literature (Decagon 0.872 AUROC etc.), NOT computed/claimed as ours",
+      "pass": true,
+      "detail": "source: Zitnik, Agrawal, Leskovec \u2014 Bioinformatics 2018, Decagon, Table 2; verify against the paper PDF before publication"
+    },
+    {
+      "name": "H. report shows AP as the honest metric and labels AUROC as context/comparable-only",
+      "pass": true,
+      "detail": "AP foregrounded; AUROC labeled"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "claim": "Knowledge from COMMON interaction signals transfers to help the RARE/serious-rare tail",
+  "mechanism": "common-head representation trunk warm-starts the data-poor rare/serious_rare head trunks (final per-label classifier kept fresh; leak-check confirms no label-marginal leak)",
+  "comparison": "isolation(none: same shared rep, rare trunk from scratch) vs transfer(common: rare trunk warm-started from common); everything else identical, compute matched",
+  "metric": "macro-AUROC (per-label, honest), paired per seed, Wilcoxon signed-rank one-sided",
+  "seeds": 9,
+  "WARM": {
+    "common": {
+      "none": 0.879,
+      "transfer": 0.882,
+      "delta": 0.003,
+      "p": 0.1504,
+      "sig": false
+    },
+    "mid": {
+      "none": 0.871,
+      "transfer": 0.881,
+      "delta": 0.01,
+      "p": 0.082,
+      "sig": false
+    },
+    "rare": {
+      "none": 0.743,
+      "transfer": 0.842,
+      "delta": 0.099,
+      "p": 0.002,
+      "sig": true
+    },
+    "serious_rare": {
+      "none": 0.752,
+      "transfer": 0.834,
+      "delta": 0.081,
+      "p": 0.002,
+      "sig": true
+    },
+    "coverage_rare_pct": 29,
+    "note": "transfer lifts the data-POOR tail significantly, leaves the data-RICH common band unchanged -> helps exactly where data is scarce, the claim's prediction"
+  },
+  "COLD_boundary": {
+    "rare": {
+      "none": 0.5,
+      "transfer": 0.516
+    },
+    "serious_rare": {
+      "none": 0.508,
+      "transfer": 0.518
+    },
+    "note": "transfer does NOT rescue novel-drug (both-unseen) setting; stays near chance"
+  },
+  "scope": "Holds for KNOWN drugs / unseen pairs (warm) = pharmacovigilance signal-detection among marketed drugs. Does NOT extend to entirely novel drugs (cold). macro over evaluable rare labels (29% coverage).",
+  "ablation_decomposition_warm": {
+    "arms_macro_auroc": {
+      "none": {
+        "rare": 0.743,
+        "serious_rare": 0.752,
+        "desc": "shared rep + rare trunk from scratch"
+      },
+      "common": {
+        "rare": 0.842,
+        "serious_rare": 0.834,
+        "desc": "shared rep + rare trunk warm-started from common trunk + bias zeroed"
+      },
+      "biasonly": {
+        "rare": 0.758,
+        "serious_rare": 0.766,
+        "desc": "shared rep + rare trunk from scratch + bias zeroed (no trunk copy)"
+      },
+      "isolate": {
+        "rare": 0.731,
+        "serious_rare": 0.739,
+        "std": "\u00b10.186 (unstable)",
+        "desc": "TAIL-ONLY rep + rare trunk from scratch"
+      }
+    },
+    "contrasts_paired_wilcoxon_9seed": {
+      "TRUNK_transfer (common-biasonly)": {
+        "rare": {
+          "d": 0.085,
+          "p": 0.0098
+        },
+        "serious_rare": {
+          "d": 0.068,
+          "p": 0.002
+        },
+        "sig": true,
+        "meaning": "the lift IS the transferred common-head trunk (feature reuse), not the bias reset"
+      },
+      "BIAS_zero_alone (biasonly-none)": {
+        "rare": {
+          "d": 0.014,
+          "p": 0.285
+        },
+        "serious_rare": {
+          "d": 0.013,
+          "p": 0.285
+        },
+        "sig": false,
+        "meaning": "re-initialising the tail bias does essentially nothing"
+      },
+      "REPRESENTATION_transfer (none-isolate)": {
+        "rare": {
+          "d": 0.012,
+          "p": 0.5
+        },
+        "serious_rare": {
+          "d": 0.014,
+          "p": 0.37
+        },
+        "sig": false,
+        "meaning": "co-training the SHARED representation on common data is NOT the mechanism"
+      },
+      "TOTAL_transfer (common-isolate)": {
+        "rare": {
+          "d": 0.111,
+          "p": 0.213
+        },
+        "serious_rare": {
+          "d": 0.095,
+          "p": 0.213
+        },
+        "sig": false,
+        "meaning": "large mean but ns: the tail-only 'isolate' arm has very high variance (\u00b10.186)"
+      }
+    },
+    "conclusion": "The warm tail lift is attributable specifically to HEAD-TRUNK TRANSFER: the common head's learned nonlinear feature-transform (trained on ~787k common positives) initialises the data-poor rare/serious-rare head trunk. Significant (p<0.01), NOT explained by bias re-init (ns) or by shared-representation co-training (ns). This is textbook feature-reuse transfer -- the mechanism the claim predicts."
+  },
+  "S1_one_drug_cold": {
+    "setting": "exactly ONE drug unseen (new drug vs known formulary); 7 seeds; n_test~44k pairs",
+    "common": {
+      "none": 0.624,
+      "transfer": 0.624,
+      "delta": 0.0
+    },
+    "mid": {
+      "none": 0.584,
+      "transfer": 0.584,
+      "delta": 0.0
+    },
+    "rare": {
+      "none": 0.503,
+      "transfer": 0.519,
+      "delta": 0.016,
+      "p": 0.109,
+      "sig": false,
+      "coverage": 0.71
+    },
+    "serious_rare": {
+      "none": 0.51,
+      "transfer": 0.526,
+      "delta": 0.015,
+      "p": 0.039,
+      "sig": true,
+      "coverage": 0.71
+    },
+    "verdict": "On the TAIL, S1 stays near chance (0.52-0.53) even with transfer; lift tiny (+0.015), only marginally significant for serious_rare. Common band (0.624) beats strict-cold (0.562) -- one known drug helps FREQUENT predictions but NOT the tail. Coverage 71% (vs warm 29%): harder, more representative tail estimate.",
+    "scope_conclusion": "The meaningful transfer benefit for the tail is a WARM phenomenon (BOTH drugs known). As soon as even one drug is novel, the tail collapses to near chance and transfer cannot rescue it."
+  },
+  "id_noise_fix_test": {
+    "hypothesis": "S1~cold tail collapse is an id-embedding artifact (unseen drug's untrained id = noise)",
+    "fix": "id-dropout 0.3 in training + zero id for drugs absent from training at eval (lean on structure)",
+    "result_cold_strict_rare": {
+      "baseline": 0.516,
+      "with_fix": 0.503,
+      "delta": -0.013
+    },
+    "result_cold_strict_serious": {
+      "baseline": 0.518,
+      "with_fix": 0.524,
+      "delta": 0.006
+    },
+    "result_warm_rare": {
+      "baseline": 0.842,
+      "with_fix": 0.816,
+      "delta": -0.026
+    },
+    "verdict": "REFUTED. Removing id-noise did NOT lift the cold/tail (rare stays ~0.50) and slightly HURT warm. So S1~cold on the tail is NOT an id bug -- it is a genuine feature/data limit: rare interactions for NOVEL drugs are not recoverable from the available molecular structure, whether one or both drugs are new. Consistent with every prior cold experiment. id_dropout kept OFF (default 0); main results unchanged.",
+    "nuance": "One KNOWN drug DOES help the robust common band (S1 common 0.624 > cold 0.562) but cannot help the rare tail, which needs specific info on BOTH drugs. That is the real, honest boundary."
+  },
+  "S1_tail_second_method_test": {
+    "method": "structural k-NN transfer (similarity imputation) -- fundamentally different from neural embedding",
+    "how": "for novel drug B, borrow the KNOWN anchor A's real training interactions with B's k nearest known drugs (ECFP Tanimoto)",
+    "K15_3seeds": {
+      "rare": "0.521\u00b10.009",
+      "serious_rare": "0.524\u00b10.013"
+    },
+    "neural_S1": {
+      "rare": 0.519,
+      "serious_rare": 0.526
+    },
+    "verdict": "SAME near-chance as neural (~0.52). Three independent approaches -- neural embedding, id-dropout, structural k-NN -- all land at ~0.52 for the novel-drug tail. The limit is ROBUST and FUNDAMENTAL, not a model bug: rare/serious-rare interactions for a novel drug are not recoverable from molecular structure by any method tried.",
+    "implication": "Moving this needle needs more INFORMATIVE novel-drug data (real targets / mechanism / clinical pharmacology), not a better model -- same conclusion as the project core (unlock is data, not model)."
+  },
+  "S1_tail_all_methods": {
+    "task": "novel-drug (S1) rare/serious-rare tail prediction, macro-AUROC (3 seeds)",
+    "neural_embedding": {
+      "rare": 0.519,
+      "serious_rare": 0.526
+    },
+    "neural_id_dropout_fix": {
+      "rare": 0.503,
+      "serious_rare": 0.524
+    },
+    "knn_structure_ecfp": {
+      "rare": 0.521,
+      "serious_rare": 0.524
+    },
+    "knn_target_mechanism": {
+      "rare": 0.513,
+      "serious_rare": 0.513
+    },
+    "knn_structure+target": {
+      "rare": 0.524,
+      "serious_rare": 0.526
+    },
+    "verdict": "FOUR independent methods -- including richer target/mechanism data -- all converge at ~0.51-0.53 (chance). The novel-drug tail limit is fundamental and method-independent. Richer drug features (top-60 targets) did NOT help; the one fuller source (full target networks) is already shown popularity-confounded in this repo, so it cannot honestly rescue it either.",
+    "caveat": "target vector = top-60 genes (coarse). But target sim was if anything WORSE than structure, and the direction is clear across 4 methods.",
+    "honest_path": "The novel-drug tail is not recoverable from predictable drug features. It is a documented hard boundary. The WARM transfer (both drugs known) remains the real, positive contribution. Population/sex/age LOCALIZATION is a DIFFERENT problem (subgroup variation for KNOWN drugs), not novel-drug cold-start -- still worth pursuing on its own."
+  }
+}

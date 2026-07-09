@@ -77,11 +77,14 @@ class DDIDataset:
 
     # -- negative sampling among an allowed drug set --
     def _sample_neg(self, allowed: list[int], k: int, rng) -> list[tuple]:
-        a = np.array(allowed); out = []
-        while len(out) < k:
-            i, j = rng.choice(a, 2, replace=False)
-            if frozenset((int(i), int(j))) not in self.interacting:
-                out.append((int(i), int(j)))
+        a = np.array(allowed); have = self.interacting; out = []
+        while len(out) < k:                                   # batched sampling for large scale
+            aa = a[rng.integers(0, len(a), k)]; bb = a[rng.integers(0, len(a), k)]
+            for i, j in zip(aa, bb):
+                if i != j and frozenset((int(i), int(j))) not in have:
+                    out.append((int(i), int(j)))
+                    if len(out) >= k:
+                        break
         return out
 
     def warm_split(self, seed: int, test_frac=0.2, neg_ratio=1):

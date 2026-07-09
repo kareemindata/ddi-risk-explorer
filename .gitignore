@@ -52,3 +52,9 @@ artifacts/research/rq5/rq5_pairs.csv
 artifacts/research/rq5/rq5_full_labels.npz
 artifacts/research/rq5/rq5_labels.npz
 data/external_evidence_cache/
+
+# Large external data (downloaded, regenerable) & binaries
+data/external/
+*.docx
+*.pdf
+*.pt

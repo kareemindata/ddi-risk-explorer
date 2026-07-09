@@ -1,0 +1,12 @@
+{
+  "structure_only": {
+    "cold_auroc": 0.6096778275069267,
+    "cold_ap": 0.2863362679503042
+  },
+  "structure+CYP": {
+    "cold_auroc": 0.6099685724916922,
+    "cold_ap": 0.2873694921341991
+  },
+  "subset_cyp_pos_auroc": 0.5432719510054284,
+  "subset_cyp_neg_auroc": 0.6133760924582885
+}

@@ -1,0 +1,10 @@
+{
+  "model": "SimplE",
+  "dim": 256,
+  "labelset": "top964",
+  "n_eval_labels": 964,
+  "macro_auroc": 0.5000666767785474,
+  "median_auroc": 0.5001918073023803,
+  "macro_ap": 0.5001313343882363,
+  "median_ap": 0.5002052895416869
+}
