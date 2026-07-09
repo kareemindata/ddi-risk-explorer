@@ -280,8 +280,8 @@ heading("", "References")
 refs = [
     "M. Zitnik, M. Agrawal, J. Leskovec, “Modeling polypharmacy side effects with graph convolutional "
     "networks,” Bioinformatics, vol. 34, no. 13, pp. i457–i466, 2018.",
-    "“Cold-start problems in data-driven prediction of drug–drug interaction effects,” 2021. "
-    "[both-novel: AUROC 0.843, AUPR 0.112; verify bibliographic details before submission].",
+    "P. Dewulf, M. Stock, B. De Baets, “Cold-start problems in data-driven prediction of drug–drug "
+    "interaction effects,” Pharmaceuticals, vol. 14, no. 5, art. 429, 2021.",
     "B. Kang et al., “Decoupling representation and classifier for long-tailed recognition,” ICLR, 2020.",
     "X. Lin et al., “DeepPSE: polypharmacy side effects via deep pair representation and attention,” "
     "Comput. Biol. Med., 2022.",
