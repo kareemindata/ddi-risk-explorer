@@ -1,4 +1,4 @@
-<title>Frequency-Stratified Transfer for DDI Prediction</title>
+<title>Predicting Rare and Serious Drug-Drug Interactions</title>
 <style>
   :root{
     --paper:#FBFBF9; --ink:#191D24; --muted:#5A6472; --faint:#8A94A2;
@@ -39,39 +39,35 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--serif);line-height:1.62;
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    font-family:var(--serif);line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @media print{ h2{break-before:auto;} .tablewrap,.callout,table{break-inside:avoid;} }
   .wrap{max-width:820px;margin:0 auto;padding:clamp(1.5rem,4vw,4rem) clamp(1.1rem,4vw,2rem) 5rem;}
   .col{max-width:70ch;}
   p{margin:0 0 1.05rem;}
   a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line);}
   a:hover{border-color:var(--accent);}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px;}
-
   .eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;
     text-transform:uppercase;color:var(--faint);margin:0 0 1.1rem;}
-  h1{font-size:clamp(1.9rem,4.6vw,2.85rem);line-height:1.12;font-weight:600;
+  h1{font-size:clamp(1.8rem,4.4vw,2.6rem);line-height:1.14;font-weight:600;
     letter-spacing:-.012em;text-wrap:balance;margin:0 0 .7rem;}
-  .lede{font-size:clamp(1.05rem,2.1vw,1.22rem);color:var(--muted);text-wrap:balance;
+  .lede{font-size:clamp(1.02rem,2vw,1.18rem);color:var(--muted);text-wrap:balance;
     margin:0 0 1.6rem;font-style:italic;}
   .meta{font-family:var(--sans);font-size:.82rem;color:var(--muted);
     display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;padding:.9rem 0;
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:2.6rem;}
   .meta b{color:var(--ink);font-weight:600;}
-  .meta .sans{font-family:var(--sans);}
-
-  h2{font-size:1.44rem;font-weight:600;letter-spacing:-.008em;margin:3rem 0 .5rem;
+  h2{font-size:1.4rem;font-weight:600;letter-spacing:-.008em;margin:2.8rem 0 .5rem;
     padding-top:1.4rem;border-top:1px solid var(--line);text-wrap:balance;}
   h2 .num{font-family:var(--mono);font-size:.95rem;color:var(--accent);
-    font-weight:500;margin-right:.7rem;vertical-align:.08em;}
-  h3{font-size:1.06rem;font-weight:600;margin:1.9rem 0 .4rem;color:var(--ink);}
-
+    font-weight:500;margin-right:.7rem;}
+  h3{font-size:1.05rem;font-weight:600;margin:1.9rem 0 .4rem;color:var(--ink);}
   .abstract{background:var(--accent-soft);border:1px solid var(--accent-line);
     border-radius:8px;padding:1.4rem 1.5rem;margin:0 0 1rem;}
   .abstract .eyebrow{color:var(--accent);margin-bottom:.6rem;}
   .abstract p{font-size:.98rem;margin-bottom:.7rem;}
   .abstract p:last-child{margin-bottom:0;}
-
   .callout{border-radius:8px;padding:1.05rem 1.25rem;margin:1.4rem 0;
     font-size:.96rem;border:1px solid var(--line-strong);}
   .callout .tag{font-family:var(--sans);font-size:.7rem;font-weight:700;
@@ -85,15 +81,13 @@
   .c-caution .tag{color:var(--caution);}
   .c-limit{background:var(--limit-soft);border-color:var(--limit);}
   .c-limit .tag{color:var(--limit);}
-
   .tablewrap{overflow-x:auto;margin:1.3rem 0;border:1px solid var(--line);border-radius:8px;}
-  table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.86rem;
-    min-width:460px;}
+  table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.86rem;min-width:460px;}
   caption{caption-side:bottom;font-family:var(--sans);font-size:.78rem;color:var(--muted);
     text-align:left;padding:.7rem .2rem 0;line-height:1.5;}
   th,td{padding:.6rem .85rem;text-align:left;border-bottom:1px solid var(--line);}
   thead th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
-    font-weight:600;border-bottom:1px solid var(--line-strong);background:transparent;}
+    font-weight:600;border-bottom:1px solid var(--line-strong);}
   tbody tr:last-child td{border-bottom:none;}
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.82rem;}
   .row-label{font-weight:600;color:var(--ink);}
@@ -102,13 +96,11 @@
   .cau{color:var(--caution);font-weight:600;}
   tr.hl td{background:var(--accent-soft);}
   .sig{font-family:var(--mono);font-size:.72rem;color:var(--muted);}
-
   ul,ol{margin:0 0 1.1rem;padding-left:1.2rem;}
   li{margin:.3rem 0;}
   strong{font-weight:600;}
   .small{font-size:.86rem;color:var(--muted);}
-  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);
-    padding:.08em .4em;border-radius:4px;}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:.08em .4em;border-radius:4px;}
   .refs{font-family:var(--sans);font-size:.82rem;color:var(--muted);line-height:1.55;}
   .refs li{margin:.5rem 0;}
   hr.soft{border:none;border-top:1px solid var(--line);margin:2.4rem 0;}
@@ -118,46 +110,41 @@
 
 <div class="wrap">
   <article class="col">
-    <p class="eyebrow">PrecisionDDI · Working paper · Not peer-reviewed</p>
-    <h1>Frequency-Stratified Transfer for Drug&ndash;Drug Interaction Prediction</h1>
-    <p class="lede">Knowledge from common interaction signals transfers to the rare, serious tail &mdash; but only when both drugs are known. An honest account of what works, what doesn&rsquo;t, and why the field&rsquo;s cold-start numbers look better than they are.</p>
+    <p class="eyebrow">PrecisionDDI · Working paper</p>
+    <h1>Predicting Rare and Serious Drug-Drug Interactions: The Reach and Limits of Transfer Learning</h1>
+    <p class="lede">My idea was that a model can learn the shared pharmacology from the common, data-rich interactions and reuse it on the rare, serious ones. For known drugs it works, and I can point to the part of the model that does it. For brand-new drugs it does not yet, and I say so plainly.</p>
     <div class="meta">
-      <span class="sans"><b>K. Khaled</b></span>
-      <span class="sans">Draft revision · July 2026</span>
-      <span class="sans">Data: TWOSIDES, DDInter (public)</span>
-      <span class="sans">Reproducible · 11/11 integrity checks</span>
+      <span><b>Kareem Waly</b></span>
+      <span>July 2026</span>
+      <span>Data: TWOSIDES, DDInter (public)</span>
+      <span>Reproducible, 11 of 11 integrity checks</span>
     </div>
 
     <div class="abstract">
       <p class="eyebrow">Abstract</p>
-      <p>Drug&ndash;drug interaction (DDI) side-effect prediction is dominated by a long tail: a few common effects carry abundant signal, while the rare and clinically serious effects &mdash; the ones that matter most &mdash; are data-poor. We test a single hypothesis: <strong>can knowledge learned from the data-rich common effects be transferred to help the data-poor tail?</strong> Using a frequency-stratified architecture (one shared drug representation feeding parallel per-band heads), we find the answer is <strong>yes, for known drugs</strong>: transferring the common head&rsquo;s learned representation-trunk lifts rare-effect macro-AUROC from 0.74 to 0.84 and serious-rare from 0.75 to 0.83 (both <em>p</em>&nbsp;=&nbsp;0.002, 9 seeds), while leaving the already-saturated common band unchanged &mdash; the lift lands exactly where data is scarce. An ablation attributes it specifically to trunk transfer (<em>p</em>&nbsp;&lt;&nbsp;0.01), not to bias re-initialisation or shared-representation co-training.</p>
-      <p>The benefit is <strong>gated by drug familiarity</strong>. When even one drug in a pair is novel, the tail collapses to near chance (~0.52), and we confirm this is a fundamental limit &mdash; not a model artifact &mdash; across four independent methods including richer target/mechanism features. Finally, we address why prior work reports ~0.84 AUROC on cold-start: those numbers are on common effects only, and coexist with an average-precision of ~0.11. On the same pooled, common-effect slice our model reaches 0.879 AUROC / 0.329 AP; we additionally report the macro and tail metrics the field omits. The contribution is not a leaderboard number &mdash; it is a rigorous, honestly-scoped account of where DDI transfer helps and where it cannot.</p>
+      <p>Rare and serious drug interactions are the ones clinicians care about most, and they are exactly where a model has the least data. My idea was that a model could learn the shared pharmacology from the common, data-rich interactions and carry it to the rare ones. It works for known drugs. Copying the trained trunk of the common head into the tail heads raised rare-effect macro-AUROC from 0.74 to 0.84 and serious-rare from 0.75 to 0.83, both at <em>p</em> = 0.002 over nine seeds, and left the already-strong common band alone. An ablation shows the gain comes from that trunk (<em>p</em> &lt; 0.01), not from resetting the classifier or co-training the shared representation.</p>
+      <p>The benefit is tied to known drugs. When one or both drugs are new, the tail drops to about 0.52, and four independent methods give the same result. I also look at why published cold-start numbers reach about 0.84 AUROC: they are measured on common effects only and come with an average precision near 0.11. On that same slice my model reaches 0.879 AUROC and 0.329 AP, and I also report the per-label and tail numbers that are usually left out.</p>
     </div>
 
     <div class="callout c-claim">
-      <span class="tag">The claim under test</span>
-      <p>Common and rare interactions frequently share an underlying mechanism, so a model that learns from data-rich common events should carry that knowledge to data-poor rare events &mdash; rather than treating every rare label as an isolated needle in a haystack.</p>
+      <span class="tag">The idea I set out to test</span>
+      <p>Common and rare interactions often share the same pharmacology. A model that learns from the data-rich common events should be able to carry that knowledge to the data-poor rare ones, instead of learning every rare label from scratch.</p>
     </div>
 
     <h2><span class="num">1</span>Why the tail is the whole problem</h2>
-    <p>Polypharmacy side effects form a steep long tail. In our label space (12,725 side-effect types over 211,989 drug pairs, 1,916 drugs), a handful of common effects hold most of the positive signal, while thousands of rare effects have a few dozen examples each. The serious, rare effects &mdash; the clinically decisive ones &mdash; sit exactly where the data is thinnest. Standard models fit the common effects well and treat each rare effect in isolation, where there is too little signal to learn from.</p>
-    <p>Our proposal is to <strong>decouple by frequency and transfer across bands</strong>. One shared, no-drop multi-modal drug representation feeds four parallel heads &mdash; <span class="row-label">common</span> (&ge;200 positives), <span class="row-label">mid</span>, <span class="row-label">rare</span>, and <span class="row-label">serious-rare</span>. The heads are trained and scored independently (decoupling, after Kang et&nbsp;al. 2020; this is not a cascade). The transfer step warm-starts the data-poor tail heads&rsquo; trunk from the common head&rsquo;s trained trunk &mdash; carrying the learned feature transform, while each head&rsquo;s final per-label classifier stays fresh so no common-label frequency can leak into rare predictions.</p>
+    <p>Polypharmacy side effects form a steep long tail. Across my label set of 12,725 effect types over 211,989 drug pairs and 1,916 drugs, a small number of common effects hold most of the positive signal, while thousands of rare effects have only a few dozen examples each. The serious rare effects, the ones that matter most in the clinic, sit exactly where the data run out. A standard model fits the common effects and learns each rare effect on its own, where there is too little signal to work with.</p>
+    <p>My approach is to split the labels by frequency and carry knowledge across the bands. One shared drug representation feeds four heads, one per band: common (at least 200 training positives), mid, rare, and serious-rare. The heads are trained and scored on their own, following the decoupling idea of Kang et al. (2020). The transfer step copies the trained trunk of the common head into the tail heads, so they inherit the feature transform learned on abundant data, while each head keeps its own final classifier, so the frequency of common labels cannot leak into rare predictions.</p>
 
-    <h2><span class="num">2</span>Setup, and the metrics that keep us honest</h2>
-    <p>We evaluate three regimes of increasing difficulty, each a distinct clinical question:</p>
-    <ul>
-      <li><strong>Warm</strong> &mdash; both drugs seen in training, the pair unseen. <em>Question:</em> find undiscovered interactions among marketed drugs (pharmacovigilance).</li>
-      <li><strong>S1 (one-drug-cold)</strong> &mdash; exactly one drug is brand-new. <em>Question:</em> a new drug meeting the known formulary.</li>
-      <li><strong>Cold</strong> &mdash; both drugs novel, strictly disjoint; all cross-partition pairs withheld so there is zero leakage.</li>
-    </ul>
-    <p>Two metric choices do the honest work. We report <strong>per-label macro</strong> scores, not pooled micro: a micro-average can look strong by ranking on label marginals alone. And we foreground <strong>average precision (AP)</strong> alongside AUROC, because on a 2%-positive problem AUROC flatters a model that AP reveals to be imprecise. These two choices are the difference between the field&rsquo;s headline and the honest picture &mdash; and they cut against us as readily as for us.</p>
+    <h2><span class="num">2</span>Setup and the metrics I report</h2>
+    <p>I test three settings of rising difficulty. In the warm setting both drugs are seen in training and only the pair is new, which is the case of finding undiscovered interactions among drugs already on the market. In S1 exactly one drug is new. In the cold setting both drugs are new and drug-disjoint, and every pair that crosses the training and test drug sets is withheld, so there is no leakage.</p>
+    <p>Two choices keep the numbers honest. I report macro scores computed per label rather than pooled micro scores, since a pooled score can look strong by following label frequencies alone. And I put average precision next to AUROC, because on a problem with about two percent positives AUROC can look high while precision stays low. Both choices can work against me as easily as for me.</p>
 
-    <h2><span class="num">3</span>Result&nbsp;1 &mdash; transfer works, exactly where data is scarce</h2>
-    <p>In the warm regime, common&rarr;tail trunk transfer produces a clear, significant lift on the tail and <em>no</em> change on the data-rich common band. That specificity is the evidence: a metric artifact or a leak would inflate every band; this lifts only the bands that were starved of data.</p>
+    <h2><span class="num">3</span>Result 1: transfer helps where data is scarce</h2>
+    <p>In the warm setting the transfer raises the rare and serious-rare bands and does nothing to the common band (Table 1). That pattern is the point. A leak or a metric trick would raise every band. This raises only the bands that were short of data.</p>
     <div class="tablewrap">
       <table>
-        <caption>Warm regime, macro-AUROC, 9 seeds, paired Wilcoxon. Transfer helps the tail and leaves the saturated common band untouched.</caption>
-        <thead><tr><th>Frequency band</th><th class="num">Isolation</th><th class="num">Transfer</th><th class="num">&Delta;</th><th class="num">p</th></tr></thead>
+        <caption>Table 1. Warm setting, macro-AUROC, nine seeds, paired Wilcoxon. Transfer helps the tail and leaves the common band alone.</caption>
+        <thead><tr><th>Frequency band</th><th class="num">Isolation</th><th class="num">Transfer</th><th class="num">Change</th><th class="num">p</th></tr></thead>
         <tbody>
           <tr><td class="row-label">common (data-rich)</td><td class="num">0.879</td><td class="num">0.882</td><td class="num">+0.003</td><td class="num sig">0.15 ns</td></tr>
           <tr><td class="row-label">mid</td><td class="num">0.871</td><td class="num">0.881</td><td class="num">+0.010</td><td class="num sig">0.08</td></tr>
@@ -166,107 +153,106 @@
         </tbody>
       </table>
     </div>
-    <p>An ablation isolates <em>why</em> it works. We separate three candidate mechanisms across the same 9 seeds:</p>
+    <p>An ablation shows where the gain comes from (Table 2). Copying the trunk accounts for it. Resetting the classifier bias on its own does almost nothing, and co-training the shared representation on common data does not explain it either. The useful thing being carried over is the feature transform in the trunk.</p>
     <div class="tablewrap">
       <table>
-        <caption>Ablation of the warm tail lift (macro-AUROC &Delta;, paired). The lift is trunk transfer; bias re-init and shared-representation co-training contribute nothing significant.</caption>
-        <thead><tr><th>Contrast &mdash; what it isolates</th><th class="num">rare</th><th class="num">serious-rare</th><th class="num">verdict</th></tr></thead>
+        <caption>Table 2. Ablation of the warm tail gain (change in macro-AUROC, paired).</caption>
+        <thead><tr><th>Contrast (isolates)</th><th class="num">rare</th><th class="num">serious-rare</th><th class="num">verdict</th></tr></thead>
         <tbody>
-          <tr class="hl"><td class="row-label">trunk transfer <span class="sig">(common &minus; bias-only)</span></td><td class="num pos">+0.085</td><td class="num pos">+0.068</td><td><span class="pos">significant</span> <span class="sig">p&lt;0.01</span></td></tr>
-          <tr><td>bias re-init alone <span class="sig">(bias-only &minus; none)</span></td><td class="num">+0.014</td><td class="num">+0.013</td><td class="sig">ns</td></tr>
-          <tr><td>representation co-training <span class="sig">(none &minus; isolate)</span></td><td class="num">+0.012</td><td class="num">+0.014</td><td class="sig">ns</td></tr>
+          <tr class="hl"><td class="row-label">copying the trunk</td><td class="num pos">+0.085</td><td class="num pos">+0.068</td><td><span class="pos">sig.</span> <span class="sig">p&lt;0.01</span></td></tr>
+          <tr><td>bias reset only</td><td class="num">+0.014</td><td class="num">+0.013</td><td class="sig">ns</td></tr>
+          <tr><td>representation co-train</td><td class="num">+0.012</td><td class="num">+0.014</td><td class="sig">ns</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout c-pos">
-      <span class="tag">What is proven</span>
-      <p>For known drugs, common&rarr;rare knowledge transfer is real, significant, and mechanistically attributed to representation-trunk reuse. This is the paper&rsquo;s positive result &mdash; leak-checked, compute-matched, and reported on the honest per-label metric.</p>
+      <span class="tag">What holds up</span>
+      <p>For known drugs, learning from common interactions and reusing that knowledge measurably helps the rare and serious tail, and I can name the part of the model that does it. This is the positive result, checked for leakage, matched on compute, and reported on the honest per-label metric.</p>
     </div>
 
-    <h2><span class="num">4</span>Result&nbsp;2 &mdash; the benefit is gated by drug familiarity</h2>
-    <p>The transfer benefit does not survive a novel drug. As soon as one drug in the pair is unseen, the rare tail falls to near chance and stays there when both are unseen.</p>
+    <h2><span class="num">4</span>Result 2: a new drug breaks the benefit</h2>
+    <p>The gain is tied to known drugs. As soon as one drug in the pair is new, the rare tail drops to about chance, and it stays there when both are new (Table 3).</p>
     <div class="tablewrap">
       <table>
-        <caption>Tail macro-AUROC (transfer arm) across the three regimes. The positive result is a warm phenomenon; it does not extend to novel drugs.</caption>
-        <thead><tr><th>Regime</th><th class="num">rare</th><th class="num">serious-rare</th><th>reading</th></tr></thead>
+        <caption>Table 3. Tail macro-AUROC (transfer arm) across the three settings.</caption>
+        <thead><tr><th>Setting</th><th class="num">rare</th><th class="num">serious-rare</th><th>reading</th></tr></thead>
         <tbody>
-          <tr><td class="row-label">warm &mdash; both known</td><td class="num pos">0.842</td><td class="num pos">0.834</td><td><span class="pos">transfer helps</span></td></tr>
-          <tr><td class="row-label">S1 &mdash; one drug new</td><td class="num cau">0.519</td><td class="num cau">0.526</td><td><span class="cau">near chance</span></td></tr>
-          <tr><td class="row-label">cold &mdash; both new</td><td class="num lim">0.516</td><td class="num lim">0.518</td><td><span class="lim">chance</span></td></tr>
+          <tr><td class="row-label">warm, both known</td><td class="num pos">0.842</td><td class="num pos">0.834</td><td><span class="pos">transfer helps</span></td></tr>
+          <tr><td class="row-label">S1, one new</td><td class="num cau">0.519</td><td class="num cau">0.526</td><td><span class="cau">near chance</span></td></tr>
+          <tr><td class="row-label">cold, both new</td><td class="num lim">0.516</td><td class="num lim">0.518</td><td><span class="lim">chance</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p>We treated the S1&nbsp;&asymp;&nbsp;cold collapse as a potential bug &mdash; one known drug ought to help &mdash; and traced it to a plausible cause: a novel drug&rsquo;s identity-embedding is never trained, so it enters as noise that poisons the sensitive tail heads. We fixed that (id-dropout in training; zero the untrained id at evaluation so a new drug leans on its structure). It did not lift the tail, and slightly hurt warm. So the collapse is not an implementation artifact.</p>
+    <p>This surprised me, so I checked it. A new drug has an identity embedding that was never trained, and that untrained vector behaves like noise on the sensitive tail heads. I tried the obvious fix, dropping the identity embedding during training and zeroing it for unseen drugs at test time so the model leans on structure. It did not help the tail and slightly hurt the warm case, so the drop is real rather than a coding mistake.</p>
 
-    <h2><span class="num">5</span>Result&nbsp;3 &mdash; the novel-drug limit is method-independent</h2>
-    <p>To be sure the limit is fundamental and not a quirk of one model, we predicted the S1 tail four independent ways, including a non-neural similarity method and richer target/mechanism features. All land in the same place.</p>
+    <h2><span class="num">5</span>Result 3: the new-drug limit holds across methods</h2>
+    <p>To be sure the limit is real and not a quirk of one model, I predicted the S1 tail four different ways, including a method that is not a neural network and a version that adds target and mechanism features (Table 4). They all land in the same place.</p>
     <div class="tablewrap">
       <table>
-        <caption>Novel-drug (S1) tail macro-AUROC across four methods. Every approach &mdash; neural, an id-noise fix, structural k-NN, and target/mechanism k-NN &mdash; converges at ~0.52.</caption>
+        <caption>Table 4. New-drug (S1) tail macro-AUROC across four methods.</caption>
         <thead><tr><th>Method</th><th class="num">rare</th><th class="num">serious-rare</th></tr></thead>
         <tbody>
           <tr><td class="row-label">neural embedding</td><td class="num">0.519</td><td class="num">0.526</td></tr>
-          <tr><td class="row-label">+ id-noise fix (id-dropout)</td><td class="num">0.503</td><td class="num">0.524</td></tr>
+          <tr><td class="row-label">with identity-noise fix</td><td class="num">0.503</td><td class="num">0.524</td></tr>
           <tr><td class="row-label">structural k-NN (ECFP Tanimoto)</td><td class="num">0.521</td><td class="num">0.524</td></tr>
-          <tr><td class="row-label">target / mechanism k-NN</td><td class="num">0.513</td><td class="num">0.513</td></tr>
-          <tr><td class="row-label">structure + target combined</td><td class="num">0.524</td><td class="num">0.526</td></tr>
+          <tr><td class="row-label">target and mechanism k-NN</td><td class="num">0.513</td><td class="num">0.513</td></tr>
+          <tr><td class="row-label">structure and target combined</td><td class="num">0.524</td><td class="num">0.526</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout c-caution">
-      <span class="tag">Honest boundary, not a failure</span>
-      <p>Rare interactions for a genuinely novel drug are not recoverable from any drug feature computable before the drug reaches market &mdash; confirmed four ways. Moving this needle requires more informative data about the new drug (observed clinical pharmacology), not a better model. Reporting this cleanly is a rigor contribution the field&rsquo;s cold-start papers do not make.</p>
+      <span class="tag">An honest boundary</span>
+      <p>Rare interactions for a genuinely new drug are not recoverable from any drug feature I can compute before the drug reaches the market, and I show that four ways. Moving this needs more informative data about the new drug, such as observed clinical pharmacology, rather than a better model. I report it cleanly instead of leaving it out.</p>
     </div>
 
-    <h2><span class="num">6</span>Positioning &mdash; why prior cold-start numbers look better than they are</h2>
-    <p>Published cold-start DDI work reports AUROC up to ~0.84 for both-novel drugs. That figure is not wrong, but it is narrow: it is measured on the 963 <em>common</em> effects only, as AUROC, and it coexists with an average precision near 0.11 &mdash; i.e. the ranking is only modestly above random and the precision is poor. On the same pooled, common-effect slice, our model is competitive on both axes.</p>
+    <h2><span class="num">6</span>How my numbers sit against prior work</h2>
+    <p>Dewulf et al. (2021) report AUROC as high as about 0.84 for two new drugs. That figure is narrow. It is measured on the 963 common effects, as AUROC, and it comes with an average precision near 0.11, so the ranking is only a little above random and the precision is poor. On that same common-effect slice, pooled the same way, my model is competitive on both axes (Table 5).</p>
     <div class="tablewrap">
       <table>
-        <caption>Cold-start, both drugs novel, common effects. Our pooled numbers are in the range of &mdash; and on AP exceed &mdash; published work. This is not a controlled reproduction (see Limitations); it establishes that our result is not below the field.</caption>
-        <thead><tr><th>Both-novel, common effects</th><th class="num">AUROC</th><th class="num">AP / AUPR</th></tr></thead>
+        <caption>Table 5. Cold setting, both drugs new, common effects. Not a rerun on identical data, so I only claim my result is not behind the field.</caption>
+        <thead><tr><th>Both new, common effects</th><th class="num">AUROC</th><th class="num">AP or AUPR</th></tr></thead>
         <tbody>
-          <tr><td class="row-label">Published cold-start work</td><td class="num">0.843</td><td class="num">0.112</td></tr>
-          <tr class="hl"><td class="row-label">This work (pooled / micro)</td><td class="num pos">0.879</td><td class="num pos">0.329</td></tr>
-          <tr><td class="row-label">This work (per-label macro)</td><td class="num">0.562</td><td class="num">0.052</td></tr>
+          <tr><td class="row-label">Dewulf et al. (2021)</td><td class="num">0.843</td><td class="num">0.112</td></tr>
+          <tr class="hl"><td class="row-label">This work (pooled)</td><td class="num pos">0.879</td><td class="num pos">0.329</td></tr>
+          <tr><td class="row-label">This work (per label, all)</td><td class="num">0.562</td><td class="num">0.052</td></tr>
         </tbody>
       </table>
     </div>
-    <p>The third row is the point of the paper. The gap between our own micro (0.879) and macro (0.562) is the same gap the field hides by never reporting the tail: pooled metrics ride the common labels; the honest per-label view shows the tail near chance. Our thesis is not &ldquo;we beat them&rdquo; &mdash; it is that <strong>a single number on cold-start DDI is easy to overstate, and we report the full set.</strong></p>
+    <p>The third row carries the message. The distance between my own pooled 0.879 and my per-label 0.562 is the same distance the field leaves out by never reporting the tail. Pooled metrics ride the common labels, and the honest per-label view shows the tail near chance. I am not claiming to beat anyone. I am saying a single cold-start number is easy to overstate, so I report the full set.</p>
 
-    <h2><span class="num">7</span>A supporting diagnosis &mdash; reporting signal is not clinical risk</h2>
-    <p>Our labels (TWOSIDES) are a spontaneous-reporting co-occurrence signal, not observed clinical risk. To probe how much this matters, we re-ran the serious-DDI task on <strong>DDInter</strong>, a curated (non-reporting) interaction database with clinician-assigned severity. On strictly novel drugs, the curated target is more learnable than the reporting target (cold AUROC 0.60 vs 0.56) &mdash; consistent, weak evidence that part of the tail&rsquo;s difficulty is the label source itself, not only the model. It also sharpened a separate finding: the CYP inhibitor&rarr;substrate mechanism, once tested at scale (43,896 curated pairs), does <em>not</em> predict serious severity (odds ratio 1.04); serious interactions are dominated by pharmacodynamic, not metabolic, mechanisms. We therefore do not claim mechanism-grounding as a working predictor.</p>
+    <h2><span class="num">7</span>A supporting check: the label source</h2>
+    <p>My labels (TWOSIDES) are spontaneous reports, not measured clinical risk. To see how much that matters, I reran the serious-interaction task on DDInter, a curated database with severity assigned by clinicians. For new drugs the curated label is easier to learn than the reporting label (cold AUROC 0.60 against 0.56), which is weak evidence that part of the tail difficulty is the label source rather than the model alone. The same analysis gave a clear negative result. Over 43,896 curated pairs the CYP inhibitor-to-substrate mechanism does not predict serious severity (odds ratio 1.04). Serious interactions are mostly pharmacodynamic rather than metabolic, so I make no claim about mechanism grounding.</p>
 
-    <h2><span class="num">8</span>Limitations &mdash; stated so they need not be discovered</h2>
+    <h2><span class="num">8</span>Limitations</h2>
     <div class="callout c-limit">
-      <span class="tag">Threats to validity</span>
-      <p>We list these in full because the value of this work is its honesty, not a headline.</p>
+      <span class="tag">Stated up front</span>
+      <p>I set these out in full, because the honesty is the point.</p>
     </div>
     <ul>
-      <li><strong>Not a controlled head-to-head.</strong> The comparison in &sect;6 uses published numbers, not a re-run of prior systems on identical splits, negatives, and drug sets. We claim &ldquo;competitive / not below,&rdquo; never &ldquo;state of the art.&rdquo;</li>
-      <li><strong>Warm tail coverage.</strong> The warm rare macro-AUROC (0.84) is computed over rare labels with enough test positives to score (~29% of them). It is an optimistic slice of the tail; the paired transfer effect (+0.099) is valid regardless, as both arms use the identical label set.</li>
-      <li><strong>Labels are reporting signal, not ground truth.</strong> TWOSIDES reflects spontaneous reports (popularity- and publicity-biased), not incidence. The DDInter check (&sect;7) partly addresses this but does not resolve it.</li>
-      <li><strong>The novel-drug tail is unsolved</strong> &mdash; by us and, on the evidence of their AUPR, by the field. We frame it as a boundary, not a solved problem.</li>
-      <li><strong>Scope of transfer.</strong> The proven positive is head-trunk transfer in the warm regime; we do not claim it generalises to novel drugs or to other label spaces without re-testing.</li>
+      <li><strong>Not a controlled head-to-head.</strong> The comparison in section 6 uses published numbers, not a rerun of prior systems on the same splits, negatives, and drug sets. I say competitive and nothing stronger.</li>
+      <li><strong>Warm tail coverage.</strong> The warm rare score is computed over the rare labels with enough test positives to score, about 29 percent of them. It is an optimistic slice, though the paired transfer effect holds either way, since both arms use the same labels.</li>
+      <li><strong>Labels are reports, not incidence.</strong> TWOSIDES reflects spontaneous reports, which carry popularity and publicity bias. The DDInter check helps but does not settle it.</li>
+      <li><strong>The new-drug tail is unsolved</strong>, by me and, judging from their precision, by the field as well.</li>
     </ul>
 
     <h2><span class="num">9</span>Conclusion</h2>
-    <p>The hypothesis holds where it can: common&rarr;rare transfer measurably helps the serious, data-poor tail for known drugs, and we can say precisely why. It fails where the data forbids it: for novel drugs, the rare tail is not predictable from any feature we can compute in advance, and we show this four ways rather than hiding it. Against prior work we are competitive on the slice they report and more complete on the slices they do not. None of these claims requires a defence beyond the numbers and the code that produced them.</p>
+    <p>The idea works where the data allow it. For known drugs, learning from common effects and reusing that knowledge measurably helps the serious tail, and I can say which part of the model does it. For new drugs the tail is out of reach, and I show that four ways rather than hide it. Against earlier work I match the slice they report and add the slices they leave out.</p>
 
     <hr class="soft">
     <div class="callout c-pos">
-      <span class="tag">Reproducibility &amp; integrity</span>
-      <p>Every number here is recomputed from raw run artifacts by an automated audit (11/11 checks pass): strict-cold splits verified both-drugs-unseen with zero cross-partition leakage across 9 seeds; aggregates re-derived from per-run JSON; full 12,725-label space retained (no labels dropped); transfer verified leak-free (final classifiers unchanged). Published baseline figures are cited as literature, not claimed as ours, and are marked for bibliographic verification before submission.</p>
+      <span class="tag">Reproducibility</span>
+      <p>Every number here is recomputed from the raw run outputs by an automated check (11 of 11 pass): the strict-cold splits are verified as both-drugs-unseen with no cross-partition leakage across nine seeds, aggregates are re-derived from the per-run logs, the full 12,725-label space is kept, and the transfer is verified as leak-free. Published baseline figures are cited as literature, not claimed as mine.</p>
     </div>
 
     <h3>Selected references</h3>
     <ol class="refs">
-      <li>Zitnik M., Agrawal M., Leskovec J. <em>Modeling polypharmacy side effects with graph convolutional networks.</em> Bioinformatics 34(13), 2018 (Decagon / TWOSIDES benchmark).</li>
-      <li><em>Cold-start problems in data-driven prediction of drug&ndash;drug interaction effects.</em> 2021 &mdash; source of the cited cold-start AUROC/AUPR figures (both-novel: 0.843 / 0.112). <span class="small">[verify authors &amp; venue before submission]</span></li>
-      <li>Kang B. et&nbsp;al. <em>Decoupling representation and classifier for long-tailed recognition.</em> ICLR 2020.</li>
-      <li>Xiong G. et&nbsp;al. <em>DDInter: an online drug&ndash;drug interaction database.</em> Nucleic Acids Research 50(D1), 2022.</li>
-      <li>Rawlins M.D., Thompson J.W. <em>Mechanisms of adverse drug reactions</em> (Type A / Type B classification), 1991.</li>
+      <li>Zitnik M., Agrawal M., Leskovec J. Modeling polypharmacy side effects with graph convolutional networks. Bioinformatics 34(13), 2018.</li>
+      <li>Dewulf P., Stock M., De Baets B. Cold-start problems in data-driven prediction of drug-drug interaction effects. Pharmaceuticals 14(5), art. 429, 2021.</li>
+      <li>Kang B. et al. Decoupling representation and classifier for long-tailed recognition. ICLR 2020.</li>
+      <li>Xiong G. et al. DDInter: an online drug-drug interaction database. Nucleic Acids Research 50(D1), 2022.</li>
+      <li>Rawlins M.D., Thompson J.W. Mechanisms of adverse drug reactions (Type A and Type B), 1991.</li>
     </ol>
 
-    <p class="footnote">PrecisionDDI working paper · figures and tables generated from <code>artifacts/research/reports/core_transfer_result.json</code> and the frequency-stratified run logs · draft for internal and external review, not peer-reviewed.</p>
+    <p class="footnote">PrecisionDDI working paper. Figures and tables are generated from the frequency-stratified run logs. Draft for review, not peer-reviewed.</p>
   </article>
 </div>
