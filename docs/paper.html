@@ -133,13 +133,18 @@
 
     <h2><span class="num">1</span>Why the tail is the whole problem</h2>
     <p>Polypharmacy side effects form a steep long tail. Across my label set of 12,725 effect types over 211,989 drug pairs and 1,916 drugs, a small number of common effects hold most of the positive signal, while thousands of rare effects have only a few dozen examples each. The serious rare effects, the ones that matter most in the clinic, sit exactly where the data run out. A standard model fits the common effects and learns each rare effect on its own, where there is too little signal to work with.</p>
-    <p>My approach is to split the labels by frequency and carry knowledge across the bands. One shared drug representation feeds four heads, one per band: common (at least 200 training positives), mid, rare, and serious-rare. The heads are trained and scored on their own, following the decoupling idea of Kang et al. (2020). The transfer step copies the trained trunk of the common head into the tail heads, so they inherit the feature transform learned on abundant data, while each head keeps its own final classifier, so the frequency of common labels cannot leak into rare predictions.</p>
+    <p>My approach is to split the labels by frequency and carry knowledge across the bands. One shared drug representation feeds four heads, one per band: common (at least 200 training positives), mid, rare, and serious-rare. Each drug representation is built from four sources: a molecular-graph embedding, a learned identity embedding, a bag of name tokens, and a coarse product category. The heads are trained and scored on their own, following the decoupling idea of Kang et al. (2020). The transfer step copies the trained trunk of the common head into the tail heads, so they inherit the feature transform learned on abundant data, while each head keeps its own final classifier, so the frequency of common labels cannot leak into rare predictions.</p>
 
-    <h2><span class="num">2</span>Setup and the metrics I report</h2>
+    <h2><span class="num">2</span>Related work</h2>
+    <p>Predicting polypharmacy side effects was framed by Decagon (Zitnik et al., 2018) as link prediction on a drug-drug-effect graph over TWOSIDES, and it is still the standard benchmark. Later models such as DeepPSE (2022) and DPSP (2023) improve the drug-pair representation with attention and multimodal features, but like Decagon they are usually scored on the common effects with pooled metrics, which is the exact practice this work questions.</p>
+    <p>Long-tailed learning gives a useful tool. Kang et al. (2020) show that separating the representation from the classifier helps rare classes, and my per-band heads follow that idea while adding an explicit transfer step across bands. The cold-start setting, with one or both drugs unseen, was mapped by Dewulf et al. (2021), whose both-new-drug numbers I compare against. For clinical grounding I use DDInter (Xiong et al., 2022), a curated database with severity assigned by clinicians. And I read the old split of adverse reactions into dose-dependent Type A and idiosyncratic Type B (Rawlins and Thompson, 1991) as a reason the new-drug tail resists prediction: host-dependent reactions are not written in the drug pair alone.</p>
+
+    <h2><span class="num">3</span>Data, setup, and the metrics I report</h2>
+    <p>The labels come from TWOSIDES, a large public set of drug-interaction side effects mined from post-marketing safety reports, in the processed form released with Decagon: 211,989 drug pairs, 1,916 drugs, and 12,725 side-effect types. I split the effects into frequency bands of 4,684 common, 1,967 mid, 4,879 rare, and 1,195 serious-rare labels. Two honest points about this source. It is a reporting signal, not a record of measured clinical outcomes, so it carries the popularity and publicity bias of spontaneous reporting. And it is sparse, since most drug pairs have only a few of the possible effects on record. For supporting checks I also use DrugBank, for its typed interaction mechanisms, and DDInter, for severity assigned by clinicians. Drug structures come from public sources.</p>
     <p>I test three settings of rising difficulty. In the warm setting both drugs are seen in training and only the pair is new, which is the case of finding undiscovered interactions among drugs already on the market. In S1 exactly one drug is new. In the cold setting both drugs are new and drug-disjoint, and every pair that crosses the training and test drug sets is withheld, so there is no leakage.</p>
     <p>Two choices keep the numbers honest. I report macro scores computed per label rather than pooled micro scores, since a pooled score can look strong by following label frequencies alone. And I put average precision next to AUROC, because on a problem with about two percent positives AUROC can look high while precision stays low. Both choices can work against me as easily as for me.</p>
 
-    <h2><span class="num">3</span>Result 1: transfer helps where data is scarce</h2>
+    <h2><span class="num">4</span>Result 1: transfer helps where data is scarce</h2>
     <p>In the warm setting the transfer raises the rare and serious-rare bands and does nothing to the common band (Table 1). That pattern is the point. A leak or a metric trick would raise every band. This raises only the bands that were short of data.</p>
     <div class="tablewrap">
       <table>
@@ -170,7 +175,7 @@
       <p>For known drugs, learning from common interactions and reusing that knowledge measurably helps the rare and serious tail, and I can name the part of the model that does it. This is the positive result, checked for leakage, matched on compute, and reported on the honest per-label metric.</p>
     </div>
 
-    <h2><span class="num">4</span>Result 2: a new drug breaks the benefit</h2>
+    <h2><span class="num">5</span>Result 2: a new drug breaks the benefit</h2>
     <p>The gain is tied to known drugs. As soon as one drug in the pair is new, the rare tail drops to about chance, and it stays there when both are new (Table 3).</p>
     <div class="tablewrap">
       <table>
@@ -185,7 +190,7 @@
     </div>
     <p>This surprised me, so I checked it. A new drug has an identity embedding that was never trained, and that untrained vector behaves like noise on the sensitive tail heads. I tried the obvious fix, dropping the identity embedding during training and zeroing it for unseen drugs at test time so the model leans on structure. It did not help the tail and slightly hurt the warm case, so the drop is real rather than a coding mistake.</p>
 
-    <h2><span class="num">5</span>Result 3: the new-drug limit holds across methods</h2>
+    <h2><span class="num">6</span>Result 3: the new-drug limit holds across methods</h2>
     <p>To be sure the limit is real and not a quirk of one model, I predicted the S1 tail four different ways, including a method that is not a neural network and a version that adds target and mechanism features (Table 4). They all land in the same place.</p>
     <div class="tablewrap">
       <table>
@@ -205,7 +210,7 @@
       <p>Rare interactions for a genuinely new drug are not recoverable from any drug feature I can compute before the drug reaches the market, and I show that four ways. Moving this needs more informative data about the new drug, such as observed clinical pharmacology, rather than a better model. I report it cleanly instead of leaving it out.</p>
     </div>
 
-    <h2><span class="num">6</span>How my numbers sit against prior work</h2>
+    <h2><span class="num">7</span>How my numbers sit against prior work</h2>
     <p>Dewulf et al. (2021) report AUROC as high as about 0.84 for two new drugs. That figure is narrow. It is measured on the 963 common effects, as AUROC, and it comes with an average precision near 0.11, so the ranking is only a little above random and the precision is poor. On that same common-effect slice, pooled the same way, my model is competitive on both axes (Table 5).</p>
     <div class="tablewrap">
       <table>
@@ -220,28 +225,28 @@
     </div>
     <p>The third row carries the message. The distance between my own pooled 0.879 and my per-label 0.562 is the same distance the field leaves out by never reporting the tail. Pooled metrics ride the common labels, and the honest per-label view shows the tail near chance. I am not claiming to beat anyone. I am saying a single cold-start number is easy to overstate, so I report the full set.</p>
 
-    <h2><span class="num">7</span>A supporting check: the label source</h2>
+    <h2><span class="num">8</span>A supporting check: the label source</h2>
     <p>My labels (TWOSIDES) are spontaneous reports, not measured clinical risk. To see how much that matters, I reran the serious-interaction task on DDInter, a curated database with severity assigned by clinicians. For new drugs the curated label is easier to learn than the reporting label (cold AUROC 0.60 against 0.56), which is weak evidence that part of the tail difficulty is the label source rather than the model alone. The same analysis gave a clear negative result. Over 43,896 curated pairs the CYP inhibitor-to-substrate mechanism does not predict serious severity (odds ratio 1.04). Serious interactions are mostly pharmacodynamic rather than metabolic, so I make no claim about mechanism grounding.</p>
 
-    <h2><span class="num">8</span>Limitations</h2>
+    <h2><span class="num">9</span>Limitations</h2>
     <div class="callout c-limit">
       <span class="tag">Stated up front</span>
       <p>I set these out in full, because the honesty is the point.</p>
     </div>
     <ul>
-      <li><strong>Not a controlled head-to-head.</strong> The comparison in section 6 uses published numbers, not a rerun of prior systems on the same splits, negatives, and drug sets. I say competitive and nothing stronger.</li>
+      <li><strong>Not a controlled head-to-head.</strong> The comparison in section 7 uses published numbers, not a rerun of prior systems on the same splits, negatives, and drug sets. I say competitive and nothing stronger.</li>
       <li><strong>Warm tail coverage.</strong> The warm rare score is computed over the rare labels with enough test positives to score, about 29 percent of them. It is an optimistic slice, though the paired transfer effect holds either way, since both arms use the same labels.</li>
       <li><strong>Labels are reports, not incidence.</strong> TWOSIDES reflects spontaneous reports, which carry popularity and publicity bias. The DDInter check helps but does not settle it.</li>
       <li><strong>The new-drug tail is unsolved</strong>, by me and, judging from their precision, by the field as well.</li>
     </ul>
 
-    <h2><span class="num">9</span>Conclusion</h2>
-    <p>The idea works where the data allow it. For known drugs, learning from common effects and reusing that knowledge measurably helps the serious tail, and I can say which part of the model does it. For new drugs the tail is out of reach, and I show that four ways rather than hide it. Against earlier work I match the slice they report and add the slices they leave out.</p>
+    <h2><span class="num">10</span>Conclusion</h2>
+    <p>The idea works where the data allow it. For known drugs, learning from common effects and reusing that knowledge measurably helps the serious tail, and I can say which part of the model does it. For new drugs the tail is out of reach, and I show that four ways rather than hide it. Against earlier work I match the slice they report and add the slices they leave out. The natural next step is to bring in richer information about a new drug, its measured pharmacology and subgroup effects, since that, not a larger model, is what the new-drug tail is missing.</p>
 
     <hr class="soft">
     <div class="callout c-pos">
       <span class="tag">Reproducibility</span>
-      <p>Every number here is recomputed from the raw run outputs by an automated check (11 of 11 pass): the strict-cold splits are verified as both-drugs-unseen with no cross-partition leakage across nine seeds, aggregates are re-derived from the per-run logs, the full 12,725-label space is kept, and the transfer is verified as leak-free. Published baseline figures are cited as literature, not claimed as mine.</p>
+      <p>Every number here is recomputed from the raw run outputs by an automated check (11 of 11 pass): the strict-cold splits are verified as both-drugs-unseen with no cross-partition leakage across nine seeds, aggregates are re-derived from the per-run logs, the full 12,725-label space is kept, and the transfer is verified as leak-free. Published baseline figures are cited as literature, not claimed as mine. Code and run logs: github.com/kareemindata/ddi-risk-explorer</p>
     </div>
 
     <h3>Selected references</h3>
