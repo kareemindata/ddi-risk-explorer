@@ -28,10 +28,17 @@ The shared encoder is the existing frozen GINE encoder (Layer 1), so Layer 1's
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 import torch
 import torch.nn as nn
+
+log = logging.getLogger("research.models")
+
+# Logit emitted for a label column no band head owns. sigmoid(-30) ~ 1e-13, so
+# it ranks below every real prediction without being -inf.
+UNCOVERED_LOGIT = -30.0
 
 
 @dataclass
@@ -95,10 +102,34 @@ class FrequencyStratifiedHeads(nn.Module):
                     torch.tensor(b.label_indices, dtype=torch.long),
                     persistent=False,
                 )
+        # Which global columns any head is actually responsible for. A label
+        # that no band claims (e.g. zero positives on train, so it matches no
+        # frequency band) would otherwise be emitted as a constant score and
+        # silently collected an AUROC of 0.5 at evaluation, as if the model had
+        # guessed, when in fact it was never given the chance to predict it.
+        covered = torch.zeros(total_labels, dtype=torch.bool)
+        for b in bands:
+            if len(b.label_indices) > 0:
+                covered[torch.tensor(b.label_indices, dtype=torch.long)] = True
+        self.register_buffer("covered", covered, persistent=False)
+        if int((~covered).sum()) > 0:
+            log.warning(
+                "%d/%d labels are claimed by no band head and will be emitted "
+                "as UNCOVERED_LOGIT. Exclude them via `covered_mask` before "
+                "computing macro metrics, or they will be scored as chance.",
+                int((~covered).sum()), total_labels,
+            )
+
         if freeze_encoder:
             for p in self.encoder.parameters():
                 p.requires_grad = False
             self.encoder.eval()
+
+    @property
+    def covered_mask(self) -> torch.Tensor:
+        """(L,) bool: columns an actual head predicts. Macro metrics should be
+        computed over these columns only."""
+        return self.covered
 
     def train(self, mode: bool = True):
         super().train(mode)
@@ -125,7 +156,11 @@ class FrequencyStratifiedHeads(nn.Module):
         """Reassemble the FULL (B, L) logit matrix from all band heads (INFER)."""
         pair = self._pair_emb(batch_a, batch_b)
         B = pair.shape[0]
-        full = torch.full((B, self.total_labels), float("-inf"), device=pair.device)
+        # Finite, not -inf: -inf survives sigmoid as a clean 0.0 but poisons any
+        # downstream arithmetic that touches raw logits (a loss over the full
+        # matrix, a temperature scaling, a mean) with NaN. UNCOVERED_LOGIT is
+        # low enough to rank last everywhere while staying a real number.
+        full = torch.full((B, self.total_labels), UNCOVERED_LOGIT, device=pair.device)
         for name, head in self.heads.items():
             logits = head(pair)                       # (B, |band|)
             idx = getattr(self, f"idx_{name}")        # (|band|,)
@@ -177,12 +212,26 @@ def assign_bands(train_freq: dict[str, int], label_vocab: list[str],
             {"common":"bce", "mid":"db", "rare":"asl", "extreme":"asl"}
     """
     buckets: dict[str, list[int]] = {b: [] for b in band_edges}
+    unassigned: list[int] = []
     for col, lbl in enumerate(label_vocab):
         c = int(train_freq.get(lbl, 0))
         for name, (lo, hi) in band_edges.items():
             if lo <= c < hi:
                 buckets[name].append(col)
                 break
+        else:
+            # No band matched. With the default edges this means c == 0: the
+            # label never fires on train, so no head can learn it. Routing it
+            # somewhere anyway would be dishonest -- it is reported instead, and
+            # the model marks the column uncovered.
+            unassigned.append(col)
+    if unassigned:
+        log.warning(
+            "assign_bands: %d/%d labels matched no frequency band (train count "
+            "outside %s). They are excluded from every head; exclude them from "
+            "macro metrics too or they score as chance.",
+            len(unassigned), len(label_vocab), dict(band_edges),
+        )
     return [
         BandSpec(name=name, label_indices=cols,
                  loss_name=loss_per_band.get(name, "asl"))

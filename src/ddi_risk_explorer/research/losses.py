@@ -86,12 +86,19 @@ class AsymmetricLoss(nn.Module):
     """
 
     def __init__(self, gamma_neg: float = 4.0, gamma_pos: float = 1.0,
-                 clip: float = 0.05, eps: float = 1e-8):
+                 clip: float = 0.05, eps: float = 1e-8,
+                 disable_focal_grad: bool = True):
         super().__init__()
         self.gamma_neg = gamma_neg
         self.gamma_pos = gamma_pos
         self.clip = clip
         self.eps = eps
+        # Ben-Baruch et al.'s reference implementation detaches the focusing
+        # weight (their `disable_torch_grad_focal_loss`, on by default). Letting
+        # gradient flow through (1-pt)**gamma adds a second-order term that the
+        # method was never tuned for and is a known source of instability on
+        # heavily imbalanced label sets, which is precisely this setting.
+        self.disable_focal_grad = disable_focal_grad
 
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
         targets = targets.float()
@@ -106,11 +113,16 @@ class AsymmetricLoss(nn.Module):
         loss = los_pos + los_neg
 
         # Asymmetric focusing
-        pt0 = xs_pos * targets
-        pt1 = xs_neg * (1 - targets)
-        pt = pt0 + pt1
-        gamma = self.gamma_pos * targets + self.gamma_neg * (1 - targets)
-        loss = loss * ((1 - pt) ** gamma)
+        if self.disable_focal_grad:
+            with torch.no_grad():
+                pt = xs_pos * targets + xs_neg * (1 - targets)
+                gamma = self.gamma_pos * targets + self.gamma_neg * (1 - targets)
+                focus = (1 - pt) ** gamma
+        else:
+            pt = xs_pos * targets + xs_neg * (1 - targets)
+            gamma = self.gamma_pos * targets + self.gamma_neg * (1 - targets)
+            focus = (1 - pt) ** gamma
+        loss = loss * focus
         return -loss.mean()
 
 
@@ -131,8 +143,10 @@ class DistributionBalancedLoss(nn.Module):
 
     def __init__(self, pos_freq: torch.Tensor, n_samples: int,
                  alpha: float = 0.1, beta: float = 10.0, mu: float = 0.3,
-                 lambda_: float = 5.0, max_weight: float = 50.0, eps: float = 1e-6):
+                 lambda_: float = 5.0, max_weight: float = 50.0, eps: float = 1e-6,
+                 faithful_ntr: bool = True):
         super().__init__()
+        self.faithful_ntr = faithful_ntr
         pos = pos_freq.clamp(min=1.0)
         # class-level prior P_C and instance-level prior P_I
         p_c = pos / pos.sum()
@@ -155,6 +169,16 @@ class DistributionBalancedLoss(nn.Module):
             self.lambda_ * (logits - nu),
         )
         bce = F.binary_cross_entropy_with_logits(logits_adj, targets, reduction="none")
+        if self.faithful_ntr:
+            # Wu et al. define the negative-tolerant term as
+            #     L_neg = (1 / lambda) * log(1 + exp(lambda * (z - nu)))
+            # Passing lambda*(z - nu) straight into BCE gives log(1 + exp(...))
+            # WITHOUT the 1/lambda factor, so at the default lambda=5 every
+            # negative contributed 5x its intended weight. That is backwards for
+            # a loss whose entire purpose is to stop the dominant negatives of
+            # rare classes from swamping the gradient. Set faithful_ntr=False to
+            # reproduce runs made before this correction.
+            bce = torch.where(targets.bool(), bce, bce / self.lambda_)
         w = self.rebalance.to(logits.device).unsqueeze(0)  # (1, L)
         return (bce * w).mean()
 

@@ -62,10 +62,20 @@ def per_label_metrics(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, np.n
 
 def macro_micro(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]:
     pl = per_label_metrics(y_true, y_score)
+    n_total = int(y_true.shape[1])
+    n_auroc = int((~np.isnan(pl["auroc"])).sum())
+    n_ap = int((~np.isnan(pl["ap"])).sum())
     out = {
-        "macro_auroc": float(np.nanmean(pl["auroc"])),
-        "macro_ap": float(np.nanmean(pl["ap"])),
-        "n_labels_scored": int((~np.isnan(pl["ap"])).sum()),
+        "macro_auroc": float(np.nanmean(pl["auroc"])) if n_auroc else np.nan,
+        "macro_ap": float(np.nanmean(pl["ap"])) if n_ap else np.nan,
+        "n_labels_scored": n_ap,
+        # Coverage is part of the result, not a footnote: a macro score over
+        # 29% of the rare band is a different claim from one over 90%, and the
+        # two are not comparable. Always report the denominator with the mean.
+        "n_labels_total": n_total,
+        "n_labels_scored_auroc": n_auroc,
+        "coverage": float(n_ap / n_total) if n_total else np.nan,
+        "coverage_auroc": float(n_auroc / n_total) if n_total else np.nan,
     }
     # micro: flatten
     yt, ys = y_true.ravel(), y_score.ravel()
@@ -91,11 +101,21 @@ def per_band_metrics(
     arr_bands = np.array(label_bands)
     for b in bands:
         mask = arr_bands == b
+        n_labels = int(mask.sum())
+        auroc_b, ap_b = pl["auroc"][mask], pl["ap"][mask]
+        n_ap = int((~np.isnan(ap_b)).sum())
+        n_auroc = int((~np.isnan(auroc_b)).sum())
         out[b] = {
-            "n_labels": int(mask.sum()),
-            "macro_auroc": float(np.nanmean(pl["auroc"][mask])) if mask.any() else np.nan,
-            "macro_ap": float(np.nanmean(pl["ap"][mask])) if mask.any() else np.nan,
-            "n_scored": int((~np.isnan(pl["ap"][mask])).sum()),
+            "n_labels": n_labels,
+            "macro_auroc": float(np.nanmean(auroc_b)) if n_auroc else np.nan,
+            "macro_ap": float(np.nanmean(ap_b)) if n_ap else np.nan,
+            "n_scored": n_ap,
+            "n_scored_auroc": n_auroc,
+            # The per-band coverage is the number that decides whether a band's
+            # macro score means anything. The rare bands are exactly where it
+            # is lowest, so it travels with the score.
+            "coverage": float(n_ap / n_labels) if n_labels else np.nan,
+            "coverage_auroc": float(n_auroc / n_labels) if n_labels else np.nan,
         }
     return out
 
@@ -105,6 +125,7 @@ def severity_weighted_metrics(
     y_score: np.ndarray,
     severity_weight: np.ndarray,   # (L,) weight per label
     k: int = 10,
+    serious_threshold: float = 4.0,
 ) -> dict[str, float]:
     """Severity-weighted macro-AP + the clinically critical 'missed serious' rate.
 
@@ -112,6 +133,15 @@ def severity_weighted_metrics(
     upweights getting the serious labels right. missed_serious_rate is the
     fraction of serious-label positives that fall outside the model's top-k for
     their row — a direct safety metric (RQ7).
+
+    `serious_threshold` is the weight at or above which a label counts as
+    serious. The default 4.0 is config.SEVERITY_WEIGHTS["serious"], so this
+    matches the definition used everywhere else in the project
+    (severity_heuristic in {serious, severe, fatal}). Previously this function
+    derived the serious set from a 0.6 quantile of the weight vector, which
+    (a) shifted with the label mix and (b) counted the zero-weight unmapped
+    labels in the quantile, so it did not agree with the training-side
+    definition. Numbers computed before that fix are not comparable.
     """
     pl = per_label_metrics(y_true, y_score)
     ap = pl["ap"]
@@ -125,9 +155,10 @@ def severity_weighted_metrics(
 
     # Missed-serious-label rate: for each positive (i, j) where j is "serious"
     # (weight above median), is j in the top-k scores of row i?
-    serious = severity_weight >= np.median(severity_weight[severity_weight > 0]) \
-        if (severity_weight > 0).any() else np.zeros_like(severity_weight, dtype=bool)
-    serious = severity_weight >= np.quantile(severity_weight, 0.6)
+    serious = severity_weight >= serious_threshold
+    out["n_serious_labels"] = int(serious.sum())
+    out["serious_threshold"] = float(serious_threshold)
+    k = min(k, y_true.shape[1])
     topk_idx = np.argsort(-y_score, axis=1)[:, :k]  # (N, k)
     in_topk = np.zeros_like(y_true, dtype=bool)
     rows = np.repeat(np.arange(y_true.shape[0]), k)
@@ -207,23 +238,60 @@ def bootstrap_ci(
     n_boot: int = 1000,
     alpha: float = 0.05,
     seed: int = 42,
+    restrict_to_scorable: bool = True,
 ) -> dict[str, float]:
-    """Row-resampled bootstrap CI for a scalar metric_fn(y_true, y_score)->float."""
+    """Row-resampled bootstrap CI for a scalar metric_fn(y_true, y_score)->float.
+
+    Caution this function now handles explicitly: for a MACRO metric over a
+    long-tailed label space, row resampling silently changes WHICH labels are
+    scorable. A rare label with 3 positives is dropped from any replicate that
+    happens not to draw them, so a naive bootstrap averages a different label
+    set in every replicate and the interval is not an interval for the reported
+    point estimate — it is systematically narrow, because the labels that drop
+    out are the unstable ones.
+
+    `restrict_to_scorable` (default) first fixes the label set to the columns
+    that are scorable on the FULL sample, so every replicate is drawn from the
+    same population of labels. The residual drift that remains (a fixed label
+    can still lose all its positives in a replicate) is reported rather than
+    hidden, via `labels_scored_mean` / `labels_scored_min` — if those sit well
+    below `n_labels`, the interval should be read as optimistic and the rare
+    band needs more evaluable labels, not a tighter bootstrap.
+    """
     rng = np.random.default_rng(seed)
+
+    if restrict_to_scorable and y_true.ndim == 2:
+        keep = y_true.sum(axis=0) > 0
+        if keep.any():
+            y_true, y_score = y_true[:, keep], y_score[:, keep]
+
     N = y_true.shape[0]
+    n_labels = int(y_true.shape[1]) if y_true.ndim == 2 else 1
     point = float(metric_fn(y_true, y_score))
-    samples = []
+    samples: list[float] = []
+    scored: list[int] = []
     for _ in range(n_boot):
         idx = rng.integers(0, N, size=N)
+        yt, ys = y_true[idx], y_score[idx]
         try:
-            samples.append(float(metric_fn(y_true[idx], y_score[idx])))
+            samples.append(float(metric_fn(yt, ys)))
         except Exception:  # noqa: BLE001
             continue
+        if yt.ndim == 2:
+            scored.append(int((yt.sum(axis=0) > 0).sum()))
     if not samples:
-        return {"point": point, "lo": np.nan, "hi": np.nan, "n_boot": 0}
+        return {"point": point, "lo": np.nan, "hi": np.nan, "n_boot": 0,
+                "n_labels": n_labels}
     lo = float(np.nanpercentile(samples, 100 * alpha / 2))
     hi = float(np.nanpercentile(samples, 100 * (1 - alpha / 2)))
-    return {"point": point, "lo": lo, "hi": hi, "n_boot": len(samples)}
+    out = {
+        "point": point, "lo": lo, "hi": hi, "n_boot": len(samples),
+        "n_labels": n_labels, "restricted_to_scorable": bool(restrict_to_scorable),
+    }
+    if scored:
+        out["labels_scored_mean"] = float(np.mean(scored))
+        out["labels_scored_min"] = int(np.min(scored))
+    return out
 
 
 @dataclass
