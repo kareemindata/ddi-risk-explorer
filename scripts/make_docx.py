@@ -75,9 +75,9 @@ def table(caption, headers, rows, colored=None):
 
 # ---- Title block ----
 tp = doc.add_paragraph(); tp.alignment = AL.CENTER; tp.paragraph_format.space_after = Pt(2)
-r = tp.add_run("Frequency-Stratified Transfer for Drug-Drug Interaction Prediction:")
+r = tp.add_run("Predicting Rare and Serious Drug-Drug Interactions:")
 r.bold = True; r.font.size = Pt(17); r.font.name = SERIF
-r2 = tp.add_run("\nWhere It Helps and Where It Fails"); r2.bold = True; r2.font.size = Pt(17); r2.font.name = SERIF
+r2 = tp.add_run("\nThe Reach and Limits of Transfer Learning"); r2.bold = True; r2.font.size = Pt(17); r2.font.name = SERIF
 ap = doc.add_paragraph(); ap.alignment = AL.CENTER; ap.paragraph_format.space_after = Pt(8)
 for line, sz in [("Kareem Waly", 11), ("PrecisionDDI Research, Cairo, Egypt", 9),
                  ("kareemuottawaphd@gmail.com", 9)]:
@@ -266,8 +266,8 @@ para("The idea works where the data allow it. For known drugs, learning from com
      "slice they report and add the slices they leave out.")
 
 heading("VIII", "Demonstration and Code")
-para("Interactive summary: https://claude.ai/code/artifact/71ca0fbf-4a32-48d6-a3cd-3dd9c6e875b4")
-para("Code and run artifacts: https://github.com/kareemindata/ddi-risk-explorer")
+para("Code, trained weights, and every run artifact behind the numbers in this paper: "
+     "https://github.com/kareemindata/ddi-risk-explorer")
 
 heading("", "References")
 refs = [
