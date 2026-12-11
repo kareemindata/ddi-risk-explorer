@@ -1,0 +1,37 @@
+device=cuda targets=['enzyme', 'descriptor', 'fingerprint', 'hash'] seeds=[42, 123, 456] splits=['cold'] transfer=none quick=False
+[enzyme] pair positive rate 0.0435 -> every control matches this
+[descriptor ] density=0.1063 rate=0.0425 gap=0.0010 drugs=1621
+[fingerprint] density=0.1491 rate=0.0438 gap=0.0003 drugs=1621
+[hash       ] density=0.0712 rate=0.0422 gap=0.0013 drugs=1621
+=== enzyme_none_cold_seed42 === train 109,751 valid 3,904 test 4,392 | head test base-rate 4.80%
+    head  auroc=0.8121 micro_ap=0.1819 base=0.0480  [2.8 min]
+=== enzyme_none_cold_seed123 === train 107,246 valid 4,323 test 4,439 | head test base-rate 5.47%
+    head  auroc=0.8182 micro_ap=0.1993 base=0.0547  [2.9 min]
+=== enzyme_none_cold_seed456 === train 99,177 valid 4,342 test 6,278 | head test base-rate 4.00%
+    head  auroc=0.7540 micro_ap=0.0890 base=0.0400  [3.5 min]
+=== descriptor_none_cold_seed42 === train 109,751 valid 3,904 test 4,392 | head test base-rate 3.60%
+    head  auroc=0.8001 micro_ap=0.2969 base=0.0360  [2.9 min]
+=== descriptor_none_cold_seed123 === train 107,246 valid 4,323 test 4,439 | head test base-rate 3.58%
+    head  auroc=0.8205 micro_ap=0.2549 base=0.0358  [2.8 min]
+=== descriptor_none_cold_seed456 === train 99,177 valid 4,342 test 6,278 | head test base-rate 2.55%
+    head  auroc=0.8389 micro_ap=0.1846 base=0.0255  [3.4 min]
+=== fingerprint_none_cold_seed42 === train 109,751 valid 3,904 test 4,392 | head test base-rate 2.62%
+    head  auroc=0.6281 micro_ap=0.0373 base=0.0262  [2.9 min]
+=== fingerprint_none_cold_seed123 === train 107,246 valid 4,323 test 4,439 | head test base-rate 4.55%
+    head  auroc=0.5781 micro_ap=0.0555 base=0.0455  [2.8 min]
+=== fingerprint_none_cold_seed456 === train 99,177 valid 4,342 test 6,278 | head test base-rate 2.55%
+    head  auroc=0.6044 micro_ap=0.0319 base=0.0255  [3.5 min]
+=== hash_none_cold_seed42 === train 109,751 valid 3,904 test 4,392 | head test base-rate 5.33%
+    head  auroc=0.5481 micro_ap=0.0571 base=0.0533  [2.7 min]
+=== hash_none_cold_seed123 === train 107,246 valid 4,323 test 4,439 | head test base-rate 3.85%
+    head  auroc=0.6291 micro_ap=0.0538 base=0.0385  [2.8 min]
+=== hash_none_cold_seed456 === train 99,177 valid 4,342 test 6,278 | head test base-rate 4.38%
+    head  auroc=0.5207 micro_ap=0.0462 base=0.0438  [3.4 min]
+
+     target split  n  auroc_mean  auroc_std  ap_mean  pair_rate
+ descriptor  cold  3    0.819818   0.019374 0.245453    0.04248
+     enzyme  cold  3    0.794779   0.035406 0.156724    0.04351
+fingerprint  cold  3    0.603572   0.025009 0.041555    0.04377
+       hash  cold  3    0.565935   0.056352 0.052388    0.04219
+
+wrote artifacts/research/structure_control/structure_control_agg.csv

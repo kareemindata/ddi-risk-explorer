@@ -1,0 +1,53 @@
+{
+  "n_pairs": 211989,
+  "n_drugs": 1916,
+  "enzyme": {
+    "pair_positive_rate": 0.04351,
+    "n_positive": 9223,
+    "drugs_with_evidence": 463
+  },
+  "controls": {
+    "descriptor": {
+      "control_kind": "descriptor",
+      "channels": [
+        "MolWt",
+        "MolLogP",
+        "TPSA",
+        "NumRotatableBonds",
+        "RingCount"
+      ],
+      "n_drugs": 1916,
+      "with_values": 1621,
+      "per_channel_density": 0.10626,
+      "pair_positive_rate": 0.04248,
+      "enzyme_pair_positive_rate": 0.04351,
+      "rate_gap": 0.00102,
+      "agreement_with_enzyme": 0.9153,
+      "jaccard_with_enzyme": 0.0077
+    },
+    "fingerprint": {
+      "control_kind": "fingerprint",
+      "channels": "fingerprint x5",
+      "n_drugs": 1916,
+      "with_values": 1621,
+      "per_channel_density": 0.14914,
+      "pair_positive_rate": 0.04377,
+      "enzyme_pair_positive_rate": 0.04351,
+      "rate_gap": 0.00026,
+      "agreement_with_enzyme": 0.9158,
+      "jaccard_with_enzyme": 0.0182
+    },
+    "hash": {
+      "control_kind": "hash",
+      "channels": "hash x5",
+      "n_drugs": 1916,
+      "with_values": 1621,
+      "per_channel_density": 0.07117,
+      "pair_positive_rate": 0.04219,
+      "enzyme_pair_positive_rate": 0.04351,
+      "rate_gap": 0.00132,
+      "agreement_with_enzyme": 0.9195,
+      "jaccard_with_enzyme": 0.0313
+    }
+  }
+}

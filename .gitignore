@@ -58,3 +58,20 @@ data/external/
 *.docx
 *.pdf
 *.pt
+
+# Private working material. Never publish: outreach strategy, interview
+# preparation, meeting scripts and anything prepared for a named person.
+outreach/
+
+# Third-party pages saved locally for reference; not ours to redistribute.
+qtdrugs.html
+qtdrugs_files/
+
+# Local backups and vendored copies
+*_backup/
+*_old_backup.html
+deployment/hf_review/
+
+# Standalone landing page kept for local preview only. GitHub Pages prefers a
+# root index.html over the README, and the README is the intended entry point.
+/index.html
